@@ -1,0 +1,28 @@
+{
+  "slug": "partition-parity-10-3",
+  "title": "Elementary Combinatorial Resolution of Conjecture 10.3 on Partitions with Parts Separated by Parity",
+  "short_title": "Partition Parity 10 3",
+  "arxiv_id": "2611.38934v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.38934v1",
+  "original_authors": [
+    "Abdulaziz M. Alanazi",
+    "Gitartha Kalita",
+    "Pankaj Jyoti Mahanta",
+    "Manjil P. Saikia"
+  ],
+  "original_paper_title": "Inequalities and Parity Biases involving Partitions with Parts Separated by Parity",
+  "source_location": "Section 10, Conjecture 10.3, with equation (1.16) and Conventions (A) and (BW) in Section 1",
+  "result_type": "Proof",
+  "plain_english_summary": "We prove both parts of Conjecture 10.3: under Convention (A), q_{eu}^{od}(n) > 5 q_{od}^{eu}(n) holds for all even n >= 2, and under Convention (BW), p_{ou}^{ed}(n) > 2 p_{ed}^{ou}(n) holds for n = 23 and all n >= 25 (with sharp failure at n = 24).",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "In Convention (A), $q_{eu}^{od}(n) > 5\\,q_{od}^{eu}(n)$ for all even $n \\ge 2$. In Convention (BW), $p_{ou}^{ed}(n) > 2\\,p_{ed}^{ou}(n)$ for $n = 23$ and for all $n \\ge 25$.",
+  "check_summary": "Zero-dependency Lean 4.33.1 proof (5,288 lines) compiles with -DwarningAsError=true and standard axioms [propext, Classical.choice, Quot.sound], proving result : Conjecture10_3 together with concrete checks for n = 8, 12, 23, 24. Independent exact-arithmetic verify.py confirms brute-force vs DP equivalence for n = 1..24, published examples, Conv (A) for even n <= 300, Conv (BW) for n = 23 and 25 <= n <= 250, and both finite 2-term sweep certificates.",
+  "lean_signature": "(∀ n : Nat, n ≥ 2 → n % 2 = 0 → q_eu_od_A n > 5 * q_od_eu_A n) ∧ (p_ou_ed_BW 23 > 2 * p_ed_ou_BW 23 ∧ ∀ n : Nat, n ≥ 25 → p_ou_ed_BW n > 2 * p_ed_ou_BW n)",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

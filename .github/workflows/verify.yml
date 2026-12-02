@@ -1,0 +1,142 @@
+name: Verify Proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify all Lean 4 proofs, axioms, spec locks, and exact Python checkers
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+
+          ROOT = Path(".").resolve()
+          PERMITTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+          FORBIDDEN = [
+              (r"\bsorry\b", "sorry"),
+              (r"\badmit\b", "admit"),
+              (r"\bsorryAx\b", "sorryAx"),
+              (r"^\s*axiom\s+", "custom axiom"),
+              (r"^\s*opaque\s+", "opaque"),
+              (r"^\s*unsafe\s+", "unsafe"),
+              (r"^\s*partial\s+", "partial"),
+              (r"\bnative_decide\b", "native_decide"),
+              (r"\bimplemented_by\b", "implemented_by"),
+              (r"@\[[^\]]*\bextern\b", "@[extern]"),
+          ]
+
+          def strip_comments(code: str) -> str:
+              out, i, n, depth, in_str = [], 0, len(code), 0, False
+              while i < n:
+                  if in_str:
+                      if code[i] == "\\" and i + 1 < n:
+                          i += 2; continue
+                      if code[i] == '"':
+                          in_str = False; out.append('"')
+                      i += 1; continue
+                  if depth > 0:
+                      if code[i:i+2] == "/-": depth += 1; i += 2
+                      elif code[i:i+2] == "-/": depth -= 1; i += 2
+                      else:
+                          if code[i] == "\n": out.append("\n")
+                          i += 1
+                      continue
+                  if code[i:i+2] == "/-": depth = 1; i += 2
+                  elif code[i:i+2] == "--":
+                      while i < n and code[i] != "\n": i += 1
+                  elif code[i] == '"': in_str = True; out.append('"'); i += 1
+                  else: out.append(code[i]); i += 1
+              return "".join(out)
+
+          entries = sorted(
+              p.parent for base in ("conjectures", "erdos")
+              if (ROOT / base).is_dir()
+              for p in (ROOT / base).glob("*/meta.json")
+          )
+          if not entries:
+              raise SystemExit("No entries with meta.json found.")
+
+          installed = set()
+          for entry in entries:
+              rel = entry.relative_to(ROOT).as_posix()
+              print(f"\n=== VERIFYING {rel} ===", flush=True)
+              meta = json.loads((entry / "meta.json").read_text(encoding="utf-8"))
+              lean_ver = meta["lean_version"]
+              toolchain = f"leanprover/lean4:v{lean_ver}"
+              if toolchain not in installed:
+                  subprocess.run(["elan", "toolchain", "install", toolchain], check=True)
+                  installed.add(toolchain)
+
+              spec_path = entry / "Spec.lean"
+              proof_path = entry / "Proof.lean"
+              verify_py = entry / "verify.py"
+
+              spec_text = spec_path.read_text(encoding="utf-8")
+              proof_text = proof_path.read_text(encoding="utf-8")
+
+              # 1. Spec lock & forbidden construct scan
+              if not proof_text.lstrip().startswith(spec_text.strip()):
+                  raise SystemExit(f"{rel}: Proof.lean does not begin verbatim with Spec.lean")
+              for name, txt in (("Spec.lean", spec_text), ("Proof.lean", proof_text)):
+                  cleaned = strip_comments(txt)
+                  hits = [lbl for pat, lbl in FORBIDDEN if re.search(pat, cleaned, re.MULTILINE)]
+                  if hits:
+                      raise SystemExit(f"{rel}/{name}: forbidden constructs found: {hits}")
+
+              # 2. Lean kernel compile with -DwarningAsError=true
+              for fname in ("Spec.lean", "Proof.lean"):
+                  print(f"  -> elan run {toolchain} lean -DwarningAsError=true {fname}", flush=True)
+                  proc = subprocess.run(
+                      ["elan", "run", toolchain, "lean", "-DwarningAsError=true", str(entry / fname)],
+                      capture_output=True, text=True
+                  )
+                  out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+                  print(out.strip(), flush=True)
+                  if proc.returncode != 0:
+                      raise SystemExit(f"{rel}/{fname}: Lean exited with {proc.returncode}")
+                  if re.search(r"(?:^|\s)warning:", out, re.MULTILINE | re.IGNORECASE):
+                      raise SystemExit(f"{rel}/{fname}: Lean reported a warning")
+                  if fname == "Proof.lean":
+                      proof_log = out
+
+              # 3. Axiom check
+              reports = {}
+              for nm, deps in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", proof_log):
+                  reports[nm] = {d.strip() for d in deps.split(",") if d.strip()}
+              for nm in re.findall(r"'([^']+)' does not depend on any axioms", proof_log):
+                  reports[nm] = set()
+              main_thm = meta["main_theorem_name"]
+              if main_thm not in reports:
+                  raise SystemExit(f"{rel}: missing `#print axioms {main_thm}` output")
+              if reports[main_thm] - PERMITTED_AXIOMS:
+                  raise SystemExit(f"{rel}: forbidden axioms {sorted(reports[main_thm] - PERMITTED_AXIOMS)}")
+              if reports[main_thm] != set(meta["axioms"]):
+                  raise SystemExit(f"{rel}: axiom mismatch: got {sorted(reports[main_thm])}, expected {sorted(meta['axioms'])}")
+              print(f"  [OK] Lean 4.{lean_ver} kernel + axioms verified: {sorted(reports[main_thm])}", flush=True)
+
+              # 4. Exact Python checker
+              print("  -> python3 -B verify.py", flush=True)
+              subprocess.run(
+                  [sys.executable, "-B", "verify.py"],
+                  cwd=entry, check=True,
+                  env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+              )
+              print(f"  [OK] {rel} passed all 4 verification gates!", flush=True)
+
+          print(f"\nALL {len(entries)} ENTRY/ENTRIES PASSED CI VERIFICATION.", flush=True)
+          PYEOF

@@ -1,0 +1,38 @@
+# proof-ledger
+
+Machine-verified resolutions of open mathematical problems and published conjectures — organized by problem class, each backed by a formal Lean 4 proof, zero-warning kernel check, exact-arithmetic verification script, and self-contained LaTeX writeup.
+
+[![Verify Proofs](https://github.com/vinnor/proof-ledger/actions/workflows/verify.yml/badge.svg)](https://github.com/vinnor/proof-ledger/actions/workflows/verify.yml)
+
+---
+
+## Erdős Problems
+
+| Problem | Status | Formal Verification | Repository / Artifacts |
+|---|---|---|---|
+| **Erdős #18** — Practical numbers & $h(n!) = O((\log n)^3 \log\log(n+16))$ | Improved Bound (13,586 lines) | Lean 4.36.0 + Mathlib4 · `propext`, `Classical.choice`, `Quot.sound` | [vinnor/erdos-18 (`v1.0.0`)](https://github.com/vinnor/erdos-18) · [Hexagon `2611.01177`](https://hexagon.ai) |
+
+*New Erdős resolutions will be deposited directly under [`erdos/`](erdos/README.md).*
+
+---
+
+## Open Conjectures
+
+| Conjecture & Source | Result | Formal Verification | Artifacts |
+|---|---|---|---|
+| [**Partitions with Parts Separated by Parity — Conjecture 10.3**](conjectures/partition-parity-10-3/README.md)<br>Alanazi, Kalita, Mahanta & Saikia · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (zero dependencies, 5,288 lines) · `propext`, `Classical.choice`, `Quot.sound` | [Spec](conjectures/partition-parity-10-3/Spec.lean) · [Proof](conjectures/partition-parity-10-3/Proof.lean) · [Python](conjectures/partition-parity-10-3/verify.py) · [TeX](conjectures/partition-parity-10-3/paper.tex) · [Audit](conjectures/partition-parity-10-3/AUDIT.md) |
+
+---
+
+## Verification Standard
+
+Every entry deposited in this repository is checked automatically in CI (`.github/workflows/verify.yml`) against four invariants:
+
+1. **Specification lock:** `Spec.lean` disables `autoImplicit`, encodes the original mathematical definitions and concrete boundary examples verbatim, and is preserved byte-for-byte at the top of `Proof.lean`.
+2. **Kernel verification:** Lean compiles both `Spec.lean` and `Proof.lean` with `-DwarningAsError=true` and zero forbidden constructs (`sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `partial`, `native_decide`, `implemented_by`, `@[extern]`).
+3. **Axiom discipline:** `#print axioms` for the main theorem is restricted strictly to the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+4. **Independent exact check:** A standalone exact-arithmetic Python script (`verify.py`) independently checks published examples, sharp boundary cases, and finite certificates.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

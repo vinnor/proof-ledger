@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Elementary Combinatorial Resolution of Conjecture~10.3 on Partitions with Parts Separated by Parity}
+\author{vinnor}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~10.3 of Alanazi, Kalita, Mahanta, and Saikia (arXiv:2611.38934v1) in full. Specifically, we establish that under Convention~(A) (Bringmann--Jennings-Shaffer) the non-unitary separated-parity partition functions satisfy $q_{eu}^{od}(n) > 5\,q_{od}^{eu}(n)$ for all even $n \ge 2$, and under Convention~(BW) (Ballantine--Welch) the separated-parity partition functions satisfy $p_{ou}^{ed}(n) > 2\,p_{ed}^{ou}(n)$ for $n = 23$ and all $n \ge 25$ (with sharp failure $320 \le 2\cdot 161$ at $n=24$). Our proof is completely elementary and avoids asymptotic analysis: it combines explicit combinatorial injections---including a Glaisher-marker injection for $P_{ed}^{ou,(BW)}(n)$---with a finite algebraic two-term sweep certificate on tail partition recurrences, and is formally verified in Lean~4.33.1 using only standard axioms.
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+A partition of a non-negative integer $n$ is a non-increasing sequence $\lambda = (\lambda_1, \dots, \lambda_k)$ of positive integers summing to $n$. Following Andrews and Alanazi--Kalita--Mahanta--Saikia~\cite{AKMS26}, let $P_{yx}^{wz}(n)$ denote the set of partitions of $n$ whose parts are partitioned into a lower class of type $yx$ and an upper class of type $wz$, where $w,y \in \{e,o\}$ denote even or odd parts, $z,x \in \{u,d\}$ denote unrestricted or distinct parts, and every part of the lower class is strictly smaller than every part of the upper class. Let $p_{yx}^{wz}(n) = |P_{yx}^{wz}(n)|$, and let $Q_{yx}^{wz}(n)$ and $q_{yx}^{wz}(n) = |Q_{yx}^{wz}(n)|$ denote the corresponding non-unitary analogues in which parts equal to $1$ are forbidden (all parts $\ge 2$).
+
+Under \emph{Convention~(BW)} (Ballantine--Welch), partitions consisting entirely of upper-class parts or entirely of lower-class parts are included. Under \emph{Convention~(A)} (Bringmann--Jennings-Shaffer), every partition must contain at least one lower-class part, except in the two families with subscript $eu$, where the even class may be empty.
+
+\begin{theorem}[Resolution of Conjecture~10.3 of~\cite{AKMS26}]\label{thm:main}
+\begin{enumerate}
+  \item In Convention~(A), $q_{eu}^{od}(n) > 5\,q_{od}^{eu}(n)$ for every even integer $n \ge 2$.
+  \item In Convention~(BW), $p_{ou}^{ed}(n) > 2\,p_{ed}^{ou}(n)$ for $n = 23$ and for every integer $n \ge 25$.
+\end{enumerate}
+\end{theorem}
+
+\section{Two-Term Sweep Positivity Framework}
+
+Let $p(m)$ be the ordinary partition function, $p_{\ge L}(m)$ the number of partitions of $m$ into parts $\ge L$, $p_{\mathrm{odd}}(n)$ the number of partitions of $n$ into odd parts, $p_{\mathrm{odd},\ge L}(n)$ the number of partitions of $n$ into odd parts $\ge L$, and $e_{\mathrm{even}}(n)$ the number of odd partitions of $n$ in which $1$ appears an even number of times.
+
+\begin{lemma}[Tail Recurrences and Two-Term Bounds]\label{lem:tail}
+For all $n \ge 0$:
+\begin{align*}
+  p_{\ge L}(n) &= p_{\ge L}(n - L) + p_{\ge L+1}(n) \quad (L \ge 1), \\
+  p_{\mathrm{odd},\ge L}(n) &= p_{\mathrm{odd},\ge L}(n - L) + p_{\mathrm{odd},\ge L+2}(n) \quad (L \ge 1 \text{ odd}), \\
+  e_{\mathrm{even}}(n) &= e_{\mathrm{even}}(n - 2) + p_{\mathrm{odd},\ge 3}(n), \qquad p_{\mathrm{odd}}(n) = e_{\mathrm{even}}(n) + e_{\mathrm{even}}(n - 1),
+\end{align*}
+with the convention that counts vanish on negative arguments. Moreover, for all $n \ge 1$:
+\begin{align*}
+  p_{\ge L}(n) &\le p_{\ge L}(n - 1) + p_{\ge L}(n - L) \quad (L \ge 2), \\
+  p_{\mathrm{odd},\ge L}(n) &\le p_{\mathrm{odd},\ge L}(n - 2) + p_{\mathrm{odd},\ge L}(n - L) \quad (L \ge 3 \text{ odd}).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+The first three identities split by whether the minimum allowed part (or two copies of $1$) appears. For the two-term bounds, $p_{\ge L+1}(n) \le p_{\ge L}(n-1)$ by decrementing the smallest part by $1$ (which remains the unique smallest part and $\ge L$, hence injective), and similarly $p_{\mathrm{odd},\ge L+2}(n) \le p_{\mathrm{odd},\ge L}(n-2)$ by decrementing the smallest part by $2$.
+\end{proof}
+
+For integer sequences $f,g : \mathbb{N} \to \mathbb{Z}$, write $(f * g)(n) = \sum_{j=0}^n f(j)g(n-j)$. Dividing a sequence $s$ by $(1 - q^d)$ produces $s'(n) = s'(n-d) + s(n)$ (with $s'(n)=0$ for $n<0$). Whenever $g_{\mathrm{prev}}(n) = g_{\mathrm{prev}}(n-d) + g_{\mathrm{next}}(n)$, induction yields $(s * g_{\mathrm{prev}})(n) = (s' * g_{\mathrm{next}})(n)$ for all $n$.
+
+\begin{lemma}[Two-Term Sweep Positivity]\label{lem:sweep}
+Suppose $g : \mathbb{N} \to \mathbb{Z}$ satisfies $g(0)=1$, $g(m)\ge 0$ for all $m$, and $g(m) \le g(m-d) + g(m-L)$ for all $m \ge 1$ (with $1 \le d \le L$). Let $a : \mathbb{N} \to \mathbb{N}$ vanish for $j > U$, and set
+\[
+  t(j) = s(j) + a(j) - a(j-d) - a(j-L).
+\]
+If $t(j) \ge 0$ for all $j \ge 0$ and $t(j) > 0$ for all $j > U$, then $(s * g)(n) > 0$ for all $n > U$.
+\end{lemma}
+
+\begin{proof}
+Reindexing shifts in $(t * g)(n)$ gives
+\[
+  (s * g)(n) = (t * g)(n) + \sum_{j=0}^{U} a(j)\big(g(n-j-d) + g(n-j-L) - g(n-j)\big).
+\]
+For $n > U$, every index $j \le U$ has $n - j \ge 1$, so each summand is non-negative. Meanwhile $(t * g)(n) \ge t(n)g(0) = t(n) > 0$.
+\end{proof}
+
+\section{Proof of Part~1: Convention~(A)}
+
+Write $n = 2m$ with $m \ge 1$.
+
+\begin{proposition}\label{prop:part1}
+For every $m \ge 21$,
+\[
+  q_{eu}^{od,(A)}(2m) - 5\,q_{od}^{eu,(A)}(2m) \ge (Q_1 * p)(m),
+\]
+where $Q_1(q) = 1 + q^4 - 5\bigl(q(1-q^2)(1-q^4) + q^2(1+q)(1-q^4)(1-q^6)(1-q^8)\bigr)$ has degree~$21$ and $Q_1(1)=2$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound:} For $m \ge 4$, $Q_{eu}^{od,(A)}(2m)$ contains two disjoint subsets: (i) purely even partitions $\lambda \mapsto 2\lambda$ of size $p(m)$, and (ii) images of $\mu \in P(m-4)$ obtained by appending $(1,1)$, doubling all parts, and adding $(3,1)$ to the two largest parts, yielding two distinct odd parts strictly above all even parts and total sum $2m$. Thus $q_{eu}^{od,(A)}(2m) \ge p(m) + p(m-4)$.
+
+\emph{Upper bound:} Any $\lambda \in Q_{od}^{eu,(A)}(2m)$ has an even number $2k \ge 2$ of distinct odd parts $3 \le o_1 < \dots < o_{2k}$ strictly below all even parts $e_1 \le \dots \le e_r$. Mapping $\lambda$ to $(e_r/2, \dots, e_1/2, (o_{2k}-1)/2, \dots, (o_1-1)/2)$ produces a non-increasing partition of $m - k$ in which the $2k$ smallest parts are distinct and every part $e_j/2 > 2k$. For fixed $k$, this map is injective because the last $2k$ entries recover the odd parts. Let $p_S(r)$ count partitions of $r$ in which every $x \in S$ has multiplicity $\le 1$; erasing two copies of $d$ gives $p_{\{d\}\cup S}(r) = p_S(r) - p_S(r-2d)$. Summing over $k=1$ (where $S=\{1,2\}$) and $k \ge 2$ (where $S=\{1,2,3,4\}$) and telescoping $p_{\{1,2,3,4\}}(r) = p_{\{2,3,4\}}(r) - p_{\{2,3,4\}}(r-2)$ yields
+\[
+  q_{od}^{eu,(A)}(2m) \le p_{\{1,2\}}(m-1) + p_{\{2,3,4\}}(m-2) + p_{\{2,3,4\}}(m-3).
+\]
+Expanding $p_{\{1,2\}}$ and $p_{\{2,3,4\}}$ in terms of $p$ yields $(Q_1 * p)(m)$.
+\end{proof}
+
+Dividing $Q_1(q)$ successively by $\prod_{d=1}^{14}(1-q^d)$ produces a sequence $S_{14}$ satisfying $(Q_1 * p)(m) = (S_{14} * p_{\ge 15})(m)$ and $S_{14}(j) > 0$ for all $j \ge 53$ (verified stepwise via window checks). Applying Lemma~\ref{lem:sweep} with $d=1$, $L=15$, $U=123$, and the greedy non-negative sweep vector $a_1$ supported on $[0,123]$ yields $t(j) \ge 0$ for $j \le 123$ and $t(j) > 0$ for $124 \le j \le 138$ (and $t(j) = S_{14}(j) > 0$ for $j \ge 139$). Hence $q_{eu}^{od,(A)}(2m) > 5\,q_{od}^{eu,(A)}(2m)$ for all $m \ge 124$. Exact kernel-verified dynamic programming confirms $(Q_1 * p)(m) > 0$ for $73 \le m \le 123$ and $q_{eu}^{od,(A)}(2m) > 5\,q_{od}^{eu,(A)}(2m)$ directly for $1 \le m \le 72$.
+
+\section{Proof of Part~2: Convention~(BW)}
+
+\begin{proposition}\label{prop:part2}
+For every $n \ge 21$,
+\[
+  p_{ou}^{ed,(BW)}(n) - 2\,p_{ed}^{ou,(BW)}(n) \ge (N_2 * e_{\mathrm{even}})(n),
+\]
+where $N_2(q) = (-1 + q - 2q^2 + 2q^3 + q^6 + q^{12} + q^{20})(1+q) - 2q$ has degree~$21$ and $N_2(1) = 4$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound:} Partitioning $P_{ou}^{ed,(BW)}(n)$ by the number $k$ of even parts: for $k=0$ we have all $p_{\mathrm{odd}}(n)$ odd partitions; for $k=1$ incrementing the largest part of any $\mu \in P_{\mathrm{odd}}(n-1)$ by $1$ injects $P_{\mathrm{odd}}(n-1)$; for $k \in \{2,3,4\}$ appending $k$ ones to any $\mu \in P_{\mathrm{odd}}(n-k^2-k)$ and adding $(2k-1, 2k-3, \dots, 1)$ to the $k$ largest parts injects $P_{\mathrm{odd}}(n-k^2-k)$ into $k$-even-part partitions. Hence
+\[
+  p_{ou}^{ed,(BW)}(n) \ge p_{\mathrm{odd}}(n) + p_{\mathrm{odd}}(n-1) + p_{\mathrm{odd}}(n-6) + p_{\mathrm{odd}}(n-12) + p_{\mathrm{odd}}(n-20).
+\]
+
+\emph{Upper bound (Glaisher-marker injection):} Split $P_{ed}^{ou,(BW)}(n)$ by its even parts $E$: (i) $E = \emptyset$ has size $p_{\mathrm{odd}}(n)$; (ii) $E = (2)$ has all odd parts $\ge 3$ and size $p_{\mathrm{odd},\ge 3}(n-2)$; (iii) $E = (e_r > \dots > e_1)$ with $e_r \ge 4$. In case~(iii), factor each $e \in E \setminus \{e_r\}$ as $e = 2^a u$ ($a \ge 1$, $u$ odd), replace $e$ by $2^a$ copies of $u$, replace $e_r$ by the single odd part $e_r - 1 \ge 3$, keep all odd parts $O$ unchanged, and sort descending. The resulting odd partition $\psi(\lambda)$ has sum $n - 1$ and even multiplicity of $1$ (since $1 < e_r - 1$ and Glaisher parts have even multiplicity), so $\psi(\lambda)$ is counted by $e_{\mathrm{even}}(n-1)$. Moreover, every part $< e_r - 1$ has even multiplicity, $e_r - 1$ has multiplicity~$1$, and every part of $O$ exceeds $e_r$. Hence $e_r - 1$ is uniquely recovered as the smallest part of odd multiplicity, $O$ as parts $> e_r - 1$, and $E \setminus \{e_r\}$ uniquely by binary expansion of the multiplicities of parts $< e_r - 1$. Thus
+\[
+  p_{ed}^{ou,(BW)}(n) \le p_{\mathrm{odd}}(n) + e_{\mathrm{even}}(n-1) + p_{\mathrm{odd},\ge 3}(n-2).
+\]
+Substituting $p_{\mathrm{odd}}(r) = e_{\mathrm{even}}(r) + e_{\mathrm{even}}(r-1)$ and $p_{\mathrm{odd},\ge 3}(r) = e_{\mathrm{even}}(r) - e_{\mathrm{even}}(r-2)$ yields $(N_2 * e_{\mathrm{even}})(n)$.
+\end{proof}
+
+Dividing $N_2(q)$ successively by $(1-q^2)\prod_{i=1}^{11}(1-q^{2i+1})$ produces $S_{12}$ satisfying $(N_2 * e_{\mathrm{even}})(n) = (S_{12} * p_{\mathrm{odd},\ge 25})(n)$ and $S_{12}(j) > 0$ for all $j \ge 82$. Applying Lemma~\ref{lem:sweep} with $d=2$, $L=25$, $U=139$, and the greedy non-negative sweep vector $a_2$ supported on $[0,139]$ establishes $(N_2 * e_{\mathrm{even}})(n) > 0$ for all $n \ge 140$. Exact kernel-verified dynamic programming confirms $(N_2 * e_{\mathrm{even}})(n) > 0$ for $108 \le n \le 139$ and $p_{ou}^{ed,(BW)}(n) > 2\,p_{ed}^{ou,(BW)}(n)$ directly for $n=23$ and $25 \le n \le 107$ (together with $p_{ou}^{ed,(BW)}(23)=266 > 2\cdot 132$ and the sharp boundary failure $p_{ou}^{ed,(BW)}(24)=320 \le 2\cdot 161$).
+
+\section{Formal Verification}
+
+The entire proof is formalized in Lean~4.33.1 in the standalone files \texttt{Spec.lean} and \texttt{Proof.lean} with zero external dependencies, zero warnings under \texttt{-DwarningAsError=true}, and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). An independent exact-arithmetic Python script \texttt{verify.py} cross-checks brute-force partition enumeration, dynamic programming, all published examples, and both finite sweep certificates.
+
+\begin{thebibliography}{1}
+\bibitem{AKMS26}
+A.~M. Alanazi, G.~Kalita, P.~J. Mahanta, and M.~P. Saikia,
+\emph{Inequalities and Parity Biases involving Partitions with Parts Separated by Parity},
+arXiv:2611.38934v1, 2026.
+\end{thebibliography}
+\end{document}
