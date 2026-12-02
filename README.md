@@ -8,19 +8,21 @@ Machine-verified resolutions of open mathematical problems and published conject
 
 ## Erdős Problems
 
-| Problem | Status | Formal Verification | Repository / Artifacts |
+| Problem | Status | Formal Verification | Folder / Artifacts |
 |---|---|---|---|
-| **Erdős #18** — Practical numbers & $h(n!) = O((\log n)^3 \log\log(n+16))$ | Improved Bound (13,586 lines) | Lean 4.36.0 + Mathlib4 · `propext`, `Classical.choice`, `Quot.sound` | [vinnor/erdos-18 (`v1.0.0`)](https://github.com/vinnor/erdos-18) · [Hexagon `2611.01177`](https://hexagon.ai) |
+| [**Erdős #18** — Practical numbers & $h(n!) = O((\log n)^3 \log\log(n+16))$](erdos/erdos-18/README.md) | Improved Bound (13,586 lines) | Lean 4.36.0 + Mathlib4 · `propext`, `Classical.choice`, `Quot.sound` | [`erdos/erdos-18/`](erdos/erdos-18/README.md) · [vinnor/erdos-18 (`v1.0.0`)](https://github.com/vinnor/erdos-18) · Hexagon `2611.01177` |
 
-*New Erdős resolutions will be deposited directly under [`erdos/`](erdos/README.md).*
+Browse all entries in [`erdos/`](erdos/README.md).
 
 ---
 
 ## Open Conjectures
 
-| Conjecture & Source | Result | Formal Verification | Artifacts |
+| Conjecture & Source | Result | Formal Verification | Folder / Artifacts |
 |---|---|---|---|
-| [**Partitions with Parts Separated by Parity — Conjecture 10.3**](conjectures/partition-parity-10-3/README.md)<br>Alanazi, Kalita, Mahanta & Saikia · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (zero dependencies, 5,288 lines) · `propext`, `Classical.choice`, `Quot.sound` | [Spec](conjectures/partition-parity-10-3/Spec.lean) · [Proof](conjectures/partition-parity-10-3/Proof.lean) · [Python](conjectures/partition-parity-10-3/verify.py) · [TeX](conjectures/partition-parity-10-3/paper.tex) · [Audit](conjectures/partition-parity-10-3/AUDIT.md) |
+| [**Partitions with Parts Separated by Parity — Conjecture 10.3**](conjectures/partition-parity-10-3/README.md)<br>Alanazi, Kalita, Mahanta & Saikia · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (zero dependencies, 5,288 lines) · `propext`, `Classical.choice`, `Quot.sound` | [`conjectures/partition-parity-10-3/`](conjectures/partition-parity-10-3/README.md) · [Spec](conjectures/partition-parity-10-3/Spec.lean) · [Proof](conjectures/partition-parity-10-3/Proof.lean) · [Python](conjectures/partition-parity-10-3/verify.py) · [TeX](conjectures/partition-parity-10-3/paper.tex) · [Audit](conjectures/partition-parity-10-3/AUDIT.md) |
+
+Browse all entries in [`conjectures/`](conjectures/README.md).
 
 ---
 
