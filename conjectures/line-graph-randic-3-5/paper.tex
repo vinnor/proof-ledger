@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Simple Line-Graph Counterexamples to $R(L(F)) > |E(F)|/4$}
+\author{vinnor}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\medskip
+
+\begin{abstract}
+We resolve in the negative the second question of Problem~3.5 from Ili\'c (\texttt{arXiv:2612.04870v1}), which asks whether the Randi\'c index of the line graph $L(F)$ satisfies $R(L(F)) > |E(F)|/4$ for every finite connected simple graph $F$ with at least two edges. We construct an explicit three-parameter family $F(s,k,p)$ of finite connected simple graphs obtained from the complete bipartite graph $K_{s,k}$ by attaching $p$ pendant paths of length~$2$ to every vertex on the $k$-side. We derive an exact closed-form expression for $R(L(F(s,k,p)))$ and show that the explicit simple graph $F(400, 998402, 1200)$ satisfies
+\[
+R\bigl(L(F)\bigr) = \frac{69{,}028{,}016{,}677}{100} < 698{,}881{,}400 = \frac{|E(F)|}{4}.
+\]
+Asymptotically, the family achieves $R(L(F))/|E(F)| \to \sqrt{3} - \tfrac{3}{2} \approx 0.2320508 < \tfrac{1}{4}$, matching the constant obtained for line graphs of multigraphs. The disproof is formally verified in Lean~4 using Mathlib with standard axioms only and independently checked in exact-arithmetic Python.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs considered here are finite and simple. For a graph $X$ without isolated vertices, the \emph{Randi\'c index} is
+\[
+R(X) = \sum_{uv \in E(X)} \frac{1}{\sqrt{d_X(u)\,d_X(v)}},
+\]
+where $d_X(u)$ denotes the degree of $u$ in $X$. For a simple graph $F$, its \emph{line graph} $L(F)$ has vertex set $E(F)$, with two distinct edges adjacent in $L(F)$ if and only if they share a common endpoint in $F$. Thus $|V(L(F))| = |E(F)|$, and if $F$ is connected with $|E(F)| \ge 2$, then $L(F)$ is connected without isolated vertices and every edge $e = uv \in E(F)$ has degree $d_{L(F)}(e) = d_F(u) + d_F(v) - 2 \ge 1$ in $L(F)$.
+
+In~\cite{Ilic2026}, Ili\'c disproved the claw-free conjecture $R(G) > |V(G)|/4$ using graphs $G_{s,k}$ that are line graphs of multigraphs and satisfy $R(G_{s,k})/|V(G_{s,k})| \to \sqrt{3} - \tfrac{3}{2} \approx 0.23205 < \tfrac{1}{4}$. Because Zhang--Wu's theorem gives $R(L(T)) > |V(T)|/4 > |E(T)|/4$ for every simple tree $T$ of order at least~$3$, Ili\'c asked in Section~3, Problem~3.5 (second question):
+\begin{quote}
+\emph{Does $R(L(F)) > |E(F)|/4$ hold for every connected simple graph $F$ with at least two edges?}
+\end{quote}
+We prove that the answer is \textbf{no}: simple graphs already realize the same limiting ratio $\sqrt{3} - \tfrac{3}{2} < \tfrac{1}{4}$.
+
+\section{The Counterexample Family $F(s,k,p)$}
+
+For positive integers $s, k, p \ge 1$ (with $k \ge 2$), define the graph $F(s,k,p)$ on the disjoint union of four vertex sets:
+\begin{itemize}
+\item $W = \{w_1, \dots, w_s\}$ of size $s$,
+\item $V = \{v_1, \dots, v_k\}$ of size $k$,
+\item $A = \{a_{i,t} : 1 \le i \le k,\; 1 \le t \le p\}$ of size $kp$,
+\item $B = \{b_{i,t} : 1 \le i \le k,\; 1 \le t \le p\}$ of size $kp$.
+\end{itemize}
+The edge set of $F(s,k,p)$ consists of three disjoint families:
+\begin{enumerate}
+\item all $sk$ edges $w_j v_i$ ($1 \le j \le s$, $1 \le i \le k$) forming $K_{s,k}$ between $W$ and $V$;
+\item all $kp$ edges $v_i a_{i,t}$ ($1 \le i \le k$, $1 \le t \le p$);
+\item all $kp$ edges $a_{i,t} b_{i,t}$ ($1 \le i \le k$, $1 \le t \le p$).
+\end{enumerate}
+
+\begin{proposition}
+For all integers $s \ge 1$, $k \ge 2$, and $p \ge 1$, $F(s,k,p)$ is a finite connected simple graph with $|V(F(s,k,p))| = s + k + 2kp$ and $|E(F(s,k,p))| = k(s + 2p) \ge 6$.
+\end{proposition}
+\begin{proof}
+Simplicity is immediate since edges only connect distinct parts ($W$ to $V$, $V$ to $A$, and $A$ to $B$) with no parallel edges. For connectedness, every $v_i$ is adjacent to $w_1$, every $w_j$ is adjacent to $v_1$ (hence at distance~$2$ from $w_1$), every $a_{i,t}$ is adjacent to $v_i$, and every $b_{i,t}$ is adjacent to $a_{i,t}$. The vertex and edge counts follow directly from the disjointness of the parts and edge families.
+\end{proof}
+
+\section{Exact Randi\'c Index and Explicit Disproof}
+
+\begin{theorem}\label{thm:exact}
+For all integers $s, k, p \ge 1$ with $k \ge 2$, let $D_1 = k + s + p - 2$ and $D_2 = s + p$. Then
+\begin{equation}\label{eq:exact}
+R\bigl(L(F(s,k,p))\bigr)
+= \frac{sk(k-1) + ks(s-1)}{2D_1}
++ \frac{kp(p-1)}{2D_2}
++ \frac{ksp}{\sqrt{D_1 D_2}}
++ \frac{kp}{\sqrt{D_2}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+In $F = F(s,k,p)$, the vertex degrees are $d_F(w_j) = k$, $d_F(v_i) = s + p$, $d_F(a_{i,t}) = 2$, and $d_F(b_{i,t}) = 1$. Therefore the vertex degrees in $L(F)$ depend only on the edge type:
+\begin{itemize}
+\item every $WV$-edge $w_j v_i$ has degree $k + (s+p) - 2 = D_1$;
+\item every $VA$-edge $v_i a_{i,t}$ has degree $(s+p) + 2 - 2 = D_2$;
+\item every $AB$-edge $a_{i,t} b_{i,t}$ has degree $2 + 1 - 2 = 1$.
+\end{itemize}
+Because $F$ is simple, each edge of $L(F)$ corresponds to a unique unordered pair of distinct edges of $F$ sharing a unique vertex of $F$. Summing over the vertices of $F$:
+\begin{itemize}
+\item At each of the $s$ vertices $w_j \in W$, the $\binom{k}{2}$ pairs of $WV$-edges each contribute $1/D_1$, totaling $sk(k-1)/(2D_1)$.
+\item At each of the $k$ vertices $v_i \in V$, there are $\binom{s}{2}$ pairs of $WV$-edges (each contributing $1/D_1$), $\binom{p}{2}$ pairs of $VA$-edges (each contributing $1/D_2$), and $sp$ mixed pairs of one $WV$-edge and one $VA$-edge (each contributing $1/\sqrt{D_1 D_2}$).
+\item At each of the $kp$ vertices $a_{i,t} \in A$, there is a single pair $\{v_i a_{i,t}, a_{i,t} b_{i,t}\}$ contributing $1/\sqrt{D_2 \cdot 1} = 1/\sqrt{D_2}$.
+\item Each leaf $b_{i,t} \in B$ has degree~$1$ and contributes~$0$.
+\end{itemize}
+Summing these four contributions yields~\eqref{eq:exact}.
+\end{proof}
+
+Choosing parameters so that both $D_2 = s+p$ and $D_1 = k+s+p-2$ are perfect squares makes $R(L(F(s,k,p)))$ an exact rational number, eliminating all irrational arithmetic.
+
+\begin{corollary}\label{cor:counterexample}
+The connected simple graph $F = F(400, 998402, 1200)$ has $|E(F)| = 2{,}795{,}525{,}600 \ge 2$ and satisfies
+\[
+R\bigl(L(F)\bigr) = \frac{69{,}028{,}016{,}677}{100} = 690{,}280{,}166.77 < 698{,}881{,}400 = \frac{|E(F)|}{4}.
+\]
+In particular, $R(L(F))/|E(F)| \approx 0.2469232143 < \tfrac{1}{4}$, disproving Problem~3.5 (second question).
+\end{corollary}
+\begin{proof}
+For $(s,k,p) = (400, 998402, 1200)$, we have $D_2 = 400 + 1200 = 1600 = 40^2$ and $D_1 = 998402 + 1600 - 2 = 1{,}000{,}000 = 1000^2$, so $\sqrt{D_2} = 40$, $\sqrt{D_1} = 1000$, and $\sqrt{D_1 D_2} = 40{,}000$. Substituting into~\eqref{eq:exact} gives
+\begin{align*}
+R\bigl(L(F)\bigr)
+&= \frac{400 \cdot 998402 \cdot (998401 + 399)}{2 \cdot 10^6}
+ + \frac{998402 \cdot 1200 \cdot 1199}{2 \cdot 1600} \\
+&\quad + \frac{998402 \cdot 400 \cdot 1200}{40000}
+ + \frac{998402 \cdot 1200}{40} \\
+&= \frac{69{,}028{,}016{,}677}{100},
+\end{align*}
+whereas $|E(F)|/4 = 998402 \cdot 2800 / 4 = 698{,}881{,}400 = 69{,}888{,}140{,}000 / 100$. Thus $R(L(F)) - |E(F)|/4 = -860{,}123{,}323 / 100 < 0$.
+\end{proof}
+
+\begin{remark}
+A smaller rational counterexample in the same family is $F(324, 373250, 972)$ (with $D_2 = 36^2$, $D_1 = 612^2$, $|E(F)| = 846{,}531{,}000$, and $R(L(F)) - |E(F)|/4 = -559{,}875/1156 < 0$).
+\end{remark}
+
+\section{Asymptotic Infimum}
+
+\begin{theorem}
+For any fixed real $x > 0$, taking $s = \lfloor xp \rfloor$, $p \to \infty$, and $k/p^2 \to \infty$ yields
+\[
+\lim \frac{R\bigl(L(F(s,k,p))\bigr)}{|E(F(s,k,p))|} = \frac{x^2 + x + 1}{2(x^2 + 3x + 2)}.
+\]
+The minimum of this function over $x > 0$ is $\sqrt{3} - \tfrac{3}{2} \approx 0.2320508 < \tfrac{1}{4}$, attained at $x = (\sqrt{3} - 1)/2$.
+\end{theorem}
+\begin{proof}
+Dividing~\eqref{eq:exact} by $|E(F(s,k,p))| = k(s+2p)$ gives
+\[
+\frac{R(L(F))}{|E(F)|}
+= \frac{1}{s+2p}\left(
+\frac{s(k+s-2)}{2(k+s+p-2)}
++ \frac{p(p-1)}{2(s+p)}
++ \frac{sp}{\sqrt{(k+s+p-2)(s+p)}}
++ \frac{p}{\sqrt{s+p}}
+\right).
+\]
+As $k/p^2 \to \infty$ with $s/p \to x$, we have $\frac{k+s-2}{k+s+p-2} \to 1$, while $\frac{sp}{(s+2p)\sqrt{(k+s+p-2)(s+p)}} = O(p/\sqrt{k}) \to 0$ and $\frac{p}{(s+2p)\sqrt{s+p}} = O(1/\sqrt{p}) \to 0$. Hence the limit is
+\[
+f(x) = \frac{\frac{x}{2} + \frac{1}{2(x+1)}}{x+2} = \frac{x^2 + x + 1}{2(x^2 + 3x + 2)}.
+\]
+Differentiating gives $f'(x) = \frac{2x^2 + 2x - 1}{2(x^2+3x+2)^2}$, whose unique positive root is $x_0 = \frac{\sqrt{3}-1}{2}$. Since $x_0^2 + x_0 = \tfrac{1}{2}$ and $2x_0 = \sqrt{3} - 1$, we have
+\[
+f(x_0) = \frac{\frac{1}{2} + 1}{2\bigl(\frac{1}{2} + (\sqrt{3} - 1) + 2\bigr)}
+= \frac{3/2}{2\bigl(\frac{3}{2} + \sqrt{3}\bigr)}
+= \frac{3}{2(3 + 2\sqrt{3})}
+= \frac{3(2\sqrt{3} - 3)}{2(12 - 9)}
+= \sqrt{3} - \frac{3}{2}. \qedhere
+\]
+\end{proof}
+
+\section{Formal Verification}
+
+The definitions of \texttt{lineGraph} and \texttt{randicIndex}, the concrete check \texttt{check\_P3} ($R(L(P_3)) = 1$), and the complete disproof \texttt{theorem result} via $F(400, 998402, 1200)$ are formalized in Lean~4 (\texttt{Spec.lean}, \texttt{Proof.lean}) using Mathlib and compile cleanly under \texttt{lake env lean -DwarningAsError=true Proof.lean} using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent exact-arithmetic verification in Python (\texttt{verify.py}) confirms all five published examples ($P_3, P_4, K_{1,3}, C_4, K_4$), cross-checks~\eqref{eq:exact} against explicit line-graph construction on $27$ small instances, and verifies the exact rational values for $F(400, 998402, 1200)$ and $F(324, 373250, 972)$.
+
+\begin{thebibliography}{1}
+\bibitem{Ilic2026}
+A.~Ili\'c, \emph{A sharp lower bound for line graphs and counterexamples to two claw-free Randi\'c conjectures}, \texttt{arXiv:2612.04870v1}, 2026.
+\end{thebibliography}
+
+\end{document}

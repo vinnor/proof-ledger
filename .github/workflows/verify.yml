@@ -72,6 +72,31 @@ jobs:
               raise SystemExit("No entries with meta.json found.")
 
           installed = set()
+          mathlib_envs = {}
+
+          def ensure_mathlib_env(lean_ver: str, mathlib_rev: str) -> Path:
+              key = (lean_ver, mathlib_rev)
+              if key in mathlib_envs:
+                  return mathlib_envs[key]
+              env_dir = Path(f"/tmp/mathlib-env-{lean_ver}-{mathlib_rev[:10]}")
+              env_dir.mkdir(parents=True, exist_ok=True)
+              (env_dir / "lean-toolchain").write_text(f"leanprover/lean4:v{lean_ver}\n", encoding="utf-8")
+              (env_dir / "lakefile.toml").write_text(
+                  'name = "verify_env"\n'
+                  'version = "0.1.0"\n'
+                  'defaultTargets = []\n\n'
+                  '[[require]]\n'
+                  'name = "mathlib"\n'
+                  'git = "https://github.com/leanprover-community/mathlib4"\n'
+                  f'rev = "{mathlib_rev}"\n',
+                  encoding="utf-8",
+              )
+              print(f"  -> Preparing Mathlib4 ({mathlib_rev[:10]}) for Lean {lean_ver}...", flush=True)
+              subprocess.run(["lake", "update", "mathlib"], cwd=env_dir, check=True)
+              subprocess.run(["lake", "exe", "cache", "get"], cwd=env_dir, check=True)
+              mathlib_envs[key] = env_dir
+              return env_dir
+
           for entry in entries:
               rel = entry.relative_to(ROOT).as_posix()
               print(f"\n=== VERIFYING {rel} ===", flush=True)
@@ -88,6 +113,8 @@ jobs:
 
               spec_text = spec_path.read_text(encoding="utf-8")
               proof_text = proof_path.read_text(encoding="utf-8")
+              uses_mathlib = bool(re.search(r"^\s*import\s+Mathlib\b", proof_text, re.MULTILINE))
+              lake_env_dir = ensure_mathlib_env(lean_ver, meta["mathlib_revision"]) if uses_mathlib else None
 
               # 1. Spec lock & forbidden construct scan
               if not proof_text.lstrip().startswith(spec_text.strip()):
@@ -100,11 +127,16 @@ jobs:
 
               # 2. Lean kernel compile with -DwarningAsError=true
               for fname in ("Spec.lean", "Proof.lean"):
-                  print(f"  -> elan run {toolchain} lean -DwarningAsError=true {fname}", flush=True)
-                  proc = subprocess.run(
-                      ["elan", "run", toolchain, "lean", "-DwarningAsError=true", str(entry / fname)],
-                      capture_output=True, text=True
-                  )
+                  target_abs = str((entry / fname).resolve())
+                  if lake_env_dir is not None:
+                      cmd = ["lake", "env", "lean", "-DwarningAsError=true", target_abs]
+                      run_cwd = lake_env_dir
+                      print(f"  -> lake env lean -DwarningAsError=true {fname}", flush=True)
+                  else:
+                      cmd = ["elan", "run", toolchain, "lean", "-DwarningAsError=true", target_abs]
+                      run_cwd = None
+                      print(f"  -> elan run {toolchain} lean -DwarningAsError=true {fname}", flush=True)
+                  proc = subprocess.run(cmd, cwd=run_cwd, capture_output=True, text=True)
                   out = (proc.stdout or "") + "\n" + (proc.stderr or "")
                   print(out.strip(), flush=True)
                   if proc.returncode != 0:

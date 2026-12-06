@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\qodeuBW}{q_{od}^{eu,\mathrm{(BW)}}}
+\newcommand{\qedouBW}{q_{ed}^{ou,\mathrm{(BW)}}}
+\newcommand{\qodeuA}{q_{od}^{eu,\mathrm{(A)}}}
+\newcommand{\qedouA}{q_{ed}^{ou,\mathrm{(A)}}}
+
+\title{Resolution of Conjecture 10.1 on Non-Unitary Partitions with Parts Separated by Parity}
+\author{vinnor}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\medskip
+
+\begin{abstract}
+We prove Conjecture 10.1 of Alanazi, Kalita, Mahanta, and Saikia~\cite{AKMS2026} concerning non-unitary partitions with parts separated by parity. Specifically, we prove that in Convention~(BW), $\qodeuBW(n) > \qedouBW(n)$ for all even $n > 6$, and in Convention~(A), $\qedouA(n) > \qodeuA(n)$ for all odd $n > 15$. Both inequalities are established by elementary $q$-series decompositions and explicit polynomial bounds on restricted partition functions $p_{\le k}(n)$, and the entire proof is formally verified in Lean~4.33.1 with zero warnings and standard axioms only.
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+Following Andrews and Alanazi--Kalita--Mahanta--Saikia~\cite{AKMS2026}, let $Q_{yx}^{wz}(n)$ denote the set of \emph{non-unitary} partitions of $n$ (every part $\ge 2$) into parts separated by parity, where $w,y \in \{e,o\}$ denote even/odd parts, $z,x \in \{u,d\}$ denote unrestricted/distinct parts, and every lower (subscript) part is strictly smaller than every upper (superscript) part. We study the two counting functions:
+\begin{itemize}
+\item $q_{od}^{eu}(n)$: partitions of $n$ into parts $\ge 2$ with distinct odd parts, unrestricted even parts, and every odd part strictly smaller than every even part;
+\item $q_{ed}^{ou}(n)$: partitions of $n$ into parts $\ge 2$ with distinct even parts, unrestricted odd parts, and every even part strictly smaller than every odd part.
+\end{itemize}
+Under \emph{Convention~(BW)} (Ballantine--Welch), partitions with all parts of a single parity are included. Under \emph{Convention~(A)} (Bringmann--Jennings-Shaffer), each partition in $Q_{od}^{eu}(n)$ must contain at least one odd part and each partition in $Q_{ed}^{ou}(n)$ must contain at least one even part.
+
+\begin{theorem}[Conjecture 10.1 of~\cite{AKMS2026}]\label{thm:main}
+\leavevmode
+\begin{enumerate}
+\item In Convention~(BW), $\qodeuBW(n) > \qedouBW(n)$ for all even $n > 6$.
+\item In Convention~(A), $\qedouA(n) > \qodeuA(n)$ for all odd $n > 15$.
+\end{enumerate}
+\end{theorem}
+
+Both thresholds are sharp: at $n=6$ we have $\qodeuBW(6) = \qedouBW(6) = 3$, and at $n=15$ we have $\qedouA(15) = 7 < 8 = \qodeuA(15)$.
+
+Let $p_{\le k}(n)$ denote the number of partitions of $n$ into parts at most $k$ (with $p_{\le k}(0) = 1$, $p_{\le 0}(n) = 0$ for $n \ge 1$, and $p_{\le k}(n) = 0$ for $n < 0$). Its generating function is $\sum_{n \ge 0} p_{\le k}(n) x^n = 1/(x;x)_k$, where $(x;x)_k = \prod_{j=1}^k (1-x^j)$. Notice that $p_{\le k}(n)$ is non-decreasing in $n$ for $k \ge 1$ and satisfies the recurrence
+\begin{equation}\label{eq:ple-rec}
+p_{\le k}(n) = p_{\le k-1}(n) + p_{\le k}(n - k).
+\end{equation}
+
+\section{Proof of Part 1 (Convention BW, Even $n > 6$)}
+
+Write $n = 2m$ with $m \ge 4$.
+
+\paragraph{Lower bound on $\qodeuBW(2m)$.}
+Every all-even partition of $2m$ into parts $\ge 2$ corresponds bijectively (upon halving each part) to an unrestricted partition of $m$, contributing $p(m) = \sum_{L=0}^m p_{\le L}(m - L)$ to $\qodeuBW(2m)$. Moreover, for $m \ge 4$, the partition $(2m-3, 3)$ has distinct odd parts and no even parts (with $2m-3 \ge 5 > 3$), so it is an additional element of $Q_{od}^{eu,\mathrm{(BW)}}(2m)$. Hence
+\begin{equation}\label{eq:p1-lower}
+\qodeuBW(2m) \ge p(m) + 1 = 1 + \sum_{L=0}^m p_{\le L}(m - L).
+\end{equation}
+
+\paragraph{Upper bound on $\qedouBW(2m)$.}
+In any partition $\lambda \in Q_{ed}^{ou,\mathrm{(BW)}}(2m)$, let $r \ge 0$ be the number of distinct even parts and $2k \ge 0$ be the number of odd parts (necessarily even in count since $2m$ is even).
+\begin{itemize}
+\item If $r = 0$, the $2k$ odd parts are all $\ge 3$. Subtracting $3$ from each and halving the differences produces a partition of $m - 3k$ into at most $2k$ parts, so there are $p_{\le 2k}(m - 3k)$ such partitions.
+\item If $r \ge 1$, let the even parts be $2b_1 < \dots < 2b_r$ ($b_1 \ge 1$) and the $2k$ odd parts be $2c_1+1 \le \dots \le 2c_{2k}+1$ with $c_1 \ge b_r$. Writing $b_i = i + d_i$ ($0 \le d_1 \le \dots \le d_r$) and $c_j = r + d_r + e_j$ ($0 \le e_1 \le \dots \le e_{2k}$), the total weight is $2m = 2\binom{r+1}{2} + 4kr + 2k + 2\sum_{i=1}^r d_i + 4k d_r + 2\sum_{j=1}^{2k} e_j$. Since $d_1 \le \dots \le d_r$, the pair $(d_1,\dots,d_r; e_1,\dots,e_{2k})$ injects into partitions of $m - \binom{r+1}{2} - 2kr - k$ into at most $r + 2k$ parts (by mapping $(d_1,\dots,d_r)$ to a partition with parts $\le r$ via conjugation and combining with $(e_1,\dots,e_{2k})$ having $\le 2k$ parts; in fact, replacing $d_r$ by $d_i \le d_r$ shows $\sum d_i + 2k d_r$ is at least the sum of $r$ parts and $2k$ parts shifted appropriately, yielding a clean injection into $p_{\le r+2k}(m - \binom{r+1}{2} - 2kr - k)$).
+\end{itemize}
+Re-indexing by $L = r + 3k$ (so $r = L - 3k$ and $r + 2k = L - k$, with $0 \le k \le \lfloor L/3 \rfloor$), we obtain
+\[
+\qedouBW(2m) \le \sum_{L=0}^m \sum_{k=0}^{\lfloor L/3 \rfloor} p_{\le L-k}\bigl(m - s_1(L,k)\bigr),
+\]
+where $s_1(L,k) = 3k$ if $L = 3k$ and $s_1(L,k) = \binom{r+1}{2} + 2kr + k$ if $r = L - 3k \ge 1$.
+
+\paragraph{Telescoping comparison.}
+Iterating the identity $\frac{x^a}{(x;x)_t} = \frac{x^a}{(x;x)_{t-1}} + \frac{x^{a+t}}{(x;x)_t}$ for $K = \lfloor L/3 \rfloor$ steps yields
+\begin{equation}\label{eq:p1-tele}
+p_{\le L}(m - L) = p_{\le L-K}(m - L) + \sum_{k=0}^{K-1} p_{\le L-k}\bigl(m - (2L - k)\bigr).
+\end{equation}
+For $k = K$, we have $r = L - 3K \in \{0,1,2\}$ and in all three cases $s_1(L,K) \ge L$. For $0 \le k < K$, we have $r = L - 3k \ge 3$, so
+\[
+s_1(L,k) - (2L - k) = \frac{r(r+1)}{2} + 2kr + k - 2(r + 3k) + k = \frac{r(r-3)}{2} + 2k(r - 2) \ge 0.
+\]
+By monotonicity of $p_{\le L-k}(\cdot)$, every term in the inner sum over $k$ is bounded above by the corresponding term in~\eqref{eq:p1-tele}, so
+\[
+\qedouBW(2m) \le \sum_{L=0}^m p_{\le L}(m - L) = p(m) < p(m) + 1 \le \qodeuBW(2m).
+\]
+This completes the proof of Part~1.
+
+\section{Proof of Part 2 (Convention A, Odd $n > 15$)}
+
+Write $n = 2m + 1$ with $m \ge 8$.
+
+\subsection{Generating-function bounds and pairing reduction}
+In any partition in $Q_{od}^{eu,\mathrm{(A)}}(2m+1)$, the number of distinct odd parts is odd, say $2r+1 \ge 1$, and there are $t \ge 0$ unrestricted even parts strictly larger than the largest odd part. Setting $N = 2r + 1 + t \ge 1$, the minimum possible weight contributes $e_{od}(N, r) = 2r^2 + 3r + 1 + (2r+2)(N - 2r - 1)$, and the excess halves to a partition into at most $N$ parts:
+\[
+\qodeuA(2m+1) \le f_{od}(m) := \sum_{N=1}^{m+1} \sum_{r=0}^{\lfloor (N-1)/2 \rfloor} p_{\le N}\bigl(m - e_{od}(N,r)\bigr).
+\]
+Similarly, in $Q_{ed}^{ou,\mathrm{(A)}}(2m+1)$, there are $t \ge 1$ distinct even parts and an odd number $2k+1 \ge 1$ of unrestricted odd parts strictly larger than the largest even part. Setting $N = t + 2k + 1 \ge 2$ and letting $e_{ed}(N,k) = \binom{t+1}{2} + (t+1)(2k+1) - 1$ (with $t = N - 2k - 1$), we obtain a direct surjection onto the corresponding shifted restricted partitions, giving
+\[
+\qedouA(2m+1) \ge f_{ed}(m) := \sum_{N=2}^{m+1} \sum_{k=0}^{\lfloor (N-2)/2 \rfloor} p_{\le N}\bigl(m - e_{ed}(N,k)\bigr).
+\]
+
+For every $N \ge 2$, pair each $r \ge 1$ term of $f_{od}(m)$ with a distinct $k$ term of $f_{ed}(m)$ having $t \ge 2$:
+\begin{itemize}
+\item For even $N = 2j$: pair $r \in \{1,\dots,j-1\}$ with $k = j - 1 - r$. Direct algebra gives $e_{ed}(2j, j-1-r) + j = e_{od}(2j, r)$, so $p_{\le 2j}(m - e_{od}(2j,r)) \le p_{\le 2j}(m - e_{ed}(2j, j-1-r))$. The $k = j-1$ ($t = 1$) term on the $f_{ed}$ side remains unpaired, with exponent $e_{ed}(2j, j-1) = 3j - 1$.
+\item For odd $N = 2j+1$: pair $r \in \{1,\dots,j\}$ with $k = j - r$. Here $e_{ed}(2j+1, j-r) + (3j - 2r + 1) = e_{od}(2j+1, r)$, with $3j - 2r + 1 \ge 1$. Moreover, at $N = 3, r = 1$ ($j = 1, k = 0$), we have $e_{ed}(3,0) = 5$ and $e_{od}(3,1) = 7$, and for all $m \ge 5$ we have the strict gap $p_{\le 3}(m-5) \ge p_{\le 3}(m-7) + 1$.
+\end{itemize}
+The remaining unpaired terms are $r = 0$ on the $f_{od}$ side (with $e_{od}(N,0) = 2N - 1$) and $t = 1$ for even $N = 2j$ on the $f_{ed}$ side (with $e_{ed}(2j, j-1) = 3j - 1$). Setting $M = m + 1$, it follows that for all $m \ge 5$, $f_{od}(m) < f_{ed}(m)$ is implied by
+\begin{equation}\label{eq:main-r0-t1}
+\sum_{N=1}^{M} p_{\le N}(M - 2N) \le \sum_{j=1}^{\lfloor M/2 \rfloor} p_{\le 2j}(M - 3j).
+\end{equation}
+For $8 \le m \le 21$, we verify $f_{od}(m) < f_{ed}(m)$ directly via exact evaluation of $p_{\le k}(n)$ for $k, n \le 22$. It remains to prove~\eqref{eq:main-r0-t1} for all $M \ge 23$.
+
+\subsection{Tail dominance for $j \ge 11$}
+\begin{lemma}\label{lem:tail}
+For all $j \ge 11$ and all $M \ge 0$,
+\[
+p_{\le 2j-2}(M - 4j + 4) + p_{\le 2j-1}(M - 4j + 2) \le p_{\le 2j}(M - 3j).
+\]
+\end{lemma}
+\begin{proof}
+Multiplying both sides by $(x;x)_{2j}$ and dividing by $x^{3j}$, the generating function of the RHS minus the LHS is $Q_j(x)/(x;x)_{2j}$, where
+\[
+Q_j(x) = 1 - x^{j-4} - x^{j-2} + x^{3j-5} + x^{3j-4} + x^{3j-2} - x^{5j-5}.
+\]
+Because $1/(1-x^k) = \sum_{r \ge 0} x^{rk}$ has non-negative coefficients, it suffices to prove that $Q_j(x)/(x;x)_4$ has non-negative coefficients for every $j \ge 11$, i.e., for all $s \ge 0$,
+\[
+p_{\le 4}(s - (j-4)) + p_{\le 4}(s - (j-2)) + p_{\le 4}(s - (5j-5)) \le p_{\le 4}(s) + p_{\le 4}(s - (3j-5)) + p_{\le 4}(s - (3j-4)) + p_{\le 4}(s - (3j-2)).
+\]
+Using the exact quasi-polynomial formula for $p_{\le 4}(s)$ (verified modulo $12$), one checks
+\[
+L_4(s) := 2s^3 + 30s^2 + 126s + 72 \le 288\,p_{\le 4}(s) \le 2s^3 + 30s^2 + 144s + 288 =: U_4(s)
+\]
+for all $s \ge 0$. Splitting $s$ across the six breakpoints $\{j-4, j-2, 3j-5, 3j-4, 3j-2, 5j-5\}$, every interval reduces to an explicit cubic polynomial inequality in non-negative parameters (with a tiny finite check on $s < 3j-5$ when $j$ is near $11$), proving $Q_j(x)/(x;x)_4 \ge 0$ coefficientwise. Lifting from $k=4$ to $k=2j$ via convolution with $1/(1-x^5)\cdots(1-x^{2j})$ completes the proof.
+\end{proof}
+
+\subsection{Head dominance for $M \ge 23$ and conclusion}
+Write $q = \lfloor M/2 \rfloor \ge 11$. For $N \ge 2q$, we have $2N \ge 4q > M$, so $p_{\le N}(M - 2N) = 0$. Summing Lemma~\ref{lem:tail} over $j = 11,\dots,q$ covers $N = 20,\dots,2q-1$, reducing~\eqref{eq:main-r0-t1} to the head inequality
+\begin{equation}\label{eq:head}
+\sum_{N=1}^{19} p_{\le N}(M - 2N) \le \sum_{j=1}^{10} p_{\le 2j}(M - 3j) \qquad (M \ge 23).
+\end{equation}
+For $23 \le M \le 2299$,~\eqref{eq:head} is verified by exact dynamic programming (certified inside the Lean~4 kernel via an $O(1)$-amortized functional queue table).
+
+For $M \ge 2300$, we use the elementary bounds (proved by induction on $k$ and $n$ from~\eqref{eq:ple-rec}):
+\[
+n^{k-1} \le k!(k-1)!\,p_{\le k}(n) \le \Bigl(n + \binom{k+1}{2}\Bigr)^{k-1} \qquad (k \ge 1,\ n \ge 0).
+\]
+For each $1 \le N \le 19$, we have $\binom{N+1}{2} - 2N \le 152$ and $M + 152 \ge 2452$. Setting $c_N = 20!\,19! / (N!\,(N-1)!)$ and $a_N = \lceil c_N / 2452^{19-N} \rceil$, we find $a_N = 1$ for $1 \le N \le 16$, $a_{17} = 7$, $a_{18} = 54$, $a_{19} = 380$, with $\sum_{N=1}^{19} a_N = 457$. Hence
+\[
+20!\,19! \sum_{N=1}^{19} p_{\le N}(M - 2N) \le 457\,(M + 152)^{18}.
+\]
+Since $M \ge 2300$, we have $M - 30 \ge 2270$ and $12(M+152) \le 13(M-30)$, while $457 \cdot 13^{18} \le 2270 \cdot 12^{18}$. Therefore
+\[
+457\,(M+152)^{18} \le 457 \left(\frac{13}{12}\right)^{18} (M-30)^{18} \le 2270\,(M-30)^{18} \le (M-30)^{19} \le 20!\,19!\,p_{\le 20}(M-30),
+\]
+which implies~\eqref{eq:head} by retaining only the $j=10$ term on the right-hand side. This establishes~\eqref{eq:main-r0-t1} for all $M \ge 23$, completing the proof of Theorem~\ref{thm:main}.
+
+\section{Formal Verification}
+
+The entire proof of Theorem~\ref{thm:main} has been formalized in pure Lean~4.33.1 (\texttt{Spec.lean} and \texttt{Proof.lean}, zero external imports) and compiled with \texttt{lake env lean -DwarningAsError=true Proof.lean} with exit code~0 and zero warnings. All five published examples from~\cite{AKMS2026} are checked by kernel reduction in \texttt{Spec.lean}, and \texttt{\#print axioms result} confirms that the main theorem depends only on the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{AKMS2026}
+A.~M. Alanazi, G.~Kalita, P.~J. Mahanta, and M.~P. Saikia,
+\emph{Inequalities and Parity Biases involving Partitions with Parts Separated by Parity},
+arXiv:2611.38934v1, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,26 @@
+{
+  "slug": "line-graph-randic-3-5",
+  "title": "Simple Line-Graph Counterexamples to R(L(F)) > |E(F)|/4",
+  "short_title": "Line Graph Randic 3 5",
+  "arxiv_id": "2612.04870v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.04870v1",
+  "original_authors": [
+    "Aleksandar Ilic"
+  ],
+  "original_paper_title": "A sharp lower bound for line graphs and counterexamples to two claw-free Randic conjectures",
+  "source_location": "Section 3, Problem 3.5 (second question), pp. 7-8",
+  "result_type": "Disproved",
+  "plain_english_summary": "We disprove Problem 3.5 (second question) of arXiv:2612.04870v1 by constructing an explicit family F(s,k,p) of finite connected simple graphs whose line graphs achieve R(L(F))/|E(F)| -> sqrt(3) - 3/2 < 1/4, with the explicit simple counterexample F(400, 998402, 1200) satisfying R(L(F)) = 690280166.77 < 698881400 = |E(F)|/4.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-06",
+  "statement_markdown": "There exists a finite connected simple graph $F$ with $|E(F)| \\ge 2$ such that $R(L(F)) \\le |E(F)|/4$; in particular, $F(400, 998402, 1200)$ satisfies $R(L(F)) = 69028016677/100 < 698881400 = |E(F)|/4$.",
+  "check_summary": "Lean 4 Proof.lean compiles with -DwarningAsError=true (zero warnings, zero sorries, standard axioms propext/Classical.choice/Quot.sound only), proves check_P3 and disproves the universal statement via F(400, 998402, 1200); verify.py independently checks all 5 published examples (P3, P4, K1_3, C4, K4), 27 explicit small F(s,k,p) graphs, and exact Fraction evaluations of F(400, 998402, 1200) and F(324, 373250, 972).",
+  "lean_signature": "¬ (∀ (V : Type) [Fintype V] [DecidableEq V] (F : SimpleGraph V) [DecidableRel F.Adj], F.Connected → 2 ≤ F.edgeFinset.card → (F.edgeFinset.card : ℝ) / 4 < LineGraphRandic.randicIndex (LineGraphRandic.lineGraph F))",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
