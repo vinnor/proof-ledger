@@ -1,0 +1,446 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\lcm}{lcm}
+
+\title[Partial Sums of Divisors (Erd\H{o}s Problem \#468)]{On Partial Sums of Divisors:\\Average Order, Positive Density of Zeros, and Unboundedness for Erd\H{o}s Problem \#468}
+\author{vinnor}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For each integer $n \ge 2$ with positive divisors $1 = d_0 < d_1 < \cdots < d_k = n$ ($k = \tau(n) - 1$), let $D_n := \{s_1(n), \dots, s_k(n)\}$ where $s_j(n) := \sum_{i=1}^j d_i$, let $A(n) := \bigl|D_n \setminus \bigcup_{2 \le m < n} D_m\bigr|$, let $\cD := \bigcup_{n \ge 2} D_n$, and let $f(N) := \min\{n \ge 2 : N \in D_n\}$ for $N \in \cD$. Answering the questions of Erd\H{o}s and Graham (Problem~\#468), we present a complete unconditional analysis of both $A(n)$ and $f(N)$.
+
+Alongside self-contained proofs of the known cofiniteness of $\cD$ with $\liminf_{N\to\infty} \frac{f(N)\log\log N}{N} = e^{-\gamma}$ (Theorem~\ref{thm:cofinite}) and the unconditional disproof of $f(N) = o(N)$ everywhere and almost everywhere with doubly-exponential tails (Theorem~\ref{thm:disproof}), we prove three new unconditional results:
+\begin{enumerate}[label=(\roman*)]
+\item Combining a Modular Parity Theorem modulo $6$, a smooth-approximation Abel-limit lemma, and an exact arbitrary-precision rational certificate (zero floating-point operations), we establish $\limsup_{X \to \infty} \frac{1}{X}\sum_{2 \le n \le X} A(n) \le \frac{977326348706689}{10^{15}} < 0.97733 < 1$, whence $A(n) = 0$ on a set of positive lower asymptotic density $\ge 0.02267 > 1/45$ (Theorem~\ref{thm:upper}).
+\item We prove the exact linear lower bound $\sum_{2 \le n \le X} A(n) \ge |\{s(n) - 1 : 2 \le n \le X,\, k(n) \ge 2\}| \ge c_1 X$ (so $\sum_{2 \le n \le X} A(n) = \Theta(X)$), and deduce that $f(N) \asymp N$ on a set of positive lower asymptotic density (Theorem~\ref{thm:linear}).
+\item We prove that $A(n)$ is unbounded with the quantitative lower bound $\max_{2 \le n \le X} A(n) \gg \frac{\log\log\log X}{\log\log\log\log X}$ for all sufficiently large $X$ (Theorem~\ref{thm:max}).
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+In \emph{Old and New Problems and Results in Combinatorial Number Theory} (1980, p.~93), Erd\H{o}s and Graham introduced the sets of partial sums of divisors greater than $1$. For any integer $n \ge 2$ with positive divisors $1 = d_0 < d_1 < \cdots < d_k = n$ (where $k = k(n) := \tau(n) - 1$), define
+\[
+s_j(n) := \sum_{i=1}^j d_i \quad (1 \le j \le k), \qquad D_n := \{s_1(n), \dots, s_k(n)\},
+\]
+\[
+A(n) := \left|D_n \setminus \bigcup_{2 \le m < n} D_m\right|, \qquad \cD := \bigcup_{n \ge 2} D_n, \qquad f(N) := \min\{n \ge 2 : N \in D_n\} \quad (N \in \cD).
+\]
+Erd\H{o}s and Graham asked two questions (Erd\H{o}s Problem~\#468):
+\begin{enumerate}[label=(\arabic*)]
+\item What is the size of $A(n) = \bigl|D_n \setminus \bigcup_{2 \le m < n} D_m\bigr|$?
+\item Is it true that $f(N) = o(N)$, or perhaps $f(N) = o(N)$ for almost all $N$?
+\end{enumerate}
+
+A basic tool throughout this work is the exact telescoping identity
+\[
+\sum_{2 \le n \le X} A(n) = \left|\bigcup_{2 \le n \le X} D_n\right|,
+\]
+together with the reciprocal divisor identity: pairing each divisor $d_i$ of $n$ with $n/d_i = d_{k-i}$ gives
+\begin{equation}\label{eq:recip}
+s_j(n) + 1 = \sum_{i=0}^j d_i = \sum_{r = k - j}^k \frac{n}{d_r} = n X_m(n), \qquad m := d_{k-j} = \frac{n}{d_j} \mid n,
+\end{equation}
+where for $n \ge 1$ and $m \mid n$ we set
+\[
+X_m(n) := \sum_{\substack{d \mid n \\ d \ge m}} \frac{1}{d}, \qquad \sigma_{-1/2}(n) := \sum_{d \mid n} d^{-1/2}, \qquad c_K(n) := \#\{1 \le j \le k(n) : s_j(n) \ge K n\} \quad (K > 0),
+\]
+with $c_K(1) := 0$. We write $\sigma(n) := \sum_{d \mid n} d$, $s(n) := \sigma(n) - n$, $H_r := \sum_{i=1}^r 1/i$, and $P^+(n)$ (resp.\ $p_{\min}(n)$) for the largest (resp.\ smallest) prime factor of $n$ (with $P^+(1) = 1$, $p_{\min}(1) = \infty$).
+
+For Question~(2), the negative answer to both ``$f(N) = o(N)$'' and ``$f(N) = o(N)$ for almost all $N$'' was recently established in the literature~\cite{Tao2025,Kovac2026}, and the cofiniteness and exact $\liminf$ behavior for the shifted-by-$1$ twin (Erd\H{o}s Problem~\#1054) were obtained by Chae et al.~\cite{Chae2026}. For completeness and because our new theorems rely on the quantitative bounds from the disproof, we include self-contained proofs of Theorems~\ref{thm:cofinite} and~\ref{thm:disproof}. Our main new contributions are Theorems~\ref{thm:upper}(b), \ref{thm:linear}, and~\ref{thm:max}.
+
+\begin{theorem}[Cofiniteness of $\cD$ and exact $\liminf$ of $f(N)$]\label{thm:cofinite}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $1 \notin \cD$ and $4 \notin \cD$.
+\item There exists a threshold $N_0 \ge 1$ such that every integer $N \ge N_0$ lies in $\cD$; moreover, $f(N) < N^3$ for all odd $N \ge N_0$ and $f(N) < N^4$ for all even $N \ge N_0$.
+\item $\displaystyle\liminf_{\substack{N \to \infty \\ N \in \cD}} \frac{f(N)\log\log N}{N} = e^{-\gamma}$, where $\gamma$ is the Euler--Mascheroni constant.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional disproof of $f(N) = o(N)$ everywhere and almost everywhere]\label{thm:disproof}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For every $\varepsilon > 0$ and every $X \ge 1$,
+\[
+\#\{N \le X : N \in \cD,\, f(N) \le \varepsilon N\} \le \frac{\pi^2}{3}\,\varepsilon^2 X.
+\]
+\item There exist absolute constants $C_0, K_0 > 0$ such that for every $0 < \varepsilon \le 1/K_0$ and every $X \ge 1$,
+\[
+\#\{N \le X : N \in \cD,\, f(N) \le \varepsilon N\} \le \varepsilon X \exp\!\left(-\frac{e^{-\gamma}}{13}\exp\!\left(e^{-\gamma}(\varepsilon^{-1} - C_0)\right)\right).
+\]
+\item Consequently, for every function $\psi : \N \to (0, \infty)$ with $\lim_{N \to \infty} \psi(N) = 0$, the set $\{N \in \cD : f(N) > \psi(N) N\}$ has asymptotic density $1$ in $\N$. In particular, both ``$f(N) = o(N)$'' and ``$f(N) = o(N)$ for almost all $N$'' are false.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Upper bound on average order, normal size, and positive density of zeros]\label{thm:upper}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Closed-form bound and normal behavior.)}
+\[
+\limsup_{X \to \infty} \frac{1}{X} \sum_{2 \le n \le X} A(n) \le \frac{\pi}{\sqrt{6}} \approx 1.2825.
+\]
+Consequently, for every $\omega : \N \to (0, \infty)$ with $\omega(n) \to \infty$, we have $A(n) < \omega(n)$ on a set of asymptotic density $1$; in particular, $A(n) = o(|D_n|) = o(\tau(n))$ on a set of asymptotic density $1$.
+\item \emph{(Strict $< 1$ bound and positive lower density of zeros.)} Certified by exact arbitrary-precision rational arithmetic in \texttt{verify.py} (zero floating-point operations),
+\[
+\limsup_{X \to \infty} \frac{1}{X} \sum_{2 \le n \le X} A(n) \le \frac{977326348706689}{10^{15}} < 0.97733 < 1.
+\]
+Consequently,
+\[
+\liminf_{X \to \infty} \frac{1}{X}\#\{2 \le n \le X : A(n) = 0\} \ge 1 - \frac{977326348706689}{10^{15}} > 0.02267 > \frac{1}{45}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact linear average order and positive density of $f(N) \asymp N$]\label{thm:linear}
+There exist absolute constants $c_1, c_2, \varepsilon_1 > 0$ and $X_0 \ge 16$ such that for all $X \ge X_0$,
+\[
+\sum_{2 \le n \le X} A(n) = \left|\bigcup_{2 \le n \le X} D_n\right| \ge \left|\{s(n) - 1 : 2 \le n \le X,\, k(n) \ge 2\}\right| \ge c_1 X,
+\]
+and hence $\sum_{2 \le n \le X} A(n) = \Theta(X)$. Moreover,
+\[
+\liminf_{X \to \infty} \frac{1}{X}\#\{N \le X : N \in \cD,\, \varepsilon_1 N < f(N) \le 4 N\} \ge c_2 > 0.
+\]
+\end{theorem}
+
+\begin{theorem}[Unboundedness and lower bound on $\max_{n \le X} A(n)$]\label{thm:max}
+There exist absolute constants $c > 0$ and $X_1 \ge 16$ such that for every $X \ge X_1$,
+\[
+\max_{2 \le n \le X} A(n) \ge c\,\frac{\log\log\log X}{\log\log\log\log X}.
+\]
+In particular, $\limsup_{n \to \infty} A(n) = \infty$.
+\end{theorem}
+
+\begin{remark}
+Empirical computation up to $X = 10^6$ (\texttt{explore.py}) gives $\frac{1}{X}\sum_{n \le X} A(n) = 0.81195$, $\frac{1}{X}\#\{n \le X : A(n) = 0\} = 0.53217$, and $\max_{n \le X} A(n) = 32$ (attained at $n = 942480$).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:cofinite}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cofinite}]
+\emph{Part~(a).} For every integer $n \ge 2$, the smallest divisor $d_1 > 1$ is prime, so $s_1(n) = d_1 \ge 2$ is prime and thus $s_1(n) \notin \{1, 4\}$. If $k(n) \ge 2$, then $d_1 \ge 2$ and $d_2 > d_1$ give $d_2 \ge 3$, so $s_j(n) \ge s_2(n) = d_1 + d_2 \ge 5$ for all $2 \le j \le k(n)$. Hence $1, 4 \notin \cD$.
+
+\emph{Part~(b).} By Vinogradov's three-primes theorem (1937), the number $R_3(N)$ of ordered triples of odd primes $(p_1, p_2, p_3)$ summing to an odd integer $N$ satisfies
+\[
+R_3(N) = \frac{1}{2}\mathfrak{S}(N)\frac{N^2}{(\log N)^3}\bigl(1 + o(1)\bigr) \ge c_0 \frac{N^2}{(\log N)^3}
+\]
+for an absolute constant $c_0 > 0$ and all odd $N \ge N_1$. Indeed, for odd $N$, the $p = 2$ factor of the singular series is $1 + (2 - 1)^{-3} = 2$, while every odd prime $p \ge 3$ satisfies $1 - (p-1)^{-2} \ge 3/4 > 0$ and $\sum_{p \ge 3}(p-1)^{-2} < \infty$, so $\mathfrak{S}(N) \ge 2\prod_{p \ge 3}(1 - (p-1)^{-2}) > 0$ uniformly over odd $N$.
+
+Among ordered prime triples summing to $N$, at most $3(2\sqrt{N}) N = 6 N^{3/2}$ have $\min(p_1, p_2, p_3) \le 2\sqrt{N}$, and at most $3 N$ have a repeated prime. For sufficiently large odd $N$, $c_0 N^2/(\log N)^3 > 6 N^{3/2} + 3 N$, yielding primes $2\sqrt{N} < p_1 < p_2 < p_3$ with $p_1 + p_2 + p_3 = N$. Setting $n := p_1 p_2 p_3 \le (N/3)^3 < N^3$, we have $p_1 p_2 > 4N > N > p_3$, so the three smallest divisors of $n$ exceeding $1$ are $p_1 < p_2 < p_3$. Thus $N = s_3(n) \in D_n$ and $f(N) \le n < N^3$.
+
+For even $N \ge \max(400, \frac{5}{4} N_1)$, put $m := \lfloor N/10 \rfloor \ge 40$. By Bertrand's postulate, there exists an integer prime $p_0 \in (m, 2m)$; then $p_0 \ge m + 1 > N/10 \ge 2\sqrt{N}$ and $p_0 \le 2m - 1 < 2m \le N/5$, so $p_0$ is an odd prime in $(N/10, N/5)$. The odd integer $M := N - p_0$ lies in $(\frac{4}{5}N, \frac{9}{10}N)$ and satisfies $M > N_1$. Applying Vinogradov's theorem to $M$ and excluding triples containing $p_0$ (at most $3M$), having a repeated prime (at most $3M$), or having $\min p_i \le 2\sqrt{N}$ (at most $6\sqrt{N} M$) yields, for all sufficiently large even $N$, distinct primes $p_1, p_2, p_3 > 2\sqrt{N}$ distinct from $p_0$ with $p_1 + p_2 + p_3 = M$. Sorting $\{p_0, p_1, p_2, p_3\}$ as $2\sqrt{N} < q_1 < q_2 < q_3 < q_4$ and setting $n := q_1 q_2 q_3 q_4 \le (N/4)^4 < N^4$, we have $q_1 q_2 > 4N > q_4$, so $N = s_4(n) \in D_n$ and $f(N) \le n < N^4$.
+
+\emph{Part~(c).} Let $N \in \cD$ ($N \ge 16$) and $n := f(N) \ge 2$. If $n > N$, then $\frac{f(N)\log\log N}{N} > \log\log N \to \infty$. If $n \le N$, then $N \le s_{k(n)}(n) = \sigma(n) - 1 < \frac{n(n+1)}{2} \le n^2$, so $n > \sqrt{N} \to \infty$ and $\log\log N = (1 + o(1))\log\log n$. By Gronwall's theorem (1913), $\limsup_{m\to\infty}\frac{\sigma(m)}{m\log\log m} = e^\gamma$, giving
+\[
+N \le \sigma(n) - 1 \le (e^\gamma + o(1)) n \log\log n = (e^\gamma + o(1)) f(N)\log\log N,
+\]
+whence $\liminf_{N\to\infty,\, N\in\cD}\frac{f(N)\log\log N}{N} \ge e^{-\gamma}$. Conversely, taking $n_i \to \infty$ ($n_i \ge 16$) with $\frac{\sigma(n_i)}{n_i\log\log n_i} \to e^\gamma$ and setting $k_i := \tau(n_i) - 1$ and $N_i := s_{k_i}(n_i) = \sigma(n_i) - 1 \in D_{n_i}$, we have $n_i \le N_i < n_i^2$, $\log\log N_i = (1 + o(1))\log\log n_i$, and $f(N_i) \le n_i = (e^{-\gamma} + o(1)) N_i / \log\log N_i$.
+\end{proof}
+
+\section{Foundational Lemmas and Proof of Theorem~\ref{thm:disproof}}
+
+\begin{lemma}[Exact Reciprocal-LCM Identities]\label{lem:lcm}
+\[
+\sum_{1 \le m \le d} \frac{1}{d \cdot \lcm(m, d)} = 2\zeta(2) = \frac{\pi^2}{3}, \qquad \sum_{2 \le m \le d} \frac{1}{d \cdot \lcm(m, d)} = \zeta(2) = \frac{\pi^2}{6}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S := \sum_{1 \le x < y} \frac{1}{x y^2} = \sum_{a, b \ge 1} \frac{1}{a(a+b)^2}$ (convergent since $\sum_{1 \le x \le y}\frac{1}{x y^2} \le \sum_{y \ge 1}\frac{1+\log y}{y^2} < \infty$). Symmetrizing $(a, b)$ gives
+\[
+2S = \sum_{a, b \ge 1} \frac{1}{a b (a + b)} = \sum_{b \ge 1} \frac{1}{b^2}\sum_{a \ge 1}\left(\frac{1}{a} - \frac{1}{a + b}\right) = \sum_{b \ge 1} \frac{H_b}{b^2} = \sum_{1 \le x \le b} \frac{1}{x b^2} = \zeta(3) + S,
+\]
+so $S = \zeta(3)$ and $\sum_{1 \le x \le y} \frac{1}{x y^2} = 2\zeta(3)$. Factoring out $h = \gcd(x, y)$ gives $\sum_{1 \le x' \le y',\, (x', y') = 1} \frac{1}{x'(y')^2} = 2$. Writing $m = g x'$, $d = g y'$ with $g = \gcd(m, d)$ and $\gcd(x', y') = 1$ gives $d \cdot \lcm(m, d) = g^2 x' (y')^2$, so
+\[
+\sum_{1 \le m \le d} \frac{1}{d \cdot \lcm(m, d)} = \sum_{g \ge 1} \frac{1}{g^2} \sum_{\substack{1 \le x' \le y' \\ \gcd(x', y') = 1}} \frac{1}{x'(y')^2} = 2\zeta(2) = \frac{\pi^2}{3}.
+\]
+Subtracting the $m = 1$ contribution $\sum_{d \ge 1} d^{-2} = \zeta(2)$ yields the second identity.
+\end{proof}
+
+\begin{lemma}[Moments of $\sigma_{-1/2}(n)$]\label{lem:moments}
+For every integer $r \ge 1$, there exists a constant $C_r \le \exp(O(r^2/\log(r + 2)))$ such that $\sum_{n \le Y} \sigma_{-1/2}(n)^r \le C_r Y$ for all $Y \ge 1$. Moreover, for every $n \ge 1$ and $K > 0$,
+\[
+\sum_{m \mid n} X_m(n) \le \sigma_{-1/2}(n)^2, \qquad c_K(n) \le \frac{\sigma_{-1/2}(n)^2}{K},
+\]
+and for every integer $s \ge 1$ and $m \mid n$, $\ind_{X_m(n) > K} \le \sigma_{-1/2}(n)^{2s} / (K^{2s} m^s)$.
+\end{lemma}
+
+\begin{proof}
+For $m \mid n$, every $d \mid n$ with $d \ge m$ satisfies $d^{-1} \le m^{-1/2} d^{-1/2}$, so $X_m(n) \le m^{-1/2}\sigma_{-1/2}(n)$. This immediately yields $\ind_{X_m(n) > K} \le (X_m(n)/K)^{2s} \le \sigma_{-1/2}(n)^{2s}/(K^{2s} m^s)$, $\sum_{m \mid n} X_m(n) \le \sigma_{-1/2}(n)\sum_{m \mid n} m^{-1/2} = \sigma_{-1/2}(n)^2$, and $c_K(n) \le \sum_{m \mid n} \ind_{X_m(n) > K} \le \frac{1}{K}\sum_{m \mid n} X_m(n) \le \sigma_{-1/2}(n)^2 / K$.
+
+For the moment bound, define the multiplicative function $h_r$ by $\sigma_{-1/2}^r = h_r * 1$, so $h_r(p^e) = \sigma_{-1/2}(p^e)^r - \sigma_{-1/2}(p^{e-1})^r \ge 0$ for $e \ge 1$ and $\sum_{e \ge 1} h_r(p^e) = (1 - p^{-1/2})^{-r} - 1$. Then for all $Y \ge 1$,
+\[
+\sum_{n \le Y} \sigma_{-1/2}(n)^r = \sum_{d \le Y} h_r(d)\left\lfloor \frac{Y}{d} \right\rfloor \le Y \prod_p \left(1 + \sum_{e \ge 1}\frac{h_r(p^e)}{p^e}\right) \le Y \prod_p \left(1 + \frac{(1 - p^{-1/2})^{-r} - 1}{p}\right).
+\]
+For $p > 16 r^2$, we have $(1 - p^{-1/2})^{-r} - 1 \le e^{2 r p^{-1/2}} - 1 \le 4 r p^{-1/2}$, so the tail product over $p > 16 r^2$ is at most $\exp(4r \int_{16r^2}^\infty t^{-3/2}\,dt) = e^2$. For $p \le 16 r^2$, $-\log(1 - p^{-1/2}) \le 2 p^{-1/2}$, so $1 + \frac{(1 - p^{-1/2})^{-r} - 1}{p} \le \exp(2 r p^{-1/2})$, whose product over $p \le 16 r^2$ is $\exp(O(r \sum_{p \le 16 r^2} p^{-1/2})) = \exp(O(r^2/\log(r + 2)))$ by Chebyshev's prime bound.
+\end{proof}
+
+\begin{lemma}[Uniform Doubly-Exponential Tail of $\sigma(n)/n$ and $c_K(n)$]\label{lem:tail}
+There exist absolute constants $C_0, K_0 > 0$ such that for every $K \ge K_0$ and every $Y \ge 1$, setting $y := \exp(e^{-\gamma}(K - C_0))$,
+\[
+\frac{1}{Y}\#\left\{n \le Y : \frac{\sigma(n)}{n} > K\right\} \le \exp\!\left(-\frac{e^{-\gamma}}{6} y\right), \qquad \frac{1}{Y}\sum_{n \le Y} c_K(n) \le \exp\!\left(-\frac{e^{-\gamma}}{13} y\right) =: \delta(K).
+\]
+\end{lemma}
+
+\begin{proof}
+By Mertens' third theorem, choose $M_0 > 0$ with $\prod_{p \le x}(1 - 1/p)^{-1} \le e^\gamma \log x + M_0$ for all $x \ge 2$, and set $C_0 := e^\gamma(M_0 + 2)$. For $K \ge K_0 \ge \max(5 C_0, 10)$, we have $y \ge 2$ and $\prod_{p \le y}(1 - 1/p)^{-1} \le K - 1$. If $\sigma(n)/n > K$, then $\prod_{p \mid n,\, p > y}(1 - 1/p)^{-1} > K/(K - 1)$, so taking logarithms yields $\sum_{p \mid n,\, p > y} \frac{1}{p} > \frac{1}{2 K}$.
+
+Put $\lambda := \frac{1}{2} y \log y \ge 2$ and $g(n) := \prod_{p \mid n,\, p > y} e^{\lambda / p}$. Whenever $\sigma(n)/n > K$, since $\log y \ge \frac{4}{5} e^{-\gamma} K$, we have $g(n) > \exp(\frac{y\log y}{4 K}) \ge \exp(\frac{e^{-\gamma}}{5} y)$. Writing $g = h * 1$ gives $h(p) = e^{\lambda / p} - 1 \ge 0$ for $p > y$ and $h(p^e) = 0$ otherwise, so for every $Y \ge 1$:
+\[
+\frac{1}{Y}\sum_{n \le Y} g(n) \le \prod_{p > y}\left(1 + \frac{e^{\lambda / p} - 1}{p}\right) \le \exp\!\left(\sum_{y < p \le \lambda}\frac{y^{1/2}}{p} + \sum_{p > \lambda}\frac{2\lambda}{p^2}\right) \le \exp\!\left(\frac{1}{2} y^{1/2}\log y + 4\right).
+\]
+Choosing $K_0$ large enough that $\frac{1}{2} y^{1/2}\log y + 4 \le \frac{e^{-\gamma}}{30} y$ and $C_4^{1/2}\exp(-\frac{e^{-\gamma}}{12} y) \le \exp(-\frac{e^{-\gamma}}{13} y)$, Markov's inequality gives the first bound. Since $c_K(n) > 0 \implies \sigma(n)/n > K$ and $c_K(n) \le c_1(n) \le \sigma_{-1/2}(n)^2$ (for $K \ge 1$), Cauchy--Schwarz and Lemma~\ref{lem:moments} ($r = 4$) give the second bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disproof}]
+Summing $c_K(n) \le \frac{1}{K}\sum_{m \mid n} X_m(n)$ over $n \le Y$ and applying Lemma~\ref{lem:lcm} gives $\sum_{n \le Y} c_K(n) \le \frac{\pi^2}{3}\frac{Y}{K}$. For any $\varepsilon > 0$ and $X \ge 1$, every $N \le X$ in $\cD$ with $f(N) \le \varepsilon N$ has $n := f(N) \le \varepsilon X$ and $N \ge n/\varepsilon$, so it is counted in $\sum_{n \le \varepsilon X} c_{1/\varepsilon}(n)$ (trivial if $\varepsilon X < 1$). Applying the elementary bound with $Y = \varepsilon X, K = 1/\varepsilon$ gives Part~(a), and applying Lemma~\ref{lem:tail} for $0 < \varepsilon \le 1/K_0$ gives Part~(b).
+
+For Part~(c), given $\psi(N) \to 0$ and any $\varepsilon > 0$, choose $N_\varepsilon$ with $\psi(N) \le \varepsilon$ for $N > N_\varepsilon$; Part~(a) gives $\limsup_{X \to \infty}\frac{1}{X}\#\{N \le X : N \in \cD,\, f(N) \le \psi(N) N\} \le \frac{\pi^2}{3}\varepsilon^2$, which vanishes as $\varepsilon \to 0^+$. Combined with Theorem~\ref{thm:cofinite}(b) ($\cD$ has density $1$), $\{N \in \cD : f(N) > \psi(N) N\}$ has density $1$ in $\N$; taking $\varepsilon = 1/4$ in Part~(a) shows $f(N) > N/4$ on a set of lower density $> 0.79$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:upper}}
+
+\begin{lemma}[Sparsity of the Top Layer $j = k(n)$]\label{lem:toplayer}
+$\#\{\sigma(n) - 1 : 2 \le n \le X\} = o(X)$ as $X \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Fix integers $L, M \ge 2$ and $K \ge 1$.
+\begin{enumerate}[label=(\arabic*)]
+\item Since $\sum_{n \le X} \sigma(n) \le \frac{\pi^2}{12} X^2 + O(X\log X)$, Markov's inequality yields $\#\{n \le X : \sigma(n) > M X\} \le \frac{\pi^2}{12 M} X + O(\frac{\log X}{M}) < \frac{X}{M}$ for large $X$.
+\item At most $\sum_{p > L} \lfloor X/p^2 \rfloor \le X/L$ integers $n \le X$ are divisible by $p^2$ for some prime $p > L$.
+\item Let $\omega_{\mathrm{p}}(n)$ be the number of distinct prime factors of $n$, and $S_1(X) := \sum_{p \le X} 1/p = \log\log X + O(1)$. Since $\sum_{n \le X}\omega_{\mathrm{p}}(n) = X S_1(X) + O(X)$ and $\sum_{n \le X}\omega_{\mathrm{p}}(n)^2 \le X S_1(X) + X S_1(X)^2$, expanding the square yields Tur\'an's variance inequality $\sum_{n \le X}(\omega_{\mathrm{p}}(n) - S_1(X))^2 \le X S_1(X) + O(X S_1(X)) \ll X\log\log X$, hence $\#\{n \le X : \omega_{\mathrm{p}}(n) < K + L\} = O_{K,L}(X/\log\log X)$.
+\end{enumerate}
+Every remaining $n \in [2, X]$ has at least $K$ odd primes $p > L$ with $p \parallel n$, so $2^K \mid \sigma(n) \le M X$, producing at most $M X / 2^K$ distinct values of $\sigma(n) - 1$. Thus $\limsup_{X \to \infty}\frac{1}{X}\#\{\sigma(n) - 1 : 2 \le n \le X\} \le \frac{1}{M} + \frac{1}{L} + \frac{M}{2^K}$. Setting $L = M$, $2^K > M^2$, and $M \to \infty$ gives $0$.
+\end{proof}
+
+\begin{lemma}[Smooth-Approximation Abel-Limit Lemma]\label{lem:abel}
+Let $\cM(n) \subseteq \{m \mid n : m \ge 2\}$ be a divisor selector whose membership $m \in \cM(n)$ depends only on $(m, v_2(n), v_3(n))$. For every integer $y \ge 3$, set $P_y := \prod_{p \le y} p$. Then for every fixed $t > 0$,
+\[
+\limsup_{X \to \infty} \frac{1}{X} \sum_{n \le X} \sum_{m \in \cM(n)} \ind_{n X_m(n) > t X} \le \liminf_{\substack{y \to \infty \\ y \in \Z}} \frac{\varphi(P_y)}{P_y} \sum_{P^+(a) \le y} \frac{1}{a} \sum_{m \in \cM(a)} \max\!\left(0, 1 - \frac{t}{X_m(a)}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $t > 0$, integers $J \ge 1$ and $y \ge 3$ with $\delta := y^{-1/3} < t/2$, $B := y^{1/3}$, and $A \ge 1$. Partition $(0, X]$ into $I_j := (\frac{j-1}{J} X, \frac{j}{J} X]$ ($1 \le j \le J$), writing $n \in I_{j(n)}$ and $c_j := t J / j \ge t$. Factor $n = a r$ uniquely with $P^+(a) \le y$ and $p_{\min}(r) > y$; since $y \ge 3$, $v_2(n) = v_2(a)$ and $v_3(n) = v_3(a)$, so $m \in \cM(n) \iff m \in \cM(a)$ for $m \mid a$.
+
+\emph{Good pairs} ($m \mid a$, $a \le A$, $\sigma(a)/a \le B$, $\sigma(r)/r - 1 \le \delta/B$): Here $0 \le X_m(a r) - X_m(a) \le \frac{\sigma(a)}{a}(\frac{\sigma(r)}{r} - 1) \le \delta$, so $n X_m(n) > t X \implies \frac{j(n)}{J}(X_m(a) + \delta) > t$. Counting $y$-rough $r \in I_j/a$ by periodicity mod $P_y$ gives $\frac{\varphi(P_y)}{P_y}\frac{X}{Ja} + O(P_y)$. Using $\frac{1}{J}\sum_{j=1}^J \ind_{\frac{j}{J} x > t} \le \max(0, 1 - t/x) + \frac{1}{J}\ind_{x > t}$, $\max(0, 1 - \frac{t}{x+\delta}) \le \max(0, 1 - \frac{t}{x}) + \frac{\delta}{t}\ind_{x > t - \delta}$, and $\frac{\varphi(P_y)}{P_y}\sum_{P^+(a) \le y}\frac{1}{a}\sum_{m \mid a}\ind_{X_m(a) > t - \delta} \le \frac{\pi^2}{3(t - \delta)}$ (via Lemma~\ref{lem:lcm}), the good-pair contribution is at most
+\[
+\frac{\varphi(P_y)}{P_y}\sum_{P^+(a) \le y}\frac{1}{a}\sum_{m \in \cM(a)} \max\!\left(0, 1 - \frac{t}{X_m(a)}\right) + O\!\left(\frac{1}{J t} + \frac{\delta}{t^2}\right) + O_{y, A, J}\!\left(\frac{1}{X}\right).
+\]
+
+\emph{Bad pairs}: Bound $\ind_{X_m(n) > c_{j(n)}} \le X_m(n)/t$. Pairs with $m \nmid a$ (hence $m > y$) contribute at most $\frac{1}{t}\sum_{y < m \le d} \frac{1}{d\cdot\lcm(m, d)} =: \eta_1(y) \to 0$ as $y \to \infty$ (Lemma~\ref{lem:lcm}). The set $\cE(X)$ of $n \le X$ with $a > A$, $\sigma(a)/a > B$, or $\sigma(r)/r - 1 > \delta/B$ satisfies $|\cE(X)| \le X(\eta_2(y, A) + 3 y^{-1/3})$ where $\eta_2(y, A) := \sum_{a > A,\, P^+(a) \le y} 1/a \to 0$ as $A \to \infty$. By Lemma~\ref{lem:moments} ($r = 4$) and Cauchy--Schwarz, $\frac{1}{t X}\sum_{n \in \cE(X)}\sum_{m \mid n} X_m(n) \le \frac{C_4^{1/2}}{t}(\eta_2(y, A) + 3 y^{-1/3})^{1/2}$. Sending $X \to \infty$, $A \to \infty$, $J \to \infty$, and taking $\liminf_{y \to \infty,\, y \in \Z}$ finishes the proof.
+\end{proof}
+
+\begin{lemma}[Modular Parity Theorem]\label{lem:parity}
+Let $p$ be a prime, $n \ge 2$ an integer with $p \mid n$ and $p \mid \sigma(n)$, and $1 \le j \le k(n) - 1$ with $m = n / d_j$. If $s_j(n) \not\equiv -1 \pmod p$, then $m > p^{v_p(n)}$.
+\end{lemma}
+
+\begin{proof}
+We have $s_j(n) + 1 = \sigma(n) - \sum_{t \mid n,\, t < m} \frac{n}{t} \equiv -\sum_{t \mid n,\, t < m} \frac{n}{t} \pmod p$. If $m \le p^{v_p(n)}$, then every $t \mid n$ with $t < m$ has $v_p(t) < v_p(n)$, so $p \mid (n/t)$ for every term and hence $s_j(n) \equiv -1 \pmod p$, contradiction. Note also that if $p \nmid n$, then $p^{v_p(n)} = 1 < 2 \le m$ holds automatically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+\emph{Part~(a).} Excluding $o(X)$ integers from $j = k(n)$ (Lemma~\ref{lem:toplayer}) and applying Lemma~\ref{lem:abel} to $\cM_{\mathrm{all}}(n) = \{m \mid n : m \ge 2\}$ with $\max(0, 1 - t/x) \le \frac{x}{4 t}$ yields
+\[
+\limsup_{X \to \infty}\frac{1}{X}\left|\bigcup_{2 \le n \le X} D_n\right| \le t + \frac{1}{4 t}\sum_{2 \le m \le d}\frac{1}{d\cdot\lcm(m, d)} = t + \frac{\pi^2}{24 t}
+\]
+by Lemma~\ref{lem:lcm}. Minimizing at $t = \frac{\pi}{2\sqrt{6}}$ gives $\frac{\pi}{\sqrt{6}}$. For any $\omega(n) \to \infty$ and any $M > 0$, choosing $n_0(M)$ with $\omega(n) \ge M$ for $n > n_0(M)$ gives $\limsup_{X \to \infty}\frac{1}{X}\#\{n \le X : A(n) \ge \omega(n)\} \le \frac{\pi}{\sqrt{6}\, M} \to 0$. By Tur\'an's variance inequality (Lemma~\ref{lem:toplayer}), $|D_n| = \tau(n) - 1 \ge 2^{\omega_{\mathrm{p}}(n)} - 1 \ge (\log n)^{1/2}$ on a density-$1$ set; taking $\omega(n) = (\log\max(n, 2))^{1/4}$ gives $A(n) = o(|D_n|) = o(\tau(n))$ a.e.
+
+\emph{Part~(b).} First we verify $\#\{n \le X : 6 \nmid \sigma(n)\} = o(X)$: $2 \nmid \sigma(n)$ forces $n$ to be a square or twice a square (count $\le 2 X^{1/2}$), while $3 \nmid \sigma(n)$ forces every prime $q \equiv 2 \pmod 3$ dividing $n$ to occur to an even exponent (since $\sigma(q^{2k+1}) = (1+q)(1 + q^2 + \dots + q^{2k}) \equiv 0 \pmod 3$). Writing $n = s^2 r$ where $s$ is supported on primes $q \equiv 2 \pmod 3$ and $r$ is coprime to all such primes, for any fixed $Q, M \ge 2$ inclusion--exclusion on $\{q \le M : q \equiv 2 \pmod 3\}$ yields
+\[
+\limsup_{X \to \infty}\frac{1}{X}\#\{n \le X : 3 \nmid \sigma(n)\} \le \frac{1}{Q} + \frac{\pi^2}{6}\prod_{\substack{q \le M \\ q \equiv 2 \pmod 3}}\left(1 - \frac{1}{q}\right) \xrightarrow{Q, M \to \infty} 0.
+\]
+Hence for any fixed $t_{11} > 0$, pairs $(n, m)$ with $n \le X$, $6 \nmid \sigma(n)$, and $n X_m(n) > t_{11} X$ satisfy $X_m(n) > t_{11}$, and by Lemma~\ref{lem:moments} ($r = 4$) and Cauchy--Schwarz number at most $\frac{1}{t_{11}}\sum_{n \le X,\, 6 \nmid \sigma(n)} \sigma_{-1/2}(n)^2 = o(X)$.
+
+Partition pairs $(n, m)$ ($m \mid n, m \ge 2$) into four disjoint regions $\cM_S(n)$ indexed by $S = (b_2, b_3) \in \{0, 1\}^2$, where $b_p = 1 \iff m > p^{v_p(n)}$. For any thresholds satisfying $t_{00} \ge t_{01} \ge t_{11} > 0$ and $t_{00} \ge t_{10} \ge t_{11} > 0$, classifying $N \bmod 6$ via Lemma~\ref{lem:parity} with weights $(w_{00}, w_{01}, w_{10}, w_{11}) = (\frac{1}{6}, \frac{2}{6}, \frac{1}{6}, \frac{2}{6})$ and applying Lemma~\ref{lem:abel} gives (with $f_t(x) := \max(0, 1 - t/x)$)
+\[
+\limsup_{X \to \infty}\frac{1}{X}\left|\bigcup_{2 \le n \le X} D_n\right| \le \sum_{S \in \{0, 1\}^2}\left(w_S t_S + \liminf_{y \to \infty}\frac{\varphi(P_y)}{P_y}\sum_{P^+(a) \le y}\frac{1}{a}\sum_{m \in \cM_S(a)} f_{t_S}\bigl(X_m(a)\bigr)\right).
+\]
+
+Fix $P = \prod_{p \le p_0} p$ ($p_0 \ge 3$) and $y > p_0$. Factoring $a = a_0 r_0$ with $P^+(a_0) \le p_0$ and $r_0 \in R_y(P) := \{r : P^+(r) \le y,\, \gcd(r, P) = 1\}$, put $\PP_y(r_0) := (\prod_{p_0 < p \le y}(1 - 1/p)) r_0^{-1}$ and $\varepsilon(r_0) := \sigma(r_0)/r_0 - 1 \ge 0$. Coupling $R_{y'}(P)$ with $R_y(P)$ ($y' > y$) by multiplying by an independent factor on $(y, y']$ pointwise increases $\varepsilon(r_0)$ and $\varepsilon(r_0)^2$; by monotone convergence,
+\[
+\EE_y[\varepsilon(r_0)] \le \mu_P := \zeta(2)\prod_{p \mid P}(1 - p^{-2}) - 1, \qquad \EE_y[\varepsilon(r_0)^2] \le v_2(P) := E_{\sigma^2}(P) - 1 - 2\mu_P,
+\]
+where $E_p^{(2)} := (1 - p^{-1})\sum_{e=0}^\infty \bigl(\frac{1-p^{-e-1}}{1-p^{-1}}\bigr)^2 p^{-e} = \frac{1 + p^{-2}}{(1 - p^{-2})(1 - p^{-3})}$, $\prod_p E_p^{(2)} = \frac{5}{2}\zeta(3)$, and $E_{\sigma^2}(P) = \frac{5}{2}\zeta(3)\prod_{p \mid P}(E_p^{(2)})^{-1}$.
+
+For any finite head set $\cH_S$ of pairs $(a_0, m)$ ($P^+(a_0) \le p_0, m \in \cM_S(a_0)$), using $X_m(a_0 r_0) \le A + B\varepsilon(r_0)$ ($A := X_m(a_0), B := \sigma(a_0)/a_0$), Jensen's inequality (for $A \ge t_S$) and the pointwise bounds $f_{t_S}(A + x) \le \min\bigl(\frac{x}{t_S + x}, \frac{x^2}{4 t_S (t_S - A)}\bigr)$ (for $A < t_S$, verified by $x^2(t_S - d + x) - 4 t_S d(x - d) = x^2(x - d) + t_S(x - 2d)^2 \ge 0$ for $x > d := t_S - A$) yield $\EE_y[f_{t_S}(X_m(a_0 r_0))] \le b_S(a_0, m)$, where
+\[
+b_S(a_0, m) := \begin{cases} 1 - \dfrac{t_S}{A + B\mu_P} & (A \ge t_S), \\[2ex] \min\!\left(\dfrac{B\mu_P}{t_S + B\mu_P},\, \dfrac{B^2 v_2(P)}{4 t_S(t_S - A)}\right) & (A < t_S). \end{cases}
+\]
+Applying $f_{t_S}(x) \le \frac{x}{4 t_S}$ outside $\cH_S$ and sending $y \to \infty$ gives
+\[
+\limsup_{X \to \infty}\frac{1}{X}\left|\bigcup_{2 \le n \le X} D_n\right| \le \sum_{S \in \{0, 1\}^2}\left(w_S t_S + \frac{\varphi(P)}{P}\sum_{(a_0, m) \in \cH_S}\frac{b_S(a_0, m)}{a_0} + \frac{E_1(S) - \frac{\varphi(P)}{P}\sum_{(a_0, m) \in \cH_S}\frac{\EE_\infty[X_m(a_0 r)]}{a_0}}{4 t_S}\right),
+\]
+where $E_1(S) = \sum_{2 \le m \le d} \frac{p_S(m, d)}{d\cdot\lcm(m, d)}$ satisfies $\sum_S E_1(S) = \zeta(2)$ (Lemma~\ref{lem:lcm}) and
+\[
+\EE_\infty[X_m(a_0 r)] = X_m(a_0)(1 + \mu_P) + \sum_{\substack{d_1 \mid a_0 \\ d_1 < m}}\frac{1}{d_1}\left(\mu_P - \sum_{\substack{1 < d_2 < \lceil m / d_1 \rceil \\ \gcd(d_2, P) = 1}}\frac{1}{d_2^2}\right).
+\]
+
+In \texttt{verify.py}, every bound is evaluated in exact arbitrary-precision \texttt{fractions.Fraction} arithmetic with directed integer floor/ceiling rounding at grid $D = 10^{15}$ (zero floating-point operations): integral-test certification ($N = 2000$) gives $\zeta(2) \in [1.6449339419, 1.6449341919]$ and $\zeta(3) \in [1.2020569030, 1.2020569033]$; exact closed-form $d$-summation for $2 \le m \le 600$ (splitting $v_p(d) \le k_p$ vs.\ $v_p(d) \ge k_p + 1$, where $p^{k_p} < m \le p^{k_p + 1}$) gives certified lower bounds $L_S \le E_1(S)$ and upper bounds $U_S := \overline{\zeta(2)} - \sum_{S' \neq S} L_{S'} \ge E_1(S)$; taking $P = 30030$, $a_0 \le 3000$ ($421$ smooth integers), and $(t_{00}, t_{01}, t_{10}, t_{11}) = (1, \frac{3}{4}, \frac{13}{20}, \frac{12}{25})$ produces the certified rational bound
+\[
+\limsup_{X \to \infty}\frac{1}{X}\sum_{2 \le n \le X} A(n) \le \frac{977326348706689}{10^{15}} < 0.97733 < 1.
+\]
+Since $A(n) \in \Z_{\ge 0}$ satisfies $\ind_{A(n) = 0} \ge 1 - A(n)$, the zero-density lower bound follows immediately.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:linear}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+For every composite $n \ge 4$, $k(n) \ge 2$ and $s_{k(n) - 1}(n) = s(n) - 1 \in D_n$. Fix $P_0 := 10^4$, and for large $X$ put $y := \frac{\log\log X}{4\log\log\log X}$ and $y_1 := 1000\log\log X$ (so $\log y \sim \log y_1 \sim \log\log\log X$ and $\sum_{y < \ell \le y_1} 1/\ell = o(1)$). We construct integers $n = 2 u w q p \in (\frac{1}{2}X, X]$ ($w = t r$) from four sets:
+
+\medskip
+\noindent\textbf{Step 1 (Good sets $\cU, \cT, \cR(t), \cQ_u(w)$).}
+\begin{enumerate}[label=(\arabic*)]
+\item Let $\cU$ be the set of squarefree integers $u \ge 1$ with $p_{\min}(u) > P_0$, $P^+(u) \le y$, and $\sigma(u) \le 1.005 u$. Every $u \in \cU$ satisfies $u \le e^{(1+o(1))y} = (\log X)^{o(1)}$ and $P^+(\sigma(u)) \le y + 1$. Since $\sum_u \frac{1}{u}(\frac{\sigma(u)}{u} - 1) = (\prod_{P_0 < \ell \le y}(1 + \frac{1}{\ell(\ell+1)}) - 1)\sum_u \frac{1}{u} \le (e^{10^{-4}} - 1)\sum_u \frac{1}{u}$, Markov's inequality gives $\sum_{u \in \cU} \frac{1}{u} \ge 0.96 \prod_{P_0 < \ell \le y}(1 + 1/\ell) \asymp \log y$.
+
+\item Let $\cT_0 := \{t \in [X^{0.01}, X^{0.02}] : p_{\min}(t) > y_1\}$, so $\sum_{t \in \cT_0} \frac{1}{t} \asymp \frac{\log X}{\log y_1}$ by the Fundamental Lemma of the Sieve. Fix a small absolute constant $\eta_0 \in (0, 0.004]$ (specified below) and let $\cT \subset \cT_0$ consist of squarefree $t$ satisfying: (i) $\sum_{\ell \mid t} 1/\ell \le \eta_0$ (hence $\sigma(t) \le 1.005 t$), (ii) $\ell^2 \mid \sigma(t)$ for every prime $\ell \le y$, (iii) $\gcd(t, \sigma(t)) = 1$, and (iv) $\prod_{\ell \mid \sigma(t),\, \ell > y}(1 + 4/\ell) \le 2$.
+\begin{itemize}
+\item Non-squarefree $t$ and failures of (i) contribute $o(\frac{\log X}{\log y_1})$ by Selberg's upper bound sieve on $m = t/d$ ($d \le X^{0.015}$) and the trivial $\log X$ bound for $d > X^{0.015}$.
+\item For (ii): $\ell = 2$ fails only for primes $t$ ($\sum 1/t = O(1)$). For odd prime $\ell \le y$, put $\cP_\ell' := \{p \in (y_1, X^{0.0005}] : p \equiv -1 \pmod \ell\}$ and $\cP_\ell := \{p \le y_1\} \cup \cP_\ell'$. Squarefree $t \in \cT_0$ failing $\ell^2 \mid \sigma(t)$ have at most one prime factor in $\cP_\ell'$. With $z_s := X^{0.0005}$, $R := X^{0.004} = z_s^8$, $D := R^2 = X^{0.008}$, Selberg's upper bound sieve gives $\#\{m \le Z : (m, \prod_{p \in \cP_\ell} p) = 1\} \le Z/G(R) + O(D)$ for all $Z \ge X^{0.0095}$, where Rankin's trick ($\alpha = 1/\log z_s$) gives $G(R) \ge (1 - e^{-6})\prod_{p \in \cP_\ell}(1 - 1/p)^{-1} \ge \frac{1}{2}\prod_{p \in \cP_\ell}(1 - 1/p)^{-1}$. Putting $U_0 := \exp((\log\log X)^2)$ (so $\ell \le y < (\log U_0)^{1/2}$), the Siegel--Walfisz theorem yields $\sum_{U_0 < p \le z_s,\, p \equiv -1 (\ell)} 1/p = \frac{\log\log X - 2\log\log\log X + O(1)}{\ell - 1} \ge 3.9\log\log\log X$. Thus the zero-prime count is $\ll \frac{Z}{\log y_1}(\log\log X)^{-3.9}$, and the one-prime count (using dyadic Brun--Titchmarsh on $(y_1, \ell^2]$ and $(\ell^2, z_s]$ to bound $\sum_{p_1 \in \cP_\ell'} 1/p_1 \ll \frac{\log\log X}{\ell}$) is $\ll \frac{Z}{\log y_1}\frac{(\log\log X)^{-2.9}}{\ell}$. Partial summation and summing over $\ell \le y$ give $o(\frac{\log X}{\log y_1})$.
+\item For (iii) and (iv): $\gcd(t, \sigma(t)) > 1$ yields $p, q' \mid t$ with $q' \equiv -1 \pmod p$, and $\ell \mid \sigma(t)$ ($y_1 < \ell \le X^{0.005}$) yields $q' \mid t$ with $q' \equiv -1 \pmod \ell$. Splitting at $pq' \le X^{0.015}$ (Selberg's sieve) vs.\ $pq' > X^{0.015}$ (Brun--Titchmarsh for $p \le X^{0.005}$, direct $k$-sum for $p > X^{0.005}$) removes $o(\frac{\log X}{\log y_1})$.
+\end{itemize}
+Hence $\sum_{t \in \cT} \frac{1}{t} = (1 - o(1))\sum_{t \in \cT_0} \frac{1}{t} \asymp \frac{\log X}{\log y_1}$.
+
+\item For each $t \in \cT$, let $\cR(t)$ be the set of primes $r \in [X^{0.01}, X^{0.015}]$ with $r \nmid t\sigma(t)$, $\gcd(t, r + 1) = 1$, and $\prod_{\ell \mid (r+1),\, \ell > y}(1 + 4/\ell) \le 2$. At most $4$ primes $\ge X^{0.01}$ divide $t\sigma(t)$; dyadic Brun--Titchmarsh for $p \mid t$ ($p \le X^{0.005}$) gives $\sum_{r \equiv -1(p)} 1/r \le C'/p$, so choosing $\eta_0 := \min(0.004, \frac{\log 1.5}{10 C'})$ ensures $\sum_{r \in \cR(t)} 1/r \ge \frac{1}{2}\log(1.5)$. Every $w = t r \in [X^{0.02}, X^{0.035}]$ is squarefree with $p_{\min}(w) > y_1$, $\gcd(w, \sigma(w)) = 1$, $\sigma(w) \le 1.01 w$, $\prod_{\ell \mid \sigma(w),\, \ell > y}(1 + 4/\ell) \le 4$, and at most $3$ representations as $w = t r$.
+
+\item Fix $u \in \cU$ and $w = t r$. Since $\ell^2 \mid \sigma(t) \mid \sigma(w)$ for all $\ell \le y$ and $2 \nmid u$, we define the integers $\tilde{\sigma}(w) := 3\sigma(u)\frac{\sigma(w)}{u}$, $\tilde{s}(w) := \tilde{\sigma}(w) - 2 w$, and $a_u(w, q) := \tilde{s}(w) q + \tilde{\sigma}(w)$ for $q \in [X^{0.20}, X^{0.30}]$. Then $4 \mid \tilde{\sigma}(w)$, $\ell \mid \tilde{\sigma}(w)$ for all $\ell \le y$, $\gcd(\tilde{s}(w), \tilde{\sigma}(w)) = \gcd(2w, \tilde{\sigma}(w)) = 2$, $v_2(a_u(w, q)) = 1$, and $\ell \nmid a_u(w, q)$ for all odd $\ell \le y$. Let $\cQ_u(w)$ be the primes $q \in [X^{0.20}, X^{0.30}]$ with $\prod_{\ell \mid a_u(w, q),\, \ell > y}(1 + 1/\ell) \le 2$; dyadic Brun--Titchmarsh gives $\sum_{q \in \cQ_u(w)} 1/q \ge \frac{1}{2}\log(1.5)$. Finally take prime $p \in (\frac{X}{4 u w q}, \frac{X}{2 u w q}]$ (so $p \ge X^{0.66} > \max(a_u, 2 u w q)$). Then $n = 2 u w q p \in (\frac{1}{2}X, X]$ yields
+\[
+N := s(n) - 1 = u M - 1 \in \left[\tfrac{1}{4} X,\, X\right], \qquad M := a_u(w, q) p + \tilde{\sigma}(w)(q + 1).
+\]
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Step 2 (Pairwise disjointness across $u \in \cU$).}
+Let $S_u$ be the set of $N = u M - 1$ generated for fixed $u \in \cU$. For every prime $\ell \in (P_0, y]$, $\ell \mid \sigma(t) \mid \sigma(n)$ gives $N + 1 = \sigma(n) - n \equiv -2 u w q p \pmod \ell$. Since $\gcd(2 w q p, \ell) = 1$, we have $\ell \mid (N + 1) \iff \ell \mid u$, uniquely recovering $u = \prod_{\ell \in (P_0, y],\, \ell \mid (N+1)} \ell$. Thus $\{S_u : u \in \cU\}$ are pairwise disjoint.
+
+\medskip
+\noindent\textbf{Step 3 (First and second moments for fixed $u \in \cU$).}
+Let $r_u(M)$ count tuples $(t, r, q, p)$ yielding $M$. By the Prime Number Theorem on $p$, $\sum_M r_u(M) \asymp \frac{X}{u\log y}$. Split $\sum_M r_u(M)^2 = \Sigma_{\mathrm{same}} + \Sigma_{\mathrm{diag}} + \Sigma_{\mathrm{off}}$:
+\begin{itemize}
+\item \emph{Same $(w_1, q_1) = (w_2, q_2)$:} $p_1 = p_2$ and $w = t r$ has $\le 3$ representations, so $\Sigma_{\mathrm{same}} \le 3\sum_M r_u(M) \ll \frac{X}{u\log y}$.
+\item \emph{$(w_1, q_1) \neq (w_2, q_2)$:} Set $a = a_u(w_1, q_1)$, $b = a_u(w_2, q_2)$, $c = \tilde{\sigma}(w_2)(q_2+1) - \tilde{\sigma}(w_1)(q_1+1)$, $g = \gcd(a, b)$, and $(a', b', c') = (a/g, b/g, c/g)$. If $c = 0$, $a' p_1 = b' p_2$ with $p_i > X^{0.65} > \max(a', b')$ forces $p_1 = p_2$, $a = b$, $2 w_1 q_1 = 2 w_2 q_2$, and hence $(w_1, q_1) = (w_2, q_2)$, contradiction. Thus $c \neq 0$, and Selberg's 2-D upper bound sieve on $a' p_1 - b' p_2 = c'$ (progression length $\gg X^{0.31}$) gives
+\[
+\#\{(p_1, p_2)\} \ll \ind_{g \mid c}\frac{g X}{u w_1 q_1 w_2 q_2 (\log X)^2}\prod_{\ell \mid a' b' c'}\left(1 + \frac{1}{\ell}\right),
+\]
+where $g \mid c \iff g \mid 2(w_2 q_2 - w_1 q_1)$, $p_{\min}(g_{\mathrm{odd}}) > y$, and $v_2(g) \le 1$.
+\item \emph{Diagonal ($w_1 = w_2 = w$, $q_1 < q_2$):} Here $g \mid \gcd(\tilde{s}(w), \tilde{\sigma}(w))(q_2 - q_1) = 2(q_2 - q_1)$, giving $\sum_{q_2 \in [Q_2, 2Q_2]} g/q_2 \le 4$ on each dyadic interval; summing over $Q_2$, $g \mid a$ ($\tau(a) \ll X^{0.005}$), $q_1$, and $w \ge X^{0.02}$ yields $\Sigma_{\mathrm{diag}} \ll X^{0.985}/u = o(\frac{X}{u\log y})$.
+\item \emph{Off-diagonal ($w_1 \neq w_2$):} Factor $\prod_{\ell \mid a' b' c'}(1 + 1/\ell) \ll (\log y)\sum_{d \mid c,\, y < p_{\min}(d),\, P^+(d) \le 0.01\log X} \frac{\mu^2(d)}{d}$ (with $d \le X^{0.015}$). Eliminating $q_1, q_2$ modulo $g$ yields $g \mid D_u(w_1, w_2) := 2(\tilde{s}(w_1) w_2 \tilde{\sigma}(w_2) - \tilde{s}(w_2) w_1 \tilde{\sigma}(w_1))$. Crucially, $D_u(w_1, w_2) \neq 0$ for all $w_1 \neq w_2$: since $\gcd(\tilde{s}(w_i), w_i \tilde{\sigma}(w_i)) = 2$, vanishing would force $\tilde{\sigma}(w_1) - 2 w_1 = \tilde{\sigma}(w_2) - 2 w_2 =: c_0 > 0$ and $w_1(2 w_1 + c_0) = w_2(2 w_2 + c_0)$, hence $w_1 = w_2$.
+
+For fixed $(w_1, w_2, g, d)$, put $e_i = \gcd(g, \tilde{s}(w_i)) \mid 2$, $d = d_0 h_{21} h_{22} d''$ ($d_0 = \gcd(d, g)$, $h_2 = \gcd(d/d_0, \tilde{\sigma}(w_2))$, $h_{21} = \gcd(h_2, \tilde{\sigma}(w_1))$, $h_{22} = h_2/h_{21}$, $d'' = d/(d_0 h_2)$). Then $q_1$ is fixed mod $(g/e_1) h_{22}$ and $q_2$ is fixed mod $(g/e_2) d''$ (moduli $\le g d \le 40 X^{0.120} \ll X^{0.20}$). Dyadic Brun--Titchmarsh and summation over $d$ and $g \mid D_u$ (including prime powers $\ell^e \mid g$, with $\sum_{e \ge 1}\frac{\ell^e}{\varphi(\ell^e)^2}(1+1/\ell) < 4/\ell$) yield $\ll \prod_{\ell \mid D_u,\, \ell > y}(1 + 4/\ell)$. Expanding the $\ell \in (y+1, 0.001\log X]$ product as $\sum_{k \mid D_u} \frac{\mu^2(k) 4^{\omega(k)}}{k}$ ($k \le X^{0.0015}$) and substituting $w_2 = t_2 r_2$ gives
+\[
+D_u(w_1, t_2 r_2) = 2(A r_2^2 + B r_2 + C), \qquad C := -\tilde{\sigma}(t_2) w_1 \tilde{\sigma}(w_1).
+\]
+Factoring $k = k_1 k_2$ with $k_1 = \gcd(k, w_1 \tilde{\sigma}(w_1)\tilde{\sigma}(t_2))$ and $\gcd(k_2, C) = 1$, each $\ell \mid k_2$ has at most $2$ invertible roots mod $\ell$, so dyadic Brun--Titchmarsh on $r_2$ gives $\sum_{r_2} 1/r_2 \ll 2^{\omega(k_2)}/\varphi(k_2)$. Summing over $k_1, k_2, t_1, r_1, t_2$ yields $\Sigma_{\mathrm{off}} \ll \frac{X \log y}{u(\log X)^2}(\frac{\log X}{\log y_1})^2 \ll \frac{X}{u\log y}$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 4 (Cauchy--Schwarz and corollary for $f(N)$).}
+By Cauchy--Schwarz, $|S_u| \ge (\sum_M r_u(M))^2 / \sum_M r_u(M)^2 \gg \frac{X}{u\log y}$. Summing over disjoint $S_u$ gives $\sum_{2 \le n \le X} A(n) \ge |\{s(n) - 1 : 2 \le n \le X,\, k(n) \ge 2\}| \ge \sum_{u \in \cU} |S_u| \gg \frac{X}{\log y}\sum_{u \in \cU} \frac{1}{u} \asymp X$, yielding $c_1 > 0$. Every $N \in \bigcup_{u \in \cU} S_u$ lies in $[\frac{1}{4} X, X]$ with $f(N) \le X \le 4 N$; subtracting $\#\{N \le X : f(N) \le \varepsilon_1 N\} \le \frac{\pi^2}{3}\varepsilon_1^2 X < 4\varepsilon_1^2 X$ (Theorem~\ref{thm:disproof}(a)) with $\varepsilon_1 := \sqrt{c_1/8}$ leaves at least $\frac{c_1}{2} X$ integers $N \le X$ with $\varepsilon_1 N < f(N) \le 4 N$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:max}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}]
+\textbf{Step 0 (Elementary Gronwall bound and parameter hierarchy).}
+For every $n \ge 16$, putting $P := \log n > 2$, at most $\frac{\log n}{\log P}$ primes $> P$ divide $n$, so $\sum_{p \mid n,\, p > P} 1/p \le 1/\log\log n$; Mertens' third theorem gives $\frac{\sigma(n)}{n} \le (e^\gamma \log\log n + O(1))\exp(\frac{2}{\log\log n}) = e^\gamma\log\log n + O(1)$. Enlarging $C_{\mathrm{abs}} > 0$ for $3 \le n \le 15$ gives $\frac{\sigma(n)}{n} \le e^\gamma\log\log n + C_{\mathrm{abs}}$ for all $n \ge 3$.
+
+Let $C_0, K_0 > 0$ be the constants from Lemma~\ref{lem:tail}, let $C_{\mathrm{abs}}', C_1 > 0$ be absolute constants large enough for Step~1 below ($C_1 \ge C_{\mathrm{abs}}' + 3$), and fix $C_* > 0$ with $\frac{2(C_{\mathrm{abs}} + C_{\mathrm{abs}}' + 10)}{e^\gamma C_*} < \frac{1}{2000}$. For sufficiently large $X$, set
+\[
+R := \left\lfloor \frac{\log\log\log X}{(C_* + 1)\log\log\log\log X} \right\rfloor, \qquad C := \log(500 R) + 5, \qquad M := \lfloor e^{C - 4} \rfloor \in [500 R, 1500 R],
+\]
+\[
+L_1 := \exp(C_* R \log R), \qquad K := e^\gamma \log L_1 - C - C_1.
+\]
+For any $a_0$ with $\log a_0 \le 1.02 L_1$, Lemma~\ref{lem:tail} gives $\delta(K - 2) \le a_0^{-\alpha}$ where $\alpha := \frac{e^{-\gamma}}{13 \cdot 1.02}\exp(-e^{-\gamma}(C + C_0 + C_1 + 2)) = c_* R^{-e^{-\gamma}}$. Set $\beta := \min(\alpha/2, 10^{-5}) = \frac{c_*}{2} R^{-e^{-\gamma}}$ and $\varepsilon := 0.01 \beta$.
+
+\medskip
+\noindent\textbf{Step 1 (Almost-coprime abundant base $b_0$).}
+Put $B_1 := \max(M + 1, \lceil \log L_1 \rceil) \asymp R \log R$ and
+\[
+b_0 := \left(\prod_{q \le B_1} q^{e_q}\right)\left(\prod_{\substack{B_1 < q \le L_1 \\ q \notin \cQ_{\mathrm{bad}}}} q\right),
+\]
+where $e_q \ge 1$ is minimal with $q^{e_q} \ge B_1^2$ (so $B_1^2 \le q^{e_q} < B_1^3$) and $\cQ_{\mathrm{bad}} := \{r \in (B_1, L_1] \text{ prime} : \exists\text{ prime } \ell > \varepsilon L_1 \text{ with } \ell \mid (r + 1)\}$. Every $r \in \cQ_{\mathrm{bad}}$ writes $r + 1 = j\ell$ with even $2 \le j \le \lceil 1/\varepsilon \rceil$ and prime $\ell \in (\varepsilon L_1, (L_1 + 1)/j]$. Since $1/\varepsilon \ll L_1^{1/2}$, Selberg's 2-D upper bound sieve on $\ell(j\ell - 1)$ gives $\sum_{r \in \cQ_{\mathrm{bad}}} \log r \ll \frac{L_1\log(1/\varepsilon)}{\log L_1} \ll \frac{L_1}{R} = o(L_1)$, and dyadic partial summation on $\ell \in (\varepsilon L_1, (L_1+1)/j]$ gives
+\[
+\sum_{r \in \cQ_{\mathrm{bad}}} \frac{1}{r} \ll \sum_{2 \le j \le \lceil 1/\varepsilon \rceil} \frac{\log(1/\varepsilon)}{\varphi(j)(\log(\varepsilon L_1))^2} \ll \frac{(\log(1/\varepsilon))^2}{(\log(\varepsilon L_1))^2} \ll \frac{1}{R^2} = o\!\left(\frac{1}{R\log R}\right).
+\]
+Together with $\sum_{q \le B_1} q^{-e_q-1} \le \sum_{q \le B_1} \frac{1}{q B_1^2} = o(\frac{1}{R\log R})$ and $\sum_{q > B_1} q^{-2} = o(\frac{1}{R\log R})$, this implies:
+(1)~$\lcm(1, \dots, M + 1) \mid b_0$;
+(2)~$\log b_0 = (1 + o(1)) L_1$;
+(3)~$\frac{\sigma(b_0)}{b_0} = (1 - o(\frac{1}{R\log R}))\prod_{q \le L_1}(1 - 1/q)^{-1} \ge e^\gamma\log L_1 - C_{\mathrm{abs}}' \ge K + C + 3$;
+(4)~$P^+(\sigma(b_0)) \le \max(2 B_1^3, \varepsilon L_1) = \varepsilon L_1$ and $\gcd(b_0, \sigma(b_0)) \le (\prod_{q \le B_1} q^{e_q})(\prod_{B_1 < q \le \varepsilon L_1} q) \le b_0^{1.1 \varepsilon}$.
+
+\medskip
+\noindent\textbf{Step 2 (Selecting $a_0 = b_0 p_0$ via Bombieri--Vinogradov and the Fundamental Lemma).}
+Set $W := b_0^{0.01}$, $\pi^*(W) := \#\{\text{prime } p_0 \in [W, 2W]\}$, and $Z := (2 b_0 W)^\beta$ (independent of $p_0$). Every prime $p_0 \in [W, 2W]$ gives $a_0 := b_0 p_0$ with $\log a_0 \le 1.02 L_1$ and $a_0^\beta \le Z \le 2^\beta a_0^\beta$. Fix an absolute $u_0 \ge 50$ whose Fundamental Lemma relative error is $\le 0.05$; since $Z = W^{o(1)}$, $D := Z^{u_0} \le W^{0.10}$.
+
+For $m \in \{2, \dots, M + 1\}$, $S_m' := \sum_{d \mid b_0,\, d \le b_0/m} d = \sigma(b_0) - b_0 H_{m-1} \ge (K + 6) b_0$, and $S_m(a_0) := \sum_{d \mid a_0,\, d \le a_0/m} d = \sigma(b_0) + S_m' p_0 = \sigma(a_0) - a_0 H_{m-1} = g_m(A_m + B_m p_0)$, where $g_m := \gcd(\sigma(b_0), S_m')$ and $\gcd(A_m, B_m) = 1$. Writing $H_{m-1} = P_m/Q_m$ in lowest terms, $Q_m \mid \lcm(1, \dots, M) \mid b_0$ and $P_m = Q_m H_{m-1} \le e^{3M}$, so $g_m = \gcd(\sigma(b_0), P_m(b_0/Q_m)) \mid P_m \gcd(b_0, \sigma(b_0)) \le b_0^{1.5\varepsilon} \le a_0^{0.02\beta}$.
+
+Sifting $\{A_m + B_m p_0 : p_0 \in [W, 2W]\}$ by $\ell \in (Z^{1/100}, Z]$ via the Fundamental Lemma ($D = Z^{u_0}$) and Bombieri--Vinogradov yields $E_m$ with $|E_m| \ge (0.95 - o(1))\pi^*(W)\prod(1 - \nu(\ell)) \ge \frac{1}{115}\pi^*(W)$. Removing $p_0$ with $q^e \mid (A_m + B_m p_0)$ for some $q \le Z^{1/100}$ and $q^e > W^{1/4}$ via Brun--Titchmarsh leaves $E_m'$ with $|E_m'| \ge \frac{1}{120}\pi^*(W)$. Applying upper-bound Fundamental Lemma weights $\lambda_d^+$ ($d \le D$) and Bombieri--Vinogradov at level $q^e d \le W^{0.35}$ to the $Z$-smooth part $G_m(p_0)$ of $A_m + B_m p_0$ yields $\sum_{p_0 \in E_m'} \log G_m(p_0) \le 0.015(\log Z)|E_m'|$, so by Markov at least $\frac{3}{4}|E_m'| > \frac{1}{200}\pi^*(W)$ primes $p_0 \in E_m'$ have $G_m(p_0) \le Z^{0.2} \le a_0^{0.21\beta}$.
+
+Averaging over $M \ge 500 R$ indices gives a prime $p_0 \in [W, 2W]$ and $R$ distinct indices $m_1, \dots, m_R \in \{2, \dots, M+1\}$ with $G_{m_r}(p_0) \le a_0^{0.21\beta}$. Putting $M_r := (A_{m_r} + B_{m_r} p_0)/G_{m_r}(p_0)$ gives $M_r \mid S_{m_r}(a_0)$, $p_{\min}(M_r) > Z \ge a_0^\beta$, $\gcd(M_r, g_{m_r} G_{m_r}(p_0)) = 1$, $M_r \ge a_0^{1 - 0.25\beta}$, and $\gcd(M_r, \sigma(a_0)) = 1$ (since $P^+(\sigma(b_0)) \le \varepsilon L_1 < Z$ and $g_{m_r}(A_{m_r} - B_{m_r}) = P_{m_r}(b_0/Q_{m_r})$ has all prime factors $\le \max(L_1, e^{3M}) < Z$).
+
+\medskip
+\noindent\textbf{Step 3 (Six-case collision analysis over $q \in \cQ$).}
+Set $Q := \exp(a_0^{10})$, $X_R := a_0 Q < X$, and $\cQ := \{\text{prime } q \in ((1 - 1/K) Q, Q]\}$, so $|\cQ| \sim \frac{X_R}{K a_0^{11}}$. For each $q \in \cQ$, the $R$ distinct integers $N(r, q) := (\sigma(a_0) - 1) + S_{m_r}(a_0) q \in D_{a_0 q}$ satisfy $N(r, q) > (K + 4) X_R$. Put $y := \exp(\frac{a_0^{10}}{50\log a_0})$ and $y_2 := \exp(\frac{a_0^5}{50\log a_0})$. Fix $1 \le r \le R$ and bound collisions $N(r, q) = s_j(n)$ ($2 \le n < a_0 q \le X_R$, $m = n/d_j$) across six exhaustive cases:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{$P^+(n) \le y$:} Rankin's trick with $\eta = 1 - \theta$, $\theta = \frac{\log\log a_0}{\log y}$, gives $\sum_{p \le y} p^{-\eta} = (10 + o(1))\log a_0 + O(\int_1^{\log\log a_0} e^v/v\,dv) = (10 + o(1))\log a_0$, so $\Psi(X_R, y) \le X_R a_0^{-40\log\log a_0}$. Cauchy--Schwarz with Lemma~\ref{lem:moments} ($r = 4$) gives $\ll a_0^{-100}|\cQ|$.
+\item \emph{$P^+(n) > y$ and $P^+(n)^2 \mid n$:} At most $X_R/y$ such $n$, so Cauchy--Schwarz gives $\ll X_R/\sqrt{y} \ll a_0^{-100}|\cQ|$.
+\item \emph{$m > a_0^{\beta/2}$:} Taking $s := \lceil 30/\beta \rceil + 1$ in Lemma~\ref{lem:moments} gives $\sum_{m > a_0^{\beta/2}} \ind_{X_m(n) > K} \le \sigma_{-1/2}(n)^{2s+1}/(K^{2s} a_0^{15})$ and total $\le C_{2s+1} a_0^{-15} X_R \ll a_0^{-3}|\cQ|$.
+\item \emph{$n = u p$ ($p = P^+(n) > y$, $p \nmid u$, $m \le a_0^{\beta/2}$) with $\sigma(u) = \sigma(a_0)$:} Primality of $p, q > y > \sigma(a_0)$ forces $p = q$, $S(u, m) = S_{m_r}(a_0)$, and $u < a_0$. If some prime power $q_1^e \le M + 1$ failed to divide $u$, then $n' := q_1^e u$ would satisfy $\frac{\sigma(n')}{n'} \ge (1 + \frac{1}{3002 R})\frac{\sigma(u)}{u} \ge e^\gamma \log L_1 + \frac{e^\gamma C_* \log R}{3002} - C_{\mathrm{abs}}' - 1$, contradicting Step~0's Gronwall bound on $\log n' \le 1.03 L_1$. Hence $\lcm(1, \dots, M + 1) \mid u$, and $1 < \frac{a_0}{u} = \frac{\sigma(u)/u}{\sigma(a_0)/a_0} \le 1 + \frac{C_{\mathrm{abs}} + C_{\mathrm{abs}}' + 1}{e^\gamma C_* R \log R - C_{\mathrm{abs}}'}$. Subtracting $S(u, m) = S_{m_r}(a_0)$ from $\sigma(u) = \sigma(a_0)$ gives $\sum_{t \mid u,\, t < m} \frac{1}{t} = \frac{a_0}{u} H_{m_r - 1}$, which is impossible for $m \le m_r$ (LHS $\le H_{m_r - 1}$) and for $m \ge m_r + 1$ (LHS $\ge H_{m_r - 1} + \frac{1}{M+1} > \frac{a_0}{u} H_{m_r - 1}$ by choice of $C_*$). Thus $0$ collisions occur.
+\item \emph{$n = u p$, $\sigma(u) \neq \sigma(a_0)$, $u \le \exp(a_0^5)$:} Writing $h := \gcd(S(u, m), S_{m_r}(a_0))$, Selberg's 2-D upper bound sieve on $S(u, m) p - S_{m_r}(a_0) q = \sigma(a_0) - \sigma(u) \neq 0$ (progression length $T \ge \frac{y}{4 K a_0 \log\log X_R}$, $\log T \gg \frac{a_0^{10}}{\log a_0}$) gives $\ll \ind_{h \mid (\sigma(a_0) - \sigma(u))} \frac{h X_R \log a_0}{u a_0 (\log T)^2}$ pairs. With $h \le 2 K a_0$ and $m \le a_0$, summing over $u \le \exp(a_0^5)$ yields $\ll a_0^{-2}|\cQ|$.
+\item \emph{$n = u p$, $\sigma(u) \neq \sigma(a_0)$, $u \in (\exp(a_0^5), X_R/y]$:} Subcases $P^+(u) \le y_2$ (Rankin) and $P^+(u)^2 \mid u$ ($P^+(u) > y_2$) contribute $\ll a_0^{-10}|\cQ|$. For $u = v p_2$ ($p_2 = P^+(u) > y_2$, $p_2 \nmid v$), $m \mid v$, $S(v p_2, m) = \sigma(v) + S(v, m) p_2$, and $(v, m)$ is counted by $c_{K-2}(v)$. Factoring $h = g h_2$ with $g \mid M_r$ and $h_2 \le a_0^{0.25\beta}$, adding $g \mid S(u, m)$ and $g \mid (\sigma(a_0) - \sigma(u))$ gives $(\sigma(v) - S(v, m)) p_2 \equiv \sigma(a_0) \pmod g$. Since $\gcd(g, \sigma(a_0)) = 1$, $p_2$ is fixed mod $g$; dyadic Brun--Titchmarsh ($\sum_{p_2} 1/p_2 \ll \frac{\log a_0}{\varphi(g)}$) and Abel summation on Lemma~\ref{lem:tail} ($\sum_{v \le X_R} c_{K-2}(v)/v \ll a_0^{10 - \alpha}$) give total $\ll \tau(M_r) a_0^{-0.8\alpha}|\cQ| \ll e^{-R}|\cQ| \ll \frac{1}{100 R}|\cQ|$.
+\end{enumerate}
+
+Summing over $r = 1, \dots, R$, at least $\frac{1}{2}|\cQ| \ge 1$ primes $q \in \cQ$ have no collisions, giving $A(a_0 q) \ge R \ge c\,\frac{\log\log\log X}{\log\log\log\log X}$ with $a_0 q \le X_R < X$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{EG80}
+P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique, vol.~28, Universit\'e de Gen\`eve, 1980.
+\bibitem{Gronwall1913}
+T.~H.~Gronwall, \emph{Some asymptotic expressions in the theory of numbers}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{14} (1913), 113--122.
+\bibitem{Vinogradov1937}
+I.~M.~Vinogradov, \emph{Representation of an odd number as a sum of three primes}, Dokl.\ Akad.\ Nauk SSSR \textbf{15} (1937), 291--294.
+\bibitem{Tao2025}
+T.~Tao, discussion notes on Erd\H{o}s Problems \#468 and \#1054 at \texttt{erdosproblems.com/468}, 2025.
+\bibitem{Kovac2026}
+V.~Kova\v{c}, discussion notes on Erd\H{o}s Problems \#468 and \#1054 at \texttt{erdosproblems.com/1054}, 2026.
+\bibitem{Chae2026}
+H.~Chae, J.~Fraiture, E.~Hou, V.~Kova\v{c}, C.~Kudeba, A.~Shakov, and D.~Vidal, \emph{On the first occurrence of an integer as a prefix sum of divisors}, 2026.
+\end{thebibliography}
+
+\end{document}

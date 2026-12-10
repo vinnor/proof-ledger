@@ -11,6 +11,7 @@ Machine-verified resolutions of open mathematical problems and published conject
 | Problem | Status | Formal Verification | Folder / Artifacts |
 |---|---|---|---|
 | [**Erdős #18** — Practical numbers & $h(n!) = O((\log n)^3 \log\log(n+16))$](erdos/erdos-18/README.md) | Improved Bound (13,586 lines) | Lean 4.36.0 + Mathlib4 · `propext`, `Classical.choice`, `Quot.sound` | [`erdos/erdos-18/`](erdos/erdos-18/README.md) · [vinnor/erdos-18 (`v1.0.0`)](https://github.com/vinnor/erdos-18) · Hexagon `2611.01177` |
+| [**Erdős #468** — Partial sums of divisors ($A(n)$ & $f(N)$)](erdos/erdos-468/README.md) | Unconditional Resolution | Analytic Proofs + Zero-Float Exact `Fraction` Certificate (`< 0.97733 < 1`) | [`erdos/erdos-468/`](erdos/erdos-468/README.md) · [Python](erdos/erdos-468/verify.py) · [TeX](erdos/erdos-468/paper.tex) · [Audit](erdos/erdos-468/AUDIT.md) |
 
 Browse all entries in [`erdos/`](erdos/README.md).
 
