@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PI}{\operatorname{PI}}
+\title{Counting Double Occurrence Words of Pattern Recurrence Index Two}
+\author{vinnor}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture 6.1 of Cohen-Rider, Riehl and Wang Hu,
+which predicts a cubic formula for the number of leximin double occurrence
+words of pattern recurrence index two. A canonical decomposition by paired
+adjacencies reduces the problem to 8,937 signed skeletons of size at most four.
+A finite enumeration and a length-assignment count give the formula for every
+integer size at least three.
+\end{abstract}
+
+A double occurrence word (DOW) contains every occurring symbol exactly twice.
+Its size is the number of distinct symbols. A reduction deletes two disjoint
+contiguous copies of a nonempty word, with the second copy possibly reversed.
+The pattern recurrence index $\PI(w)$ is the minimum number of reductions to
+the empty word. Leximin words are canonical representatives under renaming,
+obtained by labeling symbols in first-occurrence order. A nonempty word is
+called \emph{one-step} if it has index one, equivalently if it is $\alpha\alpha$
+or $\alpha\alpha^R$ with $\alpha$ having distinct symbols. A nonempty restriction
+of a one-step word to a subset of its symbols is again one-step.
+
+\begin{theorem}
+For every integer $n\ge3$, the number $a_{n,2}$ of leximin DOWs of size $n$
+with index two is
+\[
+ a_{n,2}=\frac{7}{3}n^3-6n^2-\frac{7}{3}n+10.
+\]
+\end{theorem}
+
+\section{Paired adjacency decomposition}
+For a DOW $w$, form a graph on its symbols, putting an edge (a \emph{bond})
+between distinct $x,y$ if their four occurrences form two disjoint adjacent
+pairs, each reading $xy$ or $yx$. Disjointness is required.
+
+\begin{lemma}
+Each bond component is a path (possibly a singleton). Its symbols occupy
+exactly two uniquely determined contiguous blocks, equal or reversed.
+Consequently a nonempty word is one-step exactly when its bond graph is connected.
+\end{lemma}
+\begin{proof}
+Each incident bond uses a distinct neighbor position at each occurrence of a
+symbol, so the graph has degree at most two. A cycle component would require
+both neighbors of its leftmost occurrence to belong to the component, an
+impossibility. Hence the components are paths.
+For a path $v_1,\ldots,v_l$, starting at either occurrence of $v_1$ and following
+the bonded neighbors gives a contiguous walk along the path, since at each
+internal vertex the two neighbors lie on opposite sides. The two walks are
+disjoint: every bond matches the two occurrences of its endpoints bijectively.
+They exhaust the component and are unique: for any bonded pair of symbols,
+the disjoint adjacency matching of their four positions is unique, since the
+union of two distinct perfect matchings would contain a cycle in the path
+graph on word positions. A singleton gives two
+singleton blocks. The two block orders agree or reverse. Finally a one-step
+word has the spanning bonds along $\alpha$, and a single component gives a
+one-step word by the block description.
+\end{proof}
+
+\begin{lemma}
+A DOW with at least two bond components has index two if and only if deleting
+one whole component leaves a one-step word. Every index-two word has at most
+four components.
+\end{lemma}
+\begin{proof}
+The symbols of a first reduction pattern are distinct and connected by bonds,
+so they belong to one component. If the first reduction leaves a one-step
+word, deleting that entire component instead is legal and leaves a nonempty
+restriction of the one-step remainder. Conversely, such a deletion yields a
+two-step sequence, and a disconnected graph precludes index one.
+
+To bound the number of components, consider a two-step sequence. The deleted
+symbols of the first pattern form a connected set $A$. The one-step remainder
+on the other symbols $B$ has a spanning path of bonds. Reinsert the two copies
+of the first pattern into at most two gaps of the remainder. Each gap can
+interrupt at most one of the chosen path bonds, and every uninterrupted bond
+survives. Thus the graph contains a spanning subgraph with at most three
+components on $B$ and one on $A$, giving the bound four.
+\end{proof}
+
+\section{Signed skeletons}
+Compress each block of a bond component to its component symbol, labeling
+components in first-occurrence order. The resulting skeleton $s$ is a
+leximin DOW of size $m$. For each component $x$, record its length $l_x$ and
+its type $t_x$: type 0 means $l_x=1$; type 1 means $l_x\ge2$ and the second
+block is in the same order; type 2 means $l_x\ge2$ and the second block is
+reversed. Given these data, expand the first occurrence of $x$ into fresh
+symbols $(x,0),\ldots,(x,l_x-1)$ and the second into the same or reversed
+list as prescribed. Relabeling gives a unique leximin word.
+
+\begin{lemma}
+Fix a skeleton and its types. Both the absence of bonds between different
+prescribed components and the one-step property of the restriction to any
+nonempty subset of components are independent of the allowed lengths.
+\end{lemma}
+\begin{proof}
+A bond between different components must use two disjoint pairs across block
+boundaries. At each boundary the symbol used is a block endpoint, and its
+identity depends only on the type and occurrence. In a long block the two
+endpoints are distinct, whereas in a singleton they coincide. Two boundary
+pairs share a position exactly when they use the same endpoint position of
+the same block occurrence. Equality of endpoint symbols and disjointness
+therefore depend only on the skeleton and types. This proves the first claim.
+
+For the second, restrict to the chosen components. In a one-step word the
+midpoint separates all first occurrences of letters from all second
+occurrences. Each block is wholly of one kind, so the midpoint is a block
+boundary. The first half consists of the first blocks of all retained
+components and the second half of their second blocks. A repeat requires the
+same component order in both halves and type 1 for every nonsingleton; a
+return requires reversed component order and type 2 for every nonsingleton.
+These conditions are sufficient as well and independent of length.
+\end{proof}
+
+It follows that we may test a type vector at representative lengths 1 for
+singletons and 2 for all others. A valid pair $(s,t)$ has $2\le m\le4$, no
+external bond, and a component whose deletion leaves a one-step word. Its
+prescribed components are then exactly the graph components, since each
+block is internally connected. All allowed length assignments to such pairs,
+and only those, produce index-two words. Canonical compression inverts
+expansion up to renaming, so there is no double counting, even if several
+deletions succeed.
+
+\section{Finite enumeration and count}
+Let $c_{m,k}$ count valid pairs with $k$ nonsingletons. The finite enumeration
+gives the following table. The last column counts all tested pairs.
+\[
+\begin{array}{c|rrrrr|r}
+ m & k=0&k=1&k=2&k=3&k=4&\text{tested}\\\hline
+ 2&1&8&10&-&-&27\\
+ 3&4&32&56&28&-&405\\
+ 4&4&24&50&44&14&8505
+\end{array}
+\]
+For reproducibility, here is complete pseudocode in Python syntax. Skeletons
+are generated by opening the next unused symbol or closing a previously
+opened symbol, which gives every leximin DOW exactly once. Two adjacent
+pairs are disjoint if their start positions differ by at least two.
+\begin{verbatim}
+from itertools import product
+def words(m, s=(), nxt=1, opened=()):
+    if len(s)==2*m:
+        yield s; return
+    if nxt<=m:
+        yield from words(m,s+(nxt,),nxt+1,opened+(nxt,))
+    for x in opened:
+        yield from words(m,s+(x,),nxt,
+                         tuple(y for y in opened if y!=x))
+def one(w):
+    h=len(w)//2; a,b=w[:h],w[h:]
+    return h>0 and len(set(a))==h and (a==b or a==b[::-1])
+for m in (2,3,4):
+    row=[0]*(m+1)
+    for s in words(m):
+        for t in product((0,1,2),repeat=m):
+            w,seen=(),set()
+            for x in s:
+                b=((x,0),) if t[x-1]==0 else ((x,0),(x,1))
+                if x in seen and t[x-1]==2: b=b[::-1]
+                w+=b; seen.add(x)
+            e=[frozenset(w[i:i+2]) for i in range(len(w)-1)]
+            if any(w[i][0]!=w[i+1][0] and e[i]==e[j]
+                   for i in range(len(e))
+                   for j in range(i+2,len(e))): continue
+            if any(one(tuple(y for y in w if y[0]!=x))
+                   for x in range(1,m+1)):
+                row[sum(v!=0 for v in t)]+=1
+    print(m,row)
+\end{verbatim}
+A pair with $k=0$ has one length assignment exactly when $n=m$. For $k>0$,
+subtract the minimum sizes (one per singleton and two per nonsingleton).
+Distributing the remaining $n-m-k$ units among the $k$ long components gives
+$\binom{n-m-1}{k-1}$ choices by stars and bars, interpreted as zero when the
+upper index is less than the lower index. Hence
+\[
+ a_{n,2}=\sum_{m=2}^4\left(c_{m,0}\mathbf1_{n=m}
+       +\sum_{k=1}^m c_{m,k}\binom{n-m-1}{k-1}\right).
+\]
+For $n=3,4$, the table gives $12,54$, respectively, agreeing with the claimed
+formula. For $n\ge5$, the sum becomes
+\begin{align*}
+ &8+10(n-3)+32+56(n-4)+28\binom{n-4}{2}\\
+ &\quad+24+50(n-5)+44\binom{n-5}{2}+14\binom{n-5}{3}\\
+ &= (7n^3-18n^2-7n+30)/3,
+\end{align*}
+by expansion of the binomial coefficients. This proves the theorem. The
+companion exact-arithmetic verifier recomputes the finite table by perfect
+matchings and a mate-position bond test, checks the polynomial coefficients,
+and independently reproduces all published examples. The entire proof---including the block decomposition, bijection, kernel-checked 8,937-case finite certificate, stars-and-bars counting, and cubic polynomial identity---has been formally verified in Lean~4.33.1 with Mathlib (\texttt{Proof.lean}, \texttt{theorem result}, relying only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\begin{thebibliography}{1}
+\bibitem{crwh} T. Cohen-Rider, M. Riehl and K. Wang Hu,
+\emph{Pattern Recurrence Indices of Double Occurrence Words},
+arXiv:2612.00880v1, Conjecture 6.1.
+\end{thebibliography}
+\end{document}

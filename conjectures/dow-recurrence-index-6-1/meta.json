@@ -1,0 +1,28 @@
+{
+  "slug": "dow-recurrence-index-6-1",
+  "title": "Counting Double Occurrence Words of Pattern Recurrence Index Two",
+  "short_title": "Double Occurrence Words of Index Two",
+  "arxiv_id": "2612.00880v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.00880v1",
+  "original_authors": [
+    "Tristan Cohen-Rider",
+    "Manda Riehl",
+    "Kaelin Wang Hu"
+  ],
+  "original_paper_title": "Pattern Recurrence Indices of Double Occurrence Words",
+  "source_location": "Section 6, Conjecture 6.1 (definitions in Sections 2 and 4.1)",
+  "result_type": "Proof",
+  "plain_english_summary": "The conjectured cubic formula holds for every integer n >= 3. A canonical bond decomposition reduces the count to a finite classification of signed skeletons of at most four components, followed by an exact count of length assignments.",
+  "main_theorem_name": "result",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-11",
+  "statement_markdown": "For every integer n ≥ 3, the number a_{n,2} of leximin double occurrence words of size n with pattern recurrence index exactly two equals (7n³ − 18n² − 7n + 30)/3.",
+  "check_summary": "CI compiles both Lean files with warnings treated as errors and checks the axioms of result. The exact Python checker verifies published examples, direct enumeration through n=5, insertion counts through n=14, all 8,937 signed skeletons and the polynomial identity.",
+  "lean_signature": "theorem result : ∀ n : ℕ, 3 ≤ n → (({w : List ℕ | IsLeximinDOW n w ∧ PI w = 2}.ncard : ℚ) = (7 : ℚ) / 3 * (n : ℚ) ^ 3 - 6 * (n : ℚ) ^ 2 - (7 : ℚ) / 3 * (n : ℚ) + 10)",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
