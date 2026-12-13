@@ -290,10 +290,11 @@ jobs:
               print("  -> lake exe cache get", flush=True)
               subprocess.run(["lake", "exe", "cache", "get"], cwd=lean_dir, check=True)
 
-              print(f"  -> lake build -j2 {root_mod} {ns}", flush=True)
+              print(f"  -> lake build {root_mod} {ns}", flush=True)
               build_proc = subprocess.run(
-                  ["lake", "build", "-j2", root_mod, ns],
+                  ["lake", "build", root_mod, ns],
                   cwd=lean_dir,
+                  env=dict(os.environ, LEAN_NUM_THREADS="1"),
                   capture_output=True,
                   text=True,
               )
