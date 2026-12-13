@@ -1,0 +1,166 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rad}{rad}
+
+\title{Power Saving for the Additive Energy of Polylogarithmically Smooth Integers}
+\author{vinnor}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For $x \ge 2$ and $y \ge 2$, let $S(x,y) = \{1 \le m \le x : P^+(m) \le y\}$ denote the set of $y$-smooth positive integers up to $x$ (including $1$), let $\Psi(x,y) = |S(x,y)|$, and let $E_+(S) = \#\{(a,b,c,d) \in S^4 : a+b = c+d\}$ be its additive energy. We prove that for every fixed real $K > 1$ there exists $\sigma_K > 0$ such that for $y = (\log x)^K$ (and more generally whenever $\log y / \log\log x \to K$),
+\[
+E_+\bigl(S(x,y)\bigr) \ll_K \Psi(x,y)^3 x^{-\sigma_K}.
+\]
+This confirms the fixed-$K$ power-saving expectation stated after Theorem~1.1 in Harper, Matthiesen, and Shparlinski (\emph{Bounding the Additive Energy of Smooth Numbers}, arXiv:2612.05935v1, \S1.3), extending prior power savings (known for $K > 12$) to the entire polylogarithmic range $K > 1$. The proof combines a hereditary divisor-compression argument on squarefree radicals with the squarefree sum-product theorem of Bourgain, Gamburd, and Sarnak.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+Let $S(x,y) := \{1 \le m \le x : P^+(m) \le y\}$ be the set of $y$-smooth (friable) positive integers up to $x$, with $1 \in S(x,y)$, $\Psi(x,y) := |S(x,y)|$, and additive energy
+\[
+E_+(S) := \#\bigl\{(a,b,c,d) \in S^4 : a + b = c + d\bigr\}.
+\]
+In the polylogarithmic regime $y = (\log x)^K$ with fixed $K > 1$, Majeed and Shparlinski~\cite[Corollary~1.4]{MajeedShparlinski2025} established a power saving $E_+(S) \ll_K \Psi^3 x^{-\sigma_K}$ for $K > 12$. Recently, Harper, Matthiesen, and Shparlinski~\cite[Theorem~1.1]{HarperMatthiesenShparlinski2026} proved the intermediate-range saving $\Psi(x,y)^3 \exp(-\delta \log x / \log\log x)$ and stated in Section~1.3 (p.~3) the expectation that a power of $x$ should be saved over $\Psi(x,y)^3$ for every fixed $K > 1$.
+
+\begin{theorem}[Power Saving for Every Fixed $K > 1$]\label{thm:main}
+For every fixed real $K > 1$, there exists $\sigma_K > 0$ such that for all $x \ge 2$ and $y = (\log x)^K$ (and more generally whenever $\log y / \log\log x \to K$),
+\[
+E_+\bigl(S(x,y)\bigr) \ll_K \Psi(x,y)^3 x^{-\sigma_K}.
+\]
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:main} establishes an unconditional power saving $\sigma_K > 0$ for every fixed $K > 1$, including the previously open range $1 < K \le 12$. It does not yield the conjectural optimal order $\Psi^2 + \Psi^4/x$, nor a uniform exponent as $K \downarrow 1$.
+\end{remark}
+
+The sole deep arithmetic-combinatorial input is the squarefree sum-product theorem of Bourgain, Gamburd, and Sarnak~\cite[Theorem~1.3, p.~565, proof \S5]{BourgainGamburdSarnak2010}: for fixed $1 > \delta_2 \ge \delta_1 > 0$, any sufficiently large squarefree integer $Q$, and any subset $W \subset \mathbb{Z}/Q\mathbb{Z}$ satisfying $|W| < Q^{1-\delta_1}$ and $|\pi_d(W)| > d^{\delta_2}$ for \emph{every} divisor $d \mid Q$ with $d > Q^{\delta_1/3}$ (where $\pi_d : \mathbb{Z}/Q\mathbb{Z} \to \mathbb{Z}/d\mathbb{Z}$ is reduction modulo $d$), one has
+\[
+|W + W| + |W \cdot W| > Q^{\delta_3} |W|
+\]
+for a fixed constant $\delta_3 = \delta_3(\delta_1, \delta_2) > 0$.
+
+\section{Two Combinatorial Lemmas}
+
+\begin{lemma}[Bipartite Graph / Balog--Szemer\'edi--Gowers Lemma]\label{lem:graph}
+Let $U, V$ be subsets of an abelian group with $|U|, |V| \le M$ for a positive integer $M$, and let $\gamma > 0$. Suppose at least $\gamma M^2$ pairs in $U \times V$ are edges, with at most $M$ distinct edge labels $u + v$ (respectively $u - v$). Then there exists $v_0 \in V$ and a subset $U_1 \subset N(v_0)$ such that
+\[
+|U_1| \ge \frac{\gamma}{4} M, \qquad |U_1 - U_1| \le 2^{20} \gamma^{-7} M.
+\]
+In a multiplicative abelian group, the same statement holds with products $uv$ as edge labels and quotients $U_1 / U_1$ in place of $U_1 - U_1$.
+\end{lemma}
+
+\begin{proof}
+Pad $V$ with isolated vertices to size $M$. For a uniformly random $v \in V$, $\mathbb{E}[|N(v)|] \ge \gamma M$ and $|N(v)| \le M$, so $\Pr(|N(v)| \ge \gamma M/2) \ge \gamma/2$ (any such $v$ lies in the original $V$ since $\gamma > 0$). Call an ordered pair $(u, u') \in U^2$ \emph{bad} if it has fewer than $\gamma^3 M / 512$ common neighbors in $V$. The expected number of bad pairs in $N(v)^2$ is at most $\gamma^3 M^2 / 512$, so by Markov's inequality the probability that $N(v)^2$ contains more than $\gamma^2 M^2 / 128$ bad pairs is at most $\gamma/4$. Thus there exists $v_0 \in V$ whose neighborhood $D := N(v_0)$ satisfies $|D| \ge \gamma M/2$ and contains at most $\gamma^2 M^2 / 128 \le |D|^2 / 32$ bad pairs.
+
+Let $U_1 \subset D$ be the set of vertices $u \in D$ having at most $|D|/8$ bad partners in $D$. Then $|D \setminus U_1| \le |D|/4$, so $|U_1| \ge \frac{3}{4}|D| \ge \frac{3}{8}\gamma M \ge \frac{\gamma}{4} M$. For any $u, u' \in U_1$, at least $\frac{3}{4}|D|$ vertices $u'' \in D$ are good partners of both $u$ and $u'$, yielding at least
+\[
+\frac{3}{4}|D| \cdot \left(\frac{\gamma^3 M}{512}\right)^2
+\ge \frac{3}{8}\gamma M \cdot \frac{\gamma^6 M^2}{2^{18}}
+> 2^{-20} \gamma^7 M^3
+\]
+length-four walks $(u, v_1, u'', v_2, u')$ (repetitions allowed). Given $u$ and the four edge labels $(s_1, s_2, s_3, s_4)$, the walk $(v_1, u'', v_2, u')$ is uniquely reconstructed, and the alternating sum $s_1 - s_2 + s_3 - s_4$ equals $u - u'$ (or $s_1 s_2^{-1} s_3 s_4^{-1} = u/u'$ multiplicatively). Choosing one pair $(u, u') \in U_1^2$ for each distinct difference in $U_1 - U_1$ produces pairwise disjoint sets of label $4$-tuples. Since at most $M^4$ label $4$-tuples exist, $|U_1 - U_1| \le 2^{20} \gamma^{-7} M$.
+\end{proof}
+
+\begin{lemma}[Pl\"unnecke Inequality from Differences to Sums]\label{lem:plunnecke}
+Let $B$ be a nonempty finite subset of an abelian group with $|B - B| \le D |B|$. Then $|j B| \le D^j |B|$ for every positive integer $j$. The same holds multiplicatively ($|B/B| \le D|B| \implies |B^j| \le D^j |B|$).
+\end{lemma}
+
+\begin{proof}
+Choose a nonempty subset $Z \subset -B$ minimizing $\kappa := |Z + B| / |Z|$; testing $Z = -B$ gives $\kappa \le D$. We claim $|Z + B + C| \le \kappa |Z + C|$ for every finite set $C$: order the elements of $C$ and add translates $Z + c$ one by one. If the already covered part of $Z + c$ is $Z_0 + c$ ($Z_0 \subset Z$), the new elements contributed by $Z + B + c$ number at most $|Z + B| - |Z_0 + B| \le \kappa(|Z| - |Z_0|)$ by minimality of $\kappa$ (trivially so when $Z_0 = \emptyset$). Summing over $c \in C$ proves the claim. Inducting on $j \ge 1$ with $C = (j-1)B$ yields $|jB| \le |Z + jB| \le \kappa^j |Z| \le D^j |B|$.
+\end{proof}
+
+\section{Hereditary Divisor Compression}
+
+Consider a sequence of scales $N \to \infty$ and a fixed exponent $\rho \in (0, 1)$. Suppose each set $A$ in the sequence consists of positive integers $\le N^{1+o(1)}$ all of whose prime factors are $\le N^{o(1)}$. Let $\mathcal{D}$ be the union of all positive divisors of elements of $A$, and assume the uniform divisor bound
+\begin{equation}\label{eq:H}
+|\mathcal{D} \cap [1, T]| \le N^{o(1)} T^\rho \qquad (1 \le T \le \max A),
+\end{equation}
+where all $o(1)$ terms are uniform along the sequence and independent of any chosen divisor. (For any $T > \max A$, $|\mathcal{D} \cap [1, T]| = |\mathcal{D} \cap [1, \max A]| \le N^{o(1)} T^\rho$ trivially holds as well.)
+
+\begin{theorem}[Compression Lemma]\label{thm:compression}
+Under~\eqref{eq:H}, there cannot exist subsets $B \subset A$ along the sequence satisfying both $|B| = N^{\rho + o(1)}$ and $|B - B| \le N^{\rho + o(1)}$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that such subsets $B \subset A$ exist.
+
+\emph{Step 1: Large-radical pruning.}
+For any integer $b \le N^{1+o(1)}$, its radical $r = \rad(b)$ has $s = \omega(b)$ distinct prime factors; since $s! \le r \le N^{1+o(1)}$, we have $s = O(\log N / \log\log N)$. The exponents $(e_1, \dots, e_s)$ of $b$ are positive integers with $\sum_{i=1}^s e_i \le \log_2 b \le C \log N$, so the number of $b$ sharing a given radical $r$ is at most
+\[
+\sum_{k=s}^{\lfloor C\log N \rfloor} \binom{k-1}{s-1} = \binom{\lfloor C\log N \rfloor}{s} = N^{o(1)},
+\]
+uniformly in $r$. For any $\eta > 0$, each radical $r \le N^{1-\eta}$ lies in $\mathcal{D}$, so by~\eqref{eq:H} at most $N^{(1-\eta)\rho + o(1)}$ elements of $B$ have $\rad(b) \le N^{1-\eta}$. Choosing $\eta = \eta(N) \to 0$ slowly enough that $N^{-\eta \rho + o(1)} \to 0$ and discarding these elements preserves $|B| = N^{\rho + o(1)}$ and $|B - B| \le N^{\rho + o(1)}$. By Lemma~\ref{lem:plunnecke}, $|3B| \le N^{\rho + o(1)}$.
+
+\emph{Step 2: Squarefree heavy divisor.}
+Set $P := \sqrt{N}$. For every remaining $b \in B$, we have $\rad(b) > N^{1-\eta} > P$ and all prime factors of $b$ are $\le N^{o(1)}$. Multiplying distinct prime factors of $b$ in ascending order until the product first reaches $P$ yields a factorization
+\[
+b = u v, \qquad u, v = P^{1+o(1)}, \qquad u\ \text{squarefree}.
+\]
+Both $u$ and $v$ lie in $\mathcal{D} \cap [1, P^{1+o(1)}]$, so each takes at most $P^{\rho + o(1)}$ values by~\eqref{eq:H}. By averaging over $u$, there exists a single squarefree integer $q = P^{1+o(1)}$ for which $B_0 := \{b \in B : q \mid b\}$ satisfies $|B_0| \ge P^{\rho - o(1)}$. For any divisor $Q \mid q$, let $C := \pi_Q(B) \subset \mathbb{Z}/Q\mathbb{Z}$. Lifting one representative $s_r \in B + B$ for each residue $r \in C + C$ and adding $B_0$ produces pairwise disjoint translates $s_r + B_0 \subset 3B$ (since $B_0 \equiv 0 \pmod Q$). Therefore,
+\begin{equation}\label{eq:C-bound}
+|C| \le |C + C| \le \frac{|3B|}{|B_0|} \le P^{\rho + o(1)}.
+\end{equation}
+
+\emph{Step 3: Passing to units modulo $Q = q/g$.}
+Because $q$ is squarefree, $\tau(q) = 2^{\omega(q)} = N^{o(1)}$. By pigeonhole, there is a divisor $g \mid q$ such that $B_g := \{b \in B : \gcd(b, q) = g\}$ has size $|B_g| \ge N^{\rho - o(1)}$. The distinct cofactors $b/g$ lie in $\mathcal{D} \cap [1, N^{1+o(1)}/g]$, so~\eqref{eq:H} gives $N^{\rho - o(1)} \le N^{o(1)} (N^{1+o(1)}/g)^\rho$, forcing $g = N^{o(1)}$.
+
+Set $Q := q/g = P^{1+o(1)}$. Because $q$ is squarefree, $\gcd(g, Q) = 1$, so every $b \in B_g$ satisfies $\gcd(b, Q) = 1$, and hence both factors $u, v$ of $b = uv$ are units modulo $Q$. Note that~\eqref{eq:C-bound} remains valid for this $Q$ using the original $B_0$.
+
+Form a bipartite graph in $(\mathbb{Z}/Q\mathbb{Z})^\times$ whose edges are the residue pairs $(u \bmod Q, v \bmod Q)$ arising from $b = uv \in B_g$, with multiplicative edge label $uv \equiv b \pmod Q \in C$. Because $u, v \le Q^{1+o(1)}$, each residue pair modulo $Q$ has at most $Q^{o(1)}$ integer lifts $(u, v)$, and each $(u,v)$ determines $b = uv$. Thus at least $Q^{2\rho - o(1)}$ distinct edges survive, while the left vertex set, right vertex set, and label set $C$ each have size at most $Q^{\rho + o(1)}$. Applying Lemma~\ref{lem:graph} (multiplicative form) with $M = Q^{\rho + o(1)}$ and $\gamma = Q^{-o(1)}$ produces a unit $v_0 \in (\mathbb{Z}/Q\mathbb{Z})^\times$ and a subset $U_1 \subset N(v_0) \subset (\mathbb{Z}/Q\mathbb{Z})^\times$ with $|U_1| = Q^{\rho + o(1)}$ and $|U_1 / U_1| \le Q^{\rho + o(1)}$. Setting $W := v_0 U_1 \subset C$, Lemma~\ref{lem:plunnecke} and~\eqref{eq:C-bound} yield
+\begin{equation}\label{eq:W-doubling}
+|W| = Q^{\rho + o(1)}, \qquad |W + W| + |W \cdot W| \le Q^{\rho + o(1)}.
+\end{equation}
+
+\emph{Step 4: Non-concentration on all divisors $d \mid Q$ and contradiction.}
+We claim that for every divisor $d \mid Q$ and every unit residue $r \in (\mathbb{Z}/d\mathbb{Z})^\times$, the number of left factors $u$ (coming from $b = uv \in B_g$) with $u \equiv r \pmod d$ is at most
+\begin{equation}\label{eq:fiber}
+Q^{o(1)} (Q/d)^\rho.
+\end{equation}
+Indeed, if $u \ge d$, multiply prime factors of $u$ (each $\le Q^{o(1)}$) until first reaching $d$ to obtain $h \mid u$ with $d \le h \le d Q^{o(1)}$; if $u < d$, set $h := u$. Since $u = Q^{1+o(1)}$ and $d \le Q$, in both cases $d Q^{-o(1)} \le h \le d Q^{o(1)}$, so the cofactor $k := u/h \in \mathcal{D}$ satisfies $k \le (Q/d) Q^{o(1)}$. By~\eqref{eq:H}, there are at most $Q^{o(1)} (Q/d)^\rho$ choices for $k$. Because $\gcd(u, Q) = 1$ and $d \mid Q$, $k$ is a unit modulo $d$, which uniquely fixes $h \equiv r k^{-1} \pmod d$; since $h \le d Q^{o(1)}$, at most $Q^{o(1)}$ integers $h$ can realize this residue. This proves~\eqref{eq:fiber}.
+
+Each element of $U_1$ lifts to at least one distinct integer left factor $u$, so each fiber of $\pi_d|_{U_1}$ has size at most $Q^{o(1)} (Q/d)^\rho$. Multiplication by the unit $v_0$ permutes residues modulo $d$, giving
+\[
+|\pi_d(W)| = |\pi_d(U_1)| \ge \frac{|U_1|}{Q^{o(1)} (Q/d)^\rho} = d^\rho Q^{-o(1)}
+\]
+simultaneously for every $d \mid Q$. Set $\delta_1 := \min(\rho, 1-\rho)/4$ and $\delta_2 := \rho/2$, so $1 > \delta_2 \ge \delta_1 > 0$. For sufficiently large $Q$ (which is squarefree and satisfies $Q = N^{1/2+o(1)} \to \infty$), we have $|W| = Q^{\rho + o(1)} < Q^{1-\delta_1}$, and for every $d \mid Q$ with $d > Q^{\delta_1/3}$, $Q < d^{3/\delta_1}$ implies $|\pi_d(W)| \ge d^{\rho - o(1)} > d^{\delta_2}$. Applying Bourgain--Gamburd--Sarnak~\cite[Theorem~1.3]{BourgainGamburdSarnak2010} yields $|W + W| + |W \cdot W| > Q^{\delta_3} |W|$ for a fixed $\delta_3 > 0$, contradicting~\eqref{eq:W-doubling}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+First, for any sequence of sets $A$ satisfying~\eqref{eq:H}, an energy lower bound $E_+(A) \ge N^{3\rho - o(1)}$ along a subsequence is impossible. Indeed, writing $E_+(A) = \sum_t r(t)^2$ with $r(t) = \#\{(a,b) \in A^2 : a - b = t\}$, we have $|A| \le N^{\rho + o(1)}$ by~\eqref{eq:H}. Retaining only differences $t$ with $r(t) \ge E_+(A)/(2|A|^2)$ discards strictly less than $E_+(A)/2$ of the energy, leaving at least $E_+(A)/(2|A|) \ge N^{2\rho - o(1)}$ ordered pairs $(a,b) \in A^2$ and at most $2|A|^4 / E_+(A) \le N^{\rho + o(1)}$ distinct difference labels. Applying Lemma~\ref{lem:graph} produces $B \subset A$ with $|B| = N^{\rho + o(1)}$ and $|B - B| \le N^{\rho + o(1)}$, contradicting Theorem~\ref{thm:compression}.
+
+Now fix $K > 1$, let $y = (\log x)^{K + o(1)}$ as $x \to \infty$, and set $N := x$ and $\rho := 1 - 1/K \in (0, 1)$. The set $S = S(x,y)$ is divisor-closed ($\mathcal{D} = S$) and all prime factors are $\le y = x^{o(1)}$. Put $\alpha := 1 - \log\log x / \log y = \rho + o(1)$, which remains bounded away from $0$ and $1$. By Rankin's trick, the prime number theorem, and partial summation, for every $1 \le T \le x$,
+\[
+\Psi(T, y) \le T^\alpha \prod_{p \le y} (1 - p^{-\alpha})^{-1}
+\le T^\alpha \exp\!\bigl(O_K(y^{1-\alpha}/\log y)\bigr)
+= T^\alpha \exp\!\bigl(O_K(\log x / \log\log x)\bigr)
+\le x^{o(1)} T^\rho,
+\]
+verifying~\eqref{eq:H} uniformly. Conversely, setting $m := \lfloor \log x / \log y \rfloor$, every product of $m$ distinct primes $\le y$ lies in $S(x,y)$, giving
+\[
+\Psi(x,y) \ge \binom{\pi(y)}{m} \ge \left(\frac{\pi(y)}{m}\right)^m = x^{\rho - o(1)}
+\]
+by the prime number theorem. Hence $\Psi(x,y) = x^{\rho + o(1)}$. If Theorem~\ref{thm:main} failed for this $K$, a diagonal sequence $x_j \to \infty$ would satisfy $E_+(S(x_j, y_j)) > \Psi(x_j, y_j)^3 x_j^{-1/j} = x_j^{3\rho - o(1)}$, contradicting the exclusion above. This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{BourgainGamburdSarnak2010}
+J.~Bourgain, A.~Gamburd, and P.~Sarnak, \emph{Affine linear sieve, expanders, and sum-product}, Invent.\ Math.\ \textbf{179} (2010), no.~3, 559--644.
+
+\bibitem{HarperMatthiesenShparlinski2026}
+A.~J.~Harper, L.~Matthiesen, and I.~E.~Shparlinski, \emph{Bounding the Additive Energy of Smooth Numbers}, arXiv:2612.05935v1, 2026.
+
+\bibitem{MajeedShparlinski2025}
+M.~Majeed and I.~E.~Shparlinski, \emph{On the additive energy of smooth numbers}, arXiv:2506.22192, 2025.
+\end{thebibliography}
+
+\end{document}

@@ -10,5 +10,6 @@ Machine-verified resolutions of published mathematical conjectures, one folder p
 | [`dow-recurrence-index-6-1/`](dow-recurrence-index-6-1/README.md) | **Conjecture 6.1** — Double occurrence words of index two · [arXiv:2612.00880v1](https://arxiv.org/abs/2612.00880v1) | **Proved** | Lean 4.33.1 + Mathlib4 (6,652 lines) · `verify.py` |
 | [`cubic-isolation-critical-19/`](cubic-isolation-critical-19/README.md) | **Problem 19** — $K_{1,2}$-isolation vertex-criticality in triangle-free cubic graphs · [arXiv:2611.39474v1](https://arxiv.org/abs/2611.39474v1) | **Proved** | Lean 4.33.1 + Mathlib4 (21 modules, 81,831 lines, `leanchecker`) · `verify.py` |
 | [`zonotope-flatness/`](zonotope-flatness/README.md) | **§5 Open Problem** — Asymptotic order of the zonotope flatness constant · [arXiv:2609.06259v3](https://arxiv.org/abs/2609.06259v3) | **Resolved** ($\Theta(d)$, $\le 1.671\,d$) | Analytic proof + exact `Fraction` `verify.py` |
+| [`harper-smooth-energy/`](harper-smooth-energy/README.md) | **§1.3 Expectation** — Power saving for additive energy of smooth numbers ($\forall K>1$) · [arXiv:2612.05935v1](https://arxiv.org/abs/2612.05935v1) | **Proved** ($E_+(S) \ll_K \Psi^3 x^{-\sigma_K}$) | Analytic proof + exact finite `verify.py` |
 
 [Return to catalog](../README.md)
