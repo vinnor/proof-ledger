@@ -1,0 +1,117 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Supported Cycle Rounding for Fair Splitting of Necklaces with Valued Beads}
+\author{vinnor}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We answer the second part of Question~6.1 in Alon, Grabarz, Grytczuk, and Wi\k{e}c\l awska (\emph{Fair splitting of necklaces with valued beads}, arXiv:2612.09956v1, \S6.2). Given an open necklace of $n$ beads coloured with $k$ colours (with each colour occurring $t q_a$ times for integers $t \ge 1$ and $q_a \ge 0$) and common additive values $v_i \ge 0$, there exists an assignment of whole beads to $t$ thieves using at most $(t-1)(k+1)$ cuts such that every thief receives exactly $q_a$ beads of each colour $a$ and every thief's total value $v(B_p)$ satisfies
+\[
+\left|v(B_p) - \frac{1}{t}\sum_{i=1}^n v_i\right| \le \frac{t-1}{2}\,D,
+\]
+where $D = \max_{i,j:\, a_i = a_j} |v_i - v_j|$ is the maximum within-colour value range. Consequently, the value discrepancy between any two thieves is at most $(t-1)D \le (t-1)\max_i v_i$, yielding a global constant $c_t = t-1$ independent of $k$ and $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+Let $x_1, \dots, x_n$ be an open necklace with bead colours $a_i \in [k] = \{1, \dots, k\}$ and common nonnegative additive bead values $v_i \ge 0$. Suppose $t \ge 1$ is an integer and each colour $a \in [k]$ occurs $t q_a$ times for an integer $q_a \ge 0$. Define the maximum within-colour value spread and maximum bead value by
+\[
+D := \max_{\substack{1 \le i, j \le n \\ a_i = a_j}} |v_i - v_j|, \qquad M := \max_{1 \le i \le n} v_i,
+\]
+with empty maxima taken to be $0$.
+
+In~\cite[\S6.2, Question~6.1(ii), p.~24]{AlonEtAl2026}, Alon, Grabarz, Grytczuk, and Wi\k{e}c\l awska asked whether for every $t, k$ there exists a constant $c_t$ (independent of $k$ and $n$) such that a fair splitting into $t$ shares using at most $(t-1)(k+1)$ cuts always exists with pairwise value discrepancy at most $c_t M$. We answer this affirmatively with $c_t = t - 1$ (and the sharper within-colour centered bound $\frac{t-1}{2} D$).
+
+\begin{theorem}[Supported Cycle Rounding]\label{thm:main}
+Let $x_1, \dots, x_n$ be an open necklace with colours $a_i \in [k]$, multiplicities $t q_a$ ($t \ge 1$, $q_a \in \mathbb{Z}_{\ge 0}$), and values $v_i \ge 0$. Then there exists a partition $(B_1, \dots, B_t)$ of $[n]$ into whole-bead shares such that:
+\begin{enumerate}
+\item every thief $p \in [t]$ receives exactly $q_a$ beads of each colour $a \in [k]$;
+\item the number of owner changes between consecutive beads (equivalently, cuts between beads) is at most $(t-1)(k+1)$; and
+\item writing $v(B_p) := \sum_{i \in B_p} v_i$, every thief $p \in [t]$ satisfies
+\[
+\left|v(B_p) - \frac{1}{t}\sum_{i=1}^n v_i\right| \le \frac{t-1}{2}\,D.
+\]
+\end{enumerate}
+In particular, $|v(B_p) - v(B_{p'})| \le (t-1)D \le (t-1)M$ for all $p, p' \in [t]$.
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:main} resolves the second clause of Question~6.1 in~\cite{AlonEtAl2026} with global constant $c_t = t-1$. It makes no claim of envy-freeness up to one bead (EF1), does not address the first clause of Question~6.1 or Conjecture~1.2, and does not assert optimality of $c_t = t-1$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+The cases $n = 0$ and $t = 1$ are immediate (zero cuts and zero discrepancy). Assume henceforth that $n \ge 1$ and $t \ge 2$.
+
+\subsection{Continuous splitting and initial support}
+
+We apply Alon's continuous necklace splitting theorem~\cite[Theorem~1.2, p.~248]{Alon1987}: for every integer $t \ge 2$ and any $m$ continuous probability measures on $[0,1]$, there exists a partition of $[0,1]$ using at most $(t-1)m$ cuts whose pieces can be grouped into $t$ shares of measure $1/t$ each under every measure. (No prime-power restriction on $t$ is required.)
+
+Identify bead $i \in [n]$ with the open interval $(i-1, i) \subset [0, n]$. For each colour $a \in [k]$ with $q_a > 0$, define an absolutely continuous probability measure on $[0,n]$ with density $(t q_a)^{-1}$ on $\bigcup_{a_i = a} (i-1, i)$ and $0$ elsewhere. If $V := \sum_{i=1}^n v_i > 0$, add one more absolutely continuous probability measure with density $v_i / V$ on $(i-1, i)$. Rescaling $[0,n]$ linearly to $[0,1]$ yields $m \le k + 1$ continuous probability measures. Applying~\cite[Theorem~1.2]{Alon1987} gives a partition of $[0,n]$ by at most $(t-1)m \le (t-1)(k+1)$ cuts into $t$ shares.
+
+In the original coordinates $[0,n]$, let $f_{ip} \ge 0$ denote the total Lebesgue measure of $(i-1, i)$ assigned to thief $p$. Ignoring endpoints of measure zero (and noting that absent colours $q_a = 0$ and the case $V = 0$ hold trivially), the array $f = (f_{ip})$ satisfies
+\begin{equation}\label{eq:feas}
+\sum_{p=1}^t f_{ip} = 1\quad (\forall i), \qquad
+\sum_{i:\, a_i = a} f_{ip} = q_a\quad (\forall a, p), \qquad
+\sum_{i=1}^n v_i f_{ip} = \frac{V}{t}\quad (\forall p).
+\end{equation}
+
+\subsection{Cost-free support reduction}
+
+Among all real nonnegative arrays $y = (y_{ip})$ satisfying~\eqref{eq:feas} with $\operatorname{supp}(y) \subseteq \operatorname{supp}(f)$ (that is, $y_{ip} = 0$ whenever $f_{ip} = 0$), choose one minimizing $|\operatorname{supp}(y)|$. This exists because $f$ is feasible and $|\operatorname{supp}(y)| \in \mathbb{Z}_{\ge 0}$.
+
+Form the simple bipartite graph $G$ with left vertices $i \in [n]$ (beads), right vertices $(a, p) \in [k] \times [t]$ (colour-thief slots), and an edge of weight $y_{ip}$ between bead $i$ and slot $(a_i, p)$ for each $(i,p) \in \operatorname{supp}(y)$. By~\eqref{eq:feas}, the incident edge-weight sums at every vertex are prescribed integers ($1$ at each bead, $q_a$ at each slot $(a,p)$).
+
+Let $H \subset \mathbb{R}^{\operatorname{supp}(y)}$ be the linear subspace of signed edge weights $z$ whose sum at every vertex of $G$ is zero (extended by zero off $\operatorname{supp}(y)$). Consider the linear value map
+\[
+L : H \longrightarrow \mathbb{R}^t, \qquad L(z)_p := \sum_{i=1}^n v_i z_{ip}.
+\]
+Because $\sum_{p=1}^t z_{ip} = 0$ for every bead $i$, we have $\sum_{p=1}^t L(z)_p = \sum_{i=1}^n v_i (\sum_{p=1}^t z_{ip}) = 0$, so $\operatorname{im}(L)$ lies in the $(t-1)$-dimensional sum-zero hyperplane of $\mathbb{R}^t$.
+
+We claim $L$ is injective. Suppose for contradiction that there exists $z \in \ker(L) \setminus \{0\}$. Since $z \neq 0$ and its incident sums vanish at every vertex, $z$ must have at least one negative entry. Setting
+\[
+\lambda := \min_{\substack{(i,p) \in \operatorname{supp}(y) \\ z_{ip} < 0}} \frac{y_{ip}}{-z_{ip}} > 0,
+\]
+the perturbed array $y + \lambda z$ remains nonnegative, preserves all three equation groups in~\eqref{eq:feas}, introduces no edges outside $\operatorname{supp}(y)$, and zeros out at least one edge where the minimum is attained. This contradicts support minimality of $y$. Therefore $L$ is injective, and hence
+\[
+\dim H \le t - 1.
+\]
+
+\subsection{Monochromatic cycle rounding with bounded cost}
+
+We now retain the first two equation groups of~\eqref{eq:feas} (bead sums $1$ and slot sums $q_a$) while allowing thief values to move. As long as the current positive graph has a cycle, select a simple cycle $C$. Because $G$ is simple and bipartite, $C$ has even length $\ge 4$. Moreover, because every edge from bead $i$ connects only to slots of colour $a_i$, all beads and slots on $C$ belong to a single colour $a$.
+
+Let $\delta > 0$ be the smallest edge weight on $C$. At any bead $i$ on $C$, two distinct edges of $C$ are incident to $i$ and have weights summing to at most $1$, so $\delta \le 1/2$. Assign alternating signs $+1$ and $-1$ along $C$, choosing $-1$ on an edge of weight $\delta$, and add $\pm \delta$ to the weights on $C$. All bead and slot incident sums remain unchanged, all weights remain nonnegative (and automatically $\le 1$ since bead sums equal $1$), no new edges are created, and at least one edge disappears.
+
+Let $H'$ be the zero-incident-sum subspace on the reduced support. Zero extension embeds $H' \subset H$, and this inclusion is strict because the alternating $\pm 1$ vector on $C$ lies in $H$ but is nonzero on a deleted edge. Consequently $\dim H' \le \dim H - 1$, so the rounding terminates in at most $\dim H \le t - 1$ steps.
+
+At each step, because $C$ is a simple cycle of a single colour $a$ and there is only one slot $(a, p)$ for each thief $p$, any affected thief $p$ appears at most once on $C$. Thus $p$ gains weight $\delta$ on one bead $i_+$ of colour $a$ and loses weight $\delta$ on another bead $i_-$ of the same colour $a$. The resulting change in thief $p$'s value is $\delta(v_{i_+} - v_{i_-})$, which has absolute value at most $\delta D \le D/2$. Starting from $V/t$ and summing over at most $t - 1$ steps yields
+\[
+\left|v(B_p) - \frac{1}{t}\sum_{i=1}^n v_i\right| \le \frac{t-1}{2}\,D
+\]
+for every thief $p \in [t]$.
+
+\subsection{Integrality and cut count}
+
+At termination, the positive graph is a finite forest whose vertices have prescribed integral incident sums ($1$ at beads, $q_a$ at slots). By leaf-peeling induction, every edge weight is an integer: at any leaf, its unique incident edge must carry the leaf's prescribed integral sum; removing the leaf and subtracting that integer from its neighbour's prescribed sum preserves integrality, and isolated vertices are ignored. Since weights are positive and every bead sum is $1$, each bead $i \in [n]$ has a unique incident edge of weight $1$, assigning $i$ wholly to a thief $p(i)$ while meeting every colour quota $q_a$ exactly.
+
+Finally, for each bead $i \in [n]$, the final owner $p(i)$ belongs to the original positive support, so $f_{i, p(i)} > 0$. Because the original continuous splitting uses finitely many cuts, $(i-1, i)$ is partitioned into finitely many open subintervals, at least one of which is assigned to $p(i)$. Choose a point $s_i \in (i-1, i)$ strictly in the interior of such a subinterval. Then $s_1 < s_2 < \dots < s_n$, so the open intervals $(s_i, s_{i+1})$ ($1 \le i \le n-1$) are pairwise disjoint. Whenever $p(i) \neq p(i+1)$, the interval $[s_i, s_{i+1}]$ cannot lie inside a single continuous piece, so $(s_i, s_{i+1})$ contains at least one original cut point. Therefore the number of consecutive owner changes in the final whole-bead assignment is at most the original cut count, which is at most $(t-1)(k+1)$. Cutting precisely at those bead boundaries realizes the assignment and completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Alon1987}
+N.~Alon, \emph{Splitting necklaces}, Adv.\ Math.\ \textbf{63} (1987), no.~3, 247--253.
+
+\bibitem{AlonEtAl2026}
+N.~Alon, A.~Grabarz, J.~Grytczuk, and M.~Wi\k{e}c\l awska, \emph{Fair splitting of necklaces with valued beads}, arXiv:2612.09956v1, 2026.
+\end{thebibliography}
+
+\end{document}
