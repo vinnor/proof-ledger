@@ -9,5 +9,6 @@ Machine-verified resolutions of published mathematical conjectures, one folder p
 | [`line-graph-randic-3-5/`](line-graph-randic-3-5/README.md) | **Problem 3.5** — Line-graph Randić bound $R(L(F)) > |E(F)|/4$ · [arXiv:2612.04870v1](https://arxiv.org/abs/2612.04870v1) | **Disproved** ($F(400,998402,1200)$) | Lean 4.33.1 + Mathlib4 (642 lines) · `verify.py` |
 | [`dow-recurrence-index-6-1/`](dow-recurrence-index-6-1/README.md) | **Conjecture 6.1** — Double occurrence words of index two · [arXiv:2612.00880v1](https://arxiv.org/abs/2612.00880v1) | **Proved** | Lean 4.33.1 + Mathlib4 (6,652 lines) · `verify.py` |
 | [`cubic-isolation-critical-19/`](cubic-isolation-critical-19/README.md) | **Problem 19** — $K_{1,2}$-isolation vertex-criticality in triangle-free cubic graphs · [arXiv:2611.39474v1](https://arxiv.org/abs/2611.39474v1) | **Proved** | Lean 4.33.1 + Mathlib4 (21 modules, 81,831 lines, `leanchecker`) · `verify.py` |
+| [`zonotope-flatness/`](zonotope-flatness/README.md) | **§5 Open Problem** — Asymptotic order of the zonotope flatness constant · [arXiv:2609.06259v3](https://arxiv.org/abs/2609.06259v3) | **Resolved** ($\Theta(d)$, $\le 1.671\,d$) | Analytic proof + exact `Fraction` `verify.py` |
 
 [Return to catalog](../README.md)

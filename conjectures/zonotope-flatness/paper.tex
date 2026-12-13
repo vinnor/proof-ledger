@@ -1,0 +1,289 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\intop}{int}
+\DeclareMathOperator{\flt}{flt}
+
+\title{Linear Flatness for Zonotopes}
+\author{vinnor}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the lattice flatness constant of $d$-dimensional zonotopes is linear in the dimension: every hollow full-dimensional zonotope $Z \subset \mathbb{R}^d$ with respect to a full-rank lattice $\Lambda \subset \mathbb{R}^d$ has full lattice width at most
+\[
+\sqrt{\frac{3(1+e)}{4}}\,d < 1.671\,d.
+\]
+Combined with the linear lower bound $> d/20$ of Beck and Everett (arXiv:2609.06259v3, Corollary~8, with the strict parameter repair), this settles the asymptotic order $\Theta(d)$ of the zonotope flatness constant asked in Section~5 of their paper, removing the logarithmic factors in the general centrally symmetric bounds $O(d\log d)$ of Banaszczyk and $O(d\sqrt{\log d})$ of Letwin--Reis--Rothvoss. As a direct corollary, the logarithmic factor is also removed from the general-position covering-radius upper bound of Henze and Malikiosis for lattice zonotopes. The proof places the zonotope in Lewis position, pushes a standard Gaussian measure into $Z$ via a componentwise hyperbolic map, controls the Gaussian divergence via an orthogonal-projection matrix compression, and converts the resulting score bound into torus coverage via the flat-torus Poincar\'e inequality.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $\Lambda \subset \mathbb{R}^d$ be a full-rank lattice with dual lattice $\Lambda^* = \{v \in \mathbb{R}^d : \langle v, x \rangle \in \mathbb{Z}\ \text{for all } x \in \Lambda\}$ and first Euclidean minimum $\lambda_1(\Lambda^*) = \min_{v \in \Lambda^* \setminus \{0\}} \|v\|_2$. For a compact convex body $K \subset \mathbb{R}^d$, its support function is $h_K(v) = \max_{x \in K} \langle v, x \rangle$, and its \emph{full lattice width} with respect to $\Lambda$ is
+\[
+w(K, \Lambda) := \min_{v \in \Lambda^* \setminus \{0\}} \bigl(h_K(v) + h_K(-v)\bigr).
+\]
+A convex body $K$ is \emph{hollow} (or \emph{lattice-free}) with respect to $\Lambda$ if $\intop(K) \cap \Lambda = \emptyset$. Both hollowness and $w(K,\Lambda)$ are invariant under translations of $K$ and simultaneous invertible linear transformations $(K,\Lambda) \mapsto (TK, T\Lambda)$.
+
+A \emph{zonotope} $Z \subset \mathbb{R}^d$ is a Minkowski sum of finitely many line segments; after translation to the origin, $Z = \sum_{i=1}^m [-z_i, z_i]$ for vectors $z_1, \dots, z_m \in \mathbb{R}^d$. In particular, $Z$ is centrally symmetric and $w(Z,\Lambda) = 2 \min_{v \in \Lambda^* \setminus \{0\}} h_Z(v)$. For general centrally symmetric convex bodies, Banaszczyk~\cite{Banaszczyk1996} proved the flatness bound $w(K,\Lambda) = O(d\log d)$, recently improved to $O(d\sqrt{\log d})$ by Letwin, Reis, and Rothvoss~\cite{LetwinReisRothvoss2026}. In~\cite[Section~5]{BeckEverett2026}, Beck and Everett established a linear lower bound for zonotopes (Corollary~8) and asked for the true asymptotic value of the zonotope flatness constant $\flt_{\mathrm{zon}}(d) := \sup \{w(Z,\Lambda) : Z \subset \mathbb{R}^d\ \text{hollow full-dimensional zonotope}\}$.
+
+\begin{theorem}[Linear Flatness for Zonotopes]\label{thm:main}
+Let $Z \subset \mathbb{R}^d$ be a full-dimensional zonotope and $\Lambda \subset \mathbb{R}^d$ a full-rank lattice. If
+\[
+w(Z, \Lambda) > \sqrt{\frac{3(1+e)}{4}}\,d,
+\]
+then every translate of $Z$ contains a point of $\Lambda$ in its interior. Equivalently, every hollow full-dimensional zonotope $Z \subset \mathbb{R}^d$ satisfies
+\[
+w(Z, \Lambda) \le \sqrt{\frac{3(1+e)}{4}}\,d < 1.671\,d.
+\]
+\end{theorem}
+
+\begin{theorem}[Asymptotic Order $\Theta(d)$]\label{thm:theta}
+For all sufficiently large $d$,
+\[
+\frac{1}{20}\,d < \flt_{\mathrm{zon}}(d) \le \sqrt{\frac{3(1+e)}{4}}\,d.
+\]
+In particular, $\flt_{\mathrm{zon}}(d) = \Theta(d)$.
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:theta} determines the exact asymptotic order $\Theta(d)$ of $\flt_{\mathrm{zon}}(d)$. Determining the sharp leading constant in $[1/20, \sqrt{3(1+e)/4}]$ remains open.
+\end{remark}
+
+For a full-dimensional lattice zonotope $Z = \sum_{i=1}^m [0, z_i]$ with $z_i \in \Lambda$, let $\mu_\Lambda(Z) := \inf\{t > 0 : tZ + \Lambda = \mathbb{R}^d\}$ denote its covering radius. Theorem~\ref{thm:main} immediately removes the logarithmic factor from the general-position covering-radius upper bound of Henze and Malikiosis~\cite[Theorem~1.5 and Lemma~4.2]{HenzeMalikiosis2017}.
+
+\begin{corollary}[Covering Radius of Lattice Zonotopes]\label{cor:covering}
+Let $Z = \sum_{i=1}^m [0, z_i] \subset \mathbb{R}^d$ be full-dimensional with all $z_i \in \Lambda$. If every hyperplane through the origin omits at least $s \ge 1$ of the $m$ generators (counted with multiplicity), then
+\[
+\mu_\Lambda(Z) \le \min\!\left(1,\, \frac{Cd}{s}\right), \qquad C = \sqrt{\frac{3(1+e)}{4}}.
+\]
+In particular, if the generators are in linear general position, then $s \ge m - d + 1$ and $\mu_\Lambda(Z) \le \min(1, Cd/(m-d+1))$.
+\end{corollary}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+By translation invariance, we may assume $Z = \sum_{i=1}^m [-z_i, z_i]$ is centered at the origin and all $z_i$ are nonzero. Since $Z$ is full-dimensional, $\{z_1, \dots, z_m\}$ spans $\mathbb{R}^d$.
+
+\subsection{Lewis position}
+
+Minimize $f(A) := \sum_{i=1}^m \|A z_i\|_2$ over $A \in \mathrm{SL}(d, \mathbb{R})$. Because $\{z_i\}$ spans $\mathbb{R}^d$, the operator norm $\|A\|_{\mathrm{op}}$ is bounded by a constant multiple of $f(A)$, so the sublevel sets of $f$ in $\mathrm{SL}(d,\mathbb{R})$ are compact and a minimizer $A_0 \in \mathrm{SL}(d,\mathbb{R})$ exists. Since $A_0$ is invertible and $z_i \neq 0$, we have $w_i := A_0 z_i \neq 0$ for every $i$, so $f$ is smooth near $A_0$. Differentiating $t \mapsto f(e^{tH} A_0)$ at $t = 0$ for every trace-zero symmetric matrix $H$ yields
+\[
+\sum_{i=1}^m \frac{w_i w_i^T}{\|w_i\|_2} = c I_d
+\]
+for some scalar $c > 0$. Replacing $(Z, \Lambda)$ by $(c^{-1} A_0 Z, c^{-1} A_0 \Lambda)$ preserves $w(Z,\Lambda)$ and places $Z$ in \emph{Lewis position} (cf.~\cite[Theorem~2]{Reis2026}):
+\begin{equation}\label{eq:lewis}
+Z = \sum_{i=1}^m a_i [-u_i, u_i], \qquad \|u_i\|_2 = 1,\quad a_i > 0,\quad \sum_{i=1}^m a_i u_i u_i^T = I_d.
+\end{equation}
+Taking traces gives $\sum_{i=1}^m a_i = d$. For any $v \in \mathbb{R}^d$, Cauchy--Schwarz yields
+\begin{equation}\label{eq:support}
+h_Z(v) = \sum_{i=1}^m a_i |\langle u_i, v \rangle|
+\le \left(\sum_{i=1}^m a_i\right)^{1/2} \left(\sum_{i=1}^m a_i \langle u_i, v \rangle^2\right)^{1/2}
+= \sqrt{d}\,\|v\|_2,
+\end{equation}
+and therefore
+\begin{equation}\label{eq:width-lambda1}
+w(Z, \Lambda) = 2 \min_{v \in \Lambda^* \setminus \{0\}} h_Z(v) \le 2\sqrt{d}\,\lambda_1(\Lambda^*).
+\end{equation}
+
+\subsection{Compactly supported pushforward and matrix compression}
+
+Fix $\beta > 0$ (we will set $\beta = 1/\sqrt{2}$) and define the smooth strictly increasing map $\phi : \mathbb{R} \to (-1, 1)$ by
+\[
+\phi(s) := \frac{2}{\pi} \arctan(\sinh(\beta s)).
+\]
+Direct differentiation gives
+\[
+\phi'(s) = \frac{2\beta}{\pi} \sech(\beta s) > 0, \qquad
+\frac{\phi''(s)}{\phi'(s)} = -\beta \tanh(\beta s), \qquad
+\left|\frac{\phi''(s)}{\phi'(s)}\right| \le \beta.
+\]
+For a standard Gaussian vector $G \sim \gamma_d = \mathcal{N}(0, I_d)$ in $\mathbb{R}^d$, define
+\[
+F(g) := \sum_{i=1}^m a_i \phi(u_i^T g)\, u_i, \qquad X := F(G).
+\]
+Because $|\phi| < 1$, we have $F(g) \in Z$ for all $g \in \mathbb{R}^d$. The Jacobian of $F$ is the symmetric matrix
+\[
+J(g) := DF(g) = \sum_{i=1}^m a_i \phi'(u_i^T g)\, u_i u_i^T.
+\]
+Since $\phi' > 0$ everywhere and $\sum_i a_i (u_i^T v)^2 = \|v\|_2^2$, $J(g)$ is strictly positive definite at every $g \in \mathbb{R}^d$. Hence $F$ is strictly monotone along every line segment (thus globally injective) and, by the inverse function theorem, is a $C^\infty$ diffeomorphism onto an open subset of $\intop(Z)$. Write $M(g) := J(g)^{-1}$ and $D_k(g) := \partial_k J(g) = \sum_{i=1}^m a_i \phi''(u_i^T g) u_{ik}\, u_i u_i^T$ for $k = 1, \dots, d$.
+
+\begin{lemma}[Pointwise Matrix Compression and Trace Bound]\label{lem:matrix}
+At every $g \in \mathbb{R}^d$,
+\begin{equation}\label{eq:dmd}
+\sum_{k=1}^d D_k M D_k \preceq \beta^2 J,
+\end{equation}
+\begin{equation}\label{eq:mdm}
+\sum_{k=1}^d \|\partial_k M\|_F^2 \le \beta^2 \tr(M^2),
+\end{equation}
+and
+\begin{equation}\label{eq:jensen}
+\tr(M^2) \le \sum_{i=1}^m \frac{a_i}{\phi'(u_i^T g)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $C \in \mathbb{R}^{d \times m}$ be the matrix with columns $\sqrt{a_i \phi'(u_i^T g)}\, u_i$. Then $J = C C^T$, and $P := C^T M C \in \mathbb{R}^{m \times m}$ satisfies $P^T = P$ and $P^2 = P$, so $P$ is an orthogonal projection ($0 \preceq P \preceq I_m$). Setting $\Delta_k := \mathrm{diag}\bigl((\phi''(u_i^T g)/\phi'(u_i^T g))\, u_{ik}\bigr)$, we have $D_k = C \Delta_k C^T$, hence
+\[
+\sum_{k=1}^d D_k M D_k
+= C \left(\sum_{k=1}^d \Delta_k P \Delta_k\right) C^T
+\preceq C \left(\sum_{k=1}^d \Delta_k^2\right) C^T
+\preceq \beta^2 C C^T = \beta^2 J,
+\]
+using $\sum_{k=1}^d u_{ik}^2 = 1$ and $|\phi''/\phi'| \le \beta$. This proves~\eqref{eq:dmd}.
+
+Next, $\partial_k M = -M D_k M$. In an orthonormal eigenbasis of $M$ with eigenvalues $m_1, \dots, m_d > 0$, letting $B = D_k$ (symmetric), the scalar inequality $2 m_i^2 m_j^2 \le m_i^3 m_j + m_i m_j^3$ gives
+\[
+\|M D_k M\|_F^2 = \sum_{i,j} m_i^2 m_j^2 B_{ij}^2
+\le \frac{1}{2} \sum_{i,j} (m_i^3 m_j + m_i m_j^3) B_{ij}^2
+= \sum_{i,j} m_i^3 m_j B_{ij}^2
+= \tr(M^3 D_k M D_k).
+\]
+Summing over $k$ and using $M^3 \succeq 0$ together with~\eqref{eq:dmd} yields
+\[
+\sum_{k=1}^d \|\partial_k M\|_F^2
+\le \tr\!\left(M^3 \sum_{k=1}^d D_k M D_k\right)
+\le \beta^2 \tr(M^3 J) = \beta^2 \tr(M^2),
+\]
+proving~\eqref{eq:mdm}.
+
+Finally, for each unit eigenvector $e_r$ of $J$ with eigenvalue $\lambda_r = e_r^T J e_r = \sum_{i=1}^m a_i (u_i^T e_r)^2 \phi'(u_i^T g)$, the weights $a_i (u_i^T e_r)^2$ are nonnegative and sum to $\|e_r\|_2^2 = 1$ by~\eqref{eq:lewis}. Applying Jensen's inequality to the convex function $t \mapsto t^{-2}$ on $(0,\infty)$ and summing over $r = 1, \dots, d$ gives
+\[
+\tr(M^2) = \sum_{r=1}^d \lambda_r^{-2}
+\le \sum_{r=1}^d \sum_{i=1}^m a_i (u_i^T e_r)^2 \phi'(u_i^T g)^{-2}
+= \sum_{i=1}^m \frac{a_i}{\phi'(u_i^T g)^2},
+\]
+since $\sum_{r=1}^d (u_i^T e_r)^2 = \|u_i\|_2^2 = 1$.
+\end{proof}
+
+\subsection{Gaussian divergence bound}
+
+For each $i$, $u_i^T G \sim \mathcal{N}(0, 1)$, so taking expectations in~\eqref{eq:jensen} and using $\sum_{i=1}^m a_i = d$ and $\mathbb{E}[\cosh^2(\beta G_1)] = (1 + e^{2\beta^2})/2$ yields
+\begin{equation}\label{eq:etrm2}
+\mathbb{E}[\tr(M^2)]
+\le d\,\mathbb{E}\bigl[\phi'(G_1)^{-2}\bigr]
+= d\,\frac{\pi^2}{4\beta^2}\,\frac{1 + e^{2\beta^2}}{2}.
+\end{equation}
+For $\beta = 1/\sqrt{2}$, this evaluates to
+\[
+\mathbb{E}[\tr(M^2)] \le \frac{\pi^2 (1 + e)}{4}\,d.
+\]
+Together with~\eqref{eq:mdm}, each vector field $V_j(g) := M(g) e_j$ ($j = 1, \dots, d$) lies in the Gaussian Sobolev space $W^{1,2}(\gamma_d; \mathbb{R}^d)$. For any smooth compactly supported field $V \in C_c^\infty(\mathbb{R}^d; \mathbb{R}^d)$, the Gaussian divergence $\delta(V)(g) := g \cdot V(g) - \divg V(g)$ is the $L^2(\gamma_d)$-adjoint of $\nabla$, and two integrations by parts give
+\[
+\mathbb{E}\bigl[\delta(V)^2\bigr]
+= \mathbb{E}\|V\|_2^2 + \mathbb{E}\sum_{k,l=1}^d (\partial_k V_l)(\partial_l V_k)
+\le \mathbb{E}\bigl(\|V\|_2^2 + \|DV\|_F^2\bigr).
+\]
+Approximating $V_j$ by smooth radial cutoffs $\chi(g/R) V_j$ in $W^{1,2}(\gamma_d; \mathbb{R}^d)$ as $R \to \infty$, we obtain the same $L^2(\gamma_d)$ bound for $W_j := \delta(M e_j) \in L^2(\gamma_d)$, and the integration-by-parts identity
+\begin{equation}\label{eq:ibp}
+\mathbb{E}\bigl[\partial_j \psi(X)\bigr]
+= \mathbb{E}\bigl[\nabla_g(\psi(F(G))) \cdot M(G) e_j\bigr]
+= \mathbb{E}\bigl[\psi(X)\, W_j(G)\bigr]
+\end{equation}
+holds for every $\psi \in C_c^\infty(\mathbb{R}^d)$. Because $X$ takes values in the compact set $Z$, any smooth function on $\mathbb{R}^d$ (in particular, any smooth $\Lambda$-periodic function) coincides with a $C_c^\infty(\mathbb{R}^d)$ function on a neighborhood of $Z$, so~\eqref{eq:ibp} holds for all smooth $\Lambda$-periodic $\psi$.
+
+Setting $W := (W_1, \dots, W_d)$ and summing over $j = 1, \dots, d$ gives
+\begin{align}
+\mathbb{E}\|W\|_2^2
+&\le \sum_{j=1}^d \mathbb{E}\|M e_j\|_2^2 + \sum_{j=1}^d \mathbb{E}\|D(M e_j)\|_F^2
+= \mathbb{E}[\tr(M^2)] + \sum_{k=1}^d \mathbb{E}\|\partial_k M\|_F^2 \nonumber\\
+&\le (1 + \beta^2)\,\mathbb{E}[\tr(M^2)]
+\le \frac{3\pi^2(1+e)}{8}\,d \qquad (\beta = 1/\sqrt{2}). \label{eq:w-bound}
+\end{align}
+
+\subsection{Torus Poincar\'e inequality and covering}
+
+Let $\mathbb{T} := \mathbb{R}^d / \Lambda$ with normalized Haar probability measure $\mu$ and canonical projection $\pi : \mathbb{R}^d \to \mathbb{T}$. By Fourier expansion in the orthonormal basis $\{e^{2\pi i \langle \xi, y \rangle}\}_{\xi \in \Lambda^*}$ of $L^2(\mathbb{T}, \mu)$, every smooth function $f : \mathbb{T} \to \mathbb{R}$ satisfies the flat-torus Poincar\'e inequality
+\begin{equation}\label{eq:poincare}
+\int_{\mathbb{T}} f^2\,d\mu - \left(\int_{\mathbb{T}} f\,d\mu\right)^2
+\le \frac{1}{4\pi^2 \lambda_1(\Lambda^*)^2} \int_{\mathbb{T}} \|\nabla f\|_2^2\,d\mu.
+\end{equation}
+
+Fix any scaling factor $r \in (0, 1]$ and consider the random variable $Y := (r/2) X$, supported in $(r/2) Z$. Let $\{\varphi_\varepsilon\}_{\varepsilon > 0}$ be a strictly positive smooth approximate identity on $\mathbb{T}$ (for instance, the heat kernel), and define the smooth probability density $p_\varepsilon(y) := \mathbb{E}[\varphi_\varepsilon(y - \pi(Y))]$ on $\mathbb{T}$. Applying~\eqref{eq:ibp} to the smooth $\Lambda$-periodic test $x \mapsto \varphi_\varepsilon(y - \pi((r/2) x))$ yields
+\[
+\nabla_y p_\varepsilon(y)
+= -\frac{2}{r}\,\mathbb{E}\bigl[\varphi_\varepsilon(y - \pi(Y))\, W(G)\bigr].
+\]
+By Cauchy--Schwarz with weight $\varphi_\varepsilon(y - \pi(Y)) > 0$,
+\[
+\|\nabla_y \sqrt{p_\varepsilon(y)}\|_2^2
+= \frac{\|\nabla_y p_\varepsilon(y)\|_2^2}{4 p_\varepsilon(y)}
+\le \frac{1}{r^2}\,\mathbb{E}\bigl[\varphi_\varepsilon(y - \pi(Y))\, \|W(G)\|_2^2\bigr].
+\]
+Integrating over $y \in \mathbb{T}$ and using $\int_{\mathbb{T}} \varphi_\varepsilon(y - \pi(Y))\,d\mu(y) = 1$ gives
+\[
+\int_{\mathbb{T}} \|\nabla \sqrt{p_\varepsilon}\|_2^2\,d\mu \le \frac{\mathbb{E}\|W\|_2^2}{r^2}.
+\]
+Applying~\eqref{eq:poincare} to $f = \sqrt{p_\varepsilon}$ (which satisfies $\int_{\mathbb{T}} f^2\,d\mu = 1$) gives
+\[
+\left(\int_{\mathbb{T}} \sqrt{p_\varepsilon}\,d\mu\right)^2
+\ge 1 - \frac{\mathbb{E}\|W\|_2^2}{4\pi^2 r^2 \lambda_1(\Lambda^*)^2}.
+\]
+For any open neighborhood $U \subset \mathbb{T}$ of the compact set $K_r := \pi((r/2) Z)$, weak convergence gives $\int_{\mathbb{T} \setminus U} p_\varepsilon\,d\mu \to 0$ as $\varepsilon \to 0$. Applying Cauchy--Schwarz separately on $U$ and $\mathbb{T} \setminus U$ shows
+\[
+\limsup_{\varepsilon \to 0} \int_{\mathbb{T}} \sqrt{p_\varepsilon}\,d\mu \le \sqrt{\mu(U)}.
+\]
+Letting $U$ decrease to $K_r$ by outer regularity of $\mu$, we obtain
+\begin{equation}\label{eq:measure-bound}
+\mu\bigl(\pi((r/2) Z)\bigr) \ge 1 - \frac{\mathbb{E}\|W\|_2^2}{4\pi^2 r^2 \lambda_1(\Lambda^*)^2}.
+\end{equation}
+
+Now suppose $w(Z, \Lambda) > \alpha d$, where $\alpha := \sqrt{3(1+e)/4}$. Choose $r \in (\alpha d / w(Z,\Lambda),\, 1)$. By~\eqref{eq:width-lambda1},
+\[
+\lambda_1(\Lambda^*) \ge \frac{w(Z,\Lambda)}{2\sqrt{d}} > \frac{\alpha \sqrt{d}}{2r},
+\]
+so by~\eqref{eq:w-bound},
+\[
+\frac{\mathbb{E}\|W\|_2^2}{4\pi^2 r^2 \lambda_1(\Lambda^*)^2}
+< \frac{\frac{3\pi^2(1+e)}{8}\,d}{4\pi^2 r^2 \cdot \frac{3(1+e) d}{16 r^2}} = \frac{1}{2}.
+\]
+Hence $\mu(\pi((r/2) Z)) > 1/2$ by~\eqref{eq:measure-bound}. For every $y \in \mathbb{T}$, the translate $y - \pi((r/2) Z)$ also has Haar measure $> 1/2$ and therefore intersects $\pi((r/2) Z)$; consequently,
+\[
+\pi(r Z) = \pi((r/2) Z) + \pi((r/2) Z) = \mathbb{T}.
+\]
+Since $Z$ is full-dimensional, convex, and centered at the origin, $0 \in \intop(Z)$ and $r Z \subset \intop(Z)$ for $r < 1$. Thus $\pi(\intop(Z)) = \mathbb{T}$, meaning every translate of $Z$ meets $\Lambda$ in its interior. Inverting the Lewis linear transformation completes the proof of Theorem~\ref{thm:main}.
+
+\section{Lower Bound (Theorem~\ref{thm:theta}) and Covering Radius (Corollary~\ref{cor:covering})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:theta}]
+The upper bound is Theorem~\ref{thm:main}. The lower bound follows Beck and Everett~\cite[Corollary~8]{BeckEverett2026} with the strict parameter repair (sampling with replacement): for all sufficiently large $d$, set $N := \lceil (39/20)^d \rceil$ and sample $n_1, \dots, n_d$ independently and uniformly from $[1, N] \cap \mathbb{Z}$.
+\begin{enumerate}
+\item For any fixed nonzero $\mathbf{m} \in \mathbb{Z}^d$, conditioning on a nonzero coordinate gives $\Pr(\mathbf{m}\cdot\mathbf{n} = 0) \le 1/N$. The number of $\mathbf{m} \in \mathbb{Z}^d$ with $\|\mathbf{m}\|_1 \le d/5$ is at most $10^{d/5} \sum_{\mathbf{m} \in \mathbb{Z}^d} 10^{-\|\mathbf{m}\|_1} = \bigl((11/9) 10^{1/5}\bigr)^d$. Because $10 \cdot 220^5 < 351^5$, we have $(11/9) 10^{1/5} < 39/20$, so the union bound over all nonzero $\|\mathbf{m}\|_1 \le d/5$ is $o(1)$.
+\item For fixed $s \in [0,1]$, let $S_s := \{n \in [1,N] \cap \mathbb{Z} : \{ns\} \in (1/3, 2/3)\}$. This set is sum-free (including $2a \notin S_s$); if nonempty, $S_s$ and $\{b - \min S_s : b \in S_s \setminus \{\min S_s\}\}$ are disjoint subsets of $[1,N]$, so $|S_s| \le \lceil N/2 \rceil$. If some $t \in \mathbb{R}$ satisfies $\min_i \|n_i t\|_{\mathbb{R}/\mathbb{Z}} \ge 3/8$, then reducing $t \bmod 1$ and picking a grid point $s \in [0,1] \cap (48N)^{-1}\mathbb{Z}$ within $1/(48N)$ gives $n_i \in S_s$ for all $i$ (since $1/8 + 1/48 < 1/6$). The union bound over the $48N+1$ grid points is $(48N+1) 2^{-d} (1+1/N)^d = o(1)$ because $39/20 < 2$.
+\end{enumerate}
+Choosing $\mathbf{n}$ outside both bad events, the zonotope $Z := \frac{1}{2}\mathbf{1} + [-1/8, 1/8]^d + [0, d]\mathbf{n}$ is disjoint from $\mathbb{Z}^d$ (even on its boundary), and its width in every nonzero integer direction $\mathbf{m} \in \mathbb{Z}^d \setminus \{0\}$ is $\frac{1}{4}\|\mathbf{m}\|_1 + d|\mathbf{m}\cdot\mathbf{n}| > d/20$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:covering}]
+For any nonzero $u \in \Lambda^*$, the full width of $Z$ in direction $u$ is $\sum_{i=1}^m |\langle u, z_i \rangle| \ge s$, because each generator omitted by the hyperplane $u^\perp$ contributes an integer $\ge 1$. For any $0 < t < \mu_\Lambda(Z)$, some translate of $tZ$ is disjoint from $\Lambda$; applying Theorem~\ref{thm:main} to the centered translate of $tZ$ gives $t\, w(Z, \Lambda) \le Cd$, hence $t \le Cd/s$. Letting $t \uparrow \mu_\Lambda(Z)$ gives $\mu_\Lambda(Z) \le Cd/s$. Finally, choosing $d$ linearly independent generators $z_{i_1}, \dots, z_{i_d}$ yields a parallelepiped $\sum_{j=1}^d [0, z_{i_j}] \subset Z$ that tiles $\mathbb{R}^d$ under the sublattice they generate, which is contained in $\Lambda$, so $\mu_\Lambda(Z) \le 1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Banaszczyk1996}
+W.~Banaszczyk, \emph{Inequalities for convex bodies and polar reciprocal lattices in $\mathbb{R}^n$. II: Application of $K$-convexity}, Discrete Comput.\ Geom.\ \textbf{16} (1996), no.~3, 305--311.
+
+\bibitem{BeckEverett2026}
+M.~Beck and S.~Everett, \emph{Lonely Runner Relations}, arXiv:2609.06259v3, 2026.
+
+\bibitem{HenzeMalikiosis2017}
+M.~Henze and R.~D.~Malikiosis, \emph{On the covering radius of lattice zonotopes and its relation to view-obstructions and the lonely runner conjecture}, Aequationes Math.\ \textbf{91} (2017), 331--352 (arXiv:1609.01939).
+
+\bibitem{LetwinReisRothvoss2026}
+B.~Letwin, V.~Reis, and T.~Rothvoss, \emph{Strongly log-concave measures and lattices}, arXiv:2610.29238, 2026.
+
+\bibitem{Reis2026}
+V.~Reis, \emph{Optimal Vector Balancing for Zonotopes}, arXiv:2605.23866, 2026.
+\end{thebibliography}
+
+\end{document}
