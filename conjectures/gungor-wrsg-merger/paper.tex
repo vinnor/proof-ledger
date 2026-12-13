@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Failure of asymptotic merger invariance in weighted random sampling by groups}
+\date{}
+\begin{document}
+\maketitle
+\subsection{Question and verdict}\label{question-and-verdict}
+
+Murat Güngör, \emph{On inclusion probabilities for weighted random
+sampling without replacement}, Sigma J Eng Nat Sci 42(6), 1780--1785
+(2024), \href{https://doi.org/10.14744/sigma.2024.00134}{DOI
+10.14744/sigma.2024.00134},
+\href{https://sigma.yildiz.edu.tr/storage/upload/pdfs/1732863889-en.pdf}{publisher
+PDF}, introduction pp.1780--81 and §2, p.1781 (unnumbered Conjecture;
+see also the explanation immediately after (1)).
+
+There are \(N\) items partitioned into groups of integer sizes
+\(n_h\ge1\) and weights \(w_h>0\). Starting with \(n\) open places, draw
+whole groups without replacement. At remaining capacity \(r\), discard
+any unselected group too large to fit; select a fitting unselected group
+\(h\) with probability proportional to its \textbf{group weight}
+\(w_h\), reducing \(r\) by \(n_h\). Discarding is justified by the
+source's final-round example; no discarded group can later fit. In fact,
+our counterexamples only need this convention at residual capacity one,
+exactly as in that example. Every path fills, both before and after
+merging.
+
+Write \(p_i\) for the probability of including group \(i\). Merge two
+distinct other groups \(j,k\) into one group of size \(n_j+n_k\) and
+weight \[
+w_\ell=(n_jw_j+n_kw_k)/(n_j+n_k).
+\] Write \(p'_i\) for the new inclusion probability. The conjecture asks
+whether \(p'_i-p_i\to0\) as \(N\to\infty\) with \(n/N\) fixed. There are
+no further stated growth or frequency hypotheses in the conjecture.
+
+\textbf{False.} Even with every weight one, all sizes at most two, a
+linear number of groups, and fixed singleton labels \(i,j,k\) in nested
+populations, the limiting difference can be \(40/81\). Moreover, for
+\textbf{every} fixed rational \(0<\alpha<1\) there is such a family at
+fraction \(\alpha\) with limit \(2\alpha^2(1-\alpha)^2\), where neither
+pre- nor post-merger inclusion is forced. Fixed fractions of integers
+are necessarily rational; the endpoints zero and one, if allowed, give
+no change.
+
+\subsection{Common facts}\label{common-facts}
+
+For sizes one and two and \(n\le N\), if the initial number \(s\) of
+singleton groups has the same parity as \(n\), the procedure always
+fills. At positive residual \(r\) some group remains, and if \(r\ge2\)
+all remaining groups fit. If \(r=1\), the number of remaining singletons
+is odd, since the number already selected is congruent to \(n-r\) modulo
+two. Thus at least one fits. Merging two singletons preserves this
+parity condition.
+
+With equal weights, use a uniformly random permutation of the group
+labels, accepting each group in order if it fits. This implements the
+rule: a uniform unexamined suffix has a uniform first member among those
+that fit, and earlier skipped groups never fit again. Until capacity
+falls below two the initial draws coincide with the permutation. For
+\(M\) total groups, the \(s\) singleton positions are a uniform
+\(s\)-subset of \([M]\). Write \(T(M,s,u,k)\) for the probability of at
+least \(k\) of these positions in the first \(u\). Thus \[
+T(M,s,u,k)=\frac{\sum_{h=k}^s\binom{u}{h}\binom{M-u}{s-h}}{\binom{M}{s}},
+\] with zero for impossible binomials. For fixed \(s,k\) and
+\(u/M\to\alpha\in(0,1)\) as \(M\to\infty\), this tends to
+\(\sum_{h=k}^s\binom{s}{h}\alpha^h(1-\alpha)^{s-h}\), by expanding each
+binomial into a fixed number of factors. If \(S\) is the number of
+selected singletons, exchangeability gives \(p_i=\mathbb E S/s\) for a
+specified singleton \(i\).
+
+\subsection{A. A forced last place}\label{a.-a-forced-last-place}
+
+For integer \(m\ge1\) take \(i,j,k\) as three singletons and add \(3m\)
+pairs, all weights one. Then \(N=6m+3\), \(n=2m+1=N/3\). After merging
+\(j,k\), their weight is still one and \(i\) is the sole singleton.
+Exact filling and odd capacity force \(p'_i=1\).
+
+Before merging, \(S=1\) or \(3\). Race the second singleton against the
+\(m\)-th pair. Until one of these thresholds is reached at most one
+singleton and \(m-1\) pairs have been drawn, so at least two places
+remain. If the second singleton wins, parity forces the third to be
+included as well. If the \(m\)-th pair wins, at most one singleton can
+be included in total. Equivalently \(S=3\) iff there are at least two
+singletons among the first \(m+1\) permutation positions: otherwise
+there are at least \(m\) pairs there, and the two thresholds cannot both
+be reached within these positions. Therefore \[
+p_i=\frac{1+2T(3m+3,3,m+1,2)}{3}
+\longrightarrow\frac{1+2(7/27)}{3}=\frac{41}{81}.
+\] This proves the \(40/81\) gap by itself. For example, \(m=1\) gives
+\(p_i=7/15\) and \(p'_i=1\).
+
+\subsection{B. Every interior fixed fraction, without forced
+inclusion}\label{b.-every-interior-fixed-fraction-without-forced-inclusion}
+
+Let \(\alpha=a/b\), \(1\le a<b\) integers. For each integer \(m\ge2\)
+set \(N=2bm\), \(t=am\), \(n=2t\). Take four singletons \(i,j,k,d\) and
+\(bm-2\) pairs, all weights one. After merging \(j,k\) there are two
+singletons and \(bm-1\) pairs. Both populations have at least \(t\)
+pairs and \(t\ge2\). In both, \(S\) is even. The event \(S\ge2\) occurs
+precisely when the first singleton precedes the \(t\)-th pair: otherwise
+the pairs fill the sample; if a singleton is taken, exact filling forces
+at least two. This is the event of at least one singleton among the
+first \(t\) positions.
+
+In the original population \(S=4\) iff the third singleton precedes the
+\((t-1)\)-st pair. Indeed, until one threshold is reached, the used
+capacity is at most \(2+2(t-2)=2t-2\), so there is no skip and no early
+stop. A third singleton forces a fourth, whereas \(t-1\) pairs leave
+room for at most two singletons in total. The race is determined by
+whether there are at least three singleton positions among the first
+\(t+1\): if not, there are at least \(t-1\) pairs there, and both
+thresholds cannot occur in that prefix.
+
+With \(M=bm+2\) this gives exactly \[
+p_i=\tfrac12\big[T(M,4,t,1)+T(M,4,t+1,3)\big],\qquad
+p'_i=T(M-1,2,t,1).
+\] In both populations one may draw \(t\) pairs first, or draw \(i\)
+first, so both inclusion probabilities are strictly between zero and
+one. Taking the limits, \[
+p'_i-p_i\ \longrightarrow\ 1-(1-\alpha)^2-
+\tfrac12[1-(1-\alpha)^4+4\alpha^3(1-\alpha)+\alpha^4]
+=2\alpha^2(1-\alpha)^2>0.
+\] At half sampling the gap tends to \(1/8\). Both constructions grow by
+adjoining pairs only; all original named groups and their weights stay
+fixed across the sequence. This is a single merger for each population,
+not an accumulated effect.
+
+\subsection{Tests and boundaries}\label{tests-and-boundaries}
+
+\url{verify.py} is a standalone exact check; run
+\texttt{python3\ verify.py}. With \(A\) the unselected labels,
+\(F=\{h\in A:n_h\le r\}\), the recursive value for the marked label is
+\[
+P(A,0)=\mathbf1_{\{i\notin A\}},\qquad
+P(A,r)=\frac{\sum_{h\in F}w_h P(A\setminus\{h\},r-n_h)}{\sum_{h\in F}w_h}\quad(r>0).
+\] This is conditioning on the first fitting draw, leaving oversized
+groups inert. It is rational for rational weights. Equal unmarked types
+are compressed by multiplicity. Even after \(i\) is selected the check
+continues, rejecting any positive residual with no fit. Two separate
+enumerations check the recurrence: all singleton-position subsets for
+small equal-weight instances, and all labeled permutations with their
+sequential weight probabilities for smaller or unequal-weight cases. The
+latter representation holds because, restricting a full weighted order
+to a subset, its first label there has probability proportional to its
+weight within that subset (condition on the first draw and induct on the
+number of outsiders). After revealing through that label the suffix is
+again a weighted order of its remaining labels. Skipped labels remain
+ineligible, giving the fitting-draw rule.
+
+\begin{itemize}
+\tightlist
+\item
+  The verifier tests A for \(1\le m\le50\) and B for five fractions and
+  \(2\le m\le13\). The limits are analytic, not inferred from these
+  tests.
+\item
+  Positive control: in §2's equal-weight all-singleton setting,
+  \(N\ge3\), \(1\le n\le N-2\), the new pair is included iff its
+  position among \(N-1\) groups is at most \(n-1\). Exact filling
+  follows from the \(N-2\) singletons. Hence
+  \(p'_i=[n-2(n-1)/(N-1)]/(N-2)\) and \(p'_i-n/N=2(N-n)/[N(N-1)(N-2)]\).
+  The verifier checks 190 such cases. The upper cutoff avoids a possible
+  stranded slot at \(n=N-1\).
+\item
+  With \((n_h,w_h)=(1,1),(1,2),(2,5),(1,3),(1,1),(1,4)\), tag the first,
+  merge the second and third, and take \(n=3\). The new weight is \(4\),
+  not \(7\) or \(7/2\); the exact probabilities are \(10167/49280\) and
+  \(41/104\). Both wrong weight rules change the answer. A separate
+  impossible-fill instance must raise an error.
+\end{itemize}
+
+The counterexamples also disprove extensions based solely on bounded
+sizes and comparable weights or on vanishing maximum relative size. They
+exploit a bounded number of singleton groups against a background of
+pairs. They do not address an additional positive-density singleton
+hypothesis, a change in the draw rule, or accuracy in an applied
+population. Nor would an \(o(1)\) one-merger estimate in some narrower
+regime, by itself, control an increasing number of mergers.
+
+\end{document}

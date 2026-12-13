@@ -1,0 +1,497 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Girth seven and well-ve-covered graphs}
+\date{}
+\begin{document}
+\maketitle
+\textbf{Original claim.}
+\href{https://arxiv.org/pdf/2612.08962v1}{Yasemin Büyükçolak and Kirsti
+Kuenzel, \emph{Girth Bounds for Well-ve-Covered Graphs},
+arXiv:2612.08962v1, §5 Conjecture 5.6, p.20}: among finite simple
+undirected connected graphs G with \ensuremath{\delta}(G) \ensuremath{\ge} 3 and g(G) = 7, there is no
+well-ve-covered graph.
+
+\textbf{Definition} (§2, p.4): ``A graph is well-ve-covered if all its
+minimal independent ve-dominating sets have the same cardinality.'' Here
+a set covers a vertex if it meets its closed neighborhood. It
+ve-dominates if each edge has at least one covered endpoint. Minimality
+is by inclusion, and independence forbids adjacent members. Girth is the
+shortest cycle length, infinity for a forest.
+
+\textbf{Verdict proposed: affirmative.} We prove that even girth at
+least seven is impossible under these hypotheses. The novelty question
+is separate. The source's Theorem 3.9 already excludes girth at least
+eight; we do not assume that theorem or use the conjecture on minimum
+degree two. For the proof suppose G is such a graph with girth at least
+seven.
+
+\subsection{Part I. Extremal independent isolators force efficient
+domination}\label{part-i.-extremal-independent-isolators-force-efficient-domination}
+
+This extends the maximum-coverage swaps of
+\href{https://arxiv.org/pdf/2612.08962v1}{Büyükçolak--Kuenzel,
+arXiv:2612.08962v1}, Proposition 3.4 and Lemma 3.5. Their seven-cycle
+exclusion is unavailable. We instead analyze the exact obstruction to
+each swap. No induced-tree assumption on a third layer.
+
+\textbf{Lemma.} In a finite simple well-ve-covered graph of girth at
+least seven and minimum degree at least three there is an efficient
+dominating set.
+
+\subsection{1. Framework}\label{framework}
+
+Call an independent ve-dominating set a solution. Thus its uncovered
+vertices (holes) induce no edge. In a solution each center (member) is
+necessary iff it has a private neighbor: a vertex adjacent to it and to
+no other center. Indeed their joining edge is private, and without such
+a neighbor removing the center merely uncovers the center itself, with
+all its neighbors still covered. Write m for the uniform size of minimal
+solutions. Any solution has size at least m, and any size-m solution is
+minimal.
+
+Such solutions exist: take any maximal independent set (which dominates)
+and then an inclusion-minimal isolating subset. Work with any size-m
+solution D maximizing the number of covered vertices. Write Z for its
+holes. For each center v, let E(v) be its private neighbors and A(v) the
+ones adjacent to a hole (active neighbors). A center is active if A is
+nonempty. We use throughout that two distinct simple paths between the
+same endpoints of total length at most six are impossible. In
+particular, distinct private neighbors of v cannot touch the same hole.
+
+A singleton center (one private neighbor t) can be switched to t.
+Coverage cannot decrease, hence is identical and t is inactive. The
+switched solution is again extremal, with t itself a singleton: the
+original center is its private neighbor, while all other neighbors of t
+were covered before and cannot be lost (no triangles). If t touches a
+private neighbor q of a different center v, the switch removes exactly q
+from E(v) and adds nothing to it: a second hit gives a four-cycle and a
+common neighbor of the two centers gives a five-cycle. Two inactive
+centers cannot be the sole centers adjacent to a vertex x: replace them
+by x. Only their private neighbors can become uncovered, and these avoid
+Z and one another (triangles or five-cycles). In particular,
+\textbf{switching one singleton preserves any other singleton}: its
+private neighbor cannot be lost (minimality), and a gain would require
+exactly such a two-center common neighbor.
+
+\subsection{2. Blocking a swap}\label{blocking-a-swap}
+
+For an active v, choose p in E(v). For every active private neighbor
+other than p choose one adjacent hole. Put X equal to p together with
+these chosen holes. Replacing v by X gives a solution: X is independent
+by absence of four-cycles, covers v and all its active private
+neighbors, and only inactive private neighbors may newly become holes.
+Each member of X is necessary, witnessed by v for p and by the
+corresponding active neighbor for each chosen hole.
+
+Call another center b a blocker if every member of E(b) touches X. These
+are exactly the redundant old centers after the swap: no center can gain
+a private neighbor through removal of v and at the same time be a
+blocker, since a blocker is joined to v by a path of length three or
+four through X and its private neighbor, precluding a shared neighbor.
+Each member of X can hit at most one private neighbor of b. If all
+blockers touch p via private neighbors, they can be removed
+simultaneously: any two are joined by a path of length four via p and
+thus have no common neighbor. After their deletion the only additional
+holes are the deleted centers, all neighbors of which stay covered.
+Previously necessary centers remain necessary. Consequently in that case
+there are \textbf{exactly \textbar X\textbar\ensuremath{-}1 blockers}. In particular
+this counting rule applies whenever a blocker hit only by chosen holes
+is excluded.
+
+If E(v)=A(v) has size two, X consists of p and one hole. Any blocker
+must be hit via p since a singleton's private neighbor is inactive. Thus
+exactly one center is deleted. Both the chosen hole and a hole adjacent
+to p are gained and at most one center is lost, impossible. Hence a
+center with two private neighbors is never active at both.
+
+\subsection{3. Pairs}\label{pairs}
+
+Suppose v has E(v)=\{p,q\}, with p alone active, adjacent to z in Z.
+Switching v to p gives a solution, losing only q, so z is the only hole
+adjacent to p.~Now take X=\{q,z\}. A singleton via q is impossible since
+switching it would leave v with one active private neighbor. There is
+therefore exactly one blocker b, with two private neighbors s,t adjacent
+respectively to q,z; t alone is active. We obtain a \textbf{pair} on the
+seven-cycle
+
+\begin{verbatim}
+z — p — v — q — s — b — t — z.
+\end{verbatim}
+
+Conversely any such two centers with just the indicated private
+neighbors form a pair. The same blocking argument also gives uniqueness
+of the partner of either center. The two inactive private neighbors q,s
+are called the opposite vertices. No singleton's private neighbor
+touches any of the four private neighbors of a pair: for q,s this
+follows by singleton switching; for p,t switch the paired center to its
+active neighbor, which would destroy the singleton's only private
+neighbor without a compensating gain (the centers are at distance
+three).
+
+There is at most one pair through each hole z. Otherwise two distinct
+pairs here use four distinct centers, no two of which share a neighbor
+(paths of length four via z). Replace all four by z and one opposite
+vertex from each pair, choosing two nonadjacent opposite vertices; a
+vertex cannot hit both ends of an edge. In each cycle z covers the two
+active neighbors, the chosen opposite vertex covers both opposite
+vertices and one center. The only new holes are the two other centers;
+all their neighbors stay covered. This smaller solution is impossible.
+
+\subsection{4. Excluding an active center with three private neighbors
+and one or two active
+ones}\label{excluding-an-active-center-with-three-private-neighbors-and-one-or-two-active-ones}
+
+First consider a center v with three private neighbors, two active p1,p2
+with chosen holes z1,z2, and one inactive q. Say a singleton hits a
+vertex if its sole private neighbor is adjacent to that vertex. For
+X=\{p1,z2\} the unique blocker is either a singleton hitting p1 or a
+center of a pair through z2 whose opposite vertex touches p1. (The
+blocker has at most two private neighbors and a singleton cannot be hit
+by z2.) Call the latter a contact of p1. Similarly for p2.
+
+Both p1,p2 cannot have singleton hits: the hitting singletons are
+distinct by girth, and after switching one the other survives, contrary
+to the pair property of the now two-private-neighbor center v. In
+particular \textbf{at least one contact is required}. For any fixed two
+holes z1,z2 at most one center can have the contact of type p1: two such
+neighbors of z1 would hit the same or adjacent opposite vertices of the
+unique pair through z2, forming a cycle of length at most five. Here
+neither neighbor can itself be in that pair since their centers have
+three private neighbors. Likewise for type p2. Consequently at most two
+centers with three private neighbors and two active ones can use these
+same two holes.
+
+Now choose X=\{q,z1,z2\}. A singleton hit on q is impossible: a switch
+would give two private neighbors both active. No blocker uses just the
+holes by Section 2. Both blockers must therefore be:
+
+\begin{itemize}
+\tightlist
+\item
+  centers in pairs through z1 or z2 with an opposite vertex touching q;
+  or
+\item
+  centers with three private neighbors, at least two active, touching q
+  and both holes.
+\end{itemize}
+
+A three-private-neighbor blocker cannot have all three active. Indeed no
+such center h exists: use its active p as the first member of X together
+with two holes. Blockers using just holes are excluded by Section 2, so
+two centers are deleted. All three private neighbors are covered and
+three holes are gained, impossible. This argument also rules out v
+itself having all three active.
+
+There is at most one blocker of the second type besides v by the contact
+count. A contact of p1 precludes a blocker of the first type at z2: the
+path p1\ensuremath{-}v\ensuremath{-}q cannot have its ends touching the same or adjacent opposite
+vertices. Likewise for p2 and z1. Thus there must be exactly one
+contact. In particular \textbf{if a singleton hits one active neighbor
+r, the inactive neighbor q must touch an opposite vertex of a pair
+through the chosen hole of the other active neighbor}.
+
+For a center with three private neighbors of which only p is active,
+with chosen hole z, each of the other two neighbors is either hit by a
+singleton or touches an opposite vertex of a pair through z, using X
+consisting of that neighbor and z. Both cannot have the latter property
+by girth, and both cannot have singleton hits by the same persistence
+argument. Thus again exactly one singleton hit is required, and the
+other inactive neighbor touches an opposite vertex of a pair through z.
+
+We now eliminate both cases together. Let v have private neighbors
+p,q,r, with p active via z, q inactive, and a singleton d with private
+neighbor t hitting r. By the preceding conclusions q touches an opposite
+vertex of the old pair through z. Switch d to t. Now v is paired through
+z, say with e having opposite vertex s adjacent to q and active private
+neighbor a adjacent to z.
+
+The center e cannot have gained a private neighbor under the switch. A
+gain requires a neighbor with just e,d as centers, and prevents any loss
+by girth. Then e was an inactive singleton before switching, impossible
+by the two-inactive-center rule. If e lost a private neighbor, it
+previously had three, including a,s and a third hit by the same
+singleton d.~Hence s also touched an opposite vertex of the old pair
+through z. But q,s are adjacent and neither belonged to the old pair,
+impossible since its two opposite vertices are adjacent.
+
+It remains that e kept its two private neighbors. In the old pair let g
+be its partner, with active neighbor b via z and opposite vertex c
+adjacent to s. The switch cannot remove either private neighbor of g by
+Section 3. Since e switches partners, g must have gained a neighbor y
+formerly adjacent to exactly g,d among centers.
+
+In the original solution replace v,e,g,d by z,s,r,y. This is
+independent: z and s are nonadjacent on the old cycle; r and y are
+nonadjacent by the path r\ensuremath{-}t\ensuremath{-}d\ensuremath{-}y; z avoids r,y by the paths z\ensuremath{-}p\ensuremath{-}v\ensuremath{-}r and
+z\ensuremath{-}b\ensuremath{-}g\ensuremath{-}y; s avoids them by s\ensuremath{-}q\ensuremath{-}v\ensuremath{-}r and s\ensuremath{-}c\ensuremath{-}g\ensuremath{-}y. It covers all four old
+centers (by r,s,y,y respectively), all their private neighbors (p,a,b by
+z; q,s,c by s; r by itself; t by r), and y. No further vertex can be
+lost: v,e,g are pairwise joined by paths of length at most four through
+z, d and v by d\ensuremath{-}t\ensuremath{-}r\ensuremath{-}v, and d,g have only y in common. A common neighbor
+of d,e with no other center would have been gained by e under the
+singleton switch, contrary to the case assumption. Thus coverage
+increases by at least z at equal size, impossible.
+
+\subsection{5. Every active center is
+paired}\label{every-active-center-is-paired}
+
+Otherwise, over all extremal solutions choose an unpaired active center
+v minimizing k=\textbar A(v)\textbar{} and then \textbar E(v)\textbar.
+It has at least four private neighbors. If k=1 use an inactive neighbor
+p and the single hole z. A singleton hitting p is impossible: switching
+reduces \textbar E(v)\textbar{} while leaving v active and unpaired.
+Thus p must touch an opposite vertex of a pair through z. Two such p are
+impossible by girth.
+
+Let k\ensuremath{\ge}2, label the active neighbors p1,\ldots,pk and choose
+corresponding distinct holes z1,\ldots,zk. Use X consisting of p1 and
+z2,\ldots,zk. A singleton hitting p1 is impossible by switching and
+minimality of k. A blocker using only holes would have all its private
+neighbors active, at most k\ensuremath{-}1 of them, impossible by the choice of k and
+the form of pairs. There are k\ensuremath{-}1 blockers. The case E(v)=A(v) is
+impossible, since the swap gains at least k holes and loses only k\ensuremath{-}1
+centers. This same argument applies to any unpaired active center with k
+active neighbors and no others (the singleton switch still reduces k,
+leaving at least three private neighbors).
+
+Each blocker has at most k private neighbors, at least all but one
+active. It cannot have k active by the preceding observation, so is
+paired by minimality of k. Hence p1 touches an opposite vertex for every
+hole z2,\ldots,zk: one blocker per hole at most by uniqueness and
+triangle exclusion. The same applies to every other choice of first
+neighbor. For k\ensuremath{\ge}3, p1,p2 would both touch opposite vertices of the pair
+through z3, impossible. For k=2, take an inactive neighbor q and
+X=\{q,z1,z2\}. There is no singleton hitting q by the second
+minimization, and no blocker using just holes. A blocker with three
+private neighbors is excluded by Section 4. A paired blocker through
+either hole is excluded by the contacts already established for p1,p2.
+This contradicts the required two blockers.
+
+\subsection{6. No hole remains}\label{no-hole-remains}
+
+If a hole has no incident pair, every neighbor w of it must be covered
+by two or more centers (else its unique center would supply such a
+pair). In fact we show that no edge zw from a hole z to a vertex w with
+at least two center neighbors can exist. This suffices: each hole has at
+most two neighbors private to centers, from its one possible pair, but
+degree at least three.
+
+Let U be the centers adjacent to w. Two paired members of U cannot
+belong to the same pair since partners are at distance three. For each
+paired member e of U switch it to its active neighbor p\_e. This is the
+one-center move of Section 3, gaining its own hole and losing its
+opposite neighbor q\_e. It can be performed simultaneously for any
+subset of these paired members, provided at least one member of U
+remains. Indeed different such centers have only w in common; the new
+centers are mutually nonadjacent, no p\_e touches w or another q\_f, and
+no two lost neighbors are adjacent, by paths through w of length at most
+four. Each q\_e is inactive, the gained holes are distinct and none is z
+(otherwise there is a four-cycle through w). Hence this is an extremal
+solution with z still a hole.
+
+If there is any inactive member of U, move every paired member.
+Remaining members do not gain or lose private neighbors except that the
+last one, if alone, gains w: any other shared vertex with a moved
+member, or a hit on a private neighbor by a new center, is forbidden by
+girth. If two or more remain, they are all inactive, so replacing them
+by w saves a center: their private neighbors avoid holes and one another
+by the same argument as for two. If only one remains (whether originally
+inactive or paired), then w becomes private. But the number of neighbors
+of z private to centers has just increased by exactly one. Indeed no
+other neighbor of z can be adjacent to a moved member e or a new p\_e by
+the paths through z,w (giving cycles of length four or five). By
+Sections 3 and 5 this number can only be zero or two in any extremal
+solution. This is a contradiction.
+
+If all members of U are paired, leave one unmoved and move all others;
+the very same private-neighbor count at z gives the contradiction.
+
+Finally, without holes, any multiply covered noncenter permits the same
+collapse of its incident centers, now all inactive. Hence the closed
+neighborhoods of the independent centers partition the vertices, as
+claimed.
+
+\subsection{Part II. The three-arm
+contradiction}\label{part-ii.-the-three-arm-contradiction}
+
+Continue under the hypotheses of Part I, now with an efficient
+dominating set D. This part strengthens the three-block move in
+\href{https://arxiv.org/pdf/2612.08962v1}{Büyükçolak--Kuenzel,
+arXiv:2612.08962v1}, Lemma 3.8, by retaining all possible seven-cycles.
+It uses no other result of Part I except the existence of D.
+
+Call each center d in D together with its open neighborhood a block, and
+each open neighbor a port. Each block has at least three ports. Blocks
+partition the graph. There are no edges among ports of the same block;
+two distinct blocks have at most one joining edge (otherwise a cycle of
+length at most six), and such an edge is between ports. Every port has
+neighbors in at least two other blocks. The set D is a minimal solution
+since every center has a private neighbor. Hence every minimal solution
+has size m=\textbar D\textbar{} and every solution has size at least m.
+
+Join centers in an auxiliary graph when their blocks have a joining
+edge. Call a turn through a center repeated if its two edges use the
+same port there. A triangle has at most one repeated turn: traversing it
+costs three joining edges and two additional steps per nonrepeated turn,
+giving a simple cycle of length at most five if at least two turns
+repeat.
+
+\subsection{Arms and compatibility}\label{arms-and-compatibility}
+
+Fix a center d.~Choose arms to distinct other centers e\_i along edges
+a\_i x\_i, where the a\_i are \textbf{distinct} ports of d and x\_i is a
+port of e\_i. On arm i choose a replacement port z\_i of e\_i different
+from x\_i. Each choice has at least two options.
+
+For two arms i,j impose the following compatibility conditions,
+according to the triangle on d,e\_i,e\_j:
+
+\begin{itemize}
+\tightlist
+\item
+  No edge between the two outer blocks: no condition.
+\item
+  Repeated turn at e\_i: the joining edge is x\_i y with y a port of
+  e\_j different from x\_j. Forbid z\_j=y. Use the symmetric rule when
+  e\_j repeats.
+\item
+  No repeated turn (clean triangle): write the joining edge as y\_i
+  y\_j. Require exactly one of z\_i=y\_i and z\_j=y\_j.
+\end{itemize}
+
+Each pair admits compatible choices. Given two or three arms with
+pairwise compatible choices, replace d and all the e\_i in D by all the
+a\_i and z\_i. This is an independent solution: the unique joining edges
+and compatibility give independence. Every old center is covered, and
+edges between affected blocks are covered: along the arms by a\_i, at a
+repeated turn because x\_i is covered by a\_i, and in a clean triangle
+by the chosen endpoint. All other edges touch a covered vertex. Moreover
+a\_i has private neighbor x\_i (this is the reason for the repeated-turn
+prohibition), and z\_i has private neighbor e\_i.
+
+\subsection{Two arms force a cubic block; three force a
+coincidence}\label{two-arms-force-a-cubic-block-three-force-a-coincidence}
+
+For two arms, the solution has size m+1. Some remaining old center h
+must be redundant. All its ports must therefore have neighbors among the
+new vertices, since an untouched port would be private. At most one port
+is hit from each of the three changed blocks. Thus h has exactly three
+ports, one touching a\_i or a\_j, one touching z\_i and one touching
+z\_j. Call it saturated.
+
+For any three pairwise compatible arms, apply this argument to each pair
+alone. Each saturated center is outside all four changed blocks, since
+the third outer block joins d only at the third port. Each stays
+redundant in the triple solution. If we had three distinct such centers
+we could delete all three together: their ports are covered by the new
+vertices, and the old centers are independent. This would leave a
+solution of size m+2\ensuremath{-}3 \textless{} m.
+
+Thus there must be a \textbf{coincidence}. If the pairs (1,2) and (1,3)
+have the same saturated center k, the edge from k to d must run to a\_1.
+The port of k hit by z\_1 is fixed too. The remaining port of k is
+therefore a common neighbor of z\_2 and z\_3. That common neighbor must
+be outside the four changed blocks. In particular the pair (2,3) cannot
+form a clean triangle with d: one of z\_2,z\_3 would be the endpoint of
+the joining edge between their blocks, and there would be a path of
+length three between them through the other endpoint and its center,
+contradicting girth. Nor can there already be a common neighbor in a
+changed block, by absence of four-cycles.
+
+\subsection{A repeated triangle is
+impossible}\label{a-repeated-triangle-is-impossible}
+
+Suppose centers d,e,f give a triangle repeated at e. Write the joining
+edges as
+
+\begin{verbatim}
+d to e: a—x,   d to f: b—y,   e to f: x—t.
+\end{verbatim}
+
+Here a,b are distinct ports of d, x is a port of e, and y,t are distinct
+ports of f.~Pick z in the block of e different from x, and w in the
+block of f different from y,t (all choices here and below are ports).
+They are compatible for the two-arm move at d.~Hence a saturated cubic
+center h has its three distinct ports A,B,C joined as follows:
+
+\begin{verbatim}
+A—L,    B—z,    C—w,       L either a or b.
+\end{verbatim}
+
+We first prove the following universal local rule: \textbf{L cannot be
+b}, i.e., the saturated center cannot attach at d on the arm to the
+nonrepeating outer center. Suppose L=b. Make a three-arm test centered
+at h, going to d,e,f with choices
+
+\begin{verbatim}
+d: a,    e: r distinct from x,z,    f: t.
+\end{verbatim}
+
+The pairs d,e and e,f are clean and select exactly the endpoints a and t
+respectively. The pair d,f repeats at d, and the prohibited y is
+avoided. Thus a coincidence is required. The only nonclean pair is d,f,
+but its two choices a,t already share the neighbor x in the changed
+block of e. This is impossible, proving the rule.
+
+It remains L=a. Test again at h going to d,e,f, this time with choices
+
+\begin{verbatim}
+d: b,    e: r distinct from x,z,    f: t.
+\end{verbatim}
+
+Now d,f and e,f are clean with endpoints b and t selected; d,e repeats
+at d and r avoids x. The required coincidence can only be between the
+pairs (f,d) and (f,e). It gives a cubic center k outside these four
+blocks. Its three distinct ports U,V,W have edges
+
+\begin{verbatim}
+U—b,   U—r,   V—t,   W—C.
+\end{verbatim}
+
+Consider the triangle d,k,e. It repeats at k: its joining edges are
+b---U, U---r and a---x. In the two-arm test at d going to k,e choose W
+in the block of k and z in the block of e. These are compatible since W
+differs from U and z differs from x,r. But h itself is saturated, via
+C---W, B---z, A---a. Its attachment a lies on the arm to the
+nonrepeating outer center e, violating the rule just proved. This
+eliminates every repeated triangle.
+
+Finally take any d and any two distinct ports, with any one outgoing
+joining edge each. Compatible choices always exist. Their saturated
+center h must join d at one of these two ports. Together with the arm
+using that port and the edge from h to that outer block, we have a
+triangle repeated at d, a contradiction. This proves Part II.
+
+\subsection{Scope and review triggers}\label{scope-and-review-triggers}
+
+The argument requires at least three ports in every block, not just two.
+The argument explicitly allows a common outer-port hit in the three-arm
+test; omitting that possibility would invalidate a naive surplus count.
+Reopen on a failure of compatibility, on an additional uncovered edge
+after simultaneous deletion, or if the forced coincidence in the second
+case does not meet the hypotheses of the universal rule. No novelty,
+formal verification or release claim.
+
+In Part I also reopen for any failure of simultaneous blocker deletion,
+singleton persistence, the two-hole contact count or the equal-size
+four-center exchange. This proof concerns Conjecture 5.6 only.
+
+\subsection{Exact controls}\label{exact-controls}
+
+Run \texttt{python3\ verify.py} (\href{verify.py}{script}, standard
+library, no optimization flag). Python 3.12.16 gave the following counts
+of minimal independent ve-dominating sets by size, by full
+independent-set enumeration: C7, seven of size two; C9, twenty-one of
+size three; a connected cubic graph of girth seven on 24 vertices, 32 of
+size five, 528 of size six, 304 of size seven, 26 of size eight. It
+checks direct edge coverage against the hole formulation, minimality by
+deletion against private neighbors, K3,3 as a lower-girth negative
+control, pair-collision and partner-change templates, 4,428 pair
+compatibility assignments, the two forced three-arm tests and invalid
+port choices. These are sanity checks, not a formal verification or a
+finite reduction.
+
+\end{document}

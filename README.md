@@ -1,6 +1,6 @@
 # proof-ledger
 
-Machine-verified resolutions of open mathematical problems and published conjectures — organized by problem class, each backed by a formal Lean 4 proof, zero-warning kernel check, exact-arithmetic verification script, and self-contained LaTeX writeup.
+Mathematical proofs, counterexamples and bounds organized by problem class. Each entry lists its verification method, including Lean formalizations where available and executable checks for specific computations.
 
 [![Verify Proofs](https://github.com/vinnor/proof-ledger/actions/workflows/verify.yml/badge.svg)](https://github.com/vinnor/proof-ledger/actions/workflows/verify.yml)
 
@@ -8,7 +8,7 @@ Machine-verified resolutions of open mathematical problems and published conject
 
 ## Erdős Problems
 
-| Problem | Status | Formal Verification | Folder / Artifacts |
+| Problem | Status | Verification | Folder / Artifacts |
 |---|---|---|---|
 | [**Erdős #18** — Practical numbers & $h(n!) = O((\log n)^3 \log\log(n+16))$](erdos/erdos-18/README.md) | Improved Bound (13,586 lines) | Lean 4.36.0 + Mathlib4 · `propext`, `Classical.choice`, `Quot.sound` | [`erdos/erdos-18/`](erdos/erdos-18/README.md) · [vinnor/erdos-18 (`v1.0.0`)](https://github.com/vinnor/erdos-18) · Hexagon `2611.01177` |
 | [**Erdős #468** — Partial sums of divisors ($A(n)$ & $f(N)$)](erdos/erdos-468/README.md) | Unconditional Resolution | Analytic Proofs + Zero-Float Exact `Fraction` Certificate (`< 0.97733 < 1`) | [`erdos/erdos-468/`](erdos/erdos-468/README.md) · [Python](erdos/erdos-468/verify.py) · [TeX](erdos/erdos-468/paper.tex) · [Audit](erdos/erdos-468/AUDIT.md) |
@@ -19,7 +19,7 @@ Browse all entries in [`erdos/`](erdos/README.md).
 
 ## Open Conjectures
 
-| Conjecture & Source | Result | Formal Verification | Folder / Artifacts |
+| Conjecture & Source | Result | Verification | Folder / Artifacts |
 |---|---|---|---|
 | [**Partitions with Parts Separated by Parity — Conjecture 10.3**](conjectures/partition-parity-10-3/README.md)<br>Alanazi, Kalita, Mahanta & Saikia · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (zero dependencies, 5,288 lines) · `propext`, `Classical.choice`, `Quot.sound` | [`conjectures/partition-parity-10-3/`](conjectures/partition-parity-10-3/README.md) · [Spec](conjectures/partition-parity-10-3/Spec.lean) · [Proof](conjectures/partition-parity-10-3/Proof.lean) · [Python](conjectures/partition-parity-10-3/verify.py) · [TeX](conjectures/partition-parity-10-3/paper.tex) · [Audit](conjectures/partition-parity-10-3/AUDIT.md) |
 | [**Partitions with Parts Separated by Parity — Conjecture 10.1**](conjectures/partition-parity-10-1/README.md)<br>Alanazi, Kalita, Mahanta & Saikia · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (zero dependencies, 4,085 lines) · `propext`, `Classical.choice`, `Quot.sound` | [`conjectures/partition-parity-10-1/`](conjectures/partition-parity-10-1/README.md) · [Spec](conjectures/partition-parity-10-1/Spec.lean) · [Proof](conjectures/partition-parity-10-1/Proof.lean) · [Python](conjectures/partition-parity-10-1/verify.py) · [TeX](conjectures/partition-parity-10-1/paper.tex) · [Audit](conjectures/partition-parity-10-1/AUDIT.md) |
@@ -30,11 +30,18 @@ Browse all entries in [`erdos/`](erdos/README.md).
 | [**Additive Energy of Smooth Numbers — §1.3 Power Saving**](conjectures/harper-smooth-energy/README.md)<br>Harper, Matthiesen & Shparlinski · [arXiv:2612.05935v1](https://arxiv.org/abs/2612.05935v1) | **Proved** ($\forall K>1,\; E_+(S) \ll_K \Psi^3 x^{-\sigma_K}$) | Analytic Proof + Exact Finite Certificate (1,022 graphs, smooth divisor checks) | [`conjectures/harper-smooth-energy/`](conjectures/harper-smooth-energy/README.md) · [Python](conjectures/harper-smooth-energy/verify.py) · [TeX](conjectures/harper-smooth-energy/paper.tex) · [Audit](conjectures/harper-smooth-energy/AUDIT.md) |
 | [**Fair Splitting of Necklaces with Valued Beads — Question 6.1(ii)**](conjectures/alon-necklace-6-1-ii/README.md)<br>Alon, Grabarz, Grytczuk & Więcławska · [arXiv:2612.09956v1](https://arxiv.org/abs/2612.09956v1) | **Proved** ($c_t = t-1$, $\le (t-1)(k+1)$ cuts) | Combinatorial Proof + Zero-Float Exact `Fraction` Rounding Certificate ($t=3,4,6$) | [`conjectures/alon-necklace-6-1-ii/`](conjectures/alon-necklace-6-1-ii/README.md) · [Python](conjectures/alon-necklace-6-1-ii/verify.py) · [TeX](conjectures/alon-necklace-6-1-ii/paper.tex) · [Audit](conjectures/alon-necklace-6-1-ii/AUDIT.md) |
 
+| [**Well-ve-covered graphs — Conjecture 5.6**](conjectures/well-ve-covered-girth-7/README.md)<br>[Büyükçolak & Kuenzel](https://arxiv.org/abs/2612.08962v1) | **Proved** for minimum degree at least three and girth at least seven | Combinatorial proof and finite graph checks | [Python](conjectures/well-ve-covered-girth-7/verify.py) · [TeX](conjectures/well-ve-covered-girth-7/paper.tex) · [Audit](conjectures/well-ve-covered-girth-7/AUDIT.md) |
+| [**Weighted sampling by groups — §2**](conjectures/gungor-wrsg-merger/README.md)<br>[Güngör](https://doi.org/10.14744/sigma.2024.00134) | **Disproved** by two families of group mergers | Analytic counterexamples and exact rational checks | [Python](conjectures/gungor-wrsg-merger/verify.py) · [TeX](conjectures/gungor-wrsg-merger/paper.tex) · [Audit](conjectures/gungor-wrsg-merger/AUDIT.md) |
+| [**Well-covered squares — §5**](conjectures/deniz-square-gap/README.md)<br>[Deniz](https://doi.org/10.31801/cfsuasmas.910947) | **Disproved** by an infinite family | Graph construction and subset enumeration | [Python](conjectures/deniz-square-gap/verify.py) · [TeX](conjectures/deniz-square-gap/paper.tex) · [Audit](conjectures/deniz-square-gap/AUDIT.md) |
+| [**Grundy packing — Problem 6.4, final existence question**](conjectures/gozupek-grundy-64/README.md)<br>[Gözüpek & Peterin](https://arxiv.org/abs/2409.00697v2) | **Yes** — non-diametrical exceptions exist | Graph construction and exact dynamic programming | [Python](conjectures/gozupek-grundy-64/verify.py) · [TeX](conjectures/gozupek-grundy-64/paper.tex) · [Audit](conjectures/gozupek-grundy-64/AUDIT.md) |
+
 Browse all entries in [`conjectures/`](conjectures/README.md).
 
 ---
 
 ## Verification Standard
+
+Items 1–3 apply to Lean packages. For entries with a written proof and Python checks, the manuscript establishes the general result and the script checks the specified examples or certificates.
 
 Every entry deposited in this repository is checked automatically in CI (`.github/workflows/verify.yml`) against four invariants:
 

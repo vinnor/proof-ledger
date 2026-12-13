@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{A family of counterexamples for the independence gap of well-covered squares}
+\date{}
+\begin{document}
+\maketitle
+\textbf{Question.} Z. Deniz,
+\href{https://dergipark.org.tr/en/download/article-file/1689600\#page=11}{On
+the well-coveredness of square graphs}, Commun. Fac. Sci. Univ. Ank.
+Ser. A1 Math. Stat. 71 (2022), 490--501,
+\href{https://doi.org/10.31801/cfsuasmas.910947}{DOI}, §5 p.500. For a
+finite simple graph G whose square is connected and well-covered and
+with \ensuremath{\alpha}(G) = \ensuremath{\alpha}(G\ensuremath{{}^{2}})+1, must \ensuremath{\alpha}(G\ensuremath{{}^{2}}) = 2? Equivalently in the intended
+noncomplete case, must deleting the closed distance-two neighborhood of
+any nonsimplicial vertex leave one clique? Here G\ensuremath{{}^{2}} joins distinct
+vertices of G at distance at most two; well-covered means its
+inclusion-maximal independent sets all have the same cardinality. A
+nonsimplicial vertex has two nonadjacent neighbors in G.
+
+\textbf{No, even requiring G\ensuremath{{}^{2}} noncomplete.} For every integer t \ensuremath{\ge} 3, let
+G have a clique of t vertices c\ensuremath{{}_{1}},\ldots,c\ensuremath{{}_{t}}, and for each i add two new
+vertices b\ensuremath{{}_{i}}, \ensuremath{\ell}\ensuremath{{}_{i}} and just the two edges c\ensuremath{{}_{i}}b\ensuremath{{}_{i}}, b\ensuremath{{}_{i}}\ensuremath{\ell}\ensuremath{{}_{i}}. This graph is
+connected, so G\ensuremath{{}^{2}} is connected as well.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The clique and the t disjoint edges b\ensuremath{{}_{i}}\ensuremath{\ell}\ensuremath{{}_{i}} partition V(G) into t+1
+  cliques. Thus \ensuremath{\alpha}(G) \ensuremath{\le} t+1, attained by all leaves together with c\ensuremath{{}_{1}}.
+\item
+  In G\ensuremath{{}^{2}} each triple A\ensuremath{{}_{i}} = \{c\ensuremath{{}_{i}},b\ensuremath{{}_{i}},\ensuremath{\ell}\ensuremath{{}_{i}}\} is a clique. The closed
+  neighborhood of \ensuremath{\ell}\ensuremath{{}_{i}} in G\ensuremath{{}^{2}} is exactly A\ensuremath{{}_{i}}: any path leaving the arm from
+  \ensuremath{\ell}\ensuremath{{}_{i}} needs at least three edges. Hence an independent set in G\ensuremath{{}^{2}} contains
+  at most one vertex of each arm, and if an arm is missed then its leaf
+  can be added. Every maximal independent set in G\ensuremath{{}^{2}} therefore has size
+  t. In particular G\ensuremath{{}^{2}} is well-covered, \ensuremath{\alpha}(G\ensuremath{{}^{2}}) = t, and the square is not
+  complete.
+\item
+  More explicitly, the maximal sets in G\ensuremath{{}^{2}} are precisely the 2\^{}t
+  choices picking b\ensuremath{{}_{i}} or \ensuremath{\ell}\ensuremath{{}_{i}} on every arm and the t choices picking one c\ensuremath{{}_{i}}
+  with all leaves except \ensuremath{\ell}\ensuremath{{}_{i}}. Indeed different b's have distance three, a
+  chosen center rules out every b and every other center, and the
+  leaf-neighborhood property takes care of all remaining conflicts and
+  maximality.
+\item
+  The local formulation also fails. The nonsimplicial vertices are the
+  c\ensuremath{{}_{i}} and b\ensuremath{{}_{i}}. Outside the closed radius-two ball of c\ensuremath{{}_{i}} in G only the
+  other t\ensuremath{-}1 leaves remain, as isolated vertices. For b\ensuremath{{}_{i}} the remainder is
+  the disjoint union of the t\ensuremath{-}1 edges b\ensuremath{{}_{j}}\ensuremath{\ell}\ensuremath{{}_{j}} for j \ensuremath{\ne} i. In both cases the
+  components are cliques and distinct components have no common neighbor
+  in G, consistent with the necessary structure in Deniz §4. No converse
+  or other theorem from that section is needed.
+\end{enumerate}
+
+\textbf{Nine-vertex instance.} For t = 3 label the c's 0,1,2, the b's
+3,4,5 and the leaves 6,7,8 in parallel order. Edges: 01, 02, 12, 03, 14,
+25, 36, 47, 58. The independence numbers are 4 and 3, respectively; the
+square has exactly 11 maximal independent sets.
+
+\textbf{Checks.} Run \texttt{python3\ verify.py} to reconstruct both
+graphs and enumerate by subsets, with controls. The argument is
+independent of computation. No claim of minimum order, novelty, priority
+or public release.
+
+\end{document}

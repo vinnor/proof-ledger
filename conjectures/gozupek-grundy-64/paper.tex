@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{A non-diametrical diameter-three counterexample to Grundy packing equality}
+\date{}
+\begin{document}
+\maketitle
+\textbf{Question and answer.} For the final question of Gözüpek and
+Peterin, \href{https://arxiv.org/pdf/2409.00697v2\#page=14}{\emph{Grundy
+Packing Coloring of Graphs}, arXiv:2409.00697v2, §6 Problem 6.4, p.~14},
+the answer is \textbf{yes}. There is a simple connected 15-vertex graph
+of radius two and diameter three with \[
+i(G)=3,\qquad \Gamma_\rho(G)=12 < 15-3+1=13.
+\] This does not classify graphs, claim minimum order, or address any
+adjacent question. The argument below derives its greedy facts directly
+from Algorithm 1 (pp.~3--4); it is consistent with §5 Theorem 5.3 and
+Corollary 5.4.
+
+\subsection{Construction}\label{construction}
+
+Let \(t\ge 2\) be an integer. Take an independent triple
+\(C=\{c_1,c_2,c_3\}\) and six disjoint outside sets
+\(S_1,S_2,S_3,P_1,P_2,P_3\) of size \(t\) each. The \(S\) sets form a
+complete tripartite graph with those parts; the \(P\) sets do likewise.
+There are no \(S\)--\(P\) edges. A vertex in \(S_i\) has exactly
+\(\{c_i\}\) as its neighbors in \(C\), and one in \(P_i\) has exactly
+\(C\setminus\{c_i\}\). This specifies all edges without loops or
+multiplicities. The order is \(n=3+6t\) and the size is \(6t^2+9t\); use
+\(t=2\) for the stated example.
+
+\subsection{Distances}\label{distances}
+
+Two centers share a neighbor in the \(P\) part indexed by the third
+center. A center \(c_i\) reaches \(S_j\) for \(j\ne i\) through \(S_i\),
+and reaches \(P_i\) through any \(P_j\) with \(j\ne i\). Thus the graph
+is connected and every center has eccentricity two. Within each
+tripartite graph distances are at most two. For \(i\ne j\), vertices of
+\(S_i,P_j\) share \(c_i\). Vertices of \(S_i,P_i\) have no edge or
+common neighbor, but are connected by a three-edge path through
+\(S_j,c_j\) for any \(j\ne i\). Hence the diameter is three and the
+distance-three graph is three isolated centers plus three disjoint
+copies of \(K_{t,t}\) on the corresponding \(S_i,P_i\). In particular,
+\(G\) is not diametrical.
+
+\subsection{The unique smallest maximal independent
+set}\label{the-unique-smallest-maximal-independent-set}
+
+An independent set is maximal exactly when it dominates every vertex
+outside itself. Thus \(C\) is maximal. If a maximal independent set
+meets an outside part it must contain the entire part, since its
+vertices are pairwise nonadjacent with equal open neighborhoods. A
+maximal independent set of size at most three meeting the outside must
+therefore contain just one such part and at most one center. If the part
+is \(S_i\), both centers \(c_j\) with \(j\ne i\) must also belong to the
+set, since neither is dominated by the part or any center. If it is
+\(P_i\), the only possible additional center is \(c_i\), and all of
+\(S_j\) for \(j\ne i\) would remain undominated. Both are impossible.
+Within \(C\) any proper subset fails to dominate the remaining centers.
+This proves uniqueness and \(i(G)=3\).
+
+\subsection{Greedy optimum}\label{greedy-optimum}
+
+In the greedy packing algorithm an earlier color \(j\) blocks that color
+precisely within distance \(j\) in the original graph; each vertex takes
+the smallest available positive color. For every order the vertices
+\(A\) colored 1 form a maximal independent set: every vertex not so
+colored had an earlier neighbor of color 1. Some vertex receives color
+2, since \(A\) is not the entire graph and the earliest vertex outside
+\(A\) can take 2. The vertices \(B\) of color 2 form a maximal clique of
+the distance-three graph restricted to \(V(G)\setminus A\): any two are
+at distance three, and each vertex outside \(A\cup B\) already had a
+color-2 vertex within distance two. Every color at least 3 occurs at
+most once by the diameter. Hence the number of colors is
+\(n-|A|-|B|+2\).
+
+If \(|A|\ge 4\), then \(|A|+|B|\ge 5\). Otherwise \(A=C\), so the
+residual distance-three graph is \(3K_{t,t}\), whose maximal cliques all
+have order two. Again \(|A|+|B|\ge5\), giving the upper bound \(n-3\).
+Conversely, process \(C\) first, then one vertex each of \(S_1,P_1\),
+then all remaining vertices in arbitrary order. The first colors are
+\(1,1,1,2,2\); the pair blocks 2 everywhere else, and \(C\) blocks 1.
+Every further vertex receives a fresh color. Therefore \[
+\Gamma_\rho(G)=n-3<n-i(G)+1=n-2
+\] for all \(t\ge2\), by proof rather than extrapolation.
+
+\subsection{Independent exact
+controls}\label{independent-exact-controls}
+
+Run \texttt{python3\ verify.py} in this directory. The proof does not
+require computation.
+
+\begin{itemize}
+\tightlist
+\item
+  BFS gives the full distances. One calculation enumerates all maximal
+  independent sets and then all maximal residual 2-packings in the
+  original metric, minimizing the sum of their sizes. Any such pair can
+  be realized by placing those two classes first in order and then the
+  rest, by maximality.
+\item
+  A second calculation counts all labelled orders directly from greedy
+  transitions without using maximal sets. It retains the uncolored
+  vertices and those among them eligible for 1 and 2. Every assignment
+  above 2 contributes one new color and cannot affect either eligibility
+  mask. Both low colors always occur here. Swapping two uncolored
+  vertices with identical open neighborhoods fixes the colored prefix
+  and preserves distances, so one branch with their multiplicity is
+  exact. The counts sum to \(15!\): 329,792,601,600 orders use ten
+  colors, 841,475,174,400 use eleven, and 136,406,592,000 use twelve.
+  The displayed attaining order is also checked by literal first fit.
+\item
+  Literal permutation enumeration independently checks the complete
+  histograms for \(P_4\) (equality), the cube (known diametrical
+  exception), and the same construction with \(t=1\) (non-diametrical
+  equality, \(i=2\), \(\Gamma_\rho=8\)). The undoubled graph explains
+  why making the outside vertices independent twins matters.
+\end{itemize}
+
+\end{document}
