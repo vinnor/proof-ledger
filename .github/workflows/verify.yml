@@ -8,6 +8,7 @@ on:
 
 jobs:
   verify:
+    name: Verify Single-File Lean & Standalone Certificates
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,7 +20,7 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Verify all Lean 4 proofs, axioms, spec locks, and exact Python checkers
+      - name: Verify single-file Lean 4 proofs, axioms, spec locks, and exact Python checkers
         run: |
           python3 - << 'PYEOF'
           import json, os, re, subprocess, sys
@@ -63,13 +64,15 @@ jobs:
                   else: out.append(code[i]); i += 1
               return "".join(out)
 
-          entries = sorted(
+          all_meta = sorted(
               p.parent for base in ("conjectures", "erdos")
               if (ROOT / base).is_dir()
               for p in (ROOT / base).glob("*/meta.json")
           )
-          if not entries:
-              raise SystemExit("No entries with meta.json found.")
+          entries = [
+              e for e in all_meta
+              if json.loads((e / "meta.json").read_text(encoding="utf-8")).get("layout", "single-file") != "lake-package"
+          ]
 
           installed = set()
           mathlib_envs = {}
@@ -109,14 +112,12 @@ jobs:
 
               spec_path = entry / "Spec.lean"
               proof_path = entry / "Proof.lean"
-              verify_py = entry / "verify.py"
 
               spec_text = spec_path.read_text(encoding="utf-8")
               proof_text = proof_path.read_text(encoding="utf-8")
               uses_mathlib = bool(re.search(r"^\s*import\s+Mathlib\b", proof_text, re.MULTILINE))
               lake_env_dir = ensure_mathlib_env(lean_ver, meta["mathlib_revision"]) if uses_mathlib else None
 
-              # 1. Spec lock & forbidden construct scan
               if not proof_text.lstrip().startswith(spec_text.strip()):
                   raise SystemExit(f"{rel}: Proof.lean does not begin verbatim with Spec.lean")
               for name, txt in (("Spec.lean", spec_text), ("Proof.lean", proof_text)):
@@ -125,7 +126,6 @@ jobs:
                   if hits:
                       raise SystemExit(f"{rel}/{name}: forbidden constructs found: {hits}")
 
-              # 2. Lean kernel compile with -DwarningAsError=true
               for fname in ("Spec.lean", "Proof.lean"):
                   target_abs = str((entry / fname).resolve())
                   if lake_env_dir is not None:
@@ -146,7 +146,6 @@ jobs:
                   if fname == "Proof.lean":
                       proof_log = out
 
-              # 3. Axiom check
               reports = {}
               for nm, deps in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", proof_log):
                   reports[nm] = {d.strip() for d in deps.split(",") if d.strip()}
@@ -161,7 +160,6 @@ jobs:
                   raise SystemExit(f"{rel}: axiom mismatch: got {sorted(reports[main_thm])}, expected {sorted(meta['axioms'])}")
               print(f"  [OK] Lean 4.{lean_ver} kernel + axioms verified: {sorted(reports[main_thm])}", flush=True)
 
-              # 4. Exact Python checker
               print("  -> python3 -B verify.py", flush=True)
               subprocess.run(
                   [sys.executable, "-B", "verify.py"],
@@ -169,8 +167,6 @@ jobs:
                   env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
               )
               print(f"  [OK] {rel} passed all 4 verification gates!", flush=True)
-
-          print(f"\nALL {len(entries)} LEAN ENTRY/ENTRIES PASSED CI VERIFICATION.", flush=True)
 
           standalone_checkers = sorted(
               p for base in ("conjectures", "erdos")
@@ -188,5 +184,238 @@ jobs:
               )
               print(f"  [OK] {rel}/verify.py passed!", flush=True)
 
-          print(f"\nALL {len(entries)} LEAN + {len(standalone_checkers)} STANDALONE CERTIFICATE(S) PASSED CI.", flush=True)
+          print(f"\nALL {len(entries)} SINGLE-FILE LEAN + {len(standalone_checkers)} STANDALONE CERTIFICATE(S) PASSED CI.", flush=True)
+          PYEOF
+
+  verify-lake:
+    name: Verify Modular Lean 4 Lake Packages & leanchecker Replay
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify modular Lake packages, all-owned axioms, leanchecker replay, and exact Python checkers
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, re, shutil, subprocess, sys, tempfile, textwrap
+          from pathlib import Path
+
+          ROOT = Path(".").resolve()
+          PERMITTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+          FORBIDDEN = [
+              (r"\bsorry\b", "sorry"),
+              (r"\badmit\b", "admit"),
+              (r"\bsorryAx\b", "sorryAx"),
+              (r"^\s*(?:private\s+|protected\s+)?axiom\s+", "custom axiom"),
+              (r"^\s*(?:private\s+|protected\s+)?opaque\s+", "opaque"),
+              (r"^\s*(?:private\s+|protected\s+)?unsafe\s+", "unsafe"),
+              (r"^\s*(?:private\s+|protected\s+)?partial\s+", "partial"),
+              (r"\bnative_decide\b", "native_decide"),
+              (r"\bimplemented_by\b", "implemented_by"),
+              (r"@\[[^\]]*\bextern\b", "@[extern]"),
+          ]
+
+          def strip_comments(code: str) -> str:
+              out, i, n, depth, in_str = [], 0, len(code), 0, False
+              while i < n:
+                  if in_str:
+                      if code[i] == "\\" and i + 1 < n:
+                          i += 2; continue
+                      if code[i] == '"':
+                          in_str = False; out.append('"')
+                      i += 1; continue
+                  if depth > 0:
+                      if code[i:i+2] == "/-": depth += 1; i += 2
+                      elif code[i:i+2] == "-/": depth -= 1; i += 2
+                      else:
+                          if code[i] == "\n": out.append("\n")
+                          i += 1
+                      continue
+                  if code[i:i+2] == "/-": depth = 1; i += 2
+                  elif code[i:i+2] == "--":
+                      while i < n and code[i] != "\n": i += 1
+                  elif code[i] == '"': in_str = True; out.append('"'); i += 1
+                  else: out.append(code[i]); i += 1
+              return "".join(out)
+
+          lake_entries = [
+              p.parent for base in ("conjectures", "erdos")
+              if (ROOT / base).is_dir()
+              for p in sorted((ROOT / base).glob("*/meta.json"))
+              if json.loads(p.read_text(encoding="utf-8")).get("layout") == "lake-package"
+          ]
+          if not lake_entries:
+              print("No lake-package entries found.")
+              sys.exit(0)
+
+          installed = set()
+          for entry in lake_entries:
+              rel = entry.relative_to(ROOT).as_posix()
+              meta = json.loads((entry / "meta.json").read_text(encoding="utf-8"))
+              lean_dir = entry / "lean"
+              root_mod = meta["root_module"]
+              main_thm = meta["main_theorem_name"]
+              ns = root_mod.split(".", 1)[0]
+              lean_ver = meta["lean_version"]
+              toolchain = f"leanprover/lean4:v{lean_ver}"
+
+              print(f"\n=== VERIFYING LAKE PACKAGE {rel} ({root_mod}) ===", flush=True)
+
+              # 1. Static forbidden-construct scan across all project Lean files
+              lean_files = sorted(lean_dir.glob("*.lean")) + sorted((lean_dir / ns).rglob("*.lean"))
+              modules = sorted(
+                  f"{ns}." + f.relative_to(lean_dir / ns).with_suffix("").as_posix().replace("/", ".")
+                  for f in (lean_dir / ns).rglob("*.lean")
+              )
+              if not modules:
+                  raise SystemExit(f"{rel}: no modules found under lean/{ns}/")
+              for lf in lean_files:
+                  cleaned = strip_comments(lf.read_text(encoding="utf-8"))
+                  hits = [lbl for pat, lbl in FORBIDDEN if re.search(pat, cleaned, re.MULTILINE)]
+                  if hits:
+                      raise SystemExit(f"{rel}/{lf.relative_to(entry)}: forbidden constructs found: {hits}")
+              print(f"  [OK] Static forbidden-construct scan clean ({len(modules)} modules)", flush=True)
+
+              # 2. Install toolchain, fetch Mathlib4 cache, and build root closure
+              if toolchain not in installed:
+                  subprocess.run(["elan", "toolchain", "install", toolchain], check=True)
+                  installed.add(toolchain)
+
+              print("  -> lake exe cache get", flush=True)
+              subprocess.run(["lake", "exe", "cache", "get"], cwd=lean_dir, check=True)
+
+              print(f"  -> lake build -j2 {root_mod} {ns}", flush=True)
+              build_proc = subprocess.run(
+                  ["lake", "build", "-j2", root_mod, ns],
+                  cwd=lean_dir,
+                  capture_output=True,
+                  text=True,
+              )
+              build_out = (build_proc.stdout or "") + "\n" + (build_proc.stderr or "")
+              print(build_out.strip(), flush=True)
+              if build_proc.returncode != 0:
+                  raise SystemExit(f"{rel}: lake build exited with {build_proc.returncode}")
+              if re.search(r"(?:^|\s)warning:", build_out, re.MULTILINE | re.IGNORECASE):
+                  raise SystemExit(f"{rel}: lake build reported a warning")
+              print(f"  [OK] lake build {root_mod} passed with zero warnings", flush=True)
+
+              # 3. All-owned declaration & axiom audit (every public & private decl in all modules)
+              imports = "\n".join(f"import {m}" for m in modules)
+              mod_lits = ", ".join(json.dumps(m) for m in modules)
+              allowed_lits = ", ".join("`" + a for a in sorted(PERMITTED_AXIOMS))
+              audit_code = imports + "\n" + textwrap.dedent(f'''\
+          import Lean.Util.CollectAxioms
+          import Lean.PrivateName
+          import Lean.Elab.Command
+          import Lean.Data.Json
+
+          set_option maxRecDepth 100000
+          set_option maxHeartbeats 0
+
+          open Lean Elab Command in
+          run_cmd do
+            let expectedModules : Array String := #[{mod_lits}]
+            let allowed : Array Name := #[{allowed_lits}]
+            let env ← getEnv
+            let mut rawNames : NameSet := {{}}
+            let mut seenModules : Array String := #[]
+            for h : idx in [0:env.header.modules.size] do
+              let moduleName := env.header.modules[idx].module.toString
+              if expectedModules.contains moduleName then
+                seenModules := seenModules.push moduleName
+                for name in env.header.moduleData[idx]!.constNames do
+                  rawNames := rawNames.insert name
+            unless seenModules.size == expectedModules.size && expectedModules.all seenModules.contains do
+              throwError "Incomplete project module inventory"
+            let mut audited : NameSet := {{}}
+            let mut decls := 0
+            let mut thms := 0
+            for (name, info) in env.constants.toList do
+              let owner := match env.getModuleIdxFor? name |>.bind (env.header.modules[·]?) with
+                | some mod => mod.module.toString
+                | none => ""
+              if expectedModules.contains owner || rawNames.contains name then
+                decls := decls + 1
+                audited := audited.insert name
+                if info.isTheorem then thms := thms + 1
+                if let .axiomInfo _ := info then
+                  unless allowed.contains name do
+                    throwError "Forbidden project axiom: {{name}}"
+                let axioms ← collectAxioms name
+                for ax in axioms do
+                  unless allowed.contains ax do
+                    throwError "Forbidden axiom {{ax}} in {{name}}"
+            for name in rawNames.toArray do
+              unless audited.contains name do
+                throwError "Declaration escaped audit: {{name}}"
+            let _ ← getConstInfo `{main_thm}
+            unless audited.contains `{main_thm} do
+              throwError "Required theorem outside audited ownership: {main_thm}"
+            let mainAxioms ← collectAxioms `{main_thm}
+            let summary := Json.mkObj [
+              ("modules", toJson seenModules.size),
+              ("declarations", toJson decls),
+              ("theorems", toJson thms),
+              ("main_axioms", toJson (mainAxioms.map (·.toString)))
+            ]
+            logInfo m!"ALL-OWNED-SUMMARY {{summary.compress}}"
+          ''')
+              with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, encoding="utf-8") as tf:
+                  tf.write(audit_code)
+                  audit_path = tf.name
+              try:
+                  print("  -> Running all-owned declaration & axiom audit...", flush=True)
+                  aud_proc = subprocess.run(
+                      ["lake", "env", "lean", "-j1", "-DmaxRecDepth=65536", "-DwarningAsError=true", audit_path],
+                      cwd=lean_dir,
+                      capture_output=True,
+                      text=True,
+                  )
+              finally:
+                  os.unlink(audit_path)
+              aud_out = (aud_proc.stdout or "") + "\n" + (aud_proc.stderr or "")
+              print(aud_out.strip(), flush=True)
+              if aud_proc.returncode != 0:
+                  raise SystemExit(f"{rel}: all-owned axiom audit failed ({aud_proc.returncode})")
+              m_sum = re.search(r"ALL-OWNED-SUMMARY (\{.*\})", aud_out)
+              if not m_sum:
+                  raise SystemExit(f"{rel}: missing ALL-OWNED-SUMMARY output")
+              summary = json.loads(m_sum.group(1))
+              if set(summary["main_axioms"]) != set(meta["axioms"]):
+                  raise SystemExit(f"{rel}: main theorem axiom mismatch: {summary['main_axioms']} vs {meta['axioms']}")
+              print(f"  [OK] Audited {summary['declarations']} declarations ({summary['theorems']} theorems) across {summary['modules']} modules; axioms={sorted(summary['main_axioms'])}", flush=True)
+
+              # 4. External leanchecker kernel replay
+              print(f"  -> lake env leanchecker -v {ns}", flush=True)
+              rep_proc = subprocess.run(
+                  ["lake", "env", "leanchecker", "-v", ns],
+                  cwd=lean_dir,
+                  env=dict(os.environ, LEAN_NUM_THREADS="1"),
+                  capture_output=True,
+                  text=True,
+              )
+              rep_out = (rep_proc.stdout or "") + "\n" + (rep_proc.stderr or "")
+              print(rep_out.strip(), flush=True)
+              if rep_proc.returncode != 0:
+                  raise SystemExit(f"{rel}: leanchecker replay exited with {rep_proc.returncode}")
+              print(f"  [OK] External leanchecker kernel replay passed for all {len(modules)} modules", flush=True)
+
+              # 5. Exact Python checker
+              if (entry / "verify.py").is_file():
+                  print("  -> python3 -B verify.py", flush=True)
+                  subprocess.run(
+                      [sys.executable, "-B", "verify.py"],
+                      cwd=entry,
+                      check=True,
+                      env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+                  )
+                  print(f"  [OK] {rel}/verify.py passed!", flush=True)
+
+          print(f"\nALL {len(lake_entries)} MODULAR LAKE PACKAGE(S) PASSED CI VERIFICATION.", flush=True)
           PYEOF

@@ -1,0 +1,543 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\iot}{\iota_1}
+\newcommand{\gt}{\gamma_t}
+
+\title[Vertex-Criticality for $K_{1,2}$-Isolation in Triangle-Free Cubic Graphs]{Vertex-Criticality of Extremal Triangle-Free Cubic Graphs for $K_{1,2}$-Isolation}
+\author{vinnor}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a finite simple graph $X$, let $\iot(X)$ denote its $K_{1,2}$-isolation number, that is, the minimum cardinality of a set $S \subseteq V(X)$ such that $X - N_X[S]$ has maximum degree at most~$1$. Answering Problem~19 of B\"uy\"uk\c{c}olak and Yetgin (\texttt{arXiv:2611.39474v1}), we prove unconditionally that every finite, simple, connected, triangle-free cubic graph $G$ satisfying $\iot(G) = |V(G)|/4$ is vertex-critical: for every vertex $v \in V(G)$, $\iot(G - v) = \iot(G) - 1$. The proof combines maximum-cut switching, vertex-identification quotients, and the total domination bound of Henning and Yeo across a complete structural decomposition of $G - v$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+Let $X = (V(X), E(X))$ be a finite simple graph. For a vertex $x \in V(X)$, let $N_X(x)$ and $N_X[x] = N_X(x) \cup \{x\}$ denote its open and closed neighborhoods, respectively, and for $S \subseteq V(X)$ put $N_X[S] = \bigcup_{x \in S} N_X[x]$. A subset $S \subseteq V(X)$ is a \emph{$K_{1,2}$-isolating set} (or \emph{isolator}) of $X$ if the residual graph $X - N_X[S]$ contains no copy of $K_{1,2}$, equivalently if $\Delta(X - N_X[S]) \le 1$. The \emph{$K_{1,2}$-isolation number} $\iot(X)$ is the minimum size of a $K_{1,2}$-isolating set of $X$.
+
+In~\cite{BY26}, B\"uy\"uk\c{c}olak and Yetgin studied $\iot(G)$ for triangle-free cubic graphs $G$, proved that every connected bipartite cubic graph $G$ achieving the sharp bound $\iot(G) = |V(G)|/4$ is vertex-critical, constructed nonbipartite tight examples (such as a $16$-vertex graph $J$ with $\iot(J) = 4$), and posed the following open problem.
+
+\begin{theorem}[Resolution of Problem~19 of~\cite{BY26}]\label{thm:main}
+Let $G$ be a finite, simple, connected, triangle-free cubic graph with $|V(G)| = 4k$ and $\iot(G) = k$. Then
+\[
+\iot(G - v) = k - 1 \qquad \text{for every } v \in V(G).
+\]
+\end{theorem}
+
+Fix an arbitrary vertex $v \in V(G)$ and set $H := G - v$. Since $G$ is cubic and triangle-free, $H$ is a simple triangle-free graph of order $4k - 1$ having three pairwise nonadjacent vertices of degree~$2$ (the neighbors of $v$, called \emph{ports}) and all other vertices of degree~$3$ (called \emph{ordinary} vertices). If $S \subseteq V(H)$ isolates $H$, then $S \cup \{v\}$ isolates $G$, so $\iot(H) \ge \iot(G) - 1 = k - 1$ always holds. Thus Theorem~\ref{thm:main} reduces to showing $\iot(H) \le k - 1$.
+
+Our proof relies on one classical external result on total domination. Recall that a subset $D \subseteq V(F)$ is a \emph{total dominating set} of a graph $F$ if every vertex $x \in V(F)$ has at least one neighbor in $D$ (in particular, $x$ does not dominate itself); the \emph{total domination number} $\gt(F)$ is the minimum cardinality of a total dominating set of $F$ (with the convention $\gt(F) = +\infty$ if $F$ has an isolated vertex).
+
+\begin{theorem}[Henning--Yeo {\cite[Theorem~2]{HY07}}, specialized to at most one low component of order $\ge 4$]\label{thm:HY}
+Let $F$ be a finite, simple, connected graph of order $n$ with $\delta(F) \ge 2$ and $\Delta(F) \ge 3$. Call a vertex \emph{low} (or \emph{small}) if its degree in $F$ is~$2$, and \emph{high} (or \emph{large}) if its degree in $F$ is at least~$3$. Then every component of the subgraph induced by the low vertices is a path. Call such a path component \emph{charged} if it has:
+\begin{enumerate}[label=(\roman*)]
+\item order $\equiv 3 \pmod{4}$; or
+\item order $\equiv 0 \pmod{4}$ and its two exterior high neighbors coincide or are adjacent; or
+\item order $\equiv 1 \pmod{4}$ of order at least~$5$ and its two exterior high neighbors coincide.
+\end{enumerate}
+Suppose further that $F$ has at most one low path component of order at least~$4$ (equivalently, $F$ is reduced with at most one unreduced $P_4$-type component). If $p$ is the number of charged low path components of $F$, then
+\[
+\gt(F) \le \frac{n + p}{2}.
+\]
+\end{theorem}
+
+\begin{remark}
+Without the hypothesis of at most one low component of order at least~$4$ (or prior reduction of parallel $P_4$-paths), the literal unreduced inequality can fail: the $14$-vertex graph $\Theta_{5,5,5}$ consisting of two nonadjacent degree-$3$ vertices joined by three internally disjoint $4$-vertex paths of degree-$2$ vertices satisfies $n = 14$, $\delta = 2$, $\Delta = 3$, $p = 0$, and $\gt(\Theta_{5,5,5}) = 8 > 14/2$ (formally verified as \texttt{henning\_yeo\_unreduced\_counterexample} in \texttt{lean/Conjectures/HenningYeoCore.lean}). Every invocation of Theorem~\ref{thm:HY} in this paper has at most one low component of order at least~$4$ (and in most invocations, zero such components), as verified formally for every branch in \texttt{lean/}.
+\end{remark}
+
+The paper is organized strictly along an acyclic dependency hierarchy: Section~\ref{sec:prelim} sets up the maximum-cut calculus, crossing-leaf switching, and the no-leaf path and quotient lemmas; Section~\ref{sec:aux} proves the auxiliary one-pole and order-$4m$ two-port isolation bounds and resolves disconnected $H$; Section~\ref{sec:leaf} resolves connected $H$ admitting a maximum cut with a crossing leaf; Section~\ref{sec:struct} establishes the leaf-free structural reductions (antipodal two-port crossing hexagons, disjoint exterior pairs, and mated pairs of middle triples); Section~\ref{sec:endport} resolves leaf-free $H$ in which every maximum cut contains an endport triple; Section~\ref{sec:noendport} resolves leaf-free $H$ admitting an endport-free maximum cut; and Section~\ref{sec:proof-main} assembles all branches to complete the proof of Theorem~\ref{thm:main}.
+
+\section{Maximum-Cut Preliminaries, Crossing Leaves, and Quotients}\label{sec:prelim}
+
+For a graph $X$ and a $2$-coloring (cut) $c \colon V(X) \to \{\text{black}, \text{white}\}$, an edge $xy \in E(X)$ is \emph{crossing} if $c(x) \ne c(y)$ and \emph{noncrossing} (or \emph{same-side}) otherwise. Let $F$ be the bipartite spanning subgraph of $X$ formed by all crossing edges. For each $x \in V(X)$, let $d_F(x)$ and $d_{\mathrm{nc}}(x) = d_X(x) - d_F(x)$ denote its crossing and noncrossing degrees, and define its \emph{switch slack} by
+\[
+\mathrm{sl}(x) := d_F(x) - d_{\mathrm{nc}}(x).
+\]
+For a subset $U \subseteq V(X)$, \emph{switching} $U$ means flipping the colors of all vertices in $U$. Let $e_F(U)$ and $e_{\mathrm{nc}}(U)$ denote the numbers of crossing and noncrossing edges of $X$ with both endpoints in $U$. Then the \emph{switch loss} (original crossing edges minus new crossing edges) is
+\[
+\mathrm{loss}(U) = \sum_{x \in U} \mathrm{sl}(x) - 2 e_F(U) + 2 e_{\mathrm{nc}}(U),
+\]
+and the \emph{switch gain} is $-\mathrm{loss}(U)$.
+
+\begin{lemma}[Basic Maximum-Cut Properties]\label{lem:maxcut-basic}
+Let $X$ be a finite simple subcubic graph and fix a maximum cut of $X$ with crossing graph $F$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $x \in V(X)$, $\mathrm{sl}(x) \ge 0$, so $d_{\mathrm{nc}}(x) \le 1$; hence the noncrossing edges form a matching.
+\item Every vertex of degree~$3$ in $X$ has $d_F(x) \in \{2, 3\}$ (with $\mathrm{sl}(x) = 1$ if $d_F(x) = 2$ and $\mathrm{sl}(x) = 3$ if $d_F(x) = 3$). Every vertex of degree~$2$ in $X$ has $d_F(x) \in \{1, 2\}$ (with $\mathrm{sl}(x) = 0$ if $d_F(x) = 1$ and $\mathrm{sl}(x) = 2$ if $d_F(x) = 2$).
+\item $F$ has the same connected components as $X$.
+\item If $D \subseteq V(F)$ is a total dominating set of $F$, then each color class of $D$ (black or white) isolates $X$; in particular, $\iot(X) \le \lfloor \gt(F)/2 \rfloor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(a) and~(b) follow from $\mathrm{loss}(\{x\}) = \mathrm{sl}(x) \ge 0$. For~(c), if a component $C$ of $F$ is properly contained in a component of $X$, then $C$ sends at least one noncrossing edge and zero crossing edges to $V(X) \setminus C$, so switching $C$ strictly increases the cut size. For~(d), if $S$ is the black subset of $D$, then $S$ covers every white vertex of $X$, so $X - N_X[S]$ contains only black vertices and hence only noncrossing edges, which form a matching by~(a). The white subset is symmetric.
+\end{proof}
+
+In a maximum cut of a subcubic graph, we call a vertex \emph{low} (or \emph{small}) if $d_F(x) = 2$, \emph{high} (or \emph{large}) if $d_F(x) = 3$, and a \emph{crossing leaf} if $d_F(x) = 1$. If $xy$ is a noncrossing edge, we call $x$ and $y$ \emph{mates} (or \emph{same-side mates}). A \emph{low triple} (or \emph{small triple}) is a $3$-vertex path of low vertices in the crossing graph.
+
+\begin{lemma}[Crossing-Leaf Switching Lemma]\label{lem:leaf-switch}
+Let $X$ be a finite, simple, triangle-free graph with maximum degree at most~$3$ in which the vertices of degree~$2$ (ports) form an independent set and all other vertices are cubic. Fix a maximum cut of $X$ with crossing graph $F$, let $L$ be the set of crossing leaves of $F$, and set $F' := F - L$.
+\begin{enumerate}[label=(\alph*)]
+\item Every $\ell \in L$ is a port with one crossing neighbor $a_\ell$ and one noncrossing neighbor $b_\ell$. Moreover, $d_F(a_\ell) = 3$, $d_F(b_\ell) = 2$, and the pairs $\{a_\ell, b_\ell\}$ ($\ell \in L$) are pairwise disjoint, with $a_\ell$ and $b_\ell$ of opposite colors and degree~$2$ in $F'$. In particular, $\delta(F') \ge 2$ and the connected components of $F'$ are the restrictions of the connected components of $X$ to $V(F')$.
+\item Every $3$-vertex path of degree-$2$ vertices in $F'$ contains a port outside $L$.
+\item For any total dominating set $D$ of $F'$, each color class of $D$ isolates $X$; in particular, $\iot(X) \le \lfloor \gt(F')/2 \rfloor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:maxcut-basic}(b), every crossing leaf $\ell \in L$ is a port with one crossing neighbor $a_\ell$ and one noncrossing neighbor $b_\ell$. Since ports are independent, $a_\ell$ and $b_\ell$ are cubic. If $d_F(a_\ell) = 2$, switching $\{\ell, a_\ell\}$ has loss $0 + 1 - 2 = -1$, contradicting maximality. Hence $d_F(a_\ell) = 3$, so $a_\ell$ has no noncrossing edge and $d_{F'}(a_\ell) = 2$ (assuming $a_\ell$ meets no other leaf). Two leaves $\ell_1, \ell_2$ cannot share a crossing neighbor $a$: switching $\{\ell_1, \ell_2, a\}$ would have loss $0 + 0 + 3 - 4 = -1$. Two leaves cannot share a noncrossing neighbor by Lemma~\ref{lem:maxcut-basic}(a), and $a_\ell \ne b_{\ell'}$ since $d_{\mathrm{nc}}(a_\ell) = 0$. Finally, $b_\ell$ has noncrossing edge $\ell b_\ell$, so $d_{F'}(b_\ell) = d_F(b_\ell) = 2$. Deleting leaves preserves connectedness of components.
+
+(b) Suppose $Y$ is a $3$-vertex path of degree-$2$ vertices in $F'$ containing no port outside $L$. Every $y \in Y$ is cubic in $X$. Let $s$ be the number of vertices of $Y$ belonging to $\bigcup_{\ell \in L} \{a_\ell, b_\ell\}$. In $X - L$, ordinary vertices outside the leaf-endpoint pairs have slack~$1$, while each $a_\ell$ or $b_\ell$ has slack~$2$ (both remaining edges crossing). By triangle-freeness, the only edges inside $Y$ are the two crossing path edges. Thus switching $Y$ in $X - L$ changes the crossing count by $4 - (3 + s) = 1 - s$. For each $\ell \in L$, $a_\ell$ and $b_\ell$ have opposite colors; if both belonged to $Y$ they would have to be adjacent on the crossing $3$-path $Y$, forming a triangle with $\ell$. Thus at most one endpoint of each pair lies in $Y$. For each of the $s$ leaves $\ell$ whose pair meets $Y$, its two neighbors now have the same color, so placing $\ell$ opposite them yields $2$ crossing edges instead of~$1$ (gain $+1$ per pair), while all other leaves keep their original contribution. The net gain in $X$ is $(1 - s) + s = 1$, contradicting maximality.
+
+(c) Let $S$ be the black color class of $D$. Then $S$ covers every white vertex of $X - L$. Among black vertices of $X - L$, edges form a matching by Lemma~\ref{lem:maxcut-basic}(a). A surviving black leaf $\ell \in L$ has its crossing neighbor $a_\ell$ white (hence covered), while its black noncrossing neighbor $b_\ell$ has no other noncrossing edge and all white neighbors of $b_\ell$ are covered, so $\ell b_\ell$ is an isolated edge. If a white leaf $\ell \in L$ survives, its noncrossing neighbor $b_\ell$ is white (hence covered), so $\ell$ can meet only its black crossing neighbor $a_\ell$, which has no noncrossing edge and meets no other leaf by~(a). Thus $\Delta(X - N_X[S]) \le 1$. The white class is symmetric.
+\end{proof}
+
+\begin{lemma}[No-Leaf Path Restriction and Quotient Lemma]\label{lem:noleaf-base}
+Let $X$ be a finite, simple, connected, triangle-free graph of odd order in which the vertices of degree~$2$ (ports) are independent and all other vertices are cubic. Assume that every maximum cut of $X$ is leaf-free.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Path restriction.)} In the crossing graph $F$ of any maximum cut of $X$, every component of the subgraph induced by the low vertices has order at most~$3$. Every low triple either has the form ordinary--port--ordinary (a \emph{middle}) or port--ordinary--port (an \emph{endport triple}). Consequently, only low triples are charged in Theorem~\ref{thm:HY}.
+\item \emph{(Quotient lemma.)} In any bipartite crossing graph $F$ containing a low triple $x - r - y$ with distinct exterior neighbors $a, b$, form $J$ by deleting $x, r, y$ and identifying $a, b$ into a single vertex $q$ (suppressing parallel edges). Assuming $J$ has no isolated vertex (or with the convention $\gt(J) = +\infty$ otherwise),
+\[
+\gt(F) \le \gt(J) + 2.
+\]
+More precisely, each color class of a total dominating set of $J$ lifts independently in its own color to cover all opposite-color vertices of $F$ at cost~$+1$. Disjoint $5$-vertex blocks (each consisting of a low triple together with its two distinct exterior neighbors) may be reduced simultaneously by sequential application, even when crossing edges join different exterior pairs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:leaf-switch}(b) (with $L = \emptyset$), every low triple contains a port. If a low triple has exactly one port and that port is at an endpoint, say $p - u - w$, then switching $\{u, w\}$ alone has slack sum $1 + 1 = 2$, one internal crossing edge $uw$, and no internal noncrossing edge (since $u$ and $w$ have opposite colors), hence loss~$0$, and turns the edge $pu$ noncrossing, making $p$ a crossing leaf, contradiction. Thus every low triple is a middle or an endport triple. Four consecutive low vertices would have alternating port/ordinary types; switching the middle-type triple of three vertices at zero loss turns the edge to the adjacent outside port noncrossing, making that outside port a crossing leaf (a crossing chord between the two ends of the $4$-path would make an isolated $4$-cycle component of $F$, impossible since $F$ is connected of odd order). Thus every low component has order at most~$3$, so conditions~(ii) and~(iii) of Theorem~\ref{thm:HY} never occur.
+
+(b) Without loss of generality let $a, b$ (and $r$) be black, and $x, y$ white. Let $D_B \cup D_W$ be a total dominating set of $J$. From the black set $D_B$, replace $q$ by $\{a, b\}$ if $q \in D_B$, and otherwise add $r$; the resulting black set has size $|D_B| + 1$ and covers all white vertices of $F$ (including $x, y$). From the white set $D_W$, since $D_W$ covers $q$ in $J$, it covers at least one of $a, b$ in $F$, say $a$; adding $y$ covers $b$ and $r$ at size $|D_W| + 1$. Thus $\gt(F) \le |D_B| + |D_W| + 2$. Applying the construction sequentially handles simultaneous reductions of disjoint $5$-vertex blocks, as deleting one triple and identifying its exterior pair does not alter any other disjoint triple or identify the members of another disjoint exterior pair.
+\end{proof}
+
+\section{One-Pole and Two-Port Bounds, and Disconnected $H$}\label{sec:aux}
+
+\begin{theorem}[One-Pole Bound]\label{thm:one-pole}
+Let $A$ be a finite, simple, connected, triangle-free graph with exactly one vertex $r$ of degree~$2$ and all other vertices of degree~$3$. Then
+\[
+\iot(A) \le \left\lfloor \frac{|V(A)|}{4} \right\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $n := |V(A)|$; degree-sum parity forces $n$ odd. If some maximum cut of $A$ has $r$ as a crossing leaf, let $F$ be its crossing graph. By Lemma~\ref{lem:leaf-switch}(a)--(b), $F' = F - r$ is connected of even order $n - 1$, has $\delta(F') \ge 2$, and has no low triple (as there is no other port); hence $F'$ cannot be a cycle and $\Delta(F') \ge 3$. By Theorem~\ref{thm:HY} with $p = 0$, $\gt(F') \le (n - 1)/2$, so Lemma~\ref{lem:leaf-switch}(c) gives $\iot(A) \le \lfloor (n - 1)/4 \rfloor = \lfloor n/4 \rfloor$.
+
+Assume therefore that no maximum cut of $A$ has a crossing leaf, and suppose for contradiction that $\iot(A) > \lfloor n/4 \rfloor$. By Lemma~\ref{lem:noleaf-base}(a), in any maximum cut with crossing graph $F$ (connected of odd order, hence not a cycle, $\Delta(F) \ge 3$), every low component has order at most~$3$ and the only possible charged component is a unique middle triple $x - r - y$ centered at $r$. By Theorem~\ref{thm:HY}, $\gt(F) \le (n + 1)/2$ always, and $\gt(F) \le n/2$ when no such triple exists. If $n = 4m + 1$, then $\lfloor (n+1)/4 \rfloor = m = \lfloor n/4 \rfloor$; if $n = 4m + 3$ and no low triple occurs in some maximum cut, then $\lfloor n/4 \rfloor = m$. Thus we must have $n = 4m + 3$ and, in \emph{every} maximum cut of $A$, the two neighbors $x, y$ of $r$ together with $r$ form a low triple $x - r - y$.
+
+Fix such a maximum cut. Name the neighbors of $x$ other than $r$ as $a, c$ (with $xa$ crossing, $xc$ noncrossing) and those of $y$ other than $r$ as $b, d$ (with $yb$ crossing, $yd$ noncrossing). Color $r, a, b$ black and $x, y, c, d$ white. By triangle-freeness, $ac, bd \notin E(A)$; by Lemma~\ref{lem:maxcut-basic}(a), $c \ne d$; and $a \ne b$, else switching $\{x, r, y, a\}$ has gain at least $8 - (1 + 2 + 1 + 3) = 1$ (no noncrossing chords by triangle-freeness). Opposite colors preclude all other coincidences.
+
+Set $K := A - \{x, r, y\}$ (order $4m$), in which $a, b, c, d$ are degree-$2$ ports. For any cut of $K$, the maximum number of crossing edges gained upon restoring $\{x, r, y\}$ is determined by the pair types of $(a, c)$ and $(b, d)$:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Pair types for $(a, c)$ and $(b, d)$ & Maximum added crossings \\
+\midrule
+Both mixed ($a \ne c$ and $b \ne d$) & $4$ \\
+One mixed and one monochrome & $5$ \\
+Both monochrome, same color ($a = c = b = d$) & $6$ \\
+Both monochrome, opposite colors & $5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, each mixed pair contributes~$1$, each monochrome pair contributes~$0$ or~$2$, and $x - r - y$ contributes~$2$ if $x, y$ get equal colors and~$1$ otherwise (when $a = c \ne b = d$, taking both contributions of~$2$ forces $x$ and $y$ opposite, leaving $r$ a crossing leaf). Consequently, the restricted cut is maximum in $K$, and \emph{every} maximum cut of $K$ splits both pairs $(a, c)$ and $(b, d)$. In any such maximum cut, each of $a, b, c, d$ has crossing degree~$2$ in $K$ (switching a degree-$1$ port would break a pair at zero loss).
+
+Let $J$ be the crossing graph of a maximum cut of $K$; then $\delta(J) \ge 2$. Suppose $J$ contains a low triple $Y$ containing $s$ ports of $K$. At most one member of each pair $\{a, c\}$, $\{b, d\}$ can lie in $Y$ (members have opposite colors, so would be adjacent on $Y$, forming a triangle with $x$ or $y$). Switching $Y$ in $K$ has gain $1 - s$. For $s = 0$ this improves the cut of $K$; for $s = 1$ it gives a maximum cut of $K$ breaking a pair; for $s = 2$ (loss~$1$) both pairs become monochrome, which either improves the cut of $A$ (same color: $+2$ vs $-1$) or gives a maximum cut of $A$ with $r$ a crossing leaf (opposite colors: $+1$ vs $-1$). Thus $J$ has no low triple.
+
+Return to our fixed maximum cut with $a, b$ black. Every common $J$-neighbor of $a, b$ is high (otherwise $a$ and $b$ sit on a low triple) and differs from $c, d$ (as $ac, bd \notin E(A)$).
+\begin{itemize}
+\item If $a, b$ have two common $J$-neighbors $u, w$, switching $\{a, b, u, w\}$ in $K$ (chordless $4$-cycle) has loss $2 + 2 + 3 + 3 - 8 = 2$ and makes both pairs monochrome white. Restoring $x, y$ black and $r$ white adds~$6$ crossings, giving a maximum cut of $A$ in which $x, y$ are high, contradiction.
+\item If $a, b$ have a unique common $J$-neighbor $u$ whose third $J$-neighbor $w$ is small, then $w$ is black and non-port. Switching $\{a, b, u, w\}$ in $K$ (chordless claw by triangle-freeness) has loss $2 + 2 + 3 + 1 - 6 = 2$; the same restoration yields a contradiction. Thus $w$ is high.
+\end{itemize}
+Identify $a, b$ into a single black vertex $q$ in $J$ (suppressing any parallel edge) to form a simple bipartite graph $J^*$ of order $4m - 1$. Then $d_{J^*}(q) \in \{3, 4\}$, and if $a, b$ shared $u$, then $u$ drops to degree~$2$ with both neighbors $q, w$ high. Thus every component of $J^*$ has $\delta \ge 2$, no low triple, and hence $\Delta \ge 3$ (no cycle). Applying Theorem~\ref{thm:HY} componentwise gives $\gt(J^*) \le \lfloor (4m - 1)/2 \rfloor = 2m - 1$, so some color half $S$ has $|S| \le m - 1$:
+\begin{itemize}
+\item If $S$ is black and $q \notin S$, then $S \cup \{r\}$ (size $\le m$) covers all white vertices of $K$ and $x, y$, leaving only the black matching in $K$.
+\item If $S$ is black and $q \in S$, then $(S \setminus \{q\}) \cup \{a, b\}$ (size $\le m$) covers all white vertices of $K$ and $x, y$, leaving $r$ isolated.
+\item If $S$ is white, it covers $B(K)$ except possibly one of $a, b$. If both are covered, add $r$; if $b$ is missed, add $y$ (covering $b, d, r$, while $x$ meets only $a$ [covered] and $c$, whose $K$-neighbors are black and covered, leaving at most the isolated edge $xc$); symmetrically add $x$ if $a$ is missed.
+\end{itemize}
+In all cases $\iot(A) \le m$, contradicting our assumption.
+\end{proof}
+
+\begin{corollary}[Disconnected $H$]\label{cor:disconnected}
+In the setting of Theorem~\ref{thm:main}, if $H = G - v$ is disconnected, then $\iot(H) = k - 1$.
+\end{corollary}
+
+\begin{proof}
+Every component of $H$ contains at least one of the three ports, so $H$ has two or three components. If $H$ has three components $A_1, A_2, A_3$, each is a connected triangle-free one-pole, so Theorem~\ref{thm:one-pole} gives
+\[
+\iot(H) = \sum_{i=1}^3 \iot(A_i) \le \sum_{i=1}^3 \left\lfloor \frac{|V(A_i)|}{4} \right\rfloor \le \left\lfloor \frac{4k - 1}{4} \right\rfloor = k - 1.
+\]
+If $H$ has two components $A, B$, say $A$ has one port and $B$ has two (nonadjacent by triangle-freeness), form a connected triangle-free one-pole $D$ by adjoining a new vertex $t$ adjacent to the two ports of $B$. The odd orders $|V(A)|$ and $|V(D)|$ sum to $4k$, so $\lfloor |V(A)|/4 \rfloor + \lfloor |V(D)|/4 \rfloor = k - 1$. By Theorem~\ref{thm:one-pole}, choose isolators $S_A$ of $A$ and $S_D$ of $D$ within these bounds. If $t \in S_D$, then $S_A \cup (S_D \setminus \{t\}) \cup \{v\}$ isolates $G$ with at most $k - 1$ vertices, contradicting $\iot(G) = k$. Hence $t \notin S_D$, so $S_A \cup S_D$ isolates $H$ in size at most $k - 1$.
+\end{proof}
+
+\begin{lemma}[Two-Port Order-$4m$ Bound]\label{lem:two-port}
+Let $B$ be a finite, simple, triangle-free graph of order $4m$ ($m \ge 1$) with exactly two vertices $p, q$ of degree~$2$ (possibly adjacent) and all other vertices of degree~$3$. Then $\iot(B) \le m$.
+\end{lemma}
+
+\begin{proof}
+Assume first that $B$ is connected, and fix a maximum cut with crossing graph $F$.
+\begin{itemize}
+\item \emph{No crossing leaf.} Every low triple contains $p$ or $q$ (switching three ordinary lows gains~$1$ by triangle-freeness), so $F$ has at most two charged low components. If $F$ is a cycle $C_{4m}$, selecting two consecutive vertices out of every four gives $\gt(F) \le 2m$. Otherwise $\Delta(F) \ge 3$ and Theorem~\ref{thm:HY} gives $\gt(F) \le (4m + 2)/2 = 2m + 1$, so Lemma~\ref{lem:maxcut-basic}(d) yields $\iot(B) \le m$.
+\item \emph{Nonadjacent ports with $\ell \in \{1, 2\}$ crossing leaves.} By Lemma~\ref{lem:leaf-switch}, $F' = F - L$ is connected of order $4m - \ell$ with $\delta(F') \ge 2$ and at most $2 - \ell$ charged low components. $F'$ cannot be a cycle (odd order for $\ell = 1$; no surviving port for $\ell = 2$). Theorem~\ref{thm:HY} gives $\gt(F') \le (4m - \ell + 2 - \ell)/2 \le 2m$, and Lemma~\ref{lem:leaf-switch}(c) yields $\iot(B) \le m$.
+\item \emph{Adjacent ports $pq \in E(B)$ with $p$ a crossing leaf.} Let $b, c$ be the respective other neighbors of $p, q$ ($b \ne c$ by triangle-freeness). If $pq$ crosses, then $d_F(q) = 2$ (by connectedness of $F$), $d_F(c) = 3$ (else switching $\{p, q, c\}$ gains $4 - (0 + 2 + 1) = 1$), and $d_F(b) = 2$ (as $pb$ is noncrossing). If $pq$ is noncrossing, both $p, q$ are crossing leaves, so $d_F(b) = d_F(c) = 3$ (else switching a leaf with its crossing neighbor gains~$1$). In both cases $J := F - \{p, q\}$ is connected of order $4m - 2$ with $\delta(J) \ge 2$, $b$ and $c$ have the same color and degree~$2$ in $J$, and every low triple in $J$ uses $b$ or $c$ (otherwise its switch improves the cut in $B$). Thus $\gt(J) \le (4m - 2 + 2)/2 = 2m$ (by Theorem~\ref{thm:HY}, or directly on $C_{4m-2}$ by taking two consecutive vertices out of every four plus the last two). Take a total dominating set $D$ of $J$ of size $\le 2m$. If the color half covering $b, c$ has size $\le m$, it isolates $B$ (leaving at most the isolated edge $pq$). Otherwise the opposite half has size $\le m - 1$, and adjoining $p$ covers $p, q$ and isolates $B$.
+\end{itemize}
+Finally, suppose $B$ is disconnected. Any component with no port has order $n_0$ even and isolation number $\le \lfloor n_0/4 \rfloor$ (zero charges in the no-leaf argument). Any one-port component of odd order $n_1$ satisfies $\iot \le \lfloor n_1/4 \rfloor$ by Theorem~\ref{thm:one-pole}. If both ports lie in a single component $B_0$ of order $n_2 = 4r + 2$, the exact same no-leaf, independent-leaf, and adjacent-port calculations give $\iot(B_0) \le r + 1 = \lceil n_2/4 \rceil$ (for adjacent ports with a leaf, $|J| = 4r$ gives $\gt(J) \le 2r + 1$, so either the half covering $b, c$ has size $\le r + 1$ or the opposite half has size $\le r - 1$ and we add $p$). Since the remaining port-free components have total order $4m - n_2 = 4(m - r) - 2$ and isolation sum $\le m - r - 1$, the total is at most $(r + 1) + (m - r - 1) = m$.
+\end{proof}
+
+\section{Connected $H$ with a Crossing Leaf}\label{sec:leaf}
+
+\begin{theorem}[Crossing-Leaf Branch]\label{thm:leaf-branch}
+Let $H$ be a finite, simple, connected, triangle-free graph of order $4k - 1$ with three independent degree-$2$ ports and all other vertices cubic. If some maximum cut of $H$ has a crossing leaf, then $\iot(H) \le k - 1$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $\iot(H) \ge k$.
+
+\emph{Step 1: At most one crossing leaf.} Let $F$ be the crossing graph of a maximum cut having $\ell \ge 1$ crossing leaves $L$, and set $F' := F - L$ (order $4k - 1 - \ell$). We check that $F'$ is not a cycle. If $F'$ were an even cycle of length $s \ge 4$, then $s + \ell = 4k - 1$ and the number $t = 3 - \ell$ of non-leaf ports satisfies $t$ even (since $s$ is even and $s + \ell = 4k - 1$ is odd, so $\ell$ is odd), while every $3$ consecutive vertices on $F'$ contain a non-leaf port by Lemma~\ref{lem:leaf-switch}(b). Thus $t = 2$, $\ell = 1$, and $s \in \{4, 6\}$, contradicting $s + 1 = 4k - 1 \equiv 3 \pmod 4$ when $s = 4$ (and when $s = 6$, on $C_6$ with one leaf, the two opposite-color leaf endpoints must be antipodal by triangle-freeness, and the two non-leaf ports must be antipodal by Lemma~\ref{lem:leaf-switch}(b), leaving the remaining two non-ports antipodal of opposite color, unable to share the required noncrossing edge). Hence $\Delta(F') \ge 3$. By Lemma~\ref{lem:leaf-switch}(b), $F'$ has at most $3 - \ell$ charged low components, so Theorem~\ref{thm:HY} gives
+\[
+\gt(F') \le \frac{(4k - 1 - \ell) + (3 - \ell)}{2} = 2k + 1 - \ell.
+\]
+If $\ell \ge 2$, then $\gt(F') \le 2k - 1$ and Lemma~\ref{lem:leaf-switch}(c) yields $\iot(H) \le k - 1$, contradiction.
+
+Thus every maximum cut of $H$ has at most one crossing leaf, and some maximum cut has exactly one crossing leaf $p$. Write $J := F - p$ (connected, order $4k - 2$, degrees $2$ and $3$), call the two opposite-color neighbors $a, b$ of $p$ the \emph{roots}, and let $q, r$ be the remaining two ports. By Theorem~\ref{thm:HY} and Lemma~\ref{lem:leaf-switch}(c), $J$ has exactly two charged low components, each containing one of $q, r$, while all other low components have order at most~$2$.
+
+In $H - p$, the switch slack is~$1$ for an ordinary low vertex, $2$ for any root or port, and~$3$ for any high vertex. Switching a set meeting exactly one root regains~$1$ crossing on optimally restoring $p$; meeting $0$ or $2$ roots gives no gain on restoration. Any $4$ consecutive low vertices of a charged component have no internal noncrossing chord (by triangle-freeness and parity), so if they contain at most one root (and one port) the net gain is at least $6 - 5 = 1$. Thus any $4$-vertex low path contains both roots at opposite ends, and no low path has order $\ge 5$. Call a charged component \emph{clean} if it avoids both roots; a clean component must be a triple with its port central (an endpoint port would become a second crossing leaf upon switching the two ordinary lows at zero loss).
+
+\emph{Step 2: Identification and lift.} Choose a charged triple $W = x - m - y$ meeting as few roots as possible (picking a clean triple whenever one exists; otherwise both charged components are triples with one root each). Color $x, y$ white and let $t, s$ (black) be their respective exterior high crossing neighbors. Then $t \ne s$, else switching $W \cup \{t\}$ (restoring $p$ if needed) gains at least $8 - (4 + 3) = 1$ (any noncrossing chord inside a crossing $4$- or $6$-cycle would create a triangle). Delete $W$ from $J$ and identify $t, s$ into a black vertex $z$ (suppressing parallel edges), forming a connected bipartite graph $L$ of order $4k - 6$.
+
+We claim that $L$ cannot simultaneously have $\delta(L) \ge 2$, $\Delta(L) \ge 3$, and at most one HY charge. Otherwise Theorem~\ref{thm:HY} yields $\gt(L) \le \lfloor (4k - 6 + 1)/2 \rfloor = 2k - 3$, hence a color half $S$ of size $\le k - 2$, which lifts to isolate $H$ in size $\le k - 1$:
+\begin{itemize}
+\item if $S$ is black with $z \in S$, replace $z$ by $\{t, s\}$ (covering $W(J) \setminus \{x, y\}$ and $x, y$; $m$ has at most its isolated same-side mate);
+\item if $S$ is white and covers only $s$ among $\{t, s\}$, add $x$ (covering $m$ and $B(J) \setminus \{m\}$; $y$ meets at most its isolated mate), symmetrically add $y$ if only $t$ is covered;
+\item otherwise (black avoiding $z$, or white covering both $t, s$), add $m$ to cover $W$.
+\end{itemize}
+In every case any surviving $p$ meets only its root of the selected color, which has no noncrossing edge in $H - p$ (including if a root lay in $W$).
+
+Therefore $t, s$ must have a common neighbor $u$ outside $W$ (else $d_L(z) = 4$ and no other degree changes). Every such common neighbor $u$ is high: $u$ cannot be the remaining port (both its neighbors $t, s$ are high, whereas that port lies in a charged component), and the hexagon $W \cup \{t, s, u\}$ meets at most one root (if $W$ meets a root, the other root lies in the other charged triple), so switching it gains at least $12 - (4 + 6 + 1) = 1$ if $u$ were low. If $t, s$ have a \emph{unique} common high neighbor $u$, then $d_L(z) = 3$ and $u$ drops to degree~$2$ in $L$ adjacent to $z$ and its third $J$-neighbor $h$; avoiding the lift forces $h$ to lie in a low component of order \emph{exactly~$2$} in $J$ (extending the other charged component or forming a component of order $\le 2$ does not raise the charge count beyond~$1$). Denote that $2$-vertex low component by $h - j$.
+
+\emph{Step 3: No clean triple.} Suppose $W = x - q - y$ is clean. If $t, s$ have two common high neighbors $u, u'$, switching $W \cup \{t, s, u, u'\}$ has loss $4 + 12 - 16 = 0$ (no noncrossing chords, neither root touched), keeping leaf $p$ while making $x, y$ high and isolating $q$ among lows, contradicting Step~1. Thus there is a unique common high $u$ and a $2$-vertex low tail $h - j$. Switch $W \cup \{t, s, u, h\}$ and restore $p$ optimally: internal crossing edges are the six of the hexagon plus $uh$, with no noncrossing chord (the only same-side partner candidate for $h$ in $W$ is the port $q$), so loss is $4 + 9 + 1 - 14 = 0$ (including when $h$ is a root). The vertex $j$ loses $jh$, and its other crossing neighbor cannot be $t$ or $s$ (else $j$ would lose two crossing edges and acquire $\ge 2$ noncrossing edges in a maximum cut). Moreover $j$ is not a port, and $j$ cannot be a root (then $h$ is not a root and $p$ stays a leaf, while roots must keep both crossing edges outside $p$). Thus $j$ is ordinary and must gain a crossing edge via its mate, which must be $x$ or $y$. If $h$ were not a root, $p$ stays a leaf and both $x, y$ gain their former mates (outside the switched set) and become high, isolating $q$ among lows, contradiction. Hence \emph{every clean triple requires a root $h$ whose sole low neighbor $j$ is mated to an end of that triple}.
+
+Now switch $W$ alone (zero loss), keeping leaf $p$: $W$ remains a clean triple with $t, s$ becoming low and the former mates of $x, y$ becoming high. Applying the above requirement to $W$ in the new cut yields a root $h'$ whose sole new low neighbor is matched to $x$ or $y$ (so is $t$ or $s$), while $h'$'s other neighbor outside $p$ is the new common high neighbor (already high before switching $W$, since only the two new exterior neighbors became high). Thus $h'$ was originally isolated among lows, so $h' \ne h$. Consequently neither root lay in the second charged component, which is also clean; yet neither $h'$ (isolated among lows) nor $h$ (sole low neighbor mated to $W$) can witness the requirement for that second clean triple, contradiction.
+
+\emph{Step 4: Two rooted triples, neither port at an end.} By Step~3, in \emph{every} maximum cut with a crossing leaf, both charged components are triples, one containing $a$ and the other $b$. Suppose $W = q - m - y$ has port $q$ at an end and $a \in \{m, y\}$. Let $t, s$ be the exterior high neighbors of $q, y$, let $u$ be a common high neighbor of $t, s$ (Step~2), and let $d$ be the same-side mate of the ordinary non-root in $\{m, y\}$ ($d$ is low and outside $W$). Switch $\{m, y\}$ and restore $p$ optimally (loss $3 - 2 = 1$ in $H - p$, regained at $p$). Now $q$ is the crossing leaf with roots $m, t$; in $F_{\mathrm{new}} - q$, the triple $p - a - (\text{other of } m, y)$ has exterior high neighbors $b, d$. Outside $W \cup \{p, q\}$, the exact degree changes are that $t, s$ drop to low and $b, d$ rise to high (all four distinct). The other charged triple must contain root $t$ and has form $t - z - w$ with $u$ high, so $z$ is $t$'s other old neighbor outside $W \cup \{u\}$, and $z, w$ are the two old adjacent low vertices of the original second triple other than $b$ (whether $w = r$ or $z = r$), making $u$ and $b$ its exterior high neighbors. Applying Step~2 to both new triples forces common high neighbors for $(b, d)$ and $(b, u)$. Since $b$ now neighbors the two lows $p$ and one of $\{z, w\}$, its unique third neighbor $v'$ must be high and adjacent to both $d$ and $u$ (hence $v' \ne d$ and $v'$ was already high originally). Originally $t$ had neighbors $q, z, u$ with $q, z$ low, so $u$ was the unique common high neighbor of $t, s$, yet its third neighbor $v'$ was high, contradicting the required $2$-vertex low tail of Step~2.
+
+\emph{Step 5: Both ports central.} Write the two rooted triples as $a - q - y$ (with exterior high neighbors $t, s$ of $a, y$) and $b - r - e$ ($a, y$ opposite in color to $b, e$). Switch $\{a, q, y\}$ and restore $p$ with both edges crossing (zero loss). The resulting maximum cut is leaf-free: $t, s$ become low, $b$ and $y$'s former mate $d$ become high, and $p - a - q - y$ is a $4$-vertex low path with exterior high neighbors $b, d$. Originally $b$ neighbored only $r$ and a high vertex in $J$, whereas $d$ was low and $d \ne r$, so $bd \notin E(H)$ and the $4$-path is uncharged in Theorem~\ref{thm:HY}. Meanwhile $r$ neighbors high $b$ and low $e$, whose exterior neighbor stays high (opposite color to $t, s$), so $r$ lies in no low triple. Every low triple must contain a port, so there are zero HY charges. Theorem~\ref{thm:HY} gives $\gt \le \lfloor (4k - 1)/2 \rfloor = 2k - 1$, and a smaller color half isolates $H$ in size $\le k - 1$, contradiction.
+\end{proof}
+
+\section{Leaf-Free Structural Reductions}\label{sec:struct}
+
+Throughout Sections~\ref{sec:struct}--\ref{sec:noendport}, $G$ is a connected triangle-free cubic graph of order $4k$ with $\iot(G) = k$, $H = G - v$ is connected of order $4k - 1$ with three independent degree-$2$ ports, and \emph{every maximum cut of $H$ is leaf-free}. By Lemma~\ref{lem:noleaf-base}(a), in every maximum cut of $H$ with crossing graph $F$, every low component has order at most~$3$, and every low triple is either a \emph{middle} (ordinary--port--ordinary) or an \emph{endport triple} (port--ordinary--port).
+
+\begin{proposition}[Antipodal Two-Port Crossing Hexagon]\label{prop:antipodal}
+Under the standing leaf-free hypothesis, suppose some maximum cut of $H$ contains a middle triple $x - r - y$ with exterior crossing neighbors $a, b$ (respectively) lying on a crossing hexagon $r - x - a - w - b - y - r$, where $w$ is a second port. Then $\iot(H) \le k - 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $\iot(H) \ge k$. Let $\lambda$ be the third port, let $E$ be the induced subgraph on $V(H) \setminus \{r, x, a, w, b, y\}$, and set $m := k - 2$, so $|V(E)| = 4m + 1$. Color $x, y, w$ white and $r, a, b$ black. Let $p, q$ be the exterior neighbors of $a, b$ and $c, d$ be the noncrossing mates of $x, y$, respectively; all four are white and lie in $E$ (noncrossing chords would form triangles, and $c \ne d$ by matching).
+
+Switching the $6$-cycle has slack sum~$12$, six internal crossing edges, and zero noncrossing chords, hence loss~$0$. Thus $p \ne q$ (else $p$ loses two crossing edges without a mate among $\{x, y\}$ by triangle-freeness), and $p, q \ne \lambda$ (else a port becomes a leaf). By triangle-freeness, the only possible overlaps are $p = d$ and $q = c$. If $p \ne d$, then $p$ is high (else switching the hexagon makes $p$ a leaf). If $p = d$, then $p$ is low and its third $H$-neighbor $t$ (black, crossing) cannot be ordinary low: switching $\{p, t\}$ at zero loss would lower $a$ while keeping $x$ low (since black $t$ cannot be $x$'s mate), creating the forbidden $4$-path $r - x - a - w$. Symmetrically, if $q = c$, its exterior black crossing neighbor $s$ is either high or $\lambda$.
+
+\emph{One-vertex test.} Form $L$ from $F[E]$ by adding a black vertex $z$ adjacent to $p, q$. Then $L$ is connected of order $4m + 2$, retains every $F$-degree on $E$, and has $\Delta(L) \ge 3$ (a cycle $L$ would leave a low path $F[E]$ of order $4m + 1 \le 3$, impossible since $p \ne q$). If $L$ has at most one charged low component, Theorem~\ref{thm:HY} gives $\gt(L) \le 2m + 1$, hence a color half $S$ of size $\le m$:
+\begin{itemize}
+\item if $S$ is white, it contains $p$ or $q$ (say $p$); then $S \cup \{y\}$ (size $\le m + 1 = k - 1$) covers $B(E)$ and $a, b, r, y$, leaving $w$ isolated and $x$ meeting at most its isolated mate $c$;
+\item if $S$ is black with $z \in S$, then $(S \setminus \{z\}) \cup \{a, b\}$ (size $\le k - 1$) covers $W(E)$ and all of the hexagon except possibly isolated $r$;
+\item if $S$ is black with $z \notin S$, then $S \cup \{v\}$ in $G$ (size $\le m + 1 = k - 1$) covers $W(E)$ and $r, w$, leaving only the disjoint edges $xa, yb$ and the black matching in $E$, contradicting $\iot(G) = k$.
+\end{itemize}
+All low components of $L$ avoiding $z$ lie in $F[E]$ and require $\lambda$ to be charged; any charged component containing $z$ also uses $\lambda$ unless \emph{both} overlaps $p = d$ and $q = c$ occur with $t, s$ both high (possibly $t = s$). Thus failure forces both overlaps, both $t, s$ high, and a separate middle triple $X - \lambda - Y$ in $F[E]$, in every maximum cut preserving the hexagon pattern and its four exterior edge statuses.
+
+\emph{Double-diamond quotient.} Selecting $\{p, q\}$ in $H$ covers the hexagon except isolated $r, w$ as well as $t, s$, so it suffices to isolate $E - \{p, q\}$ with free coverage of $t, s$ at cost $\le m - 1$. Let $A, B$ be the exterior high crossing neighbors of $X, Y$. Then $A \ne B$ (else switching $\{X, \lambda, Y, A\}$ gains at least $8 - 7 = 1$), and $A, B \notin \{t, s\}$ (switching $\{X, \lambda, Y\}$ at zero loss lowers $A, B$ without touching the hexagon or $p, q$, contradicting the one-vertex test). Form $K$ from $F[E - \{p, q\}]$ by attaching a fresh diamond ($K_4 - e$) by a single edge from a degree-$2$ diamond vertex to $t$, and a second fresh diamond to $s$ (even if $t = s$). Every vertex of $E - \{p, q\}$ recovers its $F$-degree; in each diamond the attachment vertex is high and its opposite degree-$2$ vertex has only high neighbors, and every total dominating set of $K$ uses at least $2$ vertices per diamond. Delete $\{X, \lambda, Y\}$ from $K$ and identify $A, B$ into a merged vertex (suppressing parallel edges), forming $K^*$ of order $(4m - 1) + 8 - 4 = 4m + 3$.
+
+We check that $K^*$ has $\delta(K^*) \ge 2$ and no low triple (and every component meets a diamond, hence has $\Delta \ge 3$):
+\begin{enumerate}[label=(\arabic*)]
+\item Any common neighbor $u$ of $A, B$ outside $X - \lambda - Y$ is a core vertex and must be high (otherwise switching the chordless hexagon $X - \lambda - Y - B - u - A$ gains $12 - (4 + 6 + 1) = 1$).
+\item Two distinct common high neighbors $u, u'$ are impossible: switching $\{X, \lambda, Y, A, B, u, u'\}$ in $H$ has loss $4 + 12 - 16 = 0$ and no noncrossing chord. Neither $u$ nor $u'$ can lie in $\{t, s\}$ (else $p$ or $q$ drops to crossing degree~$1$ with two noncrossing edges, contradicting maximality and leaf-freeness). Thus the hexagon, its four exterior edges, and $pt, qs$ are untouched, while $X, Y$ gain their mates and become high, isolating $\lambda$ among lows and contradicting the one-vertex test.
+\item For a single common high $u$, the merged vertex has degree~$3$, and $u$ drops to degree~$2$ with third $K$-neighbor $h$. If $h$ is inside a diamond, $h$ is high; otherwise $h$ cannot be low in $F$, else switching $\{X, \lambda, Y, A, B, u, h\}$ (loss $4 + 9 + 1 - 14 = 0$, no noncrossing chord) leaves the hexagon and $p, q, t, s$ untouched while making $X, Y$ high, contradicting the one-vertex test.
+\end{enumerate}
+Without common neighbors, the merged vertex has degree~$4$. Thus every low component of $K^*$ has order at most~$2$. Applying Theorem~\ref{thm:HY} componentwise gives $\gt(K^*) \le \lfloor (4m + 3)/2 \rfloor = 2m + 1$. Lifting back to $K$ costs at most~$2$ even though $K^*$ is nonbipartite: if the merged vertex is selected, replace it by $\{A, B\}$ and add the arm among $\{X, Y\}$ adjacent to whichever of $A, B$ is not externally dominated; if not selected, add $\lambda$ and that same arm. Thus $\gt(K) \le 2m + 3$. Dropping the two diamonds ($\ge 2$ selected vertices each) leaves at most $2m - 1$ selected core vertices covering all core targets except possibly $t, s$. Its smaller color half has size $\le m - 1$ and, together with $\{p, q\}$, isolates $H$ in size $\le m + 1 = k - 1$, contradiction.
+\end{proof}
+
+\begin{lemma}[Disjoint Exterior Pairs and No-Endport Consequence]\label{lem:disjoint-ext}
+Under the standing leaf-free hypothesis, suppose $\iot(H) \ge k$.
+\begin{enumerate}[label=(\alph*)]
+\item In any maximum cut of $H$, the exterior crossing neighbor pairs of any two distinct middle triples are disjoint.
+\item If some maximum cut of $H$ has at least two middle triples, then no two ports share a neighbor in $H$; consequently, \emph{no} maximum cut of $H$ can have an endport triple.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose middle triples $x - r - y$ and $X - R - Y$ share an exterior crossing neighbor $a$ adjacent to $x$ and $X$. Switch $\{x, r, y\}$ at zero loss: $a$ becomes low, so $X$ must become high (else $R - X - a$ is a forbidden sole-endport triple). Thus $X$ was mated to $y$ (not $x$ by triangle-freeness), and symmetrically $x$ was mated to $Y$. In the switched cut, $x - r - y$ has exterior neighbors $Y, X$ sharing port $R$, forming the antipodal hexagon excluded by Proposition~\ref{prop:antipodal}.
+
+(b) In any middle $x - r - y$, each arm has as $H$-neighbors $r$, a high (hence cubic) exterior vertex, and a noncrossing mate (which cannot be a port since the cut is leaf-free). Hence $r$ shares no $H$-neighbor with any other port. Having two such centers among three ports implies no two ports share a neighbor in $H$, so no cut can have an endport triple.
+\end{proof}
+
+\begin{proposition}[Mated Pair of Middle Triples]\label{prop:mated}
+Under the standing leaf-free hypothesis, suppose some maximum cut of $H$ has exactly two middle triples $x - r - y$ and $X - s - Y$ with an inter-arm noncrossing edge $xX$. Then $\iot(H) \le k - 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\iot(H) \ge k$. By Lemma~\ref{lem:disjoint-ext}(b), no cut of $H$ has an endport triple. Both centers $r, s$ are black and arms $x, y, X, Y$ white; by Lemma~\ref{lem:disjoint-ext}(a), the exterior black high pairs $\{a, b\}$ (of $x, y$) and $\{A, B\}$ (of $X, Y$) are disjoint. Let $t$ be the third port. There is no second inter-arm mate $yY$, else switching $\{x, r, y\}$ yields an antipodal hexagon on $X, Y, s$ (Proposition~\ref{prop:antipodal}). Let $d$ be the ordinary small mate of $y$ ($d \notin \{X, Y\}$).
+
+\emph{Singleton test.} Switch $\{x, r, y\}$ alone: it remains a middle with exterior pair $\{X, d\}$, while $X$ becomes high, destroying the second middle. Suppose $t$ does not become a middle, so this cut has a unique middle. We claim $A, B$ have no common crossing neighbor in the original cut. Indeed, deleting $\{x, r, y\}$ and identifying $X, d$ in the switched cut would solve $H$ by Lemma~\ref{lem:noleaf-base}(b) and Theorem~\ref{thm:HY} (order $4k - 5$, $\gt \le 2k - 3$, lift $+2$) unless $X, d$ share a crossing neighbor. Since $N_F(X) = \{s, A\}$ (outside $x$) and $d \notin \{X, Y\} = N_H(s)$, the unique possible common neighbor is $A$, which is high; furthermore its third neighbor $h$ besides $X, d$ must be low (else $A$ becomes an isolated low in the quotient). Since switching $\{x, r, y\}$ only made black $a, b$ newly low while $h$ is white, $h$ was already low in the original cut. Thus originally all three neighbors $X, d, h$ of $A$ are low. Now $A, B$ cannot share $X$, nor a port (Proposition~\ref{prop:antipodal}), nor an ordinary low vertex (which would yield a profitable crossing-hexagon switch through $s, X, Y, A, B$ of loss $4 + 6 + 1 - 12 = -1$). Symmetrically, if flipping $\{X, s, Y\}$ does not activate $t$, then $a, b$ have no common crossing neighbor.
+
+If neither single flip activates $t$, neither pair $\{a, b\}$ nor $\{A, B\}$ has a common crossing neighbor. Simultaneously reducing both middles (Lemma~\ref{lem:noleaf-base}(b)) yields a connected bipartite graph of order $4k - 9$ with $\delta \ge 2$, $\Delta \ge 3$ (odd order), and no low triple; Theorem~\ref{thm:HY} gives $\gt \le 2k - 5$, lifting to $2k - 1$, contradiction.
+
+\emph{A flip activates $t$.} Suppose flipping $\{x, r, y\}$ activates $t$. Then $t$ is white, adjacent to one vertex $h \in \{a, b\}$ that drops to low (not both, by Proposition~\ref{prop:antipodal}) and to an already-low vertex $j$. Flipping $\{X, s, Y\}$ alone leaves $h$ high and cannot activate $t$, so the singleton test gives $N_F(a) \cap N_F(b) = \emptyset$. Hence simultaneous reduction in the original cut requires at least one common neighbor of $A, B$, and every such common neighbor is high (by the crossing-hexagon switch above). Let $C := \{X, s, Y, A, B\}$ (switch loss~$2$).
+\begin{itemize}
+\item If $A, B$ have a unique common high neighbor $u$, merging $A, B$ makes $u$ low next to a high merged vertex, so any new low triple must have the form $u - w - T$ with $w, T$ originally low outside both blocks; since $w$ is black and $t$ white, $w$ is ordinary. Switching $C \cup \{u, w\}$ in $H$ has loss $2 + 3 + 1 - 6 = 0$ (no noncrossing chord), makes $X, Y$ and $x$ high (destroying both old middles), and only lowers white exterior vertices (from $A, B, w$), keeping black $h$ high so $t$ cannot become a middle. This yields an endport-free maximum cut with zero middles (or a crossing leaf if $T$ is a port), contradiction.
+\item Thus $A, B$ have two common high neighbors $u, U$. Switching $C \cup \{u, U\}$ has loss $2 + 3 + 3 - 8 = 0$ and destroys both old middles. For $t$ to become a middle, $h$ must drop to low, so $h$ neighbors one of $u, U$, say $u$. Meanwhile black $j$ cannot neighbor $U$ (it would lose $jU$ without gaining a crossing edge, as only white $X, Y$ in the switched set have mates). Let $J'$ be $j$'s other crossing neighbor besides $t$; then $J' \notin \{u, U\}$ (since $N_F(u) = \{A, B, h\}$). Return to the cut obtained by flipping $\{x, r, y\}$ alone: it has exactly two middles $x - r - y$ and $h - t - j$ with an inter-arm mate between $h$ and its original arm in $\{x, y\}$, and exterior pairs $\{X, d\}$ and $\{u, J'\}$. Now $u, J'$ have no common crossing neighbor outside $h - t - j$ ($N_F(u) \setminus \{h\} = \{A, B\}$ have remaining neighbors $\{X, U\}$ and $\{Y, U\}$, and $J' \ne U$, $J' \ne X$ by Lemma~\ref{lem:disjoint-ext}(a), $J' \ne Y$ since $Y$ is small). Switching $h - t - j$ alone keeps $X$ high, so $s$ cannot activate; the singleton test then gives $N_{F'}(X) \cap N_{F'}(d) = \emptyset$ as well. Simultaneous reduction eliminates all low triples and yields $\iot(H) \le k - 1$, contradiction.
+\end{itemize}
+\end{proof}
+
+\section{Leaf-Free Universal Endport Cuts}\label{sec:endport}
+
+In this section we assume the standing leaf-free hypothesis \emph{and} the universal endport branch assumption: \emph{every maximum cut of $H$ contains an endport triple}. Fix a maximum cut of $H$ with an endport triple $P - u - Q$ ($P, Q$ white ports, $u$ black ordinary low with black mate $c$), third port $\lambda$ (or $t$), and exterior crossing neighbors $a, b$ (black, high in $H$ by Lemma~\ref{lem:noleaf-base}(a)) of $P, Q$ respectively.
+
+\begin{proposition}[Coincident Exterior Neighbors: Pendant Crossing Square]\label{prop:pendant}
+Under the standing leaf-free and universal endport assumptions, if some maximum cut has an endport triple $P - u - Q$ with $a = b$, then $\iot(H) \le k - 1$.
+\end{proposition}
+
+\begin{proof}
+Here $P - u - Q - a - P$ is a crossing $4$-cycle. Write $t$ for $a$'s outside neighbor and $c$ for $u$'s mate. Since $F$ is connected of odd order, $a$ is high, so $at$ is crossing, $uc$ is noncrossing, and $t$ (white) and $c$ (black) have opposite colors. Switching $\{P, u, Q, a\}$ has loss~$0$, forcing $t$ to be high originally (it loses $at$) and $c$ to be low with both edges other than $uc$ crossing; neither $t$ nor $c$ is the third port $\lambda$ (since $c$ has a noncrossing edge, and switching the square would make $t$ a leaf if $t = \lambda$).
+
+\emph{Case 1: $tc \notin E(H)$.} Set $E := H - \{P, Q, u, a\}$. Since all remaining edges of $t$ and $c$ cross, $t$ and $c$ share no common neighbor in $E$. Adding the edge $tc$ to $E$ produces a connected, simple, triangle-free one-pole graph of order $4k - 5$ with unique degree-$2$ vertex $\lambda$. By Theorem~\ref{thm:one-pole}, it has an isolator $S$ of size $\le k - 2$. In $H$, add $P$ if $S \cap \{t, c\} = \emptyset$ (covering $a, u$, leaving $Q$ isolated), add $u$ if $t \in S$ (covering $c, P, Q$, while $t$ covers $a$), or add $a$ if $c \in S \setminus \{t\}$ (covering $t, P, Q$, while $c$ covers $u$). Every lift has size $\le k - 1$.
+
+\emph{Case 2: $tc \in E(H)$.} Let $T, C$ be the remaining neighbors of $t, c$ ($T \ne C$ by triangle-freeness), and set $R := H - \{P, Q, u, a, t, c\}$ of order $4r + 1$, where $r := k - 2$. We claim that \emph{every maximum cut of $R$ separates $T$ and $C$}. For fixed colors of $t, c$, the maximum added crossings on the square plus $at, uc$ is~$5$ (opposite colors) or~$6$ (equal colors); including $T - t - c - C$, the optimum extension always adds exactly~$8$ ($3 + 5$ when $T, C$ have opposite colors; $2 + 6$ when $T, C$ have equal colors by placing $t, c$ both opposite $T, C$). Thus a maximum cut of $R$ with $T, C$ of equal color extends to a maximum cut of $H$ in which $a, u$ are both high, so neither $P$ nor $Q$ lies in an endport triple, contradicting the universal endport assumption. In particular, $R$ is connected (else flipping a component breaks separation).
+
+\emph{Subcase 2a: $\lambda \notin \{T, C\}$.} In any maximum cut of $R$, both $T, C$ (degree~$2$ in $R$) have both edges crossing (switching a degree-$1$ terminal would break separation at zero loss), as does $\lambda$ (a leaf persists in $H$). Thus the crossing graph of $R$ is connected of odd order (not a cycle), and every low triple contains $\lambda$ or both $T, C$ (switching an ordinary triple gains~$1$; switching a triple with just one of $T, C$ costs~$0$ and breaks separation). Hence there are at most~$2$ HY charges, and Theorem~\ref{thm:HY} gives $\gt \le \lfloor (4r + 3)/2 \rfloor = 2r + 1$, yielding a color half $S$ of size $\le r$. Since $T, C$ have opposite colors, $S$ covers at least one of them: add $u$ if $S$ covers $T$ (covering $P, Q, c$, leaving at most isolated $at$) or add $a$ if $S$ covers $C$ (symmetrically), isolating $H$ in size $\le r + 1 = k - 1$.
+
+\emph{Subcase 2b: $\lambda \in \{T, C\}$, say $T = \lambda$ by symmetry.} Then $T$ has degree~$1$ in $R$.
+\begin{itemize}
+\item If $TC \in E(R)$, deleting $\{T, C\}$ leaves a connected triangle-free one-pole of order $4r - 1$ (unique degree-$2$ vertex is $C$'s other neighbor). By Theorem~\ref{thm:one-pole}, pick an isolator $S'$ of size $\le r - 1$; then $S' \cup \{C, a\}$ (size $\le r + 1 = k - 1$) covers $T, c, t, P, Q$ and leaves $u$ isolated.
+\item Otherwise let $D$ be $T$'s sole $R$-neighbor and set $R' := R - T$ (order $4r$). Every maximum cut of $R'$ gives $D, C$ the same color (restoring $T$ opposite $D$ adds~$1$ crossing and forces $T, C$ opposite). Both $D, C$ have crossing degree~$2$ in $R'$, every low triple of $R'$ contains both $D$ and $C$, and the connected crossing graph of $R'$ cannot be a cycle (on any cycle of length $\ge 4$, some $3$-path avoids $D$). Theorem~\ref{thm:HY} gives $\gt \le \lfloor (4r + 1)/2 \rfloor = 2r$. If the color half covering $D, C$ has size $\le r$, adjoin $a$ (covering $t, P, Q$; both neighbors of $T$ are covered; at most isolated $uc$ remains). Otherwise the opposite half has size $\le r - 1$; adjoin $\{a, c\}$ (covering $t, P, Q, u, C$, leaving at most isolated $TD$). Both give size $\le r + 1 = k - 1$.
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Distinct Exterior Neighbors]\label{prop:endport-distinct}
+Under the standing leaf-free and universal endport assumptions, if some maximum cut has an endport triple $P - u - Q$ with $a \ne b$, then $\iot(H) \le k - 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $\iot(H) \ge k$. Denote the third port by $t$. By triangle-freeness, $c \notin \{a, b\}$. Color $a, b, c, u$ black and $P, Q$ white; $a, b$ are high in $H$.
+
+\emph{Frozen core and cost lower bounds.} Set $K := H - \{P, u, Q\}$ of order $4m$ ($m := k - 1$), and let $J$ be its crossing graph in the restricted cut. Then $\delta(J) \ge 2$, and $a, b, c \in B(J)$ and $t$ are degree-$2$ ports of $K$ with both edges crossing. Since $a, b, c$ are three distinct black vertices in the simple bipartite graph $J$ with $\delta(J) \ge 2$, we have $|W(J)| \ge 2$, so $4m \ge 5$ and hence $m \ge 2$. Every cut of $K$ extends to $H$ with at least~$4$ added crossings: if $a, b$ share the color opposite $c$, $5$ crossings are attainable; if $a, b$ differ in color, placing $u$ opposite $c$ and $P, Q$ opposite $u$ attains~$4$ with one of $P, Q$ a crossing leaf; if $a, b, c$ share a color, $4$ is optimal and attained by the initial pattern. Hence the restricted cut is maximum in $K$, and in \emph{every} maximum cut of $K$, the three terminals $a, b, c$ have the same color. Consequently $a, b, c$ lie in one component of $K$ (else a component flip breaks monochromaticity), and every component of $K$ meets $\{a, b, c\}$ by connectedness of $H$, so $K$ and $J$ are connected.
+
+From $\iot(H) \ge m + 1$ and $\iot(G) = m + 1$, crossing covers in $J$ satisfy three cost bounds:
+\begin{enumerate}[label=(L\arabic*)]
+\item Any black set $S \subseteq B(J)$ with $c \in S$ covering all of $W(J)$ has $|S| \ge m + 1$ (otherwise $S$ covers $u$ and $W(J)$, leaving at most disjoint residual edges $Pa, Qb$ since $a, b$ have no mates in $K$, isolating $H$).
+\item Any white set $S \subseteq W(J)$ covering $B(J) \setminus \{c\}$ has $|S| \ge m$ (otherwise $S \cup \{u\}$ covers $c, P, Q$ and isolates $H$).
+\item If $t$ is white, any black set $S \subseteq B(J)$ covering $W(J) \setminus \{t\}$ has $|S| \ge m$ (otherwise $S \cup \{v\}$ covers $P, Q, t$ and $W(J) \setminus \{t\}$, leaving at most $uc$ disjoint from the black matching in $K$, contradicting $\iot(G) = m + 1$).
+\end{enumerate}
+
+\emph{Small triples of $J$.} We claim \emph{every low triple of $J$ uses $c$ or $t$}. A low triple avoiding $c, t$ is either all-ordinary (switching gains~$1$), uses just one of $a, b$ (zero-loss switch in $K$ breaks monochromaticity of $\{a, b, c\}$), or has the form $a - w - b$ with $w$ ordinary small. In the last case, switching the crossing hexagon $\{P, u, Q, b, w, a\}$ in $H$ has loss $12 - 12 = 0$ (no noncrossing chord by triangle-freeness), makes $u, w$ high, and lowers $a, b$ to small with new crossing neighbors $\{P, w\}$ and $\{Q, w\}$ respectively ($w \notin \{P, Q, t\}$); thus neither $P$ nor $Q$ shares a low neighbor with another port, contradicting the universal endport assumption.
+
+\emph{Identification lift.} Suppose identifying two distinct vertices among $a, b, c$ into a single black vertex $q^*$ in $J$ (suppressing parallel edges) produces a graph $J^*$ of order $4m - 1 \ge 7$ with $\delta(J^*) \ge 2$ and no low triple. Then $J^*$ is simple, connected, bipartite, cannot be a cycle ($\Delta(J^*) \ge 3$), and has zero HY charges. Theorem~\ref{thm:HY} gives $\gt(J^*) \le 2m - 1$, hence a color half $S$ of size $\le m - 1$, which isolates $H$ in size $\le m$ regardless of the color of $t$:
+\begin{itemize}
+\item if $S$ is black with $q^* \in S$, replace $q^*$ by the two identified terminals (all of $W(J)$ and two of $\{P, u, Q\}$ are covered; the remaining one meets only its own terminal, which has no mate in $K$, and $t$ if black has no mate in $K$ and no edge to $\{P, u, Q\}$);
+\item if $S$ is black with $q^* \notin S$, add $u$ (covering $P, Q, c$ and all of $W(J)$);
+\item if $S$ is white, it covers $B(J)$ except at most one of the two identified terminals; add $P$ if $a$ is missed, $Q$ if $b$ is missed, or $u$ if $c$ or none is missed.
+\end{itemize}
+In all cases $\iot(H) \le m$, contradiction.
+
+We now dispose of all cases in the strictly acyclic order Case~1 $\leftarrow$ Case~2 $\leftarrow$ Case~3.
+
+\emph{Case 1: $t$ is black and not central in a low triple in $H$.} No ordinary low vertex $j$ can neighbor $c$ in $J$: switching $\{c, j\}$ at zero loss makes $u$ high while $P, Q$ stay white and $t$ stays black, so only $\{P, Q\}$ can share a crossing neighbor, and their unique common $H$-neighbor $u$ is high, contradicting the universal endport assumption. Since $t$ is black, both $J$-neighbors of $c$ are ordinary white, hence high, so no low triple of $J$ uses $c$. Every low triple of $J$ therefore uses $t$ and has form $a - w - t$ or $b - w - t$ (triples avoiding $a, b$ would be triples in $H$ with $t$ central, as port-end triples $t - w - y$ with ordinary $w, y$ are excluded by Lemma~\ref{lem:noleaf-base}(a)). Both types cannot occur simultaneously (a shared $w$ would have degree $\ge 3$; distinct $w_1, w_2$ would make $t$ central in $H$).
+
+If no such triple occurs, attach a fresh triangle $T = \{z, A, B\}$ to $J$ by a single edge $cz$, forming $J^+$ of order $4m + 3$ with $\delta \ge 2$, $\Delta \ge 3$, and all low components of order $\le 2$ ($p = 0$). Theorem~\ref{thm:HY} gives a total dominating set $D = D_B \cup D_W \cup D_T$ of size $\le 2m + 1$. We have $|D_W| \ge m$ by~(L2), $|D_B| \ge m$ (else $D_B \cup \{u\}$ isolates $H$), $|D_B| \ge m + 1$ when $c \in D_B$ by~(L1), and $|D_T| \ge 1$ to dominate $A, B$. If $|D_T| \ge 2$, then $|D| \ge 2m + 2$; if $|D_T| = 1$, irreflexivity forces $D_T = \{z\}$, forcing $c \in D_B$ and again $|D| \ge 2m + 2$, contradiction.
+
+Otherwise, by symmetry, $a - w - t$ is the unique low triple of $J$. Let $z$ be $a$'s other $J$-neighbor. If $zc \notin E(J)$, identify $a, c$ (merged vertex has degree~$4$, eliminating $a - w - t$ with no new low triple). If $zc \in E(J)$, then $z$ is high (as $c$ has no small neighbor); identify $a, b$ instead. Their only possible common neighbor is $z$, which at worst drops to degree~$2$ with neighbors the high merged vertex and $c$ (whose other neighbor is high), forming a $2$-vertex low component $\{z, c\}$. In either choice, the identification lift gives a contradiction.
+
+\emph{Case 2: $t$ is white.} We partition into four subcases according to whether $t$ lies in a low triple of $J$ and how many of $ta, tb$ lie in $J$.
+
+\emph{Subcase 2.0: $t$ lies in no low triple of $J$.} Then every low triple of $J$ uses $c$. Attach a fresh triangle $T = \{z, A, B\}$ to $J$ by the single edge $cz$, forming $J^+$ of order $4m + 3$. Now $c, z$ have degree~$3$, $\{A, B\}$ is a $2$-vertex low component, and every other low component lies in $J - \{c\}$ and hence has order $\le 2$. Theorem~\ref{thm:HY} yields a total dominating set $D = D_B \cup D_W \cup D_T$ of size $\le 2m + 1$. Since $T$ meets $J$ \emph{only} at $c$, $D_B$ must cover \emph{all} of $W(J)$ (including $t$), while $D_W$ covers $B(J) \setminus \{c\}$. By~(L2), $|D_W| \ge m$; by~(L3), $|D_B| \ge m$; by~(L1), $|D_B| \ge m + 1$ whenever $c \in D_B$. As $|D_T| \ge 1$ and $|D_T| = 1$ forces $D_T = \{z\}$ and hence $c \in D_B$, we obtain $|D| \ge 2m + 2 > 2m + 1$, contradiction.
+
+\emph{Subcase 2.1: $t$ lies in a low triple of $J$, and $ta, tb \notin E(J)$.} Write $N_J(t) = \{x, y\} \subseteq B(J) \setminus \{a, b\}$. No low triple of $J$ has $t$ at an end: a path $t - x - w$ ($w \in W(J) \setminus \{t\}$) would consist of port $t$ and two ordinary small vertices of $H$ (even if $x = c$), contradicting Lemma~\ref{lem:noleaf-base}(a). Thus $x - t - y$ is a low triple in $H$. Moreover $c \notin \{x, y\}$: if $x = c$, switching $\{c, t, y\}$ in $H$ has loss $1 + 2 + 1 - 4 = 0$ (no noncrossing chord since $u \notin \{c, t, y\}$ and $cy \notin E(H)$ by triangle-freeness); in the new cut $P, Q$ stay white and $t$ becomes black, so $\{P, Q\}$ is the sole same-colored port pair, yet their unique common $H$-neighbor $u$ gains $uc$ and becomes high, contradicting the universal endport assumption. Thus $x, y \in B(J) \setminus \{a, b, c\}$ are ordinary black small vertices with mates $m_x, m_y \in B(J) \setminus \{a, b, c, x, y\}$.
+
+Let $w_x, w_y \in W(J) \setminus \{t\}$ be the other crossing neighbors of $x, y$; both are high in $H$ and $J$ (else a $4$-vertex low path in $H$) and distinct (else switching $\{x, t, y, w_x\}$ gains $8 - 7 = 1$). Set $B_0 := \{x, t, y, w_x, w_y\}$ (slack sum~$10$, four internal crossing edges, zero noncrossing chords) and $C_{xy} := N_J(w_x) \cap N_J(w_y) \subseteq B(J) \setminus \{x, y\}$. Note $|C_{xy}| \le 2$ and $m_x, m_y \notin C_{xy}$ by triangle-freeness. Every $r \in C_{xy}$ is large in $J$ (hence ordinary high in $H$ and $r \notin \{a, b, c\}$): if $r$ is small in $H$ (ordinary or $c$), switching $B_0 \cup \{r\}$ in $H$ gains at least $12 - 11 = 1$ (no chord since $r \notin \{m_x, m_y\}$ and $u \notin B_0$); if $r \in \{a, b\}$ (say $r = a$), switching $B_0 \cup \{a\}$ in $K$ has loss $12 - 12 = 0$ and breaks monochromaticity of $\{a, b, c\}$, contradicting the frozen core.
+\begin{itemize}
+\item If $|C_{xy}| = 2$, say $C_{xy} = \{r_1, r_2\}$, switch $U := B_0 \cup \{r_1, r_2\}$ in $H$ (loss $16 - 16 = 0$, no noncrossing chord). Since $U$ misses $\{P, u, Q, a, b, c\}$, neither $w_x$ nor $w_y$ can neighbor $c$ (giving $c$ two noncrossing edges) or $a, b$ (dropping $a$ or $b$ to crossing degree $\le 2$, which violates maximality or extends $P - u - Q$ to a $4$-vertex low path). Thus $P - u - Q$ persists with high $a, b$ and mate $c$, while $t$ becomes black and both $x, y$ gain their mates $m_x, m_y \notin U$ and become high, reducing to Case~1.
+\item If $|C_{xy}| = 1$, say $C_{xy} = \{r\}$, let $w_r \in W(J) \setminus \{w_x, w_y, t\}$ be $r$'s third $J$-neighbor. If $w_r$ is small in $J$ (hence ordinary small in $H$), switch $U := B_0 \cup \{r, w_r\}$ in $H$ (loss $14 - 14 = 0$, no noncrossing chord). By the exact same check on $\{w_x, w_y, w_r\}$ vs.\ $\{a, b, c\}$, $P - u - Q$ persists with high $a, b$ and mate $c$, while $t$ becomes black and $x, y$ gain $m_x, m_y \notin U$ and become high, reducing to Case~1.
+\item Otherwise $|C_{xy}| = 0$, or $|C_{xy}| = 1$ with $w_r$ high in $J$. Form $J'$ from $J$ by deleting $x, t, y$ and identifying $w_x, w_y$ into a white vertex $q$ (suppressing $qr$ if $|C_{xy}| = 1$), and attach a fresh triangle $T = \{z, A, B\}$ to $c$ via $cz$, obtaining $J'^+$ of order $4m - 1 \ge 7$. Since $\{x, t, y\}$ meets $J - \{x, t, y\}$ only at $\{w_x, w_y\}$, $J'^+$ is simple and connected, with $d(q) = 4 - |C_{xy}| \in \{3, 4\}$, $d(c) = d(z) = 3$, $\{A, B\}$ of order~$2$, $\{r\}$ of order~$1$ (neighbors $q, w_r$ both high) if $|C_{xy}| = 1$, and all other low components inside $J - \{x, t, y, c\}$ of order $\le 2$. Theorem~\ref{thm:HY} gives a total dominating set $D^+ = D'_B \cup D'_W \cup D_T$ of size $\le 2m - 1$. Lifting $D'_B$ to $D_B \subseteq B(J)$ by adding $y$ or $x$ (according as $D'_B$ covers $w_x$ or $w_y$) gives $|D_B| = |D'_B| + 1$ covering all of $W(J)$ with $c \in D_B \iff c \in D'_B$ (as $x, y \ne c$). Lifting $D'_W$ to $D_W \subseteq W(J)$ by replacing $q$ with $\{w_x, w_y\}$ if $q \in D'_W$, or adding $t$ if $q \notin D'_W$, gives $|D_W| = |D'_W| + 1$ covering $B(J) \setminus \{c\}$. By~(L1)--(L3), $|D'_W| \ge m - 1$, $|D'_B| \ge m - 1$, and $|D'_B| \ge m$ whenever $c \in D'_B$. Since $|D_T| \ge 1$ and $|D_T| = 1$ forces $D_T = \{z\}$ and $c \in D'_B$, we get $|D^+| \ge 2m > 2m - 1$, contradiction.
+\end{itemize}
+
+\emph{Subcase 2.2: both $ta, tb \in E(J)$.} Then $C_6 := \{P, u, Q, b, t, a\}$ is a crossing hexagon containing all three ports. Let $z_a, z_b \in W(J) \setminus \{t\}$ be the third crossing neighbors of $a, b$. First, $z_a \ne z_b$: if $z_a = z_b = z$, then $z$ small in $H$ gives a gain-$1$ switch $\{a, t, b, z\}$ in $K$ ($8 - 7 = 1$); while $z$ high gives a loss-$1$ switch $\{a, t, b, z\}$ in $K$ making $a, b$ white and $c$ black, which extends to $H$ with $u$ white and $P, Q$ black at $+1$ crossing (all five edges of $\{P, u, Q\}$ cross), yielding a maximum cut of $H$ in which $u, a, b$ are all high so no port has a low neighbor, contradiction.
+
+Set $R := H - C_6 = K - \{a, t, b\}$ (order $4m - 3 \ge 5$), containing $c \in B(R)$ and distinct $z_a, z_b \in W(R)$. Form the simple connected bipartite graph $L$ of order $4m - 2 \ge 6$ from $J[R]$ by adding a black vertex $z^*$ adjacent to $z_a, z_b$. Every vertex of $R$ is ordinary in $H$ with $d_L = d_J = d_F \ge 2$, so no low triple of $L$ lies inside $R$ (switching three ordinary lows in $H$ gains~$1$), and $L$ cannot be a cycle ($|R| \ge 5$).
+
+Let $K(z^*)$ be the low component of $z^*$ in $L$. If $z_a$ is low in $L$, switching $U := C_6 \cup \{z_a\}$ in $H$ has loss $14 - 14 = 0$ (no noncrossing chord since $c \notin U$ and $z_a$'s white mate cannot be a port). By leaf-freeness in this new cut, unswitched $z_b$ (losing $bz_b$) is either high in $L$ or mated to $z_a$; and $z_a$'s other neighbor $d_a \in B(R)$ (losing $z_ad_a$) is either high in $L$ or has its mate in $U \cap B(H) = \{u, a, b\}$, forcing $d_a = c$ (and then $c$'s other neighbor $w_c \in W(R) \setminus \{z_a\}$ is high in $L$, else $z_a - c - w_c$ is an all-ordinary low triple in $H$). Symmetrically for $z_b$ and $d_b \in B(R)$. Consequently:
+\begin{itemize}
+\item if at most one of $z_a, z_b$ is low in $L$, then $|K(z^*)| \le 3$;
+\item if both $z_a, z_b$ are low in $L$, then $z_az_b$ is noncrossing in $H$. By triangle-freeness on $c - z_a - z_b$, at most one of $d_a, d_b$ equals $c$. If neither equals $c$, then $K(z^*) = \{z_a, z^*, z_b\}$ has order~$3$. If one equals $c$, say $d_a = c$ (so $d_b \ne c$ is high), switch $\{c, z_a\}$ in $H$ at zero loss: $P, Q, t$ stay white, $u$ (gaining $uc$) and $b$ are high, $a$ (losing $az_a$) becomes small with mate $z_a$, so $P - a - t$ is an endport triple with distinct high exterior neighbors $u, b$, white third port $Q$ adjacent to $u, b$, and exterior neighbors $z'_u = c$ and $z'_b = z_b$; now $z_b$ keeps $bz_b, d_bz_b$ and gains $z_az_b$ crossing, so $z_b$ is high, reducing in one step to $|K(z^*)| \le 3$.
+\end{itemize}
+Hence we may assume $L$ has at most one low component of order~$3$ and all others of order $\le 2$. Theorem~\ref{thm:HY} gives $\gt(L) \le \lfloor (4m - 1)/2 \rfloor = 2m - 1$, hence a color half $S$ of size $\le m - 1$:
+\begin{itemize}
+\item if $S$ is black with $z^* \in S$, then $(S \setminus \{z^*\}) \cup \{a, b\}$ (size $\le m$) covers $W(R)$ and $P, Q, t$, leaving only the black matching in $R$ and the disjoint edge $uc$, isolating $H$;
+\item if $S$ is black with $z^* \notin S$, then $S \cup \{v\}$ in $G$ (size $\le m = k - 1$) covers $W(R)$ and $P, Q, t$, leaving $a, b$ isolated and the black matching in $R$ disjoint from $uc$, contradicting $\iot(G) = k$;
+\item if $S$ is white, it covers $z^*$, so by symmetry $z_a \in S$; then $S \cup \{Q\}$ (size $\le m$) covers $B(R)$ and $a, u, b$, leaving $P, t$ isolated and the white matching in $R$, isolating $H$.
+\end{itemize}
+
+\emph{Subcase 2.3: exactly one of $ta, tb$ lies in $J$.} By symmetry assume $ta \in E(J)$ and $tb \notin E(J)$. Write $N_J(a) = \{t, z\}$ ($z \in W(J) \setminus \{t\}$) and $N_J(t) = \{a, y\}$ ($y \in B(J) \setminus \{a, b\}$). Every low triple of $J$ uses $a$ or $b$ (a triple avoiding $a, b$ lies in $H$ and either is all-ordinary or has port $t$ at an end since $a$ is absent, both impossible). Moreover, every low triple avoiding $a$ uses $b$ and (by the general triple property) $c$ or $t$; since $b$ is black, $t$ is white, and $bt \notin E(J)$, no $3$-path in bipartite $J$ contains both $b$ and $t$, so every low triple avoiding $a$ has the form $b - w - c$.
+
+It follows from the identification lift that:
+\begin{itemize}
+\item $N_J(a) \cap N_J(c) \ne \emptyset$ (i.e., $tc \in E(J)$ or $zc \in E(J)$): otherwise identifying $a, c$ gives merged degree~$4$ with no other degree changes and no remaining low triple;
+\item $zb \in E(J)$ and $z$ is high in $J$: otherwise $N_J(a) \cap N_J(b) = \emptyset$, so identifying $a, b$ gives merged degree~$4$ and no low triple; and $a - z - b$ avoids $c, t$, so $z$ cannot be small.
+\end{itemize}
+Now identify $a, b$ into $q^{**}$ in $J$, forming $J^{**}$. Since $z$ is the unique common neighbor of $a, b$, $d_{J^{**}}(q^{**}) = 3$, $z$ drops to degree~$2$ with neighbors $q^{**}$ and its third $J$-neighbor $x_z \in B(J) \setminus \{a, b\}$, and no other degree changes. By the identification lift, $J^{**}$ contains a low triple; since $q^{**}$ is high and $J$ has no low triple avoiding $\{a, b\}$, this triple must be $z - x_z - w'$ with $x_z \in B(J) \setminus \{a, b\}$ and $w' \in W(J) \setminus \{z\}$ both low in $J$ (hence small in $H$). Four cases exhaust all possibilities:
+\begin{itemize}
+\item \emph{$w' \ne t$ and $x_z \ne c$.} Switch $U := \{P, u, Q, b, z, a, x_z, w'\}$ in $H$. All eight vertices are distinct, with slack sum $2 + 1 + 2 + 3 + 3 + 3 + 1 + 1 = 16$, at least eight internal crossing edges ($Pu, uQ, Qb, bz, za, aP, zx_z, x_zw'$), and zero internal noncrossing edges ($a, b, z$ high, $P, Q$ ports, $u$'s mate $c \notin U$, and $x_z, w'$ opposite in color). Thus the switch has gain~$0$; because $a \in U$ and $t \notin U$, the edge $at$ becomes noncrossing, leaving port $t$ with at most one crossing edge in a maximum cut, contradiction.
+\item \emph{$w' \ne t$ and $x_z = c$.} Switch $\{c, w'\}$ in $H$ at zero loss (both ordinary small in $H$). If $tc \in E(J)$, then $c$ flips to white while $t$ stays white, making $tc$ noncrossing and $t$ a crossing leaf, contradiction. Otherwise $tc \notin E(J)$; in the new cut $P, Q, t$ stay white, $u$ gains $uc$ and becomes high, and $a$ retains all three crossing edges $aP, at, az$ ($w' \notin \{P, t, z\}$) and stays high. Since $N_H(P) = \{u, a\}$, $N_H(Q) = \{u, b\}$, $N_H(t) = \{a, y\}$ with $a \ne b$ and $y \ne b$ ($tb \notin E(J)$), every common $H$-neighbor of two ports lies in $\{u, a\}$ and is high, contradicting the universal endport assumption.
+\item \emph{$w' = t$ and $x_z \ne c$.} Then $x_z = y$, so $N_J(t) = \{a, y\}$ and $N_J(z) = \{a, b, y\}$. As $c \notin \{a, b, y\}$, neither $tc$ nor $zc$ lies in $J$, contradicting $N_J(a) \cap N_J(c) \ne \emptyset$.
+\item \emph{$w' = t$ and $x_z = c$.} Then $N_J(t) = \{a, c\}$ and $N_J(z) = \{a, b, c\}$. Let $X := \{P, u, Q, c, t, a, z, b\}$ ($8$ distinct vertices). Every vertex of $X \setminus \{b\}$ has all its $H$-neighbors inside $X$, while $b$ has neighbors $Q, z \in X$ and one exterior white neighbor $z_b \notin X$ (as $z_b \notin \{P, Q, t, z\}$). Hence $H' := H - X$ is a connected, simple, triangle-free one-pole graph of order $4k - 9$ with unique degree-$2$ vertex $z_b$. By Theorem~\ref{thm:one-pole}, $H'$ has an isolator $S'$ of size $\le \lfloor (4k - 9)/4 \rfloor = k - 3 = m - 2$. Then $S' \cup \{a, b\}$ (size $\le m$) covers $\{P, Q, t, a, b, z, z_b\}$, leaving $\{u, c\}$ as an isolated edge disconnected from $H' - N_{H'}[S']$, contradicting $\iot(H) \ge m + 1$.
+\end{itemize}
+
+\emph{Case 3: $t$ is black and central in a low triple in $H$.} Write the triple as $x - t - y$; both $x, y$ are ordinary white small vertices (ports are independent, and $u, a, b, c$ are black). Switching $\{x, t, y\}$ in $H$ has loss $1 + 2 + 1 - 4 = 0$ (no chord by triangle-freeness). Neither $x$ nor $y$ can neighbor $c$ (else $c$ acquires a second noncrossing edge in a maximum cut) or $a, b$ (else $a$ or $b$ drops to crossing degree $\le 2$, violating maximality or creating a $4$-vertex low path with $P - u - Q$). Thus $P - u - Q$ persists with high exterior neighbors $a, b$ and mate $c$, while $t$ becomes white, reducing cleanly to Case~2.
+\end{proof}
+
+\section{Leaf-Free Endport-Free Minima}\label{sec:noendport}
+
+Throughout this section we assume the standing leaf-free hypothesis and that \emph{at least one maximum cut of $H$ has no endport triple}. Let $\mu$ be the minimum number of middle triples taken over all maximum cuts of $H$ having no endport triple. Since middle triples are vertex-disjoint and each uses a port, $\mu \in \{0, 1, 2, 3\}$.
+
+If $\mu = 0$, a minimizing cut has no low triple at all, so Theorem~\ref{thm:HY} gives $\gt(F) \le \lfloor (4k - 1)/2 \rfloor = 2k - 1$ and Lemma~\ref{lem:maxcut-basic}(d) yields $\iot(H) \le k - 1$. We now treat $\mu = 3, 2, 1$ in turn.
+
+\begin{proposition}[Saturated Case $\mu = 3$]\label{prop:mu3}
+If $\mu = 3$, then $\iot(H) \le k - 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\iot(H) \ge k$. Fix a maximum cut achieving $\mu = 3$. By Lemma~\ref{lem:disjoint-ext}(b), no cut of $H$ has an endport triple, so $\mu = 3$ is in fact the minimum number of low triples over \emph{all} maximum cuts of $H$. Denote the three middles by $x_i - r_i - y_i$ and their exterior pairs by $\{a_i, b_i\}$ ($i = 1, 2, 3$). For each $i$, $a_i \ne b_i$ (crossing-square switch gains $\ge 1$). By Lemma~\ref{lem:disjoint-ext}(a), the three pairs $\{a_i, b_i\}$ are pairwise disjoint. Moreover, no noncrossing edge joins arms of different middles (switching one middle would make an arm of the other high, reducing the number of middles below~$3$, contradicting minimality).
+
+Set $B_i := \{x_i, r_i, y_i, a_i, b_i\}$ ($i = 1, 2, 3$); these three $5$-vertex blocks are disjoint, each has four outgoing crossing edges, zero internal noncrossing edges, no noncrossing edge between blocks, and switch loss $10 - 8 = 2$. Simultaneously reduce all three middles (Lemma~\ref{lem:noleaf-base}(b)) to obtain a connected bipartite graph $J$ of order $4k - 13$ with merged vertices $q_1, q_2, q_3$.
+
+Each $q_i$ is high in $J$:
+\begin{itemize}
+\item at most two crossing edges run between two blocks (else switching both blocks has loss $\le 4 - 6 < 0$);
+\item any vertex $u$ outside all blocks receiving two crossing edges from $B_i$ is high (if small, $u$ is ordinary, not a mate of $x_i, y_i$ by triangle-freeness, and switching $B_i \cup \{u\}$ has loss $2 + 1 - 4 < 0$);
+\item hence if $d_J(q_i) \le 2$, then $q_i$ has two neighbors each receiving two edges from $B_i$. If both are outside blocks, switching $B_i$ and both neighbors has loss $2 + 3 + 3 - 8 = 0$ and makes $x_i, y_i$ high (their mates lie outside), isolating $r_i$ among lows and contradicting minimality. If at least one neighbor is another merged vertex, switching $B_i$ and both corresponding neighbors (whole blocks for merged ones) has loss $\le 2 + 2 + 3 - 8 < 0$, contradiction.
+\end{itemize}
+Thus $\delta(J) \ge 2$ and $\Delta(J) \ge 3$, and any newly low vertex $u$ in $J$ is an originally high common neighbor of $\{a_i, b_i\}$ for some block $B_i$, adjacent in $J$ to high $q_i$ and one other vertex $w$. Any low triple in $J$ must therefore have the form $u - w - t'$ with $w$ originally ordinary small.
+\begin{itemize}
+\item If $t'$ was originally small too, switch $\{w, t'\}$ in $H$ at zero loss, lowering $u$. Here $w$ has color opposite to $x_i, y_i$; if $t'$ is a mate of $x_i$ or $y_i$, that arm becomes high, contradicting minimality. Nor can $t'$ have a crossing edge to $a_i$ or $b_i$ (switching $\{w, t'\}$ would lower $a_i$ or $b_i$ and create a $4$-vertex low path extending $x_i - r_i - y_i$). Otherwise $B_i$ is unchanged and switching $B_i \cup \{u\}$ in the new cut has loss $2 + 1 - 4 < 0$, contradiction.
+\item If $t'$ is newly small from a second block $B_j$ ($j \ne i$), switch $B_i \cup B_j \cup \{u, w, t'\}$ in the original cut: loss is at most $2 + 2 + 3 + 1 + 3 - 12 < 0$ (no noncrossing chord since $u, t'$ are high and $w$ has color opposite to all four arms), contradiction.
+\end{itemize}
+Thus $J$ has no low triple. Theorem~\ref{thm:HY} gives $\gt(J) \le \lfloor (4k - 13)/2 \rfloor = 2k - 7$, and lifting three times via Lemma~\ref{lem:noleaf-base}(b) yields $\gt(F) \le 2k - 1$, contradicting $\iot(H) \ge k$.
+\end{proof}
+
+\begin{proposition}[Two-Middle Minimum $\mu = 2$]\label{prop:mu2}
+If $\mu = 2$, then $\iot(H) \le k - 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\iot(H) \ge k$. By Lemma~\ref{lem:disjoint-ext}(b), no cut of $H$ has an endport triple, so $\mu = 2$ is the global minimum over all maximum cuts of $H$.
+
+\emph{Preferred orientation.} In any $2$-middle cut, the exterior pairs of the two middles are disjoint (Lemma~\ref{lem:disjoint-ext}(a)), and \emph{no arms of the two middles are mated}: otherwise switching either middle destroys the other, so minimality forces the spare port $t$ to become a middle under \emph{either} switch, requiring $t$ to neighbor both disjoint exterior pairs (both high originally), impossible because switching one middle leaves the other exterior pair high. In any $3$-middle cut, a middle cannot have mates on both other middles (switching it would leave one middle), so mating conflicts occur between at most one pair among the three middles.
+
+Start at a $2$-middle cut with spare port $t$ colored black. Switch each white-centered middle to make both centers black (they remain middles since exterior pairs are disjoint and no inter-arm mating exists). If $t$ stays spare, Condition~(1) below holds. If $t$ becomes a third middle, one of its newly small neighbors is a former exterior vertex of a flipped middle, hence mated to an arm of that middle; this is the unique mating conflict among the three middles. Switch back the unique middle mated to $t$. We obtain a $2$-middle cut with spare black $t$ satisfying:
+\begin{enumerate}[label=(\arabic*)]
+\item both centers are black; or
+\item one center is black, the other white, and an exterior high vertex of the white-centered middle (the \emph{anchor}) is adjacent to $t$ (preventing $t$ from being central).
+\end{enumerate}
+Among cuts satisfying~(1) or~(2), choose one satisfying~(2) whenever available.
+
+\emph{Simultaneous quotient.} For each middle $x - r - y$, let $B = \{x, r, y, a, b\}$ be its $5$-vertex block (disjoint, no noncrossing edges inside or between blocks, switch loss~$2$). Delete both middles and identify both exterior pairs (Lemma~\ref{lem:noleaf-base}(b)), obtaining a connected bipartite graph $J$ of order $4k - 9$. Both merged vertices are high in $J$:
+\begin{itemize}
+\item at most two crossing edges join the two blocks, and every common neighbor $u$ of $\{a, b\}$ outside the blocks is high (not a port by Proposition~\ref{prop:antipodal}; not ordinary low else switching $B \cup \{u\}$ has loss $2 + 1 - 4 < 0$);
+\item if a merged vertex had degree $\le 2$, its two neighbors would each receive two edges of $B$: if one is the other merged vertex, switching both blocks and the common neighbor has loss $\le 2 + 2 + 3 - 8 < 0$; otherwise $a, b$ have two common high neighbors $u, U$ outside the blocks. This is impossible for a white-centered block (its anchor already meets its arm and $t$). For a black-centered block, switching $B \cup \{u, U\}$ has loss $2 + 3 + 3 - 8 = 0$, makes $x, y$ high (isolating $r$), and only lowers white $u, U$ and their black exterior neighbors; $t$ (black) cannot become central (an edge to $u$ or $U$ would make $t$ a leaf), giving a cut with $\le 1$ middle, contradicting $\mu = 2$.
+\end{itemize}
+Thus $\delta(J) \ge 2$ and $\Delta(J) \ge 3$, and any low triple in $J$ has the form $u - w - T$ where $u$ is newly small from some block $B$, and $w$ was originally small (either ordinary or $t$).
+
+\emph{Case A: $w$ is ordinary.}
+\begin{itemize}
+\item If $T = t$, switching $B \cup \{u, w\}$ (loss $2 + 3 + 1 - 6 = 0$, $w$ has center's color so no mate in $B$) lowers $t$ to a leaf, contradiction.
+\item If $T$ is newly small from the other block $C$, both centers share $w$'s color, and switching $B \cup C \cup \{u, w, T\}$ has loss $\le 2 + 2 + 3 + 1 + 3 - 12 < 0$, contradiction.
+\item Otherwise $T$ was ordinary small. Switch $\{w, T\}$ at zero loss, lowering $u$. If $T$ was not mated to an arm of $B$, then $T$ cannot have a crossing edge to $a$ or $b$ either (else switching $\{w, T\}$ would lower $a$ or $b$ and create a $4$-vertex low path extending $x - r - y$), so switching $B \cup \{u\}$ in the new cut has loss $\le 2 + 1 - 4 < 0$, contradiction. If $T$ was mated to an arm of $B$, that arm becomes high, destroying $B$'s middle. If $B$ had a black center, the only potentially newly small vertices are $u$ (neighbors $a, b, w$, none equal to $t$) and $T$'s other former crossing neighbor (black), so $t$ stays spare; if $B$ had a white center, its anchor (neighbors: its arm, $t, u$, none switched) stays high, so $t$ stays spare. Either way we get $\le 1$ middle, contradiction.
+\end{itemize}
+
+\emph{Case B: $w = t$.} Then $B$ has a black center.
+\begin{itemize}
+\item If $T$ is newly small from the other block $C$, switch $B \cup C \cup \{u, t, T\}$ (loss $\le 2 + 2 + 3 + 2 + 3 - 12 = 0$, no noncrossing chord): both old middles are destroyed while $t$ keeps high neighbors $u, T$, giving zero middles, contradiction.
+\item If $T$ was ordinary small and not mated to an arm of $B$, switch $B \cup \{u, t, T\}$ (loss $\le 2 + 3 + 2 + 1 - 8 = 0$, no chord): $r$ is isolated among lows while $u$ keeps crossing neighbors $a, b, t$, preventing $t$ from becoming a middle, contradiction.
+\item If $T$ was ordinary small and mated to an arm of $B$, then $N_H(t) = \{u, T\}$ contains no anchor, so both centers were black (Condition~(1)). Switching $x - r - y$ alone gives a white-centered middle with exterior high neighbor $T$ adjacent to $t$ while keeping both middles, producing Condition~(2) and contradicting our preference for Condition~(2).
+\end{itemize}
+Thus $J$ has no low triple. Theorem~\ref{thm:HY} gives $\gt(J) \le \lfloor (4k - 9)/2 \rfloor = 2k - 5$, lifting via Lemma~\ref{lem:noleaf-base}(b) to $\gt(F) \le 2k - 1$, contradiction.
+\end{proof}
+
+\begin{proposition}[Singleton Minimum $\mu = 1$]\label{prop:mu1}
+If $\mu = 1$, then $\iot(H) \le k - 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\iot(H) \ge k$. Call a maximum cut with exactly one low triple (a middle) a \emph{singleton}. Fix a singleton with middle $W = x - r - y$ ($r$ black; arms $x, y$ white; exterior high black neighbors $a, b$ with $a \ne b$; white small mates $c, d$ with $c \ne d$; block $B := W \cup \{a, b\}$ of switch loss~$2$). Call the other two ports \emph{spare}. Switching $W$ alone at zero loss keeps $W$ a middle while swapping $\{a, b\}$ and $\{c, d\}$ (changing orientation).
+
+\emph{Step 1: Bad identifications and orientation freedom.} Deleting $W$ and identifying $a, b$ in $F$ gives a connected bipartite graph of order $4k - 5$; by Lemma~\ref{lem:noleaf-base}(b) and Theorem~\ref{thm:HY}, $a, b$ must share a common crossing neighbor. No common neighbor can be a port (Proposition~\ref{prop:antipodal}) or ordinary low (switching $B \cup \{U\}$ has loss $2 + 1 - 4 < 0$). Hence either:
+\begin{itemize}
+\item \emph{(Twin case)} $a, b$ have two common high neighbors $U, V$; or
+\item \emph{(Tail case)} $a, b$ have a unique common high neighbor $U$, whose third $F$-neighbor $w$ lies in a $2$-vertex low edge $w - j$ (so $U - w - j$ is the unique new low triple after identification).
+\end{itemize}
+We check that changing orientation always yields another singleton. The only newly low vertices are $a, b$. A new endport centered at $a$ or $b$ would require $a$ or $b$ to have two port neighbors (Proposition~\ref{prop:antipodal} on the common neighbor). A new middle must have $a$ or $b$ as an arm mated to $x$ or $y$: one new middle triggers Proposition~\ref{prop:mated} (and no endport can coexist with two middles by Lemma~\ref{lem:disjoint-ext}(b)); two new middles would force $a, b$ to have disjoint exterior pairs (Lemma~\ref{lem:disjoint-ext}(a)) and distinct new centers, so $a, b$ had no common neighbor originally, impossible.
+
+\emph{Step 2: Twin and ordinary-tail transfer rules.} Assume either~(i) at least one spare is black, or~(ii) the two spares share no neighbor and at most one can acquire a middle under the switch below. Since $r$ shares no neighbor with another port and the only newly low vertices able to touch a spare in the twin/ordinary switches are black, no endport can form, and at most one spare can acquire a middle.
+\begin{itemize}
+\item \emph{Twin case.} Switch $B \cup \{U, V\}$ at loss $2 + 3 + 3 - 8 = 0$: $x, y$ become high (isolating $r$), $U, V$ become low, and their black exterior neighbors $h, l$ drop from high to low (distinct and high originally, else a leaf), mated to $U, V$. Thus a white spare $s$ becomes central with an arm among $h, l$, say $h$. If the other arm is not $l$, let $D$ be its mate; changing this new singleton's orientation gives exterior pair $\{U, D\}$, which must share a common neighbor, impossible since $N_H(U) = \{h, a, b\}$ and $a, b$ meet only $V, x, y$ outside $U$ ($x, y$ high, $V$ mated to $l \ne D$, and $h$ already meets $s, U$, and its other originally high neighbor). Hence $h, l$ are both arms of $s$, forming a \emph{twin connector} between $r$ and $s$: the two arms of each port attach to an internal pair ($a, b$ and $U, V$) spanning a $K_{2,2}$ of four saturated vertices meeting no port.
+\item \emph{Tail case with $w$ ordinary.} Then $j$ is ordinary (if $j$ were a port, switching $B \cup \{U, w\}$ at loss $2 + 3 + 1 - 6 = 0$ would make $j$ a leaf) and mated to an arm of $W$ (otherwise switching $\{w, j\}$ makes $U$ low while preserving $B$, and switching $B \cup \{U\}$ in the new cut gains $\ge 1$). Say $j$ is mated to $x$, i.e., $j = c$. Switch $\{w, j\}$: $x$ becomes high, $U$ drops to low, and $j$'s other old crossing neighbor $h$ (black) drops from high to low ($h \ne a$ by triangle $axj$, and $h \ne b$ else $r - y - b$ is a forbidden sole-endport triple since $j = c \ne d$; nor is $h$ the mate of $w$ by triangle-freeness). Since $U$ sees no spare port, a spare becomes central with arm $h$ mated to $j$. Changing this new singleton's orientation gives exterior pair $\{j, D\}$, which cannot share a common high neighbor since $N_H(j) = \{h, w, x\}$ with $w$ still low and $x$ meeting only $r$ and high $a$ (unchanged). This excludes ordinary tails.
+\end{itemize}
+
+\emph{Step 3: Tail case with $w$ a port $t$.} Let $s$ be the third port. Here $t$ is black, $N_H(t) = \{U, j\}$ with $j$ ordinary low, and $h$ is $j$'s other crossing neighbor (high). Note $t$ shares no neighbor with $s$.
+\begin{itemize}
+\item \emph{Nonmate case ($j \notin \{c, d\}$).} Switch $B \cup \{U, t, j\}$: loss is at most $2 + 3 + 2 + 1 - 8 = 0$ (no noncrossing chord), so $h \notin \{a, b\}$ (else gain $\ge 1$) and the switch is neutral. In the first quotient (merged vertex $q = [a, b]$, unique low triple $U - t - j$ with exterior high neighbors $q, h$), delete $U - t - j$ and identify $q, h$. Let $p$ be any common neighbor of $q, h$ (adjacent in $F$ to $a$ or $b$, say $a$, so $p$ is white). Under the neutral switch, $p$ loses $pa$ and $h$ loses $hj$. If $p$ were low originally, avoiding a leaf forces $p$'s mate into the switched set, necessarily $y$ ($p = d$; not $x$ by triangle $xap$, not $j$ by triangle $hpj$). Then in the flipped cut (switching $W$ alone, yielding a singleton with exterior pair $\{c, p\}$), the only possible common neighbor of $c, p$ is $h$ (since $N_F(p) \setminus \{y\} = \{a, h\}$ and $ac \notin E(H)$ by triangle $xac$); if $h$ is not common, a single quotient solves $H$, while if $hc$ crosses, switching $\{x, r, y, c, p, h, j\}$ (loss $2 + 3 + 1 - 6 = 0$, no noncrossing chord) makes $t$ a leaf, contradiction. Hence every common neighbor $p$ of $q, h$ is high originally. Under the neutral switch $B \cup \{U, t, j\}$, both $p$ and $h$ drop to ordinary low, so there is at most one common neighbor $p$ (two would give an all-ordinary triple $p - h - p'$), and its third neighbor $L$ (black, outside the switched set, cannot gain a crossing edge as no black switched vertex has a mate) must be high originally (else $h - p - L$ is an all-ordinary or sole-endport triple). Thus the second quotient (order $4k - 9$) has $\delta \ge 2$, $\Delta \ge 3$, and no low triple; Theorem~\ref{thm:HY} and Lemma~\ref{lem:noleaf-base}(b) yield $\gt(F) \le 2k - 5 + 4 = 2k - 1$, contradiction.
+\item \emph{Mate case ($j \in \{c, d\}$, say $j = c$).} Change orientation: the new singleton has exterior pair $\{c, d\}$ with $c$ adjacent to spare $t$. This cannot be a twin pair (Proposition~\ref{prop:antipodal}), and the ordinary-tail exclusion of Step~2 still applies via condition~(ii) (since $t$ and $s$ share no neighbor, and in the flipped cut both neighbors $U, c$ of $t$ are white and high, whereas switching an ordinary pair $\{w_2, j_2\}$ lowers the black vertex $V$ and at most one white vertex, leaving at least one of $U, c$ high so $t$ cannot acquire a middle). Thus it must be a port tail at $s$ (as $t$ has the wrong color), and by the nonmate case just proved, this tail must again use a mate among $\{a, b\}$. This forces an $11$-vertex patch $P_{11}$ consisting of $\{x, r, y, a, b, c, d, U, t, V, s\}$ (all distinct: $U, V$ have opposite colors, $U \notin \{c, d\}$, and $V$ is the third neighbor of $c$ besides $x, t$), where $U$ meets $\{a, b, t\}$, $t$ meets $c$, $V$ meets $\{c, d, s\}$, and $s$ meets one of $\{a, b\}$. Every vertex of $P_{11}$ is saturated except the unused vertex of $\{a, b\}$ and $d$, whose two outgoing edges cross in $F$ from opposite colors. If they join inside $P_{11}$, then $H = P_{11}$ ($11$ vertices, isolated by $\{x, y\}$ of size~$2 = k - 1$). Otherwise their outside endpoints are distinct, so $H - P_{11}$ has order $4k - 12 = 4(k - 3)$ with exactly two degree-$2$ vertices and all others cubic. By Lemma~\ref{lem:two-port}, $H - P_{11}$ has an isolator $S'$ of size $\le k - 3$; then $S' \cup \{x, y\}$ (size $\le k - 1$) covers both exits and leaves only the two disjoint edges $Ut$ and $Vs$ in $P_{11}$, isolating $H$, contradiction.
+\end{itemize}
+
+\emph{Step 4: Exhausting twin connectors.} Return to the original singleton. If the two spare ports share the same color, choose the orientation making $r$ that same color: Steps~2--3 exclude ordinary and port tails, and a twin switch can transfer a middle only to a spare of the opposite color, impossible. Hence the two spare colors differ, so both orientations satisfy condition~(i) of Step~2 and produce twin connectors from $r$ to each of the two spares $s, t$. Transferring to either spare yields a singleton whose spare colors still differ, so the same conclusion applies at every port: each of the three ports $r_1, r_2, r_3$ has a twin connector $Q_{ij}$ to each of the other two, determined uniquely by its two arm slots (so one orientation at the receiving port traverses the same connector in reverse). The three port-and-arm triples $T_i$ ($i = 1, 2, 3$) are pairwise disjoint because a middle's center shares no $H$-neighbor with another port. The four internal vertices of each connector $Q_{ij}$ meet no port and each has a unique arm neighbor; hence distinct connectors are pairwise disjoint (at a given port the two orientations use distinct arm edges, and if a vertex lay in $Q_{13} \cap Q_{23}$, its unique arm neighbor would lie in $T_3$ while its remaining two neighbors would simultaneously lie in both the $T_1$-adjacent pair and the $T_2$-adjacent pair, contradicting $T_1 \cap T_2 = \emptyset$). Together these $3 \cdot 3 + 3 \cdot 4 = 21$ vertices have all degrees saturated in $H$, so connectedness forces $|V(H)| = 21 \not\equiv 3 \pmod 4$, final contradiction.
+\end{proof}
+
+\section{Completion of the Proof of Theorem~\ref{thm:main}}\label{sec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G$ be a finite, simple, connected, triangle-free cubic graph with $|V(G)| = 4k$ and $\iot(G) = k$, fix arbitrary $v \in V(G)$, and set $H := G - v$. As noted in Section~1, $\iot(H) \ge k - 1$. The reverse inequality $\iot(H) \le k - 1$ follows by exhausting all cases:
+\begin{enumerate}[label=(\arabic*)]
+\item If $H$ is disconnected, Corollary~\ref{cor:disconnected} gives $\iot(H) = k - 1$.
+\item If $H$ is connected and some maximum cut of $H$ has a crossing leaf, Theorem~\ref{thm:leaf-branch} gives $\iot(H) \le k - 1$.
+\item If $H$ is connected and every maximum cut of $H$ is leaf-free:
+\begin{enumerate}[label=(3\alph*)]
+\item If every maximum cut of $H$ has an endport triple, Propositions~\ref{prop:pendant} ($a = b$) and~\ref{prop:endport-distinct} ($a \ne b$) give $\iot(H) \le k - 1$.
+\item Otherwise some maximum cut of $H$ has no endport triple; letting $\mu \in \{0, 1, 2, 3\}$ be the minimum number of middle triples over endport-free maximum cuts, $\mu = 0$ follows directly from Theorem~\ref{thm:HY}, and $\mu = 3, 2, 1$ follow from Propositions~\ref{prop:mu3}, \ref{prop:mu2}, and~\ref{prop:mu1}, respectively.
+\end{enumerate}
+\end{enumerate}
+Thus $\iot(G - v) = k - 1 = \iot(G) - 1$ for every $v \in V(G)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BY26}
+Y.~B\"uy\"uk\c{c}olak and F.~Yetgin,
+\emph{$K_{1,2}$-Isolation in Triangle-Free Cubic Graphs},
+preprint, \texttt{arXiv:2611.39474v1} (2026).
+
+\bibitem{HY07}
+M.~A.~Henning and A.~Yeo,
+\emph{A New Upper Bound on the Total Domination Number of a Graph},
+Electron.\ J.\ Combin.\ \textbf{14} (2007), \#R65, 10~pp.
+
+\end{thebibliography}
+
+\end{document}

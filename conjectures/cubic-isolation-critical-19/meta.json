@@ -1,0 +1,29 @@
+{
+  "slug": "cubic-isolation-critical-19",
+  "layout": "lake-package",
+  "title": "Vertex-Criticality of Extremal Triangle-Free Cubic Graphs for K_{1,2}-Isolation",
+  "short_title": "Cubic K_{1,2}-Isolation Vertex-Criticality (Problem 19)",
+  "arxiv_id": "2611.39474v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.39474v1",
+  "original_authors": [
+    "Yasemin Büyükçolak",
+    "Fatih Yetgin"
+  ],
+  "original_paper_title": "K_{1,2}-Isolation in Triangle-Free Cubic Graphs",
+  "source_location": "Section 4, Problem 19",
+  "result_type": "Proof",
+  "plain_english_summary": "Every finite, simple, connected, triangle-free cubic graph G attaining the sharp bound 4 * ι₁(G) = |V(G)| is vertex-critical: deleting any vertex v reduces the K_{1,2}-isolation number by exactly one. Formalized in 21 modular Lean 4.33.1 + Mathlib4 files (81,831 lines, 7,366 theorems), including zero-axiom proofs from scratch of Thomassé–Yeo Theorem 1, Lam–Wei Theorem 1, and Henning–Yeo Theorem 2.",
+  "root_module": "Conjectures.CubicIsolationCritical19",
+  "main_theorem_name": "problem19_vertex_critical",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-13",
+  "statement_markdown": "For every finite, simple, connected, triangle-free cubic graph G with 4·ι₁(G) = |V(G)| and every vertex v ∈ V(G), ι₁(G − v) = ι₁(G) − 1.",
+  "check_summary": "CI runs static forbidden-construct scans, builds all 21 Lean 4.33.1 + Mathlib4 modules, audits all 7,909 owned public and private declarations for standard axioms only, replays the full 21-module import closure through leanchecker, and runs the exact Python verification script verify.py.",
+  "lean_signature": "theorem problem19_vertex_critical {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (hconn : G.Connected) (htf : G.CliqueFree 3) (hcubic : G.IsRegularOfDegree 3) (htight : 4 * k12IsolationNumber G = Fintype.card V) (v : V) : k12IsolationNumber (G.induce {x : V | x ≠ v}) = k12IsolationNumber G - 1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
