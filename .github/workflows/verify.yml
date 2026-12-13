@@ -290,21 +290,43 @@ jobs:
               print("  -> lake exe cache get", flush=True)
               subprocess.run(["lake", "exe", "cache", "get"], cwd=lean_dir, check=True)
 
-              print(f"  -> lake build {root_mod} {ns}", flush=True)
-              build_proc = subprocess.run(
-                  ["lake", "build", root_mod, ns],
-                  cwd=lean_dir,
-                  env=dict(os.environ, LEAN_NUM_THREADS="1"),
-                  capture_output=True,
-                  text=True,
-              )
-              build_out = (build_proc.stdout or "") + "\n" + (build_proc.stderr or "")
-              print(build_out.strip(), flush=True)
-              if build_proc.returncode != 0:
-                  raise SystemExit(f"{rel}: lake build exited with {build_proc.returncode}")
-              if re.search(r"(?:^|\s)warning:", build_out, re.MULTILINE | re.IGNORECASE):
-                  raise SystemExit(f"{rel}: lake build reported a warning")
-              print(f"  [OK] lake build {root_mod} passed with zero warnings", flush=True)
+              # Build modules sequentially in topological import order so large modules get full runner RAM
+              imp_re = re.compile(r"^\s*import\s+(" + re.escape(ns) + r"\.[A-Za-z0-9_.]+)", re.MULTILINE)
+              deps = {}
+              for m in modules:
+                  src_path = lean_dir / (m.replace(".", "/") + ".lean")
+                  deps[m] = [d for d in imp_re.findall(src_path.read_text(encoding="utf-8")) if d in set(modules)]
+              build_order, visiting, visited = [], set(), set()
+              def visit(mod):
+                  if mod in visited: return
+                  if mod in visiting: raise SystemExit(f"{rel}: cyclic import involving {mod}")
+                  visiting.add(mod)
+                  for d in deps.get(mod, []):
+                      visit(d)
+                  visiting.remove(mod)
+                  visited.add(mod)
+                  build_order.append(mod)
+              for m in modules:
+                  visit(m)
+              build_order.append(ns)
+
+              for idx_m, target_mod in enumerate(build_order, 1):
+                  print(f"  -> [{idx_m}/{len(build_order)}] lake build {target_mod}", flush=True)
+                  build_proc = subprocess.run(
+                      ["lake", "build", target_mod],
+                      cwd=lean_dir,
+                      env=dict(os.environ, LEAN_NUM_THREADS="1"),
+                      capture_output=True,
+                      text=True,
+                  )
+                  build_out = (build_proc.stdout or "") + "\n" + (build_proc.stderr or "")
+                  if build_out.strip():
+                      print(build_out.strip(), flush=True)
+                  if build_proc.returncode != 0:
+                      raise SystemExit(f"{rel}: lake build {target_mod} exited with {build_proc.returncode}")
+                  if re.search(r"(?:^|\s)warning:", build_out, re.MULTILINE | re.IGNORECASE):
+                      raise SystemExit(f"{rel}: lake build {target_mod} reported a warning")
+              print(f"  [OK] lake build passed for all {len(modules)} modules with zero warnings", flush=True)
 
               # 3. All-owned declaration & axiom audit (every public & private decl in all modules)
               imports = "\n".join(f"import {m}" for m in modules)
