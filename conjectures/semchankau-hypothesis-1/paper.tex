@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\diam}{diam}
+\title{Midpoint compression after deletions:\\ a quadratic lower bound}
+\author{vinnor}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Hypothesis~1 of Semchankau on compressing integer sets
+while preserving three-term progressions. For infinitely many sizes
+$N$, a union of three progressions forces a span of at least $N^2/48$
+even after the removal of any $N/32$ or fewer points. The argument
+uses only those midpoint equations whose three terms survive.
+\end{abstract}
+
+\section{Compression and the obstruction}
+Use $[m]=\{1,\ldots,m\}$ and $r[m]=\{ri:i\in[m]\}$. For a finite set
+$B$ of integers, a labeling $F:B\to\mathbb Z$ \emph{preserves midpoints}
+if for all $x,y,z\in B$,
+\[
+ x+z=2y \quad\Longrightarrow\quad F(x)+F(z)=2F(y).
+\]
+The middle point is specified. A \emph{compression} is an injective such
+labeling; it need not respect order or reflect progressions. We follow
+the set interpretation of \cite[Sec.~2]{S}: the two sets have the same
+index range on p.~2, and the construction on p.~3 requires distinct
+natural coordinates. The homogeneous equations alone admit constant
+labelings.
+
+Hypothesis~1 of \cite[p.~2]{S} proposes that for each fixed
+$\varepsilon>0$ there is a subpolynomial $h_\varepsilon(N)$ such that
+from every $N$-element integer set one can delete at most $\varepsilon N$
+points and compress the remainder into
+$[\lfloor Nh_\varepsilon(N)\rfloor]$. The case
+$3/4<\varepsilon<1$ treated there is consistent with our result.
+
+\begin{theorem}\label{th:lower}
+For each odd integer $t\ge17$ set
+\[
+ X=[4t]\cup t[4t]\cup \tfrac{t+1}{2}[4t],\qquad N=|X|.
+\]
+For every $B\subseteq X$ with $|X\setminus B|\le N/32$, every
+midpoint-preserving $F:B\to\mathbb Z$ that is not constant on any
+nonconstant three-term progression in $B$ satisfies
+\[
+ \diam F(B):=\max F(B)-\min F(B) \ \ge\ 3t^2 \ \ge\ N^2/48.
+\]
+\end{theorem}
+
+All compressions satisfy the noncollapse condition. As $N\ge4t$ is
+unbounded and $Nh_{1/32}(N)=o(N^2)$, these sets contradict the proposed
+bound at a single fixed $\varepsilon=1/32$. The theorem does not determine
+the extremal size of a progression-free subset.
+
+\newpage
+\section{Rigidity despite missing points}
+The first two progressions in $X$ will each carry a single affine
+labeling on their surviving indices. The difficulty is to compare
+increments across gaps without evaluating the labeling at a deleted
+point.
+
+\begin{lemma}\label{lem:rigid}
+Suppose $U\subseteq[m]$ misses $d$ points and $m\ge10d+4$.
+If $f:U\to\mathbb Z$ preserves midpoints, then $f(i)=ai+b$ on $U$
+for some integers $a,b$.
+\end{lemma}
+\begin{proof}
+Call $i$ a start for $h$ if $i,i+h\in U$. Put
+$\Delta_h(i)=f(i+h)-f(i)$ at such starts. We use one comparison:
+when $i,j$ are starts and $w=(i+j+h)/2\in U$,
+\[
+ f(i)+f(j+h)=2f(w)=f(i+h)+f(j),
+ \qquad \Delta_h(i)=\Delta_h(j).
+\]
+If one pair has identical endpoints, its equality is automatic.
+
+\smallskip\noindent
+\emph{Unit steps.} At least $m-1-2d>0$ starts survive for $h=1$.
+Given two starts $i,i'$ of the same parity, not necessarily distinct,
+look for $j\in[m-1]$ of opposite parity such that
+\[
+ j,\qquad j+1,\qquad (i+j+1)/2,\qquad (i'+j+1)/2
+\]
+all belong to $U$. These are integers in $[m]$, each injective in $j$.
+Thus each hole excludes at most four choices, while at least
+$\lfloor(m-1)/2\rfloor\ge5d+1$ choices were available. Comparing both
+starts to this $j$ proves equality within each parity class. Using
+$i'=i$ also gives a comparison between classes. Let the common
+difference be $a\in\mathbb Z$.
+
+\smallskip\noindent
+\emph{Crossing a gap.} We prove $\Delta_h(i)=ha$ for every start by
+induction up to $h=d+1$. For $2\le h\le d+1$ take
+$j\in[m-h]$ with $j\equiv i+h\pmod2$. We require
+\[
+ j,\qquad j+h-1,\qquad j+h,\qquad (i+j+h)/2
+\]
+to survive. Each of the four roles is again injective in $j$, with values
+in $[m]$. There are at least $\lfloor(m-d-1)/2\rfloor\ge
+\lfloor(9d+3)/2\rfloor>4d$ choices before exclusions. For one that works,
+\[
+ \Delta_h(i)=\Delta_h(j)
+ =\Delta_{h-1}(j)+\Delta_1(j+h-1)=(h-1)a+a.
+\]
+Successive elements of $U$ differ by at most $d+1$. Telescoping over
+these gaps shows that $f(i)-ai$ is constant on $U$.
+\end{proof}
+
+\paragraph{Why require the midpoint?}
+On $\{1,3,7,9\}$ the labels $0,1,2,4$ preserve all progressions but
+not the equality $1+9=3+7$. If $5$ survived, both label sums would
+equal twice its label. This distinction from preserving arbitrary
+equal sums matters here; compare the different setting of Freiman
+homomorphisms on random subsets of cyclic groups in \cite{CG}.
+
+\newpage
+\section{Forcing the ratio of the two slopes}
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+Write $r=(t+1)/2$. The three progressions form a set union, so
+$4t\le N\le12t$. In fact $N=12t-15$: the first progression meets the
+other two in $4$ and $\lfloor4t/r\rfloor=7$ points respectively.
+Since $\gcd(t,r)=1$, the latter two meet in the four multiples of $tr$
+up to $4tr$. None is in $[4t]$, since $r>4$.
+
+Let $D=|X\setminus B|$. Then $D\le N/32\le3t/8$ and
+$4t-10D\ge t/4\ge4$. Each of the first two progressions loses at most
+$D$ indices. Since dilation preserves midpoint equations, applying
+Lemma~\ref{lem:rigid} to the surviving indices in each gives
+\[
+ F(i)=ai+b\quad (i\in [4t]\cap B),\qquad
+ F(ti)=ci+e\quad (i\in[4t],\ ti\in B)
+\]
+with integer coefficients. Deletion spoils at most $3D$ of the $4t-2$
+consecutive triples of $[4t]$. Since $3D<4t-2$, one such triple survives.
+Noncollapse on it gives $a\ne0$.
+
+To compare a step of length $t$ on the first progression to a single
+step on the second, use the following two pairs for $2\le i\le3t$:
+\[
+ (i,ti),\qquad (i+t,t(i-1)).
+\]
+Their common midpoint is $ri$, an actual point of the third progression.
+All endpoints lie in the indicated progressions since $i+t\le4t$
+and $i-1\ge1$. Each of the five roles is injective in $i$. Hence a
+single deleted value spoils at most five indices, even counting overlaps
+between roles. Since $5D<3t-1$, some index survives in all five roles.
+At this index
+\[
+ F(i)+F(ti)=2F(ri)=F(i+t)+F(t(i-1)).
+\]
+Rearranging gives $c=F(ti)-F(t(i-1))=F(i+t)-F(i)=ta$,
+so $|c|\ge t$. The surviving indices of $t[4t]$ number at least
+$4t-D$ and thus span at least $4t-D-1\ge3t$. It follows that
+\[
+ \diam F(B)\ \ge\ |c|(4t-D-1)\ \ge\ 3t^2\ \ge\ N^2/48. \qedhere
+\]
+\end{proof}
+
+\paragraph{Checks and contributions.}
+The accompanying \texttt{verify.py} tests finite instances of rigidity,
+coupling and the hypotheses; the proof does not rely on these tests.
+The project was directed by vinnor. AI agents developed and checked the
+argument and prepared the exposition and finite tests.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CG} D.~Conlon and W.~T.~Gowers, \emph{Freiman homomorphisms
+on sparse random sets}, \href{https://arxiv.org/abs/1603.01734}{arXiv:1603.01734}.
+\bibitem{S} A.~Semchankau, \emph{Maximal subsets free of arithmetic
+progressions in arbitrary sets}, \href{https://arxiv.org/abs/2010.04490v1}{arXiv:2010.04490v1}.
+See also A.~S.~Semchenkov, \emph{Math. Notes} \textbf{102} (2017), 396--402,
+\href{https://doi.org/10.1134/S0001434617090097}{doi:10.1134/S0001434617090097}.
+\end{thebibliography}
+\end{document}

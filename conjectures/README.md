@@ -4,6 +4,7 @@ Proofs and counterexamples for published conjectures and open questions. The ver
 
 | Folder | Conjecture & Source | Result | Verification |
 |---|---|---|---|
+| [`semchankau-hypothesis-1/`](semchankau-hypothesis-1/README.md) | **Hypothesis 1** · Aliaksei Semchankau, midpoint compression after deletions · [arXiv:2010.04490v1, §2](https://arxiv.org/pdf/2010.04490v1#page=2) | **Disproved** (for arbitrarily large $N$, an $N$-point set forces diameter $\ge N^2/48$ under every injective midpoint-preserving integer relabeling after any deletion of at most $N/32$ points). | Written proof · exact Python checks of finite cases |
 | [`tarhini-lobster-gap/`](tarhini-lobster-gap/README.md) | **Problem 1** · Tarhini & Gözüpek, packing colouring gap of lobsters · [arXiv:2605.16680v2](https://arxiv.org/abs/2605.16680v2) | **Disproved** (90 vertices, gap 4) | Written proof · exact Python checks of all central paths and single-vertex deletions |
 | [`partition-parity-10-3/`](partition-parity-10-3/README.md) | **Conjecture 10.3** — Partitions with parts separated by parity · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (5,288 lines, zero deps) · `verify.py` |
 | [`partition-parity-10-1/`](partition-parity-10-1/README.md) | **Conjecture 10.1** — Non-unitary partitions with parts separated by parity · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (4,085 lines, zero deps) · `verify.py` |
