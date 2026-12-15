@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\renewcommand{\labelitemii}{\(\circ\)}
+
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Distinct colored copy counts for every connected pattern}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Statement}\label{statement}
+
+Following Dovzhenok {[}1, Sec.~1, p.~2{]}, we use finite simple graphs. A total coloring is any assignment of colors to all vertices and edges from a common palette; it need not be proper. Let \((F,\phi)\) be a totally colored pattern. An \((F,\phi)\)-copy in a host is a subgraph color-isomorphic to \((F,\phi)\), with its own vertex and edge sets. Edges of the host outside this set do not matter. In particular, a triangle contains three distinct copies of an uncolored three-vertex path. The \((F,\phi)\)-degree of a host vertex counts copies containing it.
+
+\textbf{Theorem.} Let \(F\) be any finite connected simple undirected graph with \(r=|V(F)|\geq3\). For every nonempty palette and every total coloring \(\phi\) of \(F\), there are arbitrarily large finite simple undirected hosts colored using only the colors in the image of \(\phi\), in which the \((F,\phi)\)-degrees are pairwise distinct.
+
+This answers item (1) of Dovzhenok's Problem 1 {[}1, Sec.~4, p.~8{]}, including the strict-palette variant mentioned there. Unbounded order gives a subsequence of pairwise non-isomorphic hosts. We do not require prescribed orders, and we do not treat the disconnected or oriented cases, or replace copies by induced or rooted copies.
+
+Theorem 1 of {[}1{]} already gives the result for totally colored cliques. The theorem of Dovzhenok and Filuta {[}2{]} covers all connected patterns in the uncolored case; {[}3{]} studies the regular-host spectrum, also uncolored. Neither removes the need to handle a general total coloring. The separate disconnected refutation {[}4{]} does not apply to item (1). None is used as a lemma below.
+
+For a host vertex \(v\), let \(R(v)\) count all injective color-preserving edge-preserving maps from \(F\) whose images contain \(v\). Each copy counted in the \((F,\phi)\)-degree of \(v\) has exactly \(|\operatorname{Aut}_{\rm col}(F)|\) such maps: compose any one isomorphism with the colored automorphisms. Thus the two counts differ by the same positive factor at every host vertex. We retain every image-edge choice and every possible role of \(v\).
+
+\section{The common coding device}\label{the-common-coding-device}
+
+The non-star and star constructions both use the following device. All constants not depending on the growth parameter can depend on the fixed pattern and the finitely many design choices. All error estimates below are uniform in vertices/indices. In particular gaps requiring a fixed positive constant need not be effective.
+
+\subsection{The graph}\label{the-graph}
+
+Take an even integer \(B\) tending to infinity, \(A=2B^5\), \(n=AB\). A fixed finite collection of ordinary types \(v\) of positive weights \(w_v\) consists of
+\[ (v,x,y),\quad 0\le x<A,\quad 0\le y<b_v=\lfloor w_v B\rfloor.\]
+Thus type \(v\) has \((w_v+O(B^{-1}))n\) members. Initially vertices of each type are independent identical twins, with a common vertex color and identical colored adjacencies to all other vertices. Other initial vertices are permitted. The entire host has \(O(n)\) vertices.
+
+Partition the ordinary types into finitely many nonempty pools. For each pool \(I\) designate a disjoint-from-\(I\) nonempty anchor pool \(H\) (it can serve other purposes too). Add an independent set of satellites for \(I\), of one vertex color, adjacent only to ordinary vertices. Edges, whenever present, have a fixed color per ordinary type for this satellite family. Outside \(I,H\) every family member has identical adjacency, all or none on each type. On \(H\), a satellite takes the \textbf{last} \(L\) rows (\(x\ge A-L\)), in every anchor type.
+
+\begin{itemize}
+\tightlist
+\item
+  Coarse satellites \(C_p\), \(1\le p<A\), all have \(L=\lfloor a_C A\rfloor\). In each type of \(I\) assign a fixed sign, and join \(C_p\) to rows \(x\ge p\) for positive signs and \(x\ge A-p\) for negative signs.
+\item
+  Fine satellites \(U_p^-,U_p^+\), \(1\le p\le P=\max_{v\in I} b_v-1\), have respective lengths
+  \[ L_p^-=\lfloor a_U A\rfloor+pB^2,\qquad
+   L_p^+=L_p^-+\lfloor A/B^{3/2}\rfloor.\]
+  Here \(a_C,a_U\in(1/3,2/3)\) may depend on the pool. All lengths are valid eventually. The fine lengths are distinct with minimum spacing at least \(B^2\), since \(PB^2=O(B^3)=o(A/B^{3/2})\). Their total range is \(O(A/B^{3/2})\). A vertex of type \(v\) in \(I\) takes exactly one member of pair \(p\), namely the plus member iff
+  \[ y\ge p\quad(x\text{ even}),\qquad y\ge b_v-p\quad(x\text{ odd}).\]
+  This works also when \(p\ge b_v\). In every consecutive row pair \((2s,2s+1)\) of a type, each fine satellite takes exactly half the vertices. For fixed \(x\), raising \(y\) by one switches exactly one minus to its plus.
+\end{itemize}
+
+\subsection{Comparison rules}\label{comparison-rules}
+
+All counts refer to the full host, including satellites. If one fixes \(d\) distinct host vertices to occur in an image, the number of embeddings is at most \(r^d (Dn)^{r-d}\) for a fixed upper bound \(Dn\) on the host order (zero when \(d>r\)). Thus in counts requiring \(d\) prescribed vertices, an edge change with one further endpoint costs \(O(n^{r-d-1})\) and with two further endpoints \(O(n^{r-d-2})\). These estimates hold after any color-preserving relabeling of vertices; permuting incident edges along with their colors is understood. Adding allowed edges cannot destroy embeddings. These elementary bounds suffice, including when \(r=3\).
+
+We give sufficient conditions, verified separately in both constructions. For a prescribed edge, count embeddings \textbf{using} it as an image edge, not merely using both vertices.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For each coarse satellite, an edge to any designated ordinary vertex of its own pool, if included, supports at least \(c n^{r-2}\) embeddings using that edge and no other satellite.
+\item
+  For fine satellites, each extra anchor row (one row of every anchor type) supports at least \(c(n/A)n^{r-2}\) new embeddings through the satellite using an edge into this row and no other satellite. If an additional edge to a specified own-pool vertex is present, the same lower bound holds for embeddings using both edges with exponent \(r-3\) instead of \(r-2\). These bounds are for additions inside the fine length range. Counts over multiple rows can be added up to a factor \(r\), since one image uses at most \(r\) such rows. The bounds apply also if other satellite edges are varied, as the witnessing maps use only that satellite.
+\item
+  Coarse scores within a family are strictly decreasing in \(p\). Ordinary scores across distinct types and scores across all different classes (ordinary types, each coarse family, each fine family, and any extra classes specified separately) are distinct.
+\end{enumerate}
+
+Here and below \(c>0\) may decrease finitely many times. To see sufficiency, first compare two fine satellites \(u,u'\) in one family. Swap them and permute ordinary vertices within each paired pair of rows of each type in \(I\) to align the old \(I\)-neighbors of one with those of the other. The half-size property makes this possible. Compare the two graphs at the same marked satellite. The marked satellite has only the anchor change; the other swapped satellite costs at most \(O(n)\) changed edges. Other fine edges can change in number \(O(nB)\); the coarse ones cost only \(O(n)\), since moving one vertex between consecutive rows changes at most one own coarse edge, and only vertices straddling another family's common threshold can change its coarse edges. More precisely, a family using \(I\) as anchor has \(O(A)\) identical coarse thresholds, but only \(O(n/A)\) vertices can cross each, giving \(O(n)\) total per family. All other initial edges are unchanged because the permutations stay within types, and any additional vertices have initial adjacency constant on each ordinary type. Thus apart from the marked edges, \(O(nB)\) edits cost \(O((B/n)n^{r-1})=O(n^{r-1}/A)\) in its score. The anchor increase of \(d\) rows contributes between
+\[ c(d/A)n^{r-1}\quad\text{and}\quad C(d/A)n^{r-1}\]
+by condition 2 and the fixed-vertex count. One can make this change before the external edits. Since \(d\ge B^2\), all fine scores increase strictly with the length.
+
+For ordinary twin comparisons, remove both ordinary vertices being compared, keeping one as a formal test root \(z\) with its proposed adjacency into the remainder. The difference in scores is the difference of these two test counts: images containing both vertices cancel. Equivalently work on the same remainder plus a single test vertex. In this comparison its background ordinary edges agree. For a prescribed edge from \(z\) to a fine satellite \(u\) of its own pool, count the embeddings using the edge, with any other allowed root-satellite incidences fixed. In comparing this marginal for two fine satellites, one may suppress any edge from \(z\) to the other compared satellite, at cost \(O(n^{r-3})\). Use the preceding swap comparison, fixing \(z\). The omitted twin and the test root disrupt at most two vertices of the balanced matching in the paired rows: the permutations can align the two neighbor sets except for at most two incidences (use the smaller cardinality). These exceptions at the marked satellite cost \(O(n^{r-3})\). No other root edges change: \(z\) has no ordinary neighbor in its own pool in either construction, the other satellite in the swapped pair has its root edge suppressed, and all remaining satellites are fixed. The other \(O(nB)\) edits cost \(O(n^{r-2}/A)\), as neither endpoint is prescribed. With condition 2, an increase by \(d\) rows therefore changes the marginal by an amount between
+\[ (c d/A-O(1/A))n^{r-2},\qquad (C d/A+O(1/A))n^{r-2}.\]
+Deleting one twin does not affect these bounds: the lower-bound witnesses in the constructions use only \(z\) from that type when \(z\) is required. This argument compares any two choices of the one incident edge, with the rest of the test adjacency fixed, by subtracting counts in the common graph with neither edge. It does not assume independence of distinct switches.
+
+Consequently each unit increase in \(y\) for fixed \(x\) strictly increases the score (gap \(\Omega(B^{-3/2} n^{r-2})\)). Between any two consecutive rows of a type, for arbitrary choices of \(y\), at most \(O(B)\) fine switches of the own pool are needed, with total absolute cost \(O(B^{-1/2} n^{r-2})\). One own coarse edge is gained, worth at least \(c n^{r-2}\) by condition 1. Any changes as anchor for other families are gains only. Thus all vertices of a type are strictly ordered lexicographically. This proves the common assertion. The two constructions verify the stated twin and witness properties, and give the remaining class comparisons explicitly.
+
+\section{Non-stars: weighted subtypes}\label{non-stars-weighted-subtypes}
+
+If \(F\) is connected and is not a star, every role \(i\in V(F)\) starts a path \(i,j_i,h_i\) of length two: otherwise all neighbors of \(i\) are leaves, forcing a star. Fix these paths. The optional edge \(ih_i\) is not excluded.
+
+\subsection{Weighted template}\label{weighted-template}
+
+Take a large fixed \(K\). Give each edge \(e\) of \(F\) a different width \(d_e\) from \(1,\ldots,m=|E(F)|\). Replace role \(i\) with \(K\) independent types \((i,t)\), \(t\in\mathbb Z/K\). Between roles \(i<j\) joined by \(e\), allow all subtype pairs \((t,s)\) except \(s-t\in\{0,\ldots,d_e-1\}\) modulo \(K\). No other edges. Inherit the vertex and edge colors of the respective roles. Call this finite template \(T\). Each allowed pair becomes a complete bipartite graph of ordinary vertices in the device. The pool \(I_i\) is all types of role \(i\), and its anchor is \(I_{h_i}\). Satellites for \(I_i\) have the vertex color of \(j_i\); all their adjacencies have the corresponding role edge colors. Besides the device incidences to \(I_i\) and \(I_{h_i}\) they take all ordinary vertices in every other neighbor role of \(j_i\), and no others.
+
+Put
+\[ Q(w)=\sum_{f:F\to T}\ \prod_{a\in V(F)} w_{f(a)}\]
+over all color-preserving graph homomorphisms. The leading ordinary score at type \(v\) is
+\[ R(z)/n^{r-1}=\partial_v Q(w)+O(1/B).\]
+Indeed the derivative marks a preimage at \(v\). The remaining choices use type masses \(b_v/B=w_v+O(1/B)\); coincidences cost \(O(1/n)\) in the normalized count. Maps involving another satellite cost \(O(1/B)\) since there are \(O(A)\) satellites. All errors here are for fixed \(K\).
+
+\textbf{Distinct polynomials.} For \(v\ne u\), equality of the partial derivatives as polynomials would force \(Q\) to depend on \(w_v,w_u\) only via their sum (change coordinates to sum and difference). Hence a monomial with one occurrence of \(v\) can replace that occurrence by \(u\) and still have positive coefficient. We refute this, choosing which type to replace as necessary.
+
+Start with one chosen subtype per role realizing all edges of \(F\), including \(v\) in role \(i\). Any prescribed subtype, or two prescribed subtypes compatible on their possible edge, can be extended greedily for \(K>rm\): each already chosen neighbor excludes at most \(m\) possibilities. The corresponding monomial has positive coefficient. View a replacement as changing the type of one of these \(r\) positions. If the resulting graph on positions has less than \(m\) allowed pairs, no homomorphism with this multiset exists: assign occurrences to positions bijectively, even for repeated types. This argument ignores colors only to exclude maps.
+
+\begin{itemize}
+\tightlist
+\item
+  For two subtypes in the same role choose, at a neighbor role, a subtype allowed at \(v\) but forbidden at \(u\). The cyclic intervals of forbidden indices have equal size, are distinct, and are not full. At least one edge is lost and none gained.
+\item
+  For distinct roles \(i,l\) of \(v,u\), respectively, take \(\deg i\ge\deg l\). The changed position can have at most \(\deg l-{\bf1}_{il\in E(F)}\) neighbors, so a strict degree inequality or adjacency suffices. For equal degrees and nonadjacency choose a neighbor of \(l\) not neighboring \(i\), if possible, and prescribe a subtype there forbidden at \(u\). Otherwise the neighborhoods coincide. Interchange \(v,u\) if necessary so at some common neighbor the forbidden interval for \(u\) is larger than for \(v\) (the widths on distinct edges differ). Prescribe a subtype forbidden at \(u\) but allowed at \(v\). In either case a required edge for the new degree bound is missing.
+\end{itemize}
+
+Thus pairwise distinct derivatives can be obtained arbitrarily close to all \(w_{i,t}=1/K\), since a finite product of nonzero real polynomials cannot vanish on an open box.
+
+\subsection{Uniform margins and order of choices}\label{uniform-margins-and-order-of-choices}
+
+Here are details ensuring distinct satellite families and signs of consecutive coarse differences, without suppressing any unintended embeddings. Use a reference weighted template consisting of the original \(F\) with mass 1 at each role. Let \(M_i\) be its rooted homomorphism count at role \(i\) (the analogous derivative). For a new root with role \(j_i\)'s vertex color, use the prescribed satellite edge colors and give it fractions \(q\) and \(a\) of roles \(i,h_i\) and all of every other neighbor role. Denote its rooted count by \(D_i(q,a)\). Precisely, sum over all choices of marked pattern vertex of the right color, and maps of the remaining vertices to roles respecting colors and the edges among them. Require edges to the mark to be possible with correct colors; multiply the corresponding neighbor fractions over all vertices adjacent to the mark. This is a polynomial with nonnegative coefficients; the identity placement with \(j_i\) marked contributes \(qa\). In particular \(D_i(1/2,a)\) is strictly increasing in \(a\).
+
+Choose the two anchor fractions per pool, \(a_{C,i},a_{U,i}\in(1/3,2/3)\), so the \(2r\) numbers \(D_i(1/2,a_{*,i})\) are pairwise distinct and distinct from the finite list of \(M_l\). Let \(\Delta>0\) be the minimum relevant gap (we do not compare two \(M\)'s here). Choose a small fixed \(\eta>0\) so changing \(q\) by at most \(2\eta\) changes each of these numbers by less than \(\Delta/10\). Choose \(K\) sufficiently large and use \(\lfloor (1/2+\eta)K\rfloor\) positive subtypes in each pool, the rest negative. Initially use all weights \(1/K\).
+
+For a coarse satellite \(C_p\), set \(s=p/A\); its fractions in positive and negative types of the coded pool are \(1-s,s\), respectively. In a fine satellite the fraction is exactly \(1/2\) in every coded type. The anchor fractions tend uniformly to the chosen constants. At equal weights the combined coded fraction \(q\) thus satisfies \(|q-1/2|\le 2\eta\) for large \(K\). The leading normalized satellite score differs from \(D_i(q,a_{*,i})\) by \(O_F(1/K)+o_B(1)\), uniformly; similarly the leading ordinary derivative differs from \(M_i\) by \(O_F(1/K)\). To see this, in the reference sums choose an independent uniform subtype for each unmarked position, with the ordinary root subtype fixed if applicable. The fraction factors lie in \([0,1]\), and their product averages to the product of the combined fractions before imposing missing edges. Each ordinary edge has probability at most \(m/K\) of being forbidden, including an edge with one prescribed endpoint. The union bound gives the error even with the fraction factors present. Rounding, coincidences and extra satellites cost \(o_B(1)\) for fixed \(K\). Here and below subscripts on little-oh indicate the growth parameter.
+
+For consecutive coarse satellites consider their exact change of ordinary adjacency: one row lost in every positive type and one gained in every negative type. In the graph on ordinary vertices plus the test satellite, the normalized number of embeddings per changed edge (divide by \(n^{r-2}\)) using it is
+\[ \partial_q D_i(q,a_{C,i})+O_F(1/K)+o_B(1).\]
+Indeed prescribe both endpoint preimages of this edge: one is the mark, the other a neighbor mapping to role \(i\) in a specified subtype. This is exactly differentiation of the fraction factor for that neighbor. The same independent-subtype estimate applies; the prescribed satellite edge is present by definition, and there is just one prescribed ordinary subtype. Other fractions change by \(O(1/A)\) during the consecutive change. This estimate holds also with other satellites present, by the \(O(1/B)\) normalized bound for embeddings using one more satellite. Formally compare rooted counts after removing the two candidates and inserting a single test satellite with one or the other adjacency; embeddings containing both cancel. Toggle the changed edges one at a time. At equal weights the score drop divided by \(B n^{r-2}\) is therefore
+\[ \frac{2\lfloor(1/2+\eta)K\rfloor-K}{K}
+ \partial_q D_i(q,a_{C,i})+O_F(1/K)+o_B(1).\]
+Since \(\partial_qD_i\ge a_{C,i}>1/3\), this is bounded below by a positive constant for sufficiently large fixed \(K\) and large \(B\).
+
+Choose \(K\) so all these strict margins hold in the leading estimates, then perturb weights near \(1/K\) to separate all ordinary derivatives. All the margins persist: for fixed \(K\) the leading scores and normalized per-edge counts used in the drop are finite polynomial sums in weights and fractions, with \(s\) on the compact interval \([0,1]\). In the drop sum the row size divided by \(B\) tends to the corresponding weight. The derivative gaps among ordinary types now hold for sufficiently large \(B\) as well. This proves condition 3 of the device.
+
+\subsection{Lower-bound witnesses}\label{lower-bound-witnesses}
+
+For the prescribed coarse edge use the identity placement, with \(i\) at its ordinary endpoint and \(j_i\) at the satellite. Choose a compatible subtype in every remaining role greedily, taking an anchor vertex in the suffix in role \(h_i\). There are \(\Omega(n)\) choices at each remaining position. For a fine edge into an additional anchor row, fix \(h_i\) there, taking all choices in one compatible subtype, \(\Omega(n/A)\) choices. If \(i\) is fixed too, choose the anchor subtype compatible with its prescribed subtype when \(ih_i\) is an edge. If not, choose a compatible type for \(i\) and one of its \(\Omega(n)\) neighbors of the satellite (half of that type). Fill remaining roles greedily as before. These maps use no other satellite and require only one vertex per original role, even when the path endpoints are adjacent. This proves conditions 1--2 and the claim for non-stars. Orders grow unboundedly as \(B\) grows.
+
+\section{Stars: hubs and exceptional leaves}\label{stars-hubs-and-exceptional-leaves}
+
+Let \(F=K_{1,k}\), \(k\ge2\). Classify leaves by the pair (vertex color, edge color), with multiplicities \(m_t\) for types \(t\). In a bipartite host with hubs of the center color and leaves of these labeled types, give each edge the color of its incident leaf's type. In embeddings centered on a hub of neighborhood counts \(d_t\) the number of choices is
+\[ P(d)=\prod_t (d_t)_{m_t},\quad
+ P_t(d)=m_t(d_t-1)_{m_t-1}\prod_{s\ne t}(d_s)_{m_s}\]
+for all choices and for choices through a particular adjacent leaf of type \(t\), respectively (falling factorials). The leading homogeneous terms are \(H(X)=\prod X_t^{m_t}\) and \(D_t(X)=\partial_t H(X)\). In particular \(P(d+e_t)-P(d)=P_t(d+e_t)\). With \(d=O(n)\), normalized by \(n^k\) and \(n^{k-1}\) these polynomials give \(H(d/n),D_t(d/n)\) up to \(O(1/n)\).
+
+The only possible embeddings centered on the leaf side require all original vertex colors equal and all edge colors equal: all neighbors of the host leaf are hubs of the same color, and all incident edges have the same color. When possible the same star formulas, with one type, count this reverse contribution. In all cases scores include both orientations when allowed.
+
+\subsection{Design}\label{design}
+
+Choose positive \(\alpha_t\) summing to 1 such that the values \(D_t(\alpha)=m_t H(\alpha)/\alpha_t\) are distinct for distinct types; pick \(t_0\) with smallest value. Take \(K=3J\) with \(J\) large odd, dividing the \(K\) groups into three pools of \(J\) each. In every group \(g\) use one ordinary type \((g,t)\) of each leaf type, of weight
+\[ w_{g,t}=\lambda_g\alpha_t/K,\]
+where the \(\lambda_g\) are distinct and sufficiently close to 1. The pool of a group contains all its leaf types. Apply the common device with satellites as hubs; each pool uses the next cyclic pool as anchor, and has full adjacency to the third pool. Use \((J+1)/2\) positive groups and \((J-1)/2\) negative groups in each pool, all types of a group with the same sign.
+
+For each group \(g\) make \(N=\lfloor\delta n\rfloor\) principal hubs, indexed \(z=0,\ldots,N-1\), taking \textbf{all} ordinary leaves outside group \(g\) and none in it. Here \(\delta>0\) is small, fixed last. Add exceptional leaves \(E_p\) of type \(t_0\) for \(1\le p<N\), adjacent only to principal hubs. Give \((K+1)/2\) hub groups positive polarity, the rest negative, unrelated to the pool signs. Join \(E_p\) to the hubs with \(z\ge p\) in positive groups, \(z\ge N-p\) in negative ones. Thus a principal hub in each group gains one exceptional leaf per step of \(z\), having exactly \(z\) in all. These are all host edges.
+
+Every ordinary leaf has degree \((K-1)N+O(A)\) and every exceptional leaf has degree at most \(KN\). Thus reverse contributions to a leaf score are \(O_K(\delta^k)n^k+o_B(n^k)\), and reverse contributions to a hub score are \(O_K(\delta^{k-1})n^k+o_B(n^k)\), summing through its \(O(n)\) leaves. For a specific hub-leaf edge the reverse count is at most \((O_K(\delta^{k-1})+o_B(1))n^{k-1}\). These estimates, like the forward formulas, are uniform. The parameters are chosen in the order \(J\), \(\lambda\), \(\delta\), then \(B\to\infty\), with the six anchor fractions fixed first as below.
+
+\subsection{Hub classes and coarse changes}\label{hub-classes-and-coarse-changes}
+
+At \(\lambda_g=1\) the limiting ordinary neighborhood vector divided by \(n\) for a principal hub is \((1-1/K)\alpha\), while the exceptional neighborhood contributes at most \(\delta\) more. In general write \(X_g=\alpha\sum_{j\ne g}\lambda_j/K\). Its full score divided by \(n^k\) is \(H(X_g)+O_K(\delta)+o_B(1)\), using \(k\ge2\). Since the \(\lambda\)'s are distinct, these leading constants are distinct. Within a principal group the strict increase follows by nesting, with a new forward count at least \(c n^{k-1}\) from the newly available exceptional leaf; copies containing both compared hubs cancel and replacing one hub by the next preserves all other allowed edges. Forward center copies never use the other hub.
+
+Choose six distinct fractions \(a_C,a_U\) over the three pools in \((1/3,2/3)\). At \(\lambda=1\) the satellite neighborhood vector divided by \(n\) tends, with error \(O(1/J)+o_B(1)\), to
+\[ \alpha (1+1/2+a_*)/3.\]
+Indeed one full pool, a fraction \(a_*+o_B(1)\) of the anchor, and \(1/2+O(1/J)\) of the coded pool are taken, type by type. Their six values of \(H\) are strictly separated from each other and from \(H(\alpha)\) and zero. Take \(J\) sufficiently large to retain these strict gaps, and fix it. They persist for sufficiently close \(\lambda\)'s and sufficiently small \(\delta\), including the reverse errors and the principal-hub perturbation.
+
+Within each coarse family, when \(p\) increases by one the net number of lost ordinary leaves of each type \(t\), divided by \(B\), is \(\alpha_t/K+o_B(1)\) at \(\lambda=1\) by the one-group sign excess. For nearby weights this is bounded below by \(\alpha_t/(2K)\) for large \(B\). Thus the centered count drops by at least \(c B n^{k-1}\) since all coordinates of the normalized neighborhood stay bounded below. In the comparison of two candidates, embeddings containing both cancel. Treat the remaining reversed-center contributions on the same graph with the test hub inserted. A common adjacent leaf has the same degree in either test, and hence the same contribution. The opposite orientation therefore changes by at most \((O_K(\delta^{k-1})+o_B(1))B n^{k-1}\): only \(O_K(B)\) incident leaves differ, and their reverse contributions per edge satisfy the previous bound. Choose \(\delta\) sufficiently small. This verifies the coarse ordering, and the shared coding argument separates fine satellites within a family.
+
+\subsection{Leaf classes}\label{leaf-classes}
+
+For an ordinary leaf \((g,t)\) the full normalized score is
+\[ R/n^k=\delta \sum_{j\ne g}D_t(X_j)+O_K(\delta^2)+o_B(1).\]
+Each principal hub's normalized contribution through the leaf is \(D_t(X_j)+O_K(\delta)+o_B(1)\), and the \(O(A)\) satellites give \(o_B(1)\) after normalization of the sum. The reverse contribution fits the error. For different \(t\) the coefficients of \(\delta\) are separated already at \(\lambda=1\). Within a fixed \(t\) they are distinct for distinct \(\lambda_g\), since \(D_t(X_g)\) is a positive constant times \((\sum_{j\ne g}\lambda_j/K)^{k-1}\).
+
+For any exceptional leaf the upper bound is
+\[ R/n^k\le\delta\,\frac{K+1}{2}\max_j D_{t_0}(X_j)+O_K(\delta^2)+o_B(1),\]
+because it sees at most \((K+1)N/2\) hubs. At \(\lambda=1\) this is strictly below the smallest ordinary leading coefficient times \(\delta\) at first order, since \((K+1)/2<K-1\) and \(t_0\) is minimal. This strict first-order gap persists nearby. All leaf scores are \(O_K(\delta)+o_B(1)\) after normalization, hence below every hub score. For consecutive exceptional leaves one hub per positive group is lost and one per negative group gained, so the forward difference (earlier minus later) divided by \(n^{k-1}\) is
+\[ \sum_{j\ {\rm positive}} D_{t_0}(X_j)
+ -\sum_{j\ {\rm negative}} D_{t_0}(X_j)
+ +O_K(\delta)+o_B(1).\]
+The constant is strictly positive at \(\lambda=1\) and stays so nearby. Reverse contributions are nonincreasing since total degree drops by one. All choices are thus simultaneous: retain strict inequalities valid at \(\lambda=1\) by closeness, use distinct nearby \(\lambda\)'s for the additional finite gaps, then choose \(\delta\) small enough relative to all fixed gaps, and \(B\) large.
+
+Finally, a prescribed own coarse edge of an ordinary leaf to a satellite supports \(\Omega(n^{k-1})\) centered maps via the full third pool. A new anchor row supplies \(\Omega(n/A)\) leaves of each type, each usable with \(\Omega(n^{k-1})\) choices of remaining leaves in the third pool. With the own ordinary leaf prescribed as well, take a type with a remaining positive multiplicity (\(k\ge2\)), and obtain \(\Omega(n^{k-2})\) completions per new leaf. The full third pool is disjoint from the coded pool and anchor. Thus all hypotheses of the device are satisfied, including no ordinary edges within the coded pool, and the star case follows.
+
+\section{Credits and finite checks}\label{credits-and-finite-checks}
+
+The author of {[}1{]} posed the problem and proved the clique case. An AI-assisted research investigation developed the paired-row coding, the weighted non-star construction and the separate star construction; an independent mathematical review tested edge-counting with mixed roles and growth estimates. The accompanying exact Python controls check small configurations, not the asymptotic theorem.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  T. Dovzhenok, \emph{Totally colored \((F,\phi)\)-irregular graphs}, \href{https://arxiv.org/abs/2612.05704v1}{arXiv:2612.05704v1}, 2026.
+\item
+  T. Dovzhenok and A. Filuta, \emph{A Complete Proof of the Strong Conjecture about \(F\)-Irregular Graphs}, \href{https://arxiv.org/abs/2609.19245}{arXiv:2609.19245}, 2026.
+\item
+  Z. Zhang, \emph{The cofinite regularity spectrum of \(F\)-irregular graphs}, \href{https://arxiv.org/abs/2611.10557}{arXiv:2611.10557}, 2026.
+\item
+  The Omega Institute, \href{https://www.trureturing.org/research/dovzhenok-2026-problem-1-2/}{Dovzhenok Problem 1(2) on totally colored disconnected patterns}, public result record, 2026.
+\end{enumerate}
+
+\end{document}
