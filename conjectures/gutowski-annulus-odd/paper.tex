@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Unweighted Annulus Odd Crossing Number is NP-complete on disjoint stars}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that deciding whether the odd crossing number in an annulus
+is at most a given threshold is NP-complete even for unweighted
+disjoint stars with all centres on the inner circle. Both cyclic
+vertex orders are prescribed. This answers the unweighted hardness
+question of Gutowski, Jilg, Rutter and Wolff.
+\end{abstract}
+
+An instance is a bipartite graph with a clockwise cyclic order of
+each vertex class and a nonnegative integer threshold. Place the two
+classes on the inner and outer circles respectively in those orders.
+Every edge is a simple arc joining the circles and meeting them only
+at its endpoints. As in \cite[pp.~2--3]{GJRW}, crossings are proper
+interior intersections, and the objective counts each unordered pair
+of edges with odd crossing parity once. Interior crossings of incident
+edges count; a shared endpoint alone does not count. No order
+of the incident edges at a common endpoint is part of the input.
+
+Our result settles the unweighted question in
+\cite[Open Problems, p.~16]{GJRW}. The weighted Partition reduction
+in their Theorem~3 does not give this conclusion. Replacing an integral
+weight by parallel unit arcs with adjacent, same-order ports is
+described by Pelsmajer, Schaefer and \v{S}tefankovi\v{c}
+\cite[Sec.~3, p.~448; see also Sec.~5, p.~451]{PSS}. Such explicit
+duplication need not have polynomial size for binary weights.
+We instead encode unweighted Simple Max Cut, using polynomially many
+distinct unit edges throughout.
+\section{Parity model with free local orders}\label{parity-model-with-free-local-orders}
+
+Cut each cyclic list at a specified gap to get a linear order. In the star subclass every edge has its own outer endpoint. At each inner vertex choose a linear order of its incident edges; expanding each vertex to that ordered list gives a linear inner order of all edges. Write \(\epsilon_{ef}=+1\) if the inner and outer orders of distinct edges \(e,f\) agree and \(-1\) if they disagree. Choose one spin \(s_e\in\{+1,-1\}\) per edge. The optimum is the minimum, over these choices, of
+\[
+\sum_{\{e,f\}}\frac{1-\epsilon_{ef}s_e s_f}{2}. \tag{1}
+\]
+
+To justify the use of incident pairs, split each inner endpoint into consecutive ports without changing its crossing parities. Choose initial pieces of the incident arcs that have no crossings. The remaining pieces are compact and avoid the vertex. Take a closed coordinate half-disc centred at the vertex, small enough to avoid those remaining pieces, all nonincident edges and all crossings. Trim each initial piece at its last exit from the half-disc. The exit points are distinct: an intersection there would be a crossing in this crossing-free neighbourhood. The resulting tails lie outside the half-disc, and a disjoint set of short arcs inside it can join the exit points, in order, to distinct ports on its boundary-circle segment. Thus no crossings are lost or created, even if the original stubs meet the half-disc boundary more than once. Conversely, a drawing between separate ports can be joined to one vertex per block using a fresh collar with disjoint fans and no additional crossings.
+
+For fixed distinct ports, Pelsmajer, Schaefer and \v{S}tefankovi\v{c}
+\cite[Sec.~4, Eq.~(11), p.~449]{PSS} give the parity expression
+\(x_i-x_j+[\pi_i>\pi_j]\pmod 2\) for \(i<j\), with integral twist
+counts \(x_i\) and the port permutation \(\pi\). Here the shared-vertex
+port orders are free drawing choices, not part of the input. On the
+resulting matching use the strip lift as in \cite[Sec.~2]{GJRW}. Each edge has bottom lift coordinate \(u_e\in[0,1)\) and top coordinate \(v_e+h_e\), with \(v_e\in[0,1)\) and \(h_e\) integral. For fixed \(e,f\), crossings with the translates of \(f\) count all pair crossings once. For each translate the parity is one precisely when endpoint orders on the two boundaries disagree, by the separation property of a proper simple arc in a strip (restrict to a sufficiently wide rectangle). The number of such translates is the number of integers strictly between \(u_e-u_f\) and \(v_e-v_f+h_e-h_f\). Its parity is the inversion bit plus \(h_e-h_f\) modulo two. This gives (1) with \(s_e=(-1)^{h_e}\). Conversely any bits can be realized by straight segments in the lift with shifts 0 and 1, projected to the annulus. Every edge is simple by radial monotonicity. Generic endpoint choices within the prescribed orders avoid triple crossings, or one may resolve concurrent intersections in small disks by local perturbations preserving pair parities. The collar operation then restores the stars. This proves (1), and also membership in NP on the stated subclass.
+
+Refer to a pair as bad if its contribution in (1) is 1. For an edge \(e\), a collection \(P\) of other edges contributes a field
+\[
+F_P(e)=\sum_{f\in P}\epsilon_{ef}s_f.
+\]
+Changing \(s_e\) from \(-\) to \(+\) decreases the bad-pair count against \(P\) by \(F_P(e)\), with orders unchanged. Flipping all spins has no effect.
+
+\section{Construction}\label{construction}
+
+Reduce from unweighted Simple Max Cut \cite{GJS}. Use a simple undirected graph \(H\) on \([n]\) with \(m\ge1\) edges, no isolated vertices, degrees \(d_i\), and required cut size \(0\le k\le m\). Isolates can be discarded. The restriction to \(m\ge1\) and \(0\le k\le m\) preserves NP-hardness: trivial cases of the source decision problem can be mapped to a fixed yes instance (one edge with threshold one) or a fixed no instance (a triangle with threshold three) inside this source restriction. Every multiplicity below means \textbf{that many distinct unit edges}, not a binary weight. All outer endpoints are distinct. All inner endpoints are distinct except within a specified row star.
+
+There are \(S=4m\) signal edges. Set
+\[
+t=2(S^2+1),\quad R=8nt+S,\quad p=R+1,\quad D=6p+R,\quad W=5D+1.
+\]
+Hence \(t\) is even and greater than \(\binom S2\). There are four corner bundles of size \(W\), four controller bundles \(X_1,Z_2,X_3,Z_4\) of respective sizes \(p,2p,2p,p\), and a middle region of \(R\) edges in \(n\) rows. Within each corner and controller bundle use the same order on both boundaries.
+
+The inner list is, in order,
+\[
+K_{LL},\ X_1,\ X_3,\ K_{LR},\
+\text{rows }1,\ldots,n,\ K_{RL},\ Z_2,\ Z_4,\ K_{RR}.
+\]
+Row \(i\) consists of \(3t/2\) individual dummy edges, \textbf{one inner vertex} incident with the entire star described next, and another \(3t/2\) individual dummy edges. The star has three anchor groups \(A_i,B_i,C_i\) of sizes \(2t,t,2t\), and two groups of signals \(L_i,R_i\) of size \(d_i\) each. Each signal group has one edge for each incidence of \(i\) in \(H\).
+
+The outer list is
+\[
+K_{LL},\ K_{RL},\
+\mathcal L,\ X_1,\ \mathcal A,\ Z_2,\ \mathcal B,\ X_3,\ \mathcal C,\ Z_4,\ \mathcal R,\
+K_{LR},\ K_{RR}.
+\]
+Here \(\mathcal A,\mathcal C\) concatenate the corresponding groups in increasing row order. Band \(\mathcal B\) concatenates, for each row in increasing order, its first dummies, \(B_i\), and its last dummies. Internal orders for these groups may be fixed arbitrarily. The two signal tracks are as follows:
+
+\begin{itemize}
+\tightlist
+\item
+  List graph edges in any fixed order. For \(ij\in E(H)\) with \(i<j\), append the two corresponding left signals to \(\mathcal L\) in order \(j,i\).
+\item
+  List graph edges in \textbf{reverse} order, still appending the two corresponding right signals to \(\mathcal R\) in order \(j,i\).
+\end{itemize}
+
+We prescribe the cyclic orders obtained by closing these lists. All positions used in (1) refer to the displayed linearizations. Since each input vertex has positive degree, \(n\le2m\). With \(S=4m\) and \(t=O(m^2)\) the number \(4W+D\) of individual edges is \(O(m^3)\).
+
+\section{Fixing the background}\label{fixing-the-background}
+
+\textbf{Corners.} Every optimum has uniform spin within each corner bundle. Indeed, every member has identical comparisons with all outsiders; inside it all comparisons are positive. Choosing a uniform spin to minimize the linear external cost is at least as good externally as any split, and strictly better internally than a split. Between corner bundles all comparisons are positive except between \(K_{LR}\) and \(K_{RL}\). A nonconstant assignment to the four bundles worsens the all-equal corner cost by at least \(W^2\): any nontrivial cut of the four labels has size at least 3 and contains at most one negative pair. At most \(4WD<W^2\) other pair costs change. Thus all corner spins coincide, and normalize them to \(+\).
+
+\textbf{Controllers.} Each controller edge has corner field \(2W\) (for an \(X\) the only disagreement is with \(K_{RL}\); for a \(Z\) it is with \(K_{LR}\)). All other noncorner edges together can contribute less than \(D\) in absolute value. Thus every controller has spin \(+\). Every row edge has corner field zero.
+
+\textbf{Row background.} The \(X\) controllers come before all rows in the inner list and the \(Z\) after all rows. Reading the outer list, the controller field on the five row-edge bands \(\mathcal L,\mathcal A,\mathcal B,\mathcal C,\mathcal R\) is respectively
+\[
+0,\quad 2p,\quad -2p,\quad 2p,\quad 0.
+\]
+Indeed the field starts at zero and changes by twice each \(X\) size and minus twice each \(Z\) size. Since \(2p>R-1\), even keeping all local orders unchanged, each nonsignal row edge must have the sign of its band field. Thus \(A_i,C_i\) have sign \(+\), while \(B_i\) and all dummies have sign \(-\).
+
+\textbf{Neutrality.} Every signal has zero field from all fixed edges \textbf{except the anchors at its own star}. The corners and controllers were checked above. Every other row's nonsignals are on one side of the signal in each order and have total signed spin \(2t-t+2t-3t=0\). The two equal groups of dummies in its own row have opposite comparisons to it. In particular the total bad-pair count between each signal and the indicated fixed edges is constant, independent of the signal spin and local orders.
+
+\section{Two coherent modes per star}\label{two-coherent-modes-per-star}
+
+The preferred inner order of two star edges is their outer order if their spins agree, and the reverse otherwise. For anchors this yields the cyclic preferences
+\[
+B\prec A,\qquad A\prec C,\qquad C\prec B.
+\]
+Suppress the row subscript. Call signals coherent if there exists \(x=\pm1\) with all left signals having spin \(x\) and all right ones \(-x\).
+
+The cost internal to the star is at least \(2t^2\), and at least \(2t^2+t\) for incoherent signals. To see this, independently choose a uniformly random representative \(a,b,c\) from \(A,B,C\). In the induced order on this triple and all signals, charge each bad pair of representatives the product of their group sizes, and each bad signal--representative pair the size of the representative's group. The expectation equals the original cost on pairs between different anchor groups and between signals and anchors. All omitted costs are nonnegative.
+
+At least one cyclic preference fails, with weights \(2t^2,4t^2,2t^2\). Unless the order is \(b,a,c\) or \(a,c,b\), the anchor charge is at least \(4t^2\). In order \(b,a,c\) a left \(+\) or right \(-\) signal can fit perfectly between \(b\) and \(a\): its preferences put it after \(b\) but before both \(a,c\). A left \(-\) or right \(+\) signal needs the reverse (after \(a,c\) yet before \(b\)) and cannot fit. In order \(a,c,b\) the roles reverse. Incoherence therefore forces at least one bad signal--representative pair of weight at least \(t\) whenever the triple has minimum charge. This pointwise bound proves both assertions even for arbitrary interleavings of the anchor groups.
+
+Conversely the two coherent modes attain \(2t^2\) using respectively
+\[
+B,\ R_i,\ L_i,\ A,\ C\qquad(x=+1),\qquad
+A,\ C,\ R_i,\ L_i,\ B\qquad(x=-1),
+\]
+with each group internally in outer order. Opposite spins put right signals before left ones and no signal pair within the star is bad.
+
+All fixed pairs outside the stars are independent of local orders, and the remaining signal--background costs outside the stars are constant by neutrality. The total possible improvement from inter-star signal pairs is at most \(\binom S2<t\). Thus an optimum cannot have any incoherent star, by comparison with an arbitrary coherent assignment using the displayed orders. For coherent spins we may always choose these orders, since local permutations do not affect any outside pair.
+
+\section{Exact cut accounting}\label{exact-cut-accounting}
+
+Let \(i<j\) and consider signals from distinct stars \(i,j\), with coherent spins. The left--right and right--left signed terms \(\epsilon_{ef}s_e s_f\) in (1) cancel in aggregate, because the relative outer orders reverse and both products are \(-x_i x_j\). For left--left and right--right pairs corresponding to different graph edges, the terms likewise cancel because the edge list is reversed while the spin products agree. For a common graph edge \(ij\), both tracks put \(j\) first, so these two terms sum to \(-2x_i x_j\). Hence the inter-star signal cost for this pair of rows is
+\[
+2d_i d_j + [ij\in E(H)]x_i x_j.
+\]
+All other optimized costs are constant, so the total for any coherent assignment in its displayed local orders is precisely
+\[
+C_0-2\,|\{ij\in E(H):x_i\ne x_j\}|,
+\]
+where \(C_0\) is the (1) cost computed with all \(x_i=+1\) and the prescribed background. In particular the optimum equals \(C_0-2\,\mathrm{MaxCut}(H)\). Output threshold \(C_0-2k\), nonnegative since even the corner cost \(W^2\) exceeds \(2m\). The lists and this integer are computable by polynomial enumeration of edge pairs. This is a polynomial many-one reduction with no binary edge weights.
+
+The free local order and the contribution of incident pairs are essential to the construction. The argument does not infer hardness for the variant counting only independent pairs, for fixed rotations, or for matchings. No priority claim is made.
+
+\section{Contributions and verification}\label{contributions-and-verification}
+
+Pelsmajer, Schaefer and \v{S}tefankovi\v{c} supplied the fixed-port
+odd-parity formula and the adjacent unit-copy construction. Gutowski,
+Jilg, Rutter and Wolff used a strip-lift analysis and posed the
+unweighted problem. The shared-endpoint reduction to freely ordered
+ports and the polynomial-size construction of distinct unit-edge
+stars from Simple Max Cut, including the two-mode gadgets, were
+developed in an AI-assisted investigation (GPT-6.3 Astra High).
+The accompanying verifier tests exact finite parity and reduction
+examples. It does not replace the geometric argument or prove
+optimality on arbitrary instances.
+
+\begin{thebibliography}{9}
+\bibitem{GJRW} G.\ Gutowski, D.\ Jilg, I.\ Rutter and A.\ Wolff,
+\emph{Crossing Numbers in the Annulus Revisited},
+\href{https://arxiv.org/abs/2612.05732v1}{arXiv:2612.05732v1} (2026).
+\bibitem{PSS} M.\ J.\ Pelsmajer, M.\ Schaefer and D.\ \v{S}tefankovi\v{c},
+\emph{Odd Crossing Number and Crossing Number Are Not the Same},
+Discrete Comput.\ Geom.\ \textbf{39} (2008), 442--454.
+\href{https://doi.org/10.1007/s00454-008-9058-x}{doi:10.1007/s00454-008-9058-x}.
+\bibitem{GJS} M.\ R.\ Garey, D.\ S.\ Johnson and L.\ Stockmeyer,
+\emph{Some simplified NP-complete graph problems},
+Theoret.\ Comput.\ Sci.\ \textbf{1} (1976), 237--267.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{doi:10.1016/0304-3975(76)90059-1}.
+\end{thebibliography}
+\end{document}
