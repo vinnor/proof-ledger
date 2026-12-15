@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\opt}{\mathop{\#\mathrm{TDDP}}}
+\title{Packing diametral paths in graphs of bounded treewidth}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute a maximum packing of vertex-disjoint diametral paths
+in polynomial time for every fixed treewidth bound. On a tree
+decomposition, a used bag vertex needs only a source identifier
+and two degree bits. Distances from the source force connectivity
+in the finished solution even if the source is absent from the bag.
+\end{abstract}
+
+Let \(G=(V,E)\) be a finite nonempty simple connected undirected graph,
+with \(n=|V|\), \(m=|E|\), unweighted distances \(d\) and diameter
+\(D=\max_{u,v\in V}d(u,v)\). A diametral path is a shortest path
+between vertices at distance \(D\). Following Farley and Ekim
+\cite[pp.~1--2]{fe}, let \(\opt(G)\) be the maximum number of such
+paths with pairwise disjoint vertex sets, including endpoints.
+The endpoints are free, and some vertices may remain unused.
+We answer the bounded-treewidth question in \cite[Section~5, p.~19]{fe}.
+
+\begin{theorem}
+For every fixed integer \(w\ge 0\), there is a polynomial-time
+algorithm that, given \(G\) of treewidth at most \(w\), computes
+\(\opt(G)\) and a packing attaining it. With a width-\(w\)
+decomposition supplied, the time is \(n^{O(w+1)}\) times a
+polynomial in the decomposition size. Neither the diameter nor
+the number of paths is bounded in advance.
+\end{theorem}
+
+\section*{A local description}
+Run breadth-first search from each vertex in \(O(n(n+m))\) time.
+All distances below are in the \emph{original graph}, never in a
+subgraph defined by selected edges or bags. If \(D=0\), output the
+single length-zero path, consistent with \cite[Theorem~2]{fe}.
+Assume \(D\ge 1\).
+
+Give each vertex \(v\) a label \(\lambda(v)\in V\cup\{\bot\}\),
+where \(\bot\) means unused. Omit each edge or choose one of its
+two orientations. Allow \(u\to v\) only when
+\[
+  \lambda(u)=\lambda(v)=s\in V,\qquad d(s,v)=d(s,u)+1.
+\]
+Prescribe the pair of indegree and outdegree in the selected arcs by
+\[
+  b(v,\bot)=(0,0),\qquad
+  b(v,s)=\bigl(\mathbf 1_{d(s,v)>0},\,\mathbf 1_{d(s,v)<D}\bigr).
+\]
+A complete assignment meeting all these rules has score
+\(\bigl|\{v : \lambda(v)=v\}\bigr|\).
+
+\begin{lemma}
+A score of \(k\) is attainable if and only if there is a packing of
+\(k\) diametral paths.
+\end{lemma}
+\begin{proof}
+Orient each path from one endpoint \(s\), use \(s\) as the label
+throughout it and leave all other vertices unused. A shorter route
+to a prefix endpoint would shorten the entire path, so distances
+increase by one at each step. Only the start is self-labelled.
+
+Conversely, fix a label \(s\in V\) used at least once. Divide its
+vertices into layers \(0,\ldots,D\) by distance from \(s\).
+Between layers \(i\) and \(i+1\), for each \(0\le i<D\), the arcs
+give a perfect matching: every vertex on the left must send one
+arc and every vertex on the right must receive one, all between
+these layers. Thus all layer sizes agree and are positive. Layer
+zero can contain only \(s\), so every layer has size one. The arcs
+form exactly one path of length \(D\) starting at \(s\) and ending
+at distance \(D\). Its only self-labelled vertex is \(s\).
+Different labels use disjoint vertices.
+\end{proof}
+
+\section*{The dynamic program}
+A tree decomposition has bags covering \(V\), with both ends of
+each edge together in some bag and the bags containing each vertex
+forming a connected subtree. Its width is the largest bag size
+minus one. For fixed \(w\), Bodlaender's algorithm \cite{bod}
+finds a decomposition of width at most \(w\) on the promised
+inputs in linear time, with a constant depending on \(w\).
+
+Root this tree and replace any multiple branching by a binary
+tree of copies of the parent bag, so that both children at each
+join have the join bag. Along each original link, going upwards,
+first remove vertices outside the parent bag and then add the
+missing parent vertices, one at a time. Pad leaves and root
+similarly to make them empty. Equal-bag unary links can be
+contracted. For each graph edge insert a unary copy immediately
+above a bag containing both ends, processing just this edge there.
+These steps preserve the connected occurrences and the original
+bag coverage without increasing width. Starting with \(t\) bags
+gives \(O((w+1)(t+1)+m)\) nodes.
+
+For a node \(x\) write \(B_x\) for its bag, \(V_x\) for the union of
+bags in its subtree (including itself), and \(E_x\) for the edges
+processed there or below. Every vertex in \(V_x\setminus B_x\)
+occurs only in that subtree by connectedness, so all its incident
+edges are in \(E_x\).
+
+\paragraph{Invariant.}
+For each vertex of \(B_x\) record its label and two bits giving
+the current indegree and outdegree from \(E_x\). The entry is the
+maximum number of self-labelled vertices in \(V_x\setminus B_x\)
+over assignments on \(V_x,E_x\) with those records. Enforce the
+arc rule everywhere on \(E_x\), the exact degree demands in the
+interior and componentwise upper bounds on the bag. Omit infeasible
+entries. Labels range over \emph{all} vertex identifiers and \(\bot\):
+the identifier \(s\) is a distance-table index, not a requirement
+to access the state at vertex \(s\).
+
+\paragraph{Recurrence and proof of the invariant.}
+Work upwards, keeping the maximum among candidates for the same
+entry. At an empty leaf only the empty state occurs, with value zero.
+\begin{itemize}
+\item[$\bullet$] When introducing \(v\), choose any label and start both bits
+at zero. No occurrence of \(v\) is in the child subtree, since its
+bag lacks \(v\) and occurrences are connected. Hence there are no
+previous incident edges and deleting this new record reverses the step.
+\item[$\bullet$] When processing an edge, omit it or choose a permitted arc,
+incrementing the tail's outgoing and head's incoming count. Reject
+overflow. Both endpoints are in the bag, so removing this choice
+restores a child assignment without changing the interior.
+\item[$\bullet$] When forgetting \(v\), require both counts to equal its demands,
+drop its record and add one exactly if \(\lambda(v)=v\). All incident
+edges have been processed. This is precisely the change from the
+child's boundary constraint to the parent's interior constraint.
+\item[$\bullet$] At a join, require identical bag labels, including unused
+status. Add the degree pairs coordinatewise, reject overflow and add
+the two scores. The vertex sets intersect exactly in the common bag
+by connectedness, and processed edge sets are disjoint. Thus union
+gives a valid assignment, and restriction to either branch gives
+a legal child assignment because counts only decrease on the bag.
+\end{itemize}
+These correspondences work in both directions and depend on the
+children only through the recorded data and scores. In particular a
+source identifier can be mentioned on both branches without any
+extra consistency test: only local rules are imposed so far, and
+the lemma forces a unique chain at completion. Keeping maxima is
+therefore exact.
+
+At the empty root every demand holds and every self-label counts
+once. By the lemma the optimum is \(\opt(G)\). Save one attaining
+transition for each entry. Following these choices down from the
+root recovers all labels and selected arcs; follow successors from
+the self-labelled vertices to list the packing.
+
+With \(S=(4(n+1))^{w+1}\) there are at most \(S\) states per bag,
+at most \(S^2\) child pairs per join and at most \((n+3)S\) unary
+choices per step. Entries have values at most \(n\); testing,
+indexing and storing transitions cost polynomial overhead in the
+input size, for instance using sorted tables. This proves the
+claimed time bounds and the theorem. The exponent may depend on
+\(w\); we do not claim fixed-parameter tractability.
+
+\paragraph{Outerplanar graphs.}
+This also answers the outerplanar question of \cite[Section~5]{fe}.
+Indeed, split at any cut vertex into smaller connected pieces
+sharing just that vertex and connect their decompositions through
+bags containing it. A single vertex or edge fits in one bag.
+Otherwise a 2-connected outerplane graph has a simple outer face
+cycle containing all vertices (a repeated vertex on a face boundary
+would separate its incident sectors). Triangulate that polygon,
+retaining its noncrossing chords. Splitting recursively along a
+diagonal and joining the two decompositions at bags containing the
+diagonal gives width at most two, starting with one bag per triangle.
+Extra edges can simply be ignored. No general proper interval graph
+result is asserted.
+
+\paragraph{Related work.}
+The source \cite{fe} treats 2-paths and threshold graphs. Chakraborty et al.~\cite[full version, Section~3]{ipp}
+give a treewidth XP algorithm using terminals and traces for
+minimum isometric path partition. That objective covers all vertices
+and allows arbitrary shortest paths. Its value alone does not give
+ours. Delete either one edge or two disjoint edges from \(K_7\).
+Both graphs have diameter two and minimum partition size three:
+no part has more than three vertices, and a shortest path joining
+the first missing pair via a vertex outside all missing pairs leaves
+four vertices admitting a perfect matching. Yet the packing numbers
+are one and two, respectively: endpoints must be missing pairs,
+and distinct intermediates outside those pairs suffice. This does
+not preclude adapting a partition algorithm. Here one source and
+local degrees enforce the required length without path traces.
+
+\begin{thebibliography}{9}
+\bibitem{fe} A.~M. Farley and T.~Ekim,
+\emph{Totally Disjoint Diametral Paths},
+\href{https://arxiv.org/abs/2606.27451v1}{arXiv:2606.27451v1} (2026).
+\bibitem{bod} H.~L. Bodlaender,
+\href{https://doi.org/10.1137/S0097539793251219}{A linear-time algorithm
+for finding tree-decompositions of small treewidth},
+\emph{SIAM J. Comput.} 25 (1996), 1305--1317.
+\bibitem{ipp} D.~Chakraborty, O.~Defrain, F.~Foucaud, M.~Mari and
+P.~Tale, Parameterized complexity of isometric path partition:
+treewidth and diameter,
+\href{https://doi.org/10.4230/LIPIcs.WG.2026.11}{WG 2026, LIPIcs 376, Art.~11};
+full version \href{https://arxiv.org/abs/2508.05448v2}{arXiv:2508.05448v2}.
+\end{thebibliography}
+\end{document}
