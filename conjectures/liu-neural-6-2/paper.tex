@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{One added word can destroy closed convexity\\when all codewords have size at most three}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Liu's Open Problem 6.2 in the affirmative. We realize a
+13-label neural code with 39 words of size at most three by compact
+convex sets in \(\mathbb R^4\). Adding a single missing pair leaves
+the simplicial complex unchanged and prevents any closed convex
+realization.
+\end{abstract}
+
+\section{The question and the code}
+
+For a family of sets \((U_i)\) in \(\mathbb R^d\), its code is the
+set of words \(\{i:x\in U_i\}\) as \(x\) ranges over all of
+\(\mathbb R^d\). We include the empty word. A code is closed convex
+if it has such a realization by closed convex sets in some finite
+Euclidean dimension \(d\ge1\). Its simplicial complex \(\Delta\)
+is the set of subsets of its words. These are the conventions of
+Liu \cite[Definitions 2.1--2.2]{Liu}.
+
+Gambacini, Jeffs, Macdonald and Shiu \cite[Theorem 3.2 and Remark
+3.4]{GJMS} showed that adding a non-maximal word can destroy closed
+convexity. Their added word was the triple \(278\), and their original
+code had a word of size five. Liu \cite[Theorem 1.2]{Liu} gave an
+example with words of size at most four and asked whether the bound can
+be reduced to three \cite[Open Problem 6.2, p.~8]{Liu}.
+
+\noindent\textbf{Theorem.}
+There is a compact convex code \(\mathcal C\) on thirteen labels with
+39 words, each of size at most three, and a proper face
+\(w\in\Delta(\mathcal C)\setminus\mathcal C\) of size two such that
+\(\mathcal C\cup\{w\}\) has no closed convex realization in any finite
+Euclidean dimension.
+
+Use labels \(A,B,C,D,G,H,M,N,P,Q,X,Y,Z\), writing concatenation for an
+unordered word. Let \(\mathcal C\) be the union of the displayed rows,
+ignoring duplicates, and take \(w=AC\).
+\[
+\begin{array}{@{}l@{}}
+\mathrm{ABH}\; \mathrm{AH}\; \mathrm{AHX}\; \mathrm{AX}\; \mathrm{AXM}\; \mathrm{AM}\; \mathrm{AMY}\; \mathrm{AY}\; \mathrm{AYG}\; \mathrm{AG}\; \mathrm{ACG}\\
+\mathrm{ABH}\; \mathrm{BH}\; \mathrm{BHY}\; \mathrm{BY}\; \mathrm{BYN}\; \mathrm{BN}\; \mathrm{BNX}\; \mathrm{BX}\\
+\mathrm{ACG}\; \mathrm{CG}\; \mathrm{CDG}\; \mathrm{CD}\\
+\mathrm{CD}\; \mathrm{CDG}\; \mathrm{DG}\; \mathrm{DGX}\; \mathrm{DX}\; \mathrm{DXP}\; \mathrm{DP}\; \mathrm{DPZ}\; \mathrm{DZ}\; \mathrm{DZQ}\; \mathrm{DQ}\; \mathrm{DQY}\; \mathrm{DY}\\
+\mathrm{G}\; \mathrm{H}\; \mathrm{X}\; \mathrm{Y}\; \mathrm{Z}\; \mathrm{XYZ}\quad\varnothing .
+\end{array}
+\]
+The word \(AC\) is absent and is properly contained in \(ACG\), so
+adding it does not change the simplicial complex.
+
+\section{Compact realization before the addition}
+
+Work in \(\mathbb R^4\) with the base plane \((x,y,0,0)\) and the
+wing plane \((8,0,u,v)\). Their common point \(T\) has base coordinates
+\((8,0)\) and wing coordinates \((0,0)\). On the base define
+\[
+\begin{gathered}
+ A=[0,8]\times\{0\},\quad B=\{0\}\times[0,6],\quad
+ M=[3,5]\times\{0\},\quad N=\{0\}\times[3,5],\\
+ H=\{(x,y):x,y\ge0,\ x+y\le2\},\qquad G_0=[6,8]\times\{0\},\\
+ X_0=\operatorname{conv}\{(2,0),(3,0),(0,5),(0,6)\},\qquad
+ Y_0=\{(y,x):(x,y)\in X_0\},\qquad Z_0=X_0\cap Y_0 .
+\end{gathered}
+\]
+In particular \((9/5,9/5)\in Z_0\). On the wing set
+\[
+ C=[0,1]\times[0,4],\quad D=[0,11]\times[3,4],\quad
+ G_1=\operatorname{conv}\big(([0,1]\times[0,3])\cup([1,2]\times[3,4])\big).
+\]
+The wing sets \(X_1,P,Z_1,Q,Y_1\) are the products with \([3,4]\)
+of \([2,3],[3,5],[5,6],[6,10],[10,11]\), respectively. For each
+\(L\in\{G,X,Y,Z\}\) use \(L=\operatorname{conv}(L_0\cup L_1)\),
+where this hull is taken in \(\mathbb R^4\). All thirteen sets are
+compact convex.
+
+\paragraph{Plane traces.}
+A point of a joined hull is a convex combination of a point from
+each piece. With origin \(T\), the direction spaces of the planes
+are complementary: a strictly mixed point lies on one plane only
+if the point used on the other is \(T\). For \(X,Y,Z\) neither piece
+contains \(T\); for \(G\) both pieces do. Thus the hull traces are
+exactly the specified pieces. Other cross-plane memberships are
+\(C\) at \(T\) on the base and \(A\) at \(T\) on the wing.
+
+On \(A\), the break values of \(x\) are \(0,2,3,5,6,8\);
+the boundary and intervening words are the first displayed row.
+On \(B\), the corresponding \(y\)-values \(0,2,3,5,6\) give the
+second row. Off the axes \(H\) cannot meet \(X_0\) or \(Y_0\):
+the minimum of \(x+y\) on either trapezoid is 2, reached only
+at its axial vertex. The remaining base words are \(H,X,Y,XYZ\)
+and the empty word, realized for instance at
+\((1/2,1/2),(2,1),(1,2),(9/5,9/5),(-1,-1)\).
+
+In \(C\) below \(v=3\), all points lie in \(G\), giving \(CG\)
+except for \(ACG\) at \(T\). In \(C\) with \(v\ge3\), membership
+in \(G_1\) is equivalent to \(v\le3+u\), so both \(CDG\)
+and \(CD\) occur. In \(D\) with \(1<u<2\) the word is \(DG\),
+and at \(u=2\) it is \(DGX\). The successive strips give
+\(DX,DXP,DP,DPZ,DZ,DZQ,DQ,DQY,DY\), with adjacent strips
+overlapping precisely at their shared boundary lines. Outside \(C\)
+and \(D\) the only wing words are \(G\) and the empty word; for
+example \((5/4,2)\) gives \(G\).
+
+\paragraph{Mixed points.}
+Off both planes only \(G,X,Y,Z\) are possible. A strictly mixed point
+of \(X,Z,Y\) has \(u/v\) in the respective disjoint intervals
+\[
+ [1/2,1],\qquad [5/4,2],\qquad [5/2,11/3].
+\]
+The quotient is unaffected by the positive mixing coefficient of
+the wing. With \(r=8-x\), the affine function \(r+u\) is at most 2
+on \(G\), since it is at most 2 on both pieces. It is greater than
+2 at strictly mixed points of \(X,Y,Z\): the lower bounds on the
+base and wing pieces, respectively, are \(5,2\) for \(X\),
+\(2,10\) for \(Y\), and \(5,5\) for \(Z\). Thus no mixed point
+belongs to two labels. The midpoint of the base point
+\((9/5,9/5)\in Z_0\) and the wing point
+\((11/2,7/2)\in Z_1\) witnesses the previously missing singleton
+\(Z\). This proves that the code on the whole space is exactly
+\(\mathcal C\). The script \emph{verify.py} also checks the
+plane trace enumerations by rational subdivision, with separate
+samples on boundaries and in complementary regions.
+
+\section{Consequences of the added pair}
+
+Suppose \(\mathcal C\cup\{AC\}\) is realized by closed convex sets in
+some finite dimension. Reuse the labels for these sets. The
+singletons \(A,B,C,D\) do not occur. At an exact \(AC\) witness, a
+small ball avoids all other sets by finiteness and closedness.
+Within the ball \(A\) and \(C\) must coincide: neither can occur
+alone. The intersection of such a ball with a convex set spans
+the set's affine hull, since it contains a nontrivial initial
+part of the segment from the witness to every point of the set.
+It follows that \(\operatorname{aff}A=\operatorname{aff}C\).
+The exact \(CD\) witness similarly gives
+\(\operatorname{aff}C=\operatorname{aff}D\). Set
+\[
+ S=\operatorname{aff}(A\cup B);
+ \qquad D\subseteq \operatorname{aff}C=\operatorname{aff}A\subseteq S.
+\]
+
+\paragraph{Forced contacts on the carriers.}
+On each of \(A,B,D\), every point belongs to at least one other
+label. The possible other labels (the partners) form the following
+paths, with an edge for a triple:
+\[
+\begin{array}{c|l}
+A & B-H-X-M-Y-G-C\\
+B & A-H-Y-N-X\\
+D & C-G-X-P-Z-Q-Y .
+\end{array}
+\]
+Along a segment in a carrier, partner membership gives closed
+intervals that cover the segment. Only consecutive partners may
+meet, and no three may meet. Start at a point with last active
+index \(i\) and end at one with first active index \(j>i\).
+For \(i<k\le j\), the first contact \(t_k\) with the suffix of
+indices at least \(k\) must belong to \(k-1\) and \(k\):
+the suffix is closed, and the preceding partners cover points
+approaching \(t_k\) from the left. The path restricts the two
+meeting indices to this consecutive pair. Successive first
+contacts are distinct, or three partners would meet. Thus
+immediately before \(t_{k+1}\) the \(k\)-th partner is present
+by convexity of its interval, while \(k-1\) is absent by
+closedness. No other partner can occur there. This forces
+exact pair words for all the intervening indices in order.
+This is a path case of order-forcing \cite[Theorem 1.1]{JLY}.
+
+Pick \(o\) of word \(ABH\), \(p\) of word \(AG\) in the relative
+interior of \(A\), and \(q\) of word \(BX\) in the relative
+interior of \(B\). The last two choices exist: near an exact
+pair witness the carrier cannot lose its sole partner, because
+all other sets are closed and the singleton carrier is absent.
+One can move slightly in the carrier toward a relative interior
+point. Every point of \((o,p]\) is then in the relative interior
+of \(A\), and similarly for \(B\) along \((o,q]\).
+
+On \([o,p]\), the path forces \(a_X\) of word \(AX\) before
+\(a_Y\) of word \(AY\). On \([o,q]\), it forces \(b_Y\) of word
+\(BY\) before \(b_X=q\) of word \(BX\). At each marked point
+the corresponding petal contains a relative neighborhood in the
+affine hull of the carrier, by the same local pair argument.
+
+\paragraph{Interior in the common affine space.}
+Map the standard coordinate triangle affinely to
+\((o,a_Y,b_X)\). The points \(a_X,b_Y\) come from \((s,0),(0,t)\)
+with \(0<s,t<1\). By the crossed-chord calculation of Liu
+\cite[Theorem 4.4, p.~6]{Liu}, the two chords in the coordinate
+triangle meet at
+\[
+ \left(\frac{s(1-t)}{1-st},\;\frac{t(1-s)}{1-st}\right).
+\]
+Write \(h\) for its image. The convex coefficients on each chord are
+strictly positive, even if the affine image is degenerate.
+In particular \(h\in X\cap Y\).
+
+Moreover \(h\) is interior to \(X\cap S\) relative to \(S\).
+Use its two positive chord coefficients to combine the relative
+neighborhoods of \(a_X\) and \(b_X\) inside \(X\). The two
+direction spaces span \(S-o\) because the affine hulls share
+\(o\). Taking a basis from the union of their bases shows the
+linear combination of the two small balls contains a ball in
+\(S\). The same argument gives interior to \(Y\cap S\).
+
+\section{The contradiction}
+
+The only word containing two of \(X,Y,Z\) is \(XYZ\). Their
+pairwise intersections in \(S\) are therefore a common closed
+convex set \(K\), with \(h\) in its relative interior in \(S\).
+Choose a segment in \(D\) from an exact \(DG\) witness to an exact
+\(DY\) witness. The path for \(D\) gives in order a point \(x\)
+of word \(DX\), a point \(z\) of word \(DZ\), and a point \(y\)
+of word \(DY\) (the last endpoint suffices). Thus \(z\) is outside
+\(K\) and lies strictly between \(x\) and \(y\); all three are
+in \(S\).
+
+Move from \(z\) toward \(h\) until first meeting \(K\), at \(r\).
+Closedness places \(r\) strictly after \(z\), and interior at \(h\)
+places \(r\) strictly before \(h\). Moreover \(r\) is interior to
+\(Z\cap S\) in \(S\), since a ball at \(h\) contained in \(Z\cap S\)
+can be scaled along the segment toward \(z\in Z\cap S\). For small
+\(\varepsilon>0\), the points
+\[
+ (1-\varepsilon)r+\varepsilon x,\qquad
+ (1-\varepsilon)r+\varepsilon y
+\]
+both lie in \(Z\cap S\). They lie in \(X\) and \(Y\), respectively,
+by convexity, hence both are in \(K\). Combine them with the
+coefficients expressing \(z\) between \(x\) and \(y\). This puts
+\((1-\varepsilon)r+\varepsilon z\) in \(K\), contrary to first
+contact. This is a relative-interior version of a sunflower line
+obstruction. Gambacini, Jeffs, Macdonald and Shiu
+\cite[Theorem 3.2 and Lemma 3.3]{GJMS} forced a full-dimensional
+sunflower center in a planar restriction and used a line obstruction.
+Compare also Liu \cite[Lemma 4.2 and Theorem 4.4]{Liu}. Here the
+interior is taken in \(S\), not in the ambient realization space.
+
+\section*{Verification and contributions}
+Liu posed the question. The contribution here is the specific code
+with maximum word size three, its two-plane realization, and the use
+of the added pair to synchronize affine hulls in any finite dimension.
+The construction, its proof, and the finite controls were developed
+in an AI-assisted investigation (GPT-6.3 Astra High). The checker
+verifies the finite plane traces and combinatorial controls, not the
+dimension-free proof. No minimality or priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Liu} W.\ Liu, \emph{Sharp Threshold for Non-Monotonicity of Closed Convexity and Locally Good Non-Convex Neural Codes}, 2026.
+\href{https://arxiv.org/abs/2612.03391v1}{arXiv:2612.03391v1}.
+\bibitem{GJMS} B.\ Gambacini, R.\ A.\ Jeffs, S.\ Macdonald and A.\ Shiu,
+\emph{Non-monotonicity of closed convexity in neural codes}, Vietnam J. Math.
+\textbf{50} (2022), 359--373. \href{https://arxiv.org/abs/1912.00963v3}{arXiv:1912.00963v3}.
+\bibitem{JLY} R.\ A.\ Jeffs, C.\ Lienkaemper and N.\ Youngs,
+\emph{Order-forcing in Neural Codes}, \href{https://arxiv.org/abs/2011.03572v2}{arXiv:2011.03572v2}.
+\end{thebibliography}
+\end{document}
