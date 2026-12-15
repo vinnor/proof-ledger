@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }%
+  {\hfill\(\square\)\par\medskip}
+\title{A counterexample to the leading coefficient in Lu--Wang's biclique-minor square-colouring conjecture}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer \(t\ge 8000\) and arbitrarily large maximum degree
+\(\Delta\), a \(K_{t,t}\)-minor-free simple graph has a clique in its square
+of size greater than \(1.09\,t^{2/3}\Delta\).
+This disproves Conjecture 8.8 of Lu and Wang in arXiv:2612.15150v1.
+We use their construction and strengthen its minor-exclusion estimate
+by orienting spanning trees of the branch sets.
+\end{abstract}
+
+\section{Statement and prior construction}
+
+Conjecture~8.8 of Lu and Wang~\cite[Section~8]{LW} asks whether,
+for every \(\varepsilon>0\), there exists \(t_0(\varepsilon)\) such
+that, for each integer \(t\ge t_0(\varepsilon)\), there exists
+\(\Delta_0(t,\varepsilon)\) such that every \(K_{t,t}\)-minor-free
+graph \(G\) of maximum degree \(\Delta\ge\Delta_0(t,\varepsilon)\)
+satisfies \(\chi(G^2)\le(1+\varepsilon)t^{2/3}\Delta\).
+The order of the two thresholds matters: we will violate the bound
+at one fixed \(\varepsilon>0\) for all \(t\ge8000\), and above every
+degree threshold for each such \(t\).
+
+The graph comes from Lu and Wang's Proposition~8.9, generalizing the
+four-group example of Havet, van den Heuvel, McDiarmid and
+Reed~\cite[Section~6]{HHMR}. We also use Lu and Wang's simplicial
+completion and the branch-set encoding of their Claim~5. Their
+estimate for the line graph has a term of order \(n^3/2\); the
+rooted-tree orientation below replaces this by \(n^3/3\), with
+terms of order at most \(nt+n^2\). This makes it possible to exceed
+the conjectured coefficient using the same graph family.
+
+\section{The line-graph bound}
+
+For a finite simple graph \(G\), the square \(G^2\) has an edge between distinct
+vertices of distance at most two in \(G\). Write \(L(K_n)\) for the graph
+whose vertices are the edges of \(K_n\), adjacent when they share an
+endpoint. A minor model consists of disjoint nonempty connected branch
+sets with an edge between every prescribed adjacent pair. Extra
+adjacencies are allowed, since after contracting the sets those edges
+can be deleted.
+
+\begin{lemma}\label{minors}
+If \(L(K_n)\) contains \(K_{t,t}\) as a minor, then
+\[
+4t^2\le \binom n2+2\binom n3+4(n-1)t.
+\]
+\end{lemma}
+\begin{proof}
+Regard the \(2t\) branch sets as pairwise edge-disjoint connected edge
+sets of \(K_n\), with vertex sets consisting of precisely their
+endpoints. At each vertex \(v\) of \(K_n\), let \(a_v,b_v\) be the
+numbers of branch sets on the two sides meeting \(v\), and let
+\(c_v=a_v+b_v\). Every opposite pair has a common endpoint. Each branch
+set counted at \(v\) contains a distinct incident edge there. Therefore
+\[
+4t^2\le 4\sum_v a_vb_v\le\sum_v c_v^2,
+\qquad c_v\le n-1.
+\]
+Choose a rooted spanning tree of each branch-set graph and orient its
+edges away from the root. These give a partial orientation of the
+simple graph \(K_n\) because the spanning trees use disjoint edges.
+Let \(d_v\) be the indegree and \(r_v\) the number of trees rooted at
+\(v\). For every branch set meeting \(v\), either it is rooted at
+\(v\) or it provides exactly one incoming edge there. Hence
+\(c_v=d_v+r_v\) and \(\sum_v r_v=2t\), even when roots coincide. It
+follows that
+\[
+\sum_v(c_v^2-d_v^2)=\sum_v r_v(c_v+d_v)\le 4(n-1)t.
+\]
+There is at most one oriented wedge with two edges entering the same
+vertex per unordered triple, since two candidate centres would
+require opposite orientations of their common edge. Thus
+\(\sum_v\binom{d_v}{2}\le\binom n3\). Also
+\(\sum_v d_v\le\binom n2\). Combine these estimates and
+\(d_v^2=d_v+2\binom{d_v}{2}\).
+\end{proof}
+
+\section{Counterexamples}
+
+\begin{theorem}
+For each integer \(t\ge8000\) and each integer \(D\ge1\), there
+exists a finite simple \(K_{t,t}\)-minor-free graph \(G\) with
+\(\Delta(G)\ge D\) and
+\(\chi(G^2)\ge\omega(G^2)>(109/100)\,t^{2/3}\Delta(G)\).
+\end{theorem}
+\begin{proof}
+Put \(n=\lfloor(11/5)t^{2/3}\rfloor\). Since \(t^{1/3}\ge20\),
+we have \(n-1<t\). The right side of Lemma~\ref{minors} is at most
+\[
+n^3/3+4nt
+ \le \left(1331/375+44/(5\cdot20)\right)t^2
+ = (1496/375)t^2<4t^2.
+\]
+Choose \(m\ge\max\{n,\lceil D/2\rceil\}\) and use the original
+Lu--Wang construction~\cite[Proposition 8.9]{LW}: take \(n\) disjoint
+independent groups of \(m\) vertices, and for each unordered pair
+\(i,j\) add a single witness \(x_{ij}\) adjacent to every vertex in
+those two groups, with no other edges. The maximum degree is \(2m\).
+
+Add edges between the witnesses whose labels intersect, obtaining a
+supergraph in which the witnesses induce \(L(K_n)\). A group vertex
+in this supergraph has a clique neighbourhood of size \(n-1\).
+In a putative \(K_{t,t}\) minor model, such a vertex cannot itself
+form a branch set, since it must have neighbours in \(t\) different
+opposite sets. If a group vertex belongs to a larger branch set,
+choose one of its neighbours within that set. Deleting the group
+vertex preserves connectivity of the branch set: all its surviving
+neighbours in the set are pairwise adjacent. Every prescribed
+adjacency formerly furnished by an edge at the deleted vertex can
+be furnished by the chosen neighbour, using the same clique
+neighbourhood. Iteration leaves a model on the witnesses, contrary
+to Lemma~\ref{minors}. The original graph therefore excludes the minor.
+
+The \(nm\) group vertices form a clique in the original square. Two
+in different groups share the witness of their pair, and two in
+one group share any witness incident to that group. Consequently
+\[
+\omega(G^2)/\Delta(G)\ge n/2
+ \ge (11/10)t^{2/3}-1/2
+ > (109/100)t^{2/3},
+\]
+since \(t^{2/3}\ge400\). This violates the conjecture with
+\(\varepsilon=9/100\) at every such \(t\), independently of the
+prescribed degree threshold.
+\end{proof}
+
+For each fixed \(2<\alpha<12^{1/3}\), taking
+\(n=\lfloor\alpha t^{2/3}\rfloor\) gives the upper estimate
+\((\alpha^3/3+4\alpha t^{-1/3})t^2\) on the right side of
+Lemma~\ref{minors}, strictly below \(4t^2\) for all sufficiently
+large \(t\). The resulting lower coefficient approaches
+\(\alpha/2\), and the supremum of these constants is
+\((3/2)^{1/3}\). This gives no optimality claim. It does not settle
+Conjecture~8.6, which excludes \(K_t\) rather than \(K_{t,t}\), or
+concern the planar conjecture of Wegner.
+
+\paragraph{Contributions.}
+An AI research agent developed the rooted-tree incoming-wedge argument; a separate AI reviewer independently checked the precursor proof and ran exact finite tests; an AI release preparer edited the manuscript and tightened the verifier's regression checks.
+
+\begin{thebibliography}{2}
+\bibitem{HHMR}
+F.~Havet, J.~van den Heuvel, C.~McDiarmid and B.~Reed,
+\emph{List Colouring Squares of Planar Graphs},
+\href{https://arxiv.org/abs/0807.3233v2}{arXiv:0807.3233v2},
+Section~6.
+
+\bibitem{LW}
+Y.~Lu and G.~Wang,
+\emph{A proof of Wegner's conjecture for sufficiently large maximum degree},
+\href{https://arxiv.org/abs/2612.15150v1}{arXiv:2612.15150v1}
+(2026), Section~8.
+\end{thebibliography}
+\end{document}
