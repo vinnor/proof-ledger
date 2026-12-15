@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{The exact asymptotic fractional biclique partition number of the Domino}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the asymptotic fractional biclique partition number of
+the Domino graph. The exact value is the contact rate
+\(2.24464101482050722449\ldots\) that appeared as a lower bound in
+a manuscript linked by Herrmann and Karrenbauer. We obtain the
+matching upper bound by combining positive approximation, signed
+moments for all positive exponents, and an exact partition assembly.
+\end{abstract}
+
+Ghosal and Karrenbauer posed the exact-value question in their
+February~2025 preprint and in the SEA~2025 proceedings
+\cite[preprint p.~6; proceedings Sec.~3]{GK}. Herrmann and Karrenbauer
+revisited it and tightened the bounds
+\cite[Introduction, Fig.~1 and Sec.~2]{HK}.
+Their footnote~1 links a December~2026 AI-generated manuscript,
+which we denote by AM \cite{AM}. It reports bounds
+\(\rho\leq\Lambda\leq (4/9+10^{-12})^{-1}<9/4\) and does not
+prove equality. Its reported formal verification was not independently
+reviewed in full by humans. We recover its contact lower bound
+\cite[Sec.~6]{AM} and use its recipe, channel and spectral frameworks
+\cite[Secs.~7--8]{AM}. Its Sec.~8.4 already constructs exact signed
+rank-one decompositions of the unit edge array, including negative
+star centers, controls absolute moments and extracts rectangles by
+tensoring and grouping row and column types. The additional estimate
+here is uniform over supported edge words for each positive exponent
+at the contact rate, with the small-exponent deformation and erasure,
+the intermediate interval certificates, and a sharper comparison
+for the inherited tail atoms.
+\section{Claim and contacts}\label{claim-and-contacts}
+
+Let \(D\) have rows 011,111,110 and \(L_n\) be the least sum of nonnegative weights on supported rectangles in \(D^{\otimes n}\) giving total weight \textbf{one on each supported cell}. A rectangle means any row set times any column set, all entries 1. Products give submultiplicativity, so \(\Lambda=\lim L_n^{1/n}\) exists by Fekete. Set \(L_0=1\). A \textbf{corner} is one of the two edges with both endpoints outer; there are four \textbf{sides} with one middle endpoint, and one \textbf{center}. Each corner generates one maximal square by adjoining the middle row and column. All logs are natural.
+
+Write \(H(z)=\log((1+z)/(2z))\). Take a contact solution
+\[
+ xH(x)=yH(y),\quad r=\sqrt{2xy},\quad
+ (1+r)s^2+2s=2r,\quad s>0,\quad
+ C=\log\frac{s(1+x)(1+y)}{2r^2}=\frac{rH(x)}{2y}
+\]
+in the box
+\[
+\begin{aligned}
+0.1896846305437112946583&\le x\le0.1896846305437112946584,\\
+0.4394681314446091447045935&\le y\le0.4394681314446091447047438.
+\end{aligned}
+\]
+Define
+\[
+ a=1/(2+4r),\quad b=ar,\quad Z=2+4s+s^2,\quad
+ u=x/r,\quad v=y/r,\quad g=1-(u+v)/2 .
+\]
+In particular \(uv=1/2\).
+
+\textbf{Claim.}
+\[
+ \boxed{\Lambda=\rho=\frac1{Z(a+bu)(a+bv)}},\qquad
+ 2.244641014820507224 < \rho < 2.244641014820507225 .
+\]
+
+The accompanying \texttt{verify.py} gives the finite rational checks. It brackets \(y\) at the two endpoints of the \(x\) interval by checking opposite signs of \(yH(y)-xH(x)\). The derivative of \(zH(z)\) is positive on the \(x\) interval and negative on the encompassing \(y\) interval. Thus the unique branch \(y(x)\) in this interval is continuous, decreasing, and the final equation has a zero by the checked opposite signs. All conclusions hold for any such solution; no uniqueness assumption is needed. The interval code uses outward rounding, integer square roots and the absolutely convergent atanh series with a geometric tail. In particular \(0<x<y<1\).
+
+\section{Lower bound (AM §6)}\label{lower-bound-am-6}
+
+Let \(\lambda=H(x)/y=H(y)/x\), \(h(z)=\log(1+z)+zH(z)\) with \(h(0)=0\). Then for all \(i,j\ge0\)
+\[
+ h(i)+h(j)\le M+\lambda ij,\qquad M=\log((1+x)(1+y))+\lambda xy .
+\]
+Indeed \(h'=H\) and for fixed \(i\) the optimizer of \(h(j)-\lambda ij\) is \(\phi(i)=(2e^{\lambda i}-1)^{-1}\). The reduced function \(h(i)-\log(1-e^{-\lambda i}/2)\) has equal stationary values \(M\) at \(x,y\), which \(\phi\) interchanges. Its second derivative has the sign of
+\(\lambda^2 i(1+i)+2-2e^{\lambda i}-e^{-\lambda i}/2\), strictly concave for \(i>0\) by two differentiations. Rolle's theorem gives a third stationary point between \(x,y\) and two intervening second-derivative zeros. Hence the first derivative decreases, increases, decreases on the three resulting intervals, proving the assertion, including zero by continuity.
+
+Specify supported arrays \(P,Q,V\) by their per-cell corner, side and center values:
+\[
+ P=(a,b,0),\qquad Q=(1,s,s^2)/Z,\qquad
+ V=(\tau/2,-\tau/2,\tau),\quad \tau=\lambda b^2/a .
+\]
+\(P,Q\) are probability laws and \(V\) has total mass zero. Let \(T_n\) be the sum of the \(n\) tensors replacing one factor of \(P^{\otimes n}\) by \(V\). On any supported rectangle write \(p',q',b'\) for the sums of \(P^{\otimes n},Q^{\otimes n},T_n\). I show, when \(p'>0\),
+\[
+ \log((p')^2/q')\le -n\log\rho + b'/p'.
+\]
+Draw \((X,Y)\) from \(P^{\otimes n}\) conditioned on this rectangle. On it \(Q^{\otimes n}\) factors as a row function times a column function. Nonnegative relative entropy of the product of the two marginals against the normalized restriction of \(Q^{\otimes n}\) yields
+\[
+ \log((p')^2/q')\le
+ \mathcal H(X|Y)+\mathcal H(Y|X)+
+ \sum_j\mathbb E\log(P(X_j,Y_j)^2/Q(X_j,Y_j)).
+\]
+Here one also uses \(\log p'=\mathcal H(X,Y)+\mathbb E\log P^{\otimes n}(X,Y)\). Expand conditional entropies in forward row and reverse column order. At \(j\) discard all conditioning except \(X_{<j},Y_{>j}\) and the opposite current letter, increasing the bound.
+
+Fix that context of prefix and suffix. Let \(w\) be the completion mass array, using the other \(n-1\) factors only and \textbf{not} dividing by \(p'\). It factors by current row and column: the free row suffix is summed using the fixed column suffix, independently of the free column prefix against the fixed row prefix. Its support is rectangular, lying in a maximal square or a middle star (or empty). Let \(J=P w\) pointwise, of mass \(m\). Put \(d_*=-\log\rho\). The local entropy sum multiplied by \(m\), plus \(\sum J\log(P^2/Q)\), is at most
+\[
+ m d_* + \sum V w .
+\]
+To see this in a square, let \(\alpha,\beta,\gamma\) be the three noncenter entries of \(J\), corner first. For \(\alpha>0\) the entropy contribution equals \(\alpha[h(\beta/\alpha)+h(\gamma/\alpha)]+(\beta+\gamma)\log 2\). The extra term \(\lambda\beta\gamma/\alpha\) allowed by the majorant is exactly \(\tau w_{\rm center}\) by rank one. The remaining coefficients work because
+\[
+ a[\log(a^2 Z)+M-d_*]=\tau/2,\qquad
+ b[\log(2b^2 Z/s)-d_*]=-\tau/2 ,
+\]
+by the contacts. With zero corner at most one side is positive in a square, and the same bound holds. In a middle star the entropy sum is at most \(m\log 2\) and the center allowance is nonnegative. A context of mass zero contributes zero on the left and a nonnegative allowance. Sum over contexts and coordinates, then divide by \(p'\), to get the asserted log estimate.
+
+Thus with \(d=\rho^n\), \(d(2p'-b')\le 2dp'e^{-b'/(2p')}\le 2\sqrt{dq'}\le1+dq'\). If \(p'=0\) then \(b'\ge0\), since a nonzero contribution must replace the only zero factor at a center. Hence the signed array \(\rho^n(2P^{\otimes n}-Q^{\otimes n}-T_n)\) sums to at most one on every allowed rectangle. Its total sum is \(\rho^n\); weighting the exact partition equations proves \(L_n\ge\rho^n\).
+
+\section{Two sufficient constructions}\label{two-sufficient-constructions}
+
+Below I construct:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Positive approximation.} For every \(R>\rho\) there are positive mixtures of supported rectangles of cost at most \(\operatorname{poly}(n)R^n\) with uniform pointwise error \(O(e^{-c n})\) from one on the support, some \(c>0\).
+\item
+  \textbf{Signed moments.} For every fixed \(t>0\) and every \(n\), there is a finite random supported rank-one array \(G\) on the tensor power (complex values allowed) with \(\mathbb E G(e)=1\) and \(\mathbb E|G(e)|^{1+t}\le\operatorname{poly}(n)\rho^{nt}\) on each edge word \(e\). Zero arrays are allowed. ``Rank-one'' permits rank at most one throughout.
+\end{itemize}
+
+Section 7 will convert both into \textbf{exact positive} partitions at the claimed asymptotic rate. Neither approximate partitions nor signed moments alone are asserted to suffice.
+
+\section{A tensor sampling device}\label{a-tensor-sampling-device}
+
+We use the signed rank-one and absolute-moment framework of
+\cite[Sec.~8.4, pp.~22--25]{AM}. The criterion below is used with
+contact-calibrated slot factors and with the conditional law from the
+erasure scheme.
+
+A one-site scheme has labels \(j\), probabilities \(\pi_j>0\), supported real rank-one kernels \(\kappa_j\) summing pointwise to one on the support, and positive slot factors \(X_j\) of rank one on each label's raw rectangle. Write \(C_j=|\kappa_j|/\pi_j\). A state \(z\) is drawn, then a label from its conditional law; its unconditional law must be \(\pi\), and all labels compatible with a state must have the same raw rectangle. Let
+\[
+ C_j^{\,2} X_j^{t-1}=A_j(\mathrm{row}) B_j(\mathrm{col})
+\]
+with nonnegative factors zero off the respective sides. Define diagonal and crossed costs per edge
+\[
+ D_e=\sum_j|\kappa_j(e)| X_j(e)^t,\qquad
+ F_e=\mathbb E_z[(\mathbb E_{j|z} A_j(\mathrm{row}))(\mathbb E_{j|z} B_j(\mathrm{col}))].
+\]
+Sums only use the relevant raw rectangles. In the constructions all kernels are nonzero throughout their raw rectangles.
+
+Suppose \(0<t\le1\) and \(D_e\le1,\ F_e\le\rho\) everywhere. Tensor the entire experiment independently \(n\) times. Uppercase word variables denote products. For a fixed state word, each compatible label word \(J\) has the same raw product rectangle. Split this rectangle into slots by the counts of (label, row letter) pairs and (label, column letter) pairs. A slot name, common across \(J\), gives two restrictions, one to each side, possibly empty. Ignore names impossible for all \(J\). There are at most \(M_n=(n+1)^{6\#\mathrm{labels}}\) names. In a slot, all of \(C_J,X_J,\operatorname{sgn}\kappa_J,A_J,B_J\) are constant, independent of the compatible label word whenever both restricted sides are nonempty, by factorization and the counts. Declare both sides empty if either is empty. In particular the same factor values apply for a row from one word and a column from another with this slot name.
+
+For such a slot let \(C',X'\) be its constants, \(B'=\rho^n X'\), \(N=\lceil C'/B'\rceil\). Draw \(N\) independent label words conditionally on the state. Denote their restricted row and column indicators by \(U_i,V_i\). Draw independent fair signs \(\varepsilon_i\) and form the outer product
+\[
+ G_{\rm slot}=\operatorname{sgn}\kappa_J\,(C'/N)
+       \big(\sum_i\varepsilon_i U_i\big)\big(\sum_i\varepsilon_i V_i\big)^T.
+\]
+It is supported because of the common raw rectangle. Averaging signs retains exactly the diagonal terms. Summing slot expectations and averaging states therefore gives one on each edge, by the kernel identity.
+
+Fix one edge word, and write \(P_x,P_y,P_{xy}\) for the conditional probabilities of row, column, and joint restricted membership for one draw in this slot. With \(k_x,k_y\) the observed row and column hit counts, the sign-averaged \((1+t)\)-moment of the two sums' product is at most \(3 k_x k_y\): by Cauchy--Schwarz and the fourth moment \(\le3 k^2\) for a sum of \(k\) signs, the second moment is at most \(3 k_x k_y\), then use \(1+t\le2\) and integrality. Consequently
+\[
+ \mathbb E |G_{\rm slot}(e)|^{1+t}
+ \le 3(C'/N)^{1+t}(N P_{xy}+N(N-1)P_xP_y)
+ \le 3[C'(B')^t P_{xy}+(C')^2(B')^{t-1}P_xP_y].
+\]
+Here \(C'/N\le B'\) and \(N-1\le C'/B'\). Summing over slots and averaging states, the first term inside brackets gives \(\rho^{nt}\prod_i D_{e_i}\). The second is at most \(\rho^{n(t-1)}\prod_i F_{e_i}\): two independent conditional label words contribute only when the first row and second column have matching slot counts, which specify at most one slot, and the product of their factors is \((C')^2(X')^{t-1}\). Dropping the matching condition only increases the sum. Choose a uniform name from a padded list of \(M_n\) slots, using zero on unused names, and multiply the chosen array by \(M_n\). This proves the signed moment bound with factor \(6M_n^t\).
+
+\textbf{Positive variant, \(t=0\).} Suppose the kernels are nonnegative, and on each edge require
+\[
+F_e\le\rho,\qquad \sum_j\kappa_j(e)\log X_j(e)\le0.
+\]
+Choose \(\eta>0\) with \(\rho e^{2\eta}<R\). Discard slots with \(X'>e^{\eta n}\). Their lost diagonal mass is exponentially small: under the product label law \(\prod_i\kappa_{j_i}(e_i)\) use Markov on \((X')^\delta\) for small positive \(\delta\), since the derivative at zero on the finite edge set gives
+\[
+\log\sum_j\kappa_j(e)X_j(e)^\delta\le\eta\delta/2
+\]
+uniformly in \(e\).
+
+Take \(N=\lceil C'/(\rho e^{2\eta})^n\rceil\). Use the rectangle formed by the union of the sampled restricted row sets times the union of the column sets, of weight \(C'/N\), averaging all choices and summing slots. Its cost is at most \(M_n(\rho e^{2\eta})^n\). The pointwise absolute difference between its indicator and the diagonal count is bounded by the number of ordered crossed hits with distinct indices (if there are \(k\ge1\) diagonal hits, they give \(k(k-1)\) such hits). Therefore the expected error in each retained slot is at most \((C')^2(\rho e^{2\eta})^{-n}P_xP_y\). By retention this is at most \(e^{-\eta n}\rho^{-n}(C')^2(X')^{-1}P_xP_y\). The same crossed estimate as above bounds the total by \(e^{-\eta n}\), proving the positive approximation.
+
+\section{The small-exponent construction, including the positive endpoint}\label{the-small-exponent-construction-including-the-positive-endpoint}
+
+For each of the two squares use two orientation labels; the remaining two labels are middle-row and middle-column stars. Base parameters are
+\[
+\begin{gathered}
+ p=(a+b(u+v))/2,\quad \sigma=2bg,\quad
+ \beta_0=bv/(2p),\quad\beta_1=bu/(2p),\\
+ l=\sqrt{(1-\beta_1)/(1-\beta_0)},\quad
+ E=\frac{s^2/Z-4p\beta_0\beta_1}{p(\beta_0-\beta_1)^2}.
+\end{gathered}
+\]
+Then \(4p+2\sigma=1\). Define
+\[
+\begin{gathered}
+ X_u=\frac{us}{Zb(a+bu)\rho},\quad X_v=\frac{vs}{Zb(a+bv)\rho},
+ \quad X_s=\frac{s}{2Zb^2\rho},\\
+ A=\log X_u=C-H(x),\quad B=\log X_v=C-H(y),\quad \log X_s=C.
+\end{gathered}
+\]
+Thus \(uA/2+vB/2+gC=0\) by the contact equations; set \(L=-(A+B)/2>0\).
+Use the abbreviations
+\[
+ U=u^2/X_u,\quad V=v^2/X_v,\quad
+ K=(l+1/l)^2/4,\quad S=(l+1/l)(lU+V/l)/4,\quad W=(lU+V/l)^2/4 .
+\]
+
+For \(0\le t\le 1/3\), put \(w=t^2\), \(c=31/10\) and deform
+\[
+ u_t=u e^{-At/2},\quad v_t=v e^{-Bt/2},\quad
+ g_t=1-(u_t+v_t)/2,\quad 2u_tv_t=e^{Lt},
+\]
+\[
+ E_t=E-cw,\qquad a_0=c(K-1)/(2\rho),\quad
+ p_t=p-a_0 w,\quad \sigma_t=\sigma+2a_0 w .
+\]
+Here \(0<E_t<1\), \(p_t,\sigma_t,g_t>0\). For \(g_t\) use \(A>-.62\), \(B>0\), \(u<.47,v<1.08\) and \(e^{.62/6}\le1/(1-.62/6)\); see \texttt{verify.py} for interval comparisons.
+
+Square labels have probabilities \(p_t\) and star labels \(\sigma_t\). The state reveals the label except that on a square it independently erases the orientation with probability \(E_t\), retaining the square location. Conditional on erasure the orientations are equiprobable. For the first square orientation use, outer letters first,
+\[
+ \kappa_j=\tfrac12\begin{pmatrix}1&u_t\\v_t&u_tv_t\end{pmatrix},
+ \qquad X_j=\begin{pmatrix}1&X_u\\X_v&X_uX_v\end{pmatrix};
+\]
+the other orientation transposes both. On each star take \(\kappa_j=g_t\) on its sides and \((1-e^{Lt})/2\) at the center; take \(X_j=X_s\) on the sides and \(e^{-L}\) at the center. At \(t=0\) omit the star centers from their raw rectangles. These kernels sum to one: on a side the sum is \((u_t+v_t)/2+g_t\), at the center \(2u_tv_t+1-e^{Lt}\). Negative entries at positive \(t\) are used only for signed moments.
+
+\textbf{Diagonal.} At \(t=0\) the weighted log condition of §4 is zero at corners and sides, and \(-2L\) at the center. At positive \(t\) the \(D_e\) are one at corners and \(e^{-Lt}+(e^{Lt}-1)e^{-Lt}=1\) at the center. On sides the desired inequality is
+\[
+ u e^{At/2}/2+v e^{Bt/2}/2+g_t e^{Ct}\le1 .
+\]
+Let \(Y\) take values \(C-A,C-B,0\) with probabilities \(u/2,v/2,g\). It is nonnegative and has mean \(C\). Moving terms and dividing by \(2e^{Ct/2}\) gives precisely \(\mathbb E\sinh(Yt/2)\ge\sinh(Ct/2)\), true by convexity. Also
+\[
+ g_t e^{Ct/2}=g+e^{Ct/2}-\mathbb E e^{Yt/2}\le g-b_2w,\qquad b_2=(\mathbb E Y^2-C^2)/8 ,
+\]
+by Jensen on each power from degree two on.
+
+\textbf{Crossed.} For the first orientation use row and column factors
+\[
+ (1,V)/(2p_t l),\qquad l(1,U)/(2p_t)
+\]
+respectively; swap for the other orientation. Their product is exactly \(C_j^2 X_j^{t-1}\) since \(u_t^2 X_u^{t-1}=U\) and similarly for \(V\). Stars are revealed so any factorization works. Thus the three \(F_e\) are
+\[
+\begin{gathered}
+ \frac{1+E_t(K-1)}{2p_t},\qquad
+ \frac{(1-E_t)(U+V)/2+E_t S}{2p_t}+\frac{g_t^2 e^{Ct}}{\sigma_t X_s},\\
+ \frac{(1-E_t)UV+E_t W}{p_t}+\frac{(e^{Lt}-1)^2 e^{(1-t)L}}{2\sigma_t}.
+\end{gathered}
+\]
+For example the erased row's average factor is \((l+1/l,lU+V/l)/(4p_t)\), likewise the column's, producing \(K,S,W\).
+
+All three base costs equal \(\rho\). Here is an exact check, not a numerical assumption. For the base scheme define row and column laws \(\lambda_j,\nu_j\) to be the marginals of \(P\kappa_j/\pi_j\) (indeed \(\pi_j\) is its normalizer). On the first square these have middle probabilities \(\beta_0,\beta_1\) and for the other orientation the reverse. On the open stars the free endpoint is uniform on the two outers. At each supported edge the above row and column factors may be taken as
+\[
+ \sqrt{\rho Z}\,\lambda_j(\mathrm{row})/s^{1_{\rm middle\ row}},
+ \qquad \sqrt{\rho Z}\,\nu_j(\mathrm{col})/s^{1_{\rm middle\ col}},
+\]
+by substitution (on a star only their product matters). Mixing the product of the two conditional mean laws given the state gives exactly \(Q\): it is symmetric under simultaneous reflection and transpose, has the same marginals as \(P\) (which equal those of \(Q\) by the quadratic for \(s\)), and its center is \(4p\beta_0\beta_1+pE(\beta_0-\beta_1)^2=s^2/Z\). These data determine the three per-cell masses. Thus the factors yield \(\rho\) on each edge.
+
+The first cost remains \(\rho\) by definition of \(a_0\). The second is at most
+\[
+ \frac{F+Jw}{2(p-a_0w)}+\frac{(g-b_2w)^2}{(\sigma+2a_0w) X_s},
+ \quad F=(1-E)(U+V)/2+ES,\quad J=c((U+V)/2-S).
+\]
+Subtract \(\rho\) and multiply by \(2(p-a_0w)(\sigma+2a_0w)X_s\). The polynomial has zero constant term, linear and quadratic coefficients \(P_1,P_2\) computed by \texttt{small} in \texttt{verify.py}, and cubic coefficient \(-2a_0b_2^2\). The verifier checks \(P_1<0,\ P_1+P_2/9<0\), which suffices on \([0,1/9]\).
+
+For the center the square term falls from \(\rho\) by
+\(w[c(W-UV)-a_0\rho]/(p-a_0w)\). This covers the star term since
+\[
+ \frac{c(W-UV)-a_0\rho}{p}>
+ \frac{L^2 e^L}{2\sigma(1-L^2/36)^2}
+\]
+as checked by the verifier, and \(\sinh(z)\le z/(1-z^2)\) for \(0\le z=Lt/2<1\) by the series. Indeed the star term equals \(2e^L\sinh^2(Lt/2)/\sigma_t\). These estimates prove both schemes in §4 throughout the indicated ranges.
+
+\section{Intermediate and large exponents}\label{intermediate-and-large-exponents}
+
+For \(1/3\le t\le6\) use the 24 consecutive intervals and parameters in \texttt{TABLE} in \texttt{verify.py}. Here and in this section letters are local variables. The first interval starts at \(20/60\); the first integer of each row divided by 60 is its right endpoint, and the remaining five integers divided by \(10^6\) are \((y,z,a,b,w)\). Use the signed atom family of \cite[Sec.~8.4, pp.~24--25]{AM} with the parameters just specified:
+\[
+ X=1-ia,\quad Y=y+ib,\quad Z=z+ib,\quad T=YZ/X.
+\]
+Take the rank-one square with rows \((X,Y),(Z,T)\) in the two locations, two orientations and two complex conjugations, weight \(1/4\) each. Add the two middle stars of weight \(w/2\) each with side value \((2-y-z)/w\) and center value \((1-2\Re T)/w\). The weighted sum is one at every edge. With total weight \(W=2+w\), select atoms proportionally to weight, multiplying the selected array by \(W\). This has mean one. For \(R_*=2.2446<\rho\), its \((1+t)\)-moment divided by \(R_*^t\) is the weighted sum of
+\((W/R_*)^t |G_{\rm raw}(e)|^{1+t}\), convex in \(t\). The function \texttt{middle} checks all three orbit values strictly below one at both endpoints for every interval, using integer upper bounds for the rational powers of squared magnitudes. Products of independent draws give the asserted moment at all lengths.
+
+For \(t\ge6\) use the very same star-free tail and apex atoms as
+\cite[Sec.~8.4, pp.~25--26]{AM}: take
+\(X=1-89i/191,\ Y=Z=1+60i/191\).
+We compare their moments at the sharper rate \(R_*\). Now \(\Re T=1/2\). With \(L_*^2=|X|^2,\ \beta=|Y|^2/L_*^2\), \(2\beta^7<1\) and \(0<\beta<1\). The largest weighted raw moment is \(L_*^{1+t}\) (the other factors are \(\beta^{(1+t)/2}\) and \(2\beta^{1+t}\)). Hence the normalized moment is at most \(L_*(2L_*/R_*)^t<1\) by the exact checks at \(t=6\) and \(2L_*<R_*\). The same family gives a mean-one random rank-one array of pointwise magnitude at most \(2L_*<\rho\), needed at the limiting exponent.
+
+\section{From the two constructions to exact positive partitions}\label{from-the-two-constructions-to-exact-positive-partitions}
+
+This adapts AM §§7--8. Fix a price \(d\) with \(1/2.25<d<1/\rho\). I prove \(\Lambda\le1/d\); let \(d\) increase to \(1/\rho\).
+
+\subsection{Recipes and separators}\label{recipes-and-separators}
+
+Fix \(p,q\in[0,1]\), now denoting fractions of middle letters on the row and column sides of an edge word. For a formal parameter \(z\) let \(M(z)\) have per-cell masses
+\[
+\begin{gathered}
+ (1-p-q+z)/2\text{ on corners},\quad
+ (p-z)/2\text{ on middle-row sides},\\
+ (q-z)/2\text{ on middle-column sides},\quad z\text{ at the center}.
+\end{gathered}
+\]
+At the empirical fraction \(z\) of center cells this is the law obtained by sampling a uniformly random coordinate and simultaneously reflecting outer letters with a fair coin. For every supported rectangle of length \(h\ge1\) its \textbf{test} \(f\) is the sum of the products \(M(z)^{\otimes h}\) over that rectangle. Products of tests are tests of added lengths.
+
+A recipe is a finite combination \(\sum_i w_i f_i=1\) identically in \(z\), with \(w_i\ge0\) and \(\sum_i w_i d^{h_i}<1\). A separator is a real linear functional \(\mathcal F\) on polynomials, \(\mathcal F(1)=1\), \(\mathcal F(f)\le d^h\) on all tests. If no separator exists for any \(p,q\) in \([.1,.45]^2\), recipes exist \textbf{uniformly} for all marginal pairs, with lengths bounded by a constant \(h_0\) and budget \(\le\theta<1\).
+
+Indeed outside the box one row or column star (the entire neighborhood of a fixed vertex) has constant mass at least .45, sufficient since \(d<.45\). Inside, if no uniform cap and strict slack exist, for arbitrarily large \(k\) choose a pair with no length-\(\le k\) recipe of budget \(<1-1/k\). Finite LP duality on polynomial coefficients gives a functional through degree \(k\) with value at one at least \(1-1/k\) and test bounds \(d^h\) (a star gives primal feasibility; dual optimum is attained). Normalize its value at one to one. Its moments on \(z^j\) for \(1\le j\le k\) have absolute value at most \(d^j/(1-1/k)\): use the center singleton power and the rectangle fixing the all-middle row and excluding only the all-middle column, giving \(p^j-z^j\). Pass to a diagonal subsequence in the pair and all moments. Polynomial coefficients depend continuously on the pair, so this produces a separator, a contradiction.
+
+To assemble exact partitions from such recipes, induct on word length \(n\). Separate the row and column sets by their middle counts into at most \((n+1)^2\) rectangular layers. On each layer take the product of \(k=\lceil B\log(n+1)\rceil\) copies of its recipe, \(B\) so large that \((n+1)^2\theta^k\to0\). For each product term of length \(h\le kh_0\), sample \(h\) coordinates independently with replacement and use independent reflection coins. Pull back the rectangle to those sampled positions; partition the remaining \(n-V\) coordinates by an optimal exact partition, where \(V\) distinct coordinates were drawn. All restrictions remain rectangular and supported, including on repeated positions. Averaging gives exactly one on each edge by the recipe identity at its empirical \(z\). Since \(V\ge1\), if \(L_j\le C_0 d^{-j}\) for \(j<n\), the cost of the completion is at most \(C_0 d^{-n}d^V\). Now
+\[
+ \mathbb E d^V \le d^h \exp((d^{-1}-1)h^2/(2n))
+\]
+by successively bounding the conditional repeat probability at draw \(i+1\) by \(i/n\). The total cost is at most \(C_0 d^{-n}(n+1)^2\theta^k\exp(O(k^2/n))\le C_0 d^{-n}\) for sufficiently large \(n\). Choose \(C_0\) to handle the finitely many smaller \(n\). This proves the desired implication.
+
+\subsection{Complex point separation}\label{complex-point-separation}
+
+Fix a pair in the central box, \(m=\min(p,q)>0,\ I=[0,m]\). The seven entries of \(M\) are nonnegative and sum to one on \(I\); at every complex \(\zeta\notin I\), \(\Phi(\zeta)=\sum_e|M_e(\zeta)|>1\) by the equality case of the triangle inequality. For each such \(\zeta\) I claim that some test \(f\) of length \(h\) satisfies
+\[
+ |f(\zeta)|>\max(d^h,\max_I f).
+ \tag{1}
+\]
+First, at each \(\alpha\in[0,1]\) find a test with
+\[
+ |f(\zeta)|> d^{h\alpha}(\max_I f)^{1-\alpha}. \tag{2}
+\]
+Use only nonempty rectangles, so the physical maximum is positive.
+
+For \(0<\alpha<1\) set \(t=\alpha/(1-\alpha)\), \(r'=1+t\). Take the length-\(n\) random array of §3. Write \(P=M(\zeta)^{\otimes n}\), \(Q_x=M(x)^{\otimes n}\) and use \(P(G)\) for the bilinear sum without conjugation. Then \(\mathbb E P(G)=1\). Moreover
+\[
+ \mathbb E\max_{x\in I} Q_x(|G|^{r'})\le
+ (n+1)^7\operatorname{poly}(n)\rho^{nt}.
+\]
+Indeed split edge words into at most \((n+1)^7\) count types. Within a type, each word has the same physical mass polynomial, so its maximum is no larger than the inverse type size. Use the pointwise moment bound then sum. Consequently for sufficiently large \(n\) some realization satisfies
+\[
+ |P(G)|> d^{n\alpha}\big(\max_{x\in I} Q_x(|G|^{r'})\big)^{1/r'},
+\]
+since the expected right side is at most a polynomial times \((d\rho)^{n\alpha}\) by Jensen. At \(\alpha=1\) simply use the bounded atom in §6: some realization has \(|P(G)|>d^n\|G\|_\infty\) since \(d\rho<1\).
+
+Apply the tensor and type extraction of
+\cite[Sec.~8.4, pp.~22--23]{AM} to this fixed realization: tensor it
+\(j\) times, grouping row and column block words by their separate counts of the \(3^n\) possible blocks. This gives at most \((j+1)^{2\cdot 3^n}\) rectangles on which the product is constant by rank one. Nonzero constants imply support. By the triangle inequality some rectangle with constant \(c'\ne0\) and test \(f\) satisfies
+\(|c'||f(\zeta)|\ge |P(G)|^j/(j+1)^{2\cdot 3^n}\).
+At a physical point \(|c'|^{r'} f(x)\le Q_x(|G|^{r'})^j\); for \(\alpha=1\) use \(|c'|\le\|G\|_\infty^j\). The strict gap absorbs the polynomial as \(j\) grows with \(n\) fixed, proving (2).
+
+For \(\alpha=0\), partition the complex masses of edge words of length \(n\) into four angular quadrants. Some set in one quadrant has mass of modulus at least \(\Phi(\zeta)^n/(4\sqrt2)\). Its polynomial is a sum of at most \(3^n\) tests obtained by taking the selected cells row by row. To get a \textbf{single} test note that the physical maximum of each such row's mass is bounded by that row word's marginal mass, independent of \(x\), and these bounds sum to one. Thus for large \(n\) at least one row satisfies (2).
+
+For (2) record the pair of logs \(\log(|f(\zeta)|/d^h),\log(|f(\zeta)|/\max_I f)\). Each \(\alpha\) has some pair with strictly positive scalar product against \((\alpha,1-\alpha)\). By compactness finitely many pairs suffice. Their convex hull meets the open positive quadrant, else a separating line gives a nonnegative nonzero normal witnessing the contrary. Approximate the convex combination by rational coefficients and clear denominators. Multiplying the corresponding tests gives (1), since a maximum of products is bounded by the product of maxima on \(I\).
+
+\subsection{Why signed variation cannot hide the approximation error}\label{why-signed-variation-cannot-hide-the-approximation-error}
+
+Suppose a separator \(\mathcal F\) exists. Extend it complex linearly. I show for every \(s'>1\)
+\[
+ \sum_{w\in E(D)^n} |\mathcal F(M_w)|\le C_{s'}(s')^n,\qquad
+ M_w(z)=\prod_{i=1}^n M_{w_i}(z). \tag{3}
+\]
+The argument is the spectral transfer from AM §8.5.
+
+For a finite set of tests \(f_i\) of lengths \(h_i\) choose \(v_i>\max(d^{h_i},\max_I f_i)\). Then
+\[
+ |\mathcal F(\prod_i f_i^{k_i})|\le C\prod_i v_i^{k_i} . \tag{4}
+\]
+Indeed take intermediate \(\gamma_i\) strictly between the same maximum and \(v_i\). The polynomial \(\gamma_i-f_i\) is a finite nonnegative linear combination of tests: for a polynomial strictly positive on \(I\), rescale \(z=m u\) and expand in the Bernstein basis of sufficiently large degree \(N\). For each monomial \(u^j\) the coefficients \((a)_j/(N)_j\) (falling factorials) converge uniformly in \(0\le a\le N\) to \((a/N)^j\), by comparing draws without and with replacement; the exact identity follows by counting ordered successes in binomial trials. Hence all coefficients are eventually positive. The basis functions multiplied by \(m^N\) are tests, by fixing the all-middle word on the side with marginal \(m\) and requiring exactly \(a\) middle letters on the other side. Write \(T_i\) for the sum of the coefficients of this test combination weighted by \(d^{\rm length}\). For a product test \(P_0\) of total length \(H_0\), including the empty product,
+\[
+ \gamma_i\mathcal F(P_0)-T_i d^{H_0}\le\mathcal F(P_0 f_i)\le d^{H_0+h_i}.
+\]
+Induction gives (4) for \(C\ge1\) and \(C(v_i-\gamma_i)\ge T_i\).
+
+Choose \(1<r_0<s'\). By (1) and compactness select finitely many tests and radii as above such that if all \(|f_i(\zeta)|\le v_i\) then \(\Phi(\zeta)<r_0\): include \(f_0(z)=z,v_0=1\), and cover the compact set \(|\zeta|\le1,\Phi(\zeta)\ge r_0\) by the strict violations. For polynomials in \(z\) and seven commuting markers \(t_e\) use the seminorm
+\[
+ \|P_0\|_*=\inf\left\{\sum_{k,\nu}|c_{k,\nu}|v^k:
+                 P_0=\sum_{k,\nu}c_{k,\nu} f^k t^\nu\right\}.
+\]
+It is finite since \(f_0=z\), and submultiplicative by multiplication of representations. For arbitrary complex coefficients \(|\omega_\nu|\le1\), the functional \(\sum g_\nu(z)t^\nu\mapsto\sum\omega_\nu\mathcal F(g_\nu)\) is bounded by \(C\|\cdot\|_*\) by (4). Thus after quotienting the zero seminorm and completing we have a nonzero unital commutative complex Banach algebra (unit norm one by submultiplicativity).
+
+Use the standard Gelfand spectral radius theorem: the spectral radius equals both the maximum absolute character value and the limit of nth roots of norms of powers. Equivalently, maximal ideals are closed by the Neumann series, the quotient is complex scalars by Gelfand--Mazur, and the radius formula follows by Cauchy estimates on the resolvent. A character sends \(z\) to some \(\zeta\) obeying all indicated test bounds, and each marker to a scalar of modulus at most one by contractivity. Thus \(\sum_e M_e(z)t_e\) has spectral radius at most \(r_0\). Its nth power has norm \(O((s')^n)\). Choose \(\omega_\nu\) to take the absolute value of the corresponding coefficient after applying \(\mathcal F\); words of the same counts have identical polynomial. This yields (3).
+
+Finally take \(\rho<R<1/d\) in the positive approximation. Its weighted test polynomial differs from one by \(\sum_w \epsilon_w M_w\) with \(|\epsilon_w|=O(e^{-cn})\). By (3), choosing \(1<s'<e^c\), its value under \(\mathcal F\) tends to one. By the separator inequalities and nonnegative weights this value is at most \(\operatorname{poly}(n)(Rd)^n\), tending to zero. This contradiction proves no separator exists. The assembly in §7.1 gives \(\Lambda\le\rho\), matching §2.
+
+\section{Verification boundary and contributions}\label{verification-boundary-and-contributions}
+
+The proof uses auxiliary exact finite interval and moment certificates. The script does not formalize the analytic argument, the tensor randomization, or the passage to exact positive partitions. No explicit convergence speed, optimal finite power, integral rank result, or priority claim is intended. The signed kernels never themselves serve as nonnegative partition weights.
+
+Ghosal and Karrenbauer posed the exact-rate question \cite{GK};
+Herrmann and Karrenbauer revisited it and improved the bounds \cite{HK}.
+The December manuscript \cite{AM} supplied the contact lower bound,
+recipe, channel and spectral methods, as well as the exact signed
+rank-one decompositions, negative star centers, absolute moments,
+tensor and type extraction, and the tail and apex parameters.
+The contribution here is the contact-calibrated deformation and
+orientation erasure, the intermediate interval estimates, the
+sharper tail comparison using those same atoms, and the resulting
+pointwise estimate at \(\rho\) for every positive exponent.
+This extension and its written verification notes were prepared in
+an AI-assisted investigation (GPT-6.3 Astra High). The argument
+does not depend on AM's reported formal checks.
+
+\begin{thebibliography}{9}
+\bibitem{HK} L.\ K.\ Herrmann and A.\ Karrenbauer,
+\emph{Symmetry Reduction for Fractional Biclique Partitions of
+Kronecker Powers},
+\href{https://arxiv.org/abs/2612.13174v1}{arXiv:2612.13174v1} (2026).
+\bibitem{GK} A.\ Ghosal and A.\ Karrenbauer,
+\emph{Engineering Insights into Biclique Partitions and Fractional
+Binary Ranks of Matrices},
+\href{https://arxiv.org/abs/2502.06730v1}{arXiv:2502.06730v1}
+(February 2025); SEA 2025, LIPIcs 338, Art.~18.
+\href{https://doi.org/10.4230/LIPIcs.SEA.2025.18}{doi:10.4230/LIPIcs.SEA.2025.18}.
+\bibitem{AM} Author-linked AI-generated manuscript,
+\emph{The asymptotic fractional biclique partition number of the Domino graph},
+December 2026,
+\href{https://gitlab.mpi-klsb.mpg.de/karrenba/asymptoticbicliquepartition/-/blob/615bb1f7996435f8630c666947374684e61b8ec2/main.pdf}{pinned PDF}.
+\end{thebibliography}
+\end{document}
