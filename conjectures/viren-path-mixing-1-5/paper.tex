@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{$\bullet$}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Uniform average mixing on every path without a parity collision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Viren's conjecture: a path admits a probability law on real observation times giving uniform average mixing if and only if its Bohr frequencies have no parity collision. The law can be supported on finitely many actual times. The construction uses positive low-degree Laurent densities on the spectral torus, short cyclotomic relations, and exact finite coefficient inequalities.
+\end{abstract}
+\section*{Statement and prior work}
+\textbf{Theorem.} This is Conjecture 1.5, with Definition 3.1, in Viren {[}1{]}. For each integer \(q\ge3\), let \(A\) be the adjacency matrix of the path on \(q-1\) vertices and \(\theta_r=2\cos(\pi r/q)\) for \(1\le r<q\). There exists a Borel probability measure on real \(t\) such that every entry of the entrywise squared modulus of \(\exp(itA)\) has expectation \(1/(q-1)\) \textbf{if and only if} any equalities \(\theta_r-\theta_s=\theta_u-\theta_v\) with \(r<s,u<v\) have \(s-r\equiv v-u\pmod2\). In fact one can use a finite distribution. The construction is not a proof of instantaneous mixing.
+
+Baptista, Coutinho and Marques {[}2{]} study average mixing with a probability law on the observation time. Kang {[}3, Theorems S18 and S24{]} classifies parity collisions and gives positive results for powers of two, primes and twice primes. Viren {[}1{]} formulates the all-modulus conjecture and supplies exact certificates through \(q=64\), together with Kang's results. Prime-power phase constructions and finite-time realizations appear in Zhang {[}4{]} and Patel {[}5{]}; Patel also treats \(q=2^a p^k\) for primes \(p\ge5\) and \(a,k\ge1\). The Omega Institute {[}6{]} establishes the family \(q=5p\) for prime \(p\ge13\).
+
+For the odd prime-power subfamily, Gadagkar {[}7, Theorem~1 and Sections~2--4{]} combines four types of phase measure with averaging over a diagonal subgroup of order \(p\). The positive Haar weight gives exact finite time laws and compactly supported smooth time densities. Separate Omega constructions {[}8{]} use stretched phase laws to obtain exact finite laws on positive observation times for odd prime squares and for exponents at least three.
+
+The coherence criterion and collision obstruction below are due to Kang {[}3{]}. We include them so the proof is self-contained. A degree-eight density with short-relation Fourier corrections already appears in the Omega construction for \(q=5p\) {[}6{]}. The general sufficiency argument below uses different densities for odd and even moduli, controls the short relations across the folded cyclotomic grids, and proves positivity for every collision-free modulus.
+
+\section*{1. Reduction}\label{reduction}
+
+Write \(a=1/(q-1)\). The required cosine moments at \(\theta_r-\theta_s\) for \(r<s\) are \(-a\) for even gaps and zero for odd gaps. Indeed, with the usual normalized sine eigenvectors \(v_r(j)=\sqrt{2/q}\sin(\pi rj/q)\), put \(E_r=v_rv_r^T\). The mixing matrix is the sum over ordered \(r,s\) of the corresponding cosine times \(E_r\circ E_s\). The diagonal sum \(D=\sum_r E_r\circ E_r=(2J+I+R)/(2q)\) follows by expanding the squared sines and summing roots of unity (\(J\) all ones, \(R\) reversal). The same-parity sum including the diagonal is \((I+R)/2\) since \(\sum E_r=I\), \(\sum(-1)^r E_r=-R\). Thus the proposed values give \((1+a)D-a(I+R)/2=aJ\).
+
+For necessity set \(C_k(j)=\cos(k\pi j/q)\). The off-diagonal matrices are \(q^{-2}(C_d-C_b)(C_d-C_b)^T\) for \(d=s-r\), \(b=\min(r+s,2q-r-s)\). Each same-parity pair \(1\le d<b\le q\) occurs once up to reflection \((r,s)\mapsto(q-s,q-r)\), which preserves the frequency. In each parity class subtract one fixed \(C_k\) from the others. All resulting vectors in both classes together are independent: a vanishing combination has coefficient sums zero separately, hence vanishes also at \(j=0,q\) and the cosine basis on \(0,\ldots,q\) is independent (Chebyshev polynomials at distinct points). In these vector coordinates the outer products of the differences are independent: cross entries first identify edges not incident to the fixed index, then diagonal entries identify the rest. Thus the displayed cosine values are forced. This proves the obstruction even if there are many coincidences.
+
+If \(q=6k\), \(k\ge2\), put \(r=k-1\). Then \(\theta_r-\theta_{2k-r}=\theta_{2k+r}-\theta_{3k}\) by addition of cosines. The first gap is even and the second odd. For odd multiples of 15 or 21 use respectively the equalities with index pairs \((1,4),(3,5)\) at 15 and \((3,7),(6,9)\) at 21, multiplying indices by the odd factor. The first follows from \(\theta_1-\theta_4=\theta_6=\theta_3-\theta_5\) at 15 (the 3- and 5-root sums); the second from the 7-root sum and \(\theta_7=1\) at 21. We construct positive cases for all remaining moduli.
+
+\subsection*{Torus and correction principle}\label{torus-and-correction-principle}
+
+For \(q=5p\), the Omega Institute's December 10 note and merged phase-law proof {[}6{]} already use a degree-eight Laurent square, relation weights at most ten, and an exact Fourier correction. The correction here is used with the different odd and even densities and broader relation analysis below. See also Patel {[}5{]}, whose \texttt{explicit-laws.tex} uses Fej\'er smoothing and a residual Fourier correction given an already amplified phase law, rather than establishing such a law for all collision-free moduli.
+
+For real frequencies \(x_j\) let \(H\) be the closure of the orbit \(z_j=\exp(itx_j)\). Under Haar probability on \(H\), \(z^d\) has integral one if \(d\cdot x=0\) and zero otherwise, by translation invariance. This character test also identifies product decompositions or any stated model for \(H\): equality of all Fourier integrals on the ambient torus identifies its probability measures by trigonometric approximation. We denote the integer relation lattice by \(L\).
+
+Let \(D_*\) be a finite symmetric set of integer exponents, with no two equal modulo \(L\) and none zero modulo \(L\). For a real inversion-invariant nonnegative Laurent polynomial \(F\) let \(M_d=\int_H Fz^d\). Given real symmetric targets \(b_d\), if \[
+T>M_0+\sum_{d\in D_*}|M_d-Tb_d|,                     \tag{1}
+\] then \(F+T-M_0+\sum_{d\in D_*}(Tb_d-M_d)z^d\) is strictly positive and integrates to \(T\); division by \(T\) gives the desired Fourier integrals. Both signs are counted. For coefficients \(B_w=[z^w]F\), \[ M_d=\sum_{r\in L} B_{r-d}.                        \tag{2} \] With degree (maximum exponent \(\ell^1\) norm) eight, only \(\|r\|_1\le10\) will matter.
+
+A strictly positive continuous density on \(H\), or a measure containing a positive Haar component, gives an \textbf{actual} time distribution for the finitely many moments. Kang {[}3, Lemma S3 and Theorem S24{]} uses positive Haar weight and full support to reach the relative interior, then uses the dense time orbit and Carath\'eodory's theorem for exact finite realization. Zhang {[}4, Sections 4--5{]} uses the same principle for odd prime-power moduli and gives a smooth-density extension. Compare Viren {[}1, Proposition 3.6{]} for the finite convex-hull formulation. Indeed its barycenter lies in the relative interior of the convex hull of the compact moment image: any supporting linear functional constant at its extremum in expectation is constant everywhere by full support. The orbit image is dense. Enclose the barycenter by a simplex in that relative interior (dimension zero is trivial), express the vertices as finite convex combinations of image points, and approximate these by orbit points. The perturbed simplex still contains the barycenter. This proves exact realizability with finitely many real times.
+
+\section*{2. Spectral coordinates}\label{spectral-coordinates}
+
+\textbf{Odd \(q\).} Use the \(n=(q-1)/2\) even-indexed eigenvalues \(x_j=2\cos(2\pi j/q)\), \(1\le j\le n\). Odd indices give their negatives. Thus \(D_*=\{d: \|d\|_1=2\}\), with target \(-a\) on differences \(e_i-e_j\), and zero on sums including \(2e_i\) and their negatives.
+
+\textbf{Even \(q\).} Apart from \(q=6\) we have \(3\nmid q\). Split the positive eigenvalues (indices \(1\le r<q/2\)) by parity. Each block has \(n\) positive eigenvalues, their negatives in the same parity, and \(c=1\) if it includes the zero eigenvalue, \(c=0\) otherwise. We take only the positive eigenvalues as variables, allowing sign changes of coordinates. In each block take all \(1\le\|d\|_1\le2\) and prescribe \(-a\) for norm two and \(-ca\) for norm one. The latter for \(c=0\) is an extra requirement ensuring zero cross-parity moments by independence. Here \(n=\lfloor(q-2c)/4\rfloor\) and \(q-1\ge 4n+2c-1\).
+
+Here and below the grid decomposition uses only the standard cyclotomic degree formula \([\mathbb Q(\zeta_m):\mathbb Q]=\varphi(m)\). For distinct prime-power factors, products of their field bases form a basis by multiplicativity. For \(p^b\) use powers with exponents \(s+jp^{b-1}\), \(0\le s<p^{b-1}\) and \(0\le j<p-1\). Equivalently, after fixing the lower digit \(s\) we have a \(p\)-point axis with its unique rational relation the all-ones vector. Thus arrays of coefficients on an odd root group split into independent grids, each with one axis of length \(p\) for each distinct prime. Inversion pairs grids except for the central grid (all lower digits zero), where it acts as simultaneous negation on the axes.
+
+For odd \(q\), our variable indexed by \(j\) contributes equally at \(j,-j\) on the root group, omitting the origin. Paired grids therefore give one \textbf{full} grid each, without symmetry, and the central one is \textbf{symmetric} with empty origin. A folded variable counts once, i.e.~half the lifted weight in a central grid. For even \(q=2^b m\) (\(m\) odd), express a primitive \(2q\)-th root as \(\eta\xi\) with \(\eta,\xi\) primitive of orders \(2^{b+1},m\). Project onto the independent powers of \(\eta\) indexed modulo \(2^b\) (\(\eta^{2^b}=-1\)). This proves parity independence. More explicitly, indices modulo \(q\) are identified by \(r\sim-r\), with \(0,q/2\) omitted, and shifts by \(q\) only change a coordinate sign. Residue pairs \(\pm r\) distinct modulo \(2^b\) give full \(m\)-point grids before lower-digit splitting. Residue \(0\) gives the coefficients of \(\xi^r+\xi^{-r}\); residue \(2^{b-1}\) gives those of \(\xi^r-\xi^{-r}\) after pulling out a common factor, all up to coordinate signs. Thus there is at most one symmetric and one \textbf{antisymmetric} central grid in a block, again omitting the origin. Both may be in the same block. Every full grid costs its full weight. An empty axis product is interpreted as a singleton.
+
+\section*{3. Short relations without the prime 3}\label{short-relations-without-the-prime-3}
+
+We give details because omitting central-grid coincidences can invalidate a Fourier estimate. Write \(h_p=(p-1)/2\). Use \(G_p\) for the sum of the \(h_p\) variables along the central \(p\)-axis in a symmetric grid; its value is \(-1\). A noncentral \(p\)-line in a full grid, or a pair of opposite such lines folded in a central grid, gives a relation of weight \(p\) (up to coordinate signs); the lines in a fixed direction so counted are disjoint.
+
+\textbf{Eliminate primes \(p\ge11\) in decreasing order.} Across a \(p\)-axis a zero sum means all \(p\) slices have the same evaluation in the remaining axes, by the unique prime relation over the other fields. If this value is zero the slices split: off-center opposite slices are a full grid after folding; the central slice retains its symmetry. A full grid of weight at most ten cannot have a nonzero common value. In a central grid a nonzero common value requires a nonempty central slice and \(h_p\) nonempty representative off-center slices. One of the latter must be a singleton since \(2h_p+1>10\). By symmetry its evaluation is real, or purely imaginary for antisymmetry. A signed odd-order root can only be real here, hence the antisymmetric case is impossible, and the common value can be taken \(+1\) after overall sign.
+
+The central slice must represent \(+1\) at folded cost at most \(10-h_p\le5\). The only possibilities are \(-G_s\) for smaller primes \(s\) with \(h_s\) within budget. To see this add a coefficient \(-1\) at the origin and project again. If a common evaluation vanishes, any off-center full-grid relation would cost at least five in addition to the required nonempty representation (the minimum follows immediately by projecting down to the smallest prime). At a nonzero common evaluation for \(s\ge7\) some off-center slice is a singleton since \(2h_s>5\). The common sign must be \(-1\): otherwise one must make \(2\) with at most two remaining folded letters on smaller axes, impossible (for \(s=7\) only the 5-axis remains, where equal coefficients are forced, and for larger \(s\) there is no budget). No singleton can be replaced by another expression at extra cost at most two: a full-grid zero sum has cost at least five. At \(s=5\) alone the claim is immediate. This proves the assertion.
+
+Consequently up to sign the possibilities involving a nonzero large-prime projection are \[G_p-G_s,\quad (p,s)=(11,5),(11,7),(13,5),(13,7),(17,5),\] and \(G_{11}-G_5\) with one of its five positive letters replaced by the negative of the other four letters on its 5-line. Indeed at most three units of extra cost are left; a different representation of a singleton must have cost at least four, with equality only via a 5-line (project all larger axes, then use the unique 5-relation). A disjoint relation cannot fit. When reducing from other larger primes whose projections were zero, any noncentral residual grid would likewise require at least five additional letters. These statements also apply when some listed axes are absent by simply dropping possibilities.
+
+\textbf{Remaining grids.} A full \(5\times7\) array evaluates to zero iff its entries are \(u_i-v_j\) for integers \(u_i,v_j\): subtract row and column contributions and use the product basis on the remaining rectangle. Each integer threshold contributes a cut of weight \(r(7-s)+s(5-r)\) for \(r,s\) vertices above threshold on the two sides; weights add since each cell has fixed sign across its thresholds. Nonzero cuts of weight at most ten (enumerated in \texttt{grids}) give one line, two 5-lines, or a 5-line and 7-line with their intersection cancelled. Two nonzero thresholds require two weight-five cuts. For one axis only constant arrays occur.
+
+In a central \(5\times7\) grid write the representative axis entries as \(u_1,u_2\) and \(v_1,v_2,v_3\). The remaining entries are \(u_i+v_j,u_i+\epsilon v_j\) for each \(i,j\), \(\epsilon=1\) for symmetry and \(-1\) for antisymmetry. This follows from the empty origin and row-plus-column form. Enumerating these five integers in \([-10,10]\) with total folded weight at most ten gives the counts including both signs:
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+weight & 5 & 7 & 8 & 9 & 10 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+symmetric & 8 & 4 & 18 & 12 & 30 \\
+antisymmetric & 6 & 4 & 0 & 0 & 42 \\
+\end{longtable}
+
+All entries of words below weight ten have absolute value at most one. In the symmetric case six weight-five words are signed 5-lines and two have coefficient sum \(\pm1\); in the antisymmetric case all six are signed 5-lines. At weight seven there are only the signed 7-lines. In a central grid with just one axis no relation survives the empty origin. The enumeration is in \texttt{center}, \texttt{grids}.
+
+\textbf{Consequences.} For an even block on \(n\) variables an upper bound for the numbers of nonzero relations by weights \(5,7,8,9,10\), respectively, is \[2n/5+2,\quad 2n/7+2,\quad22,\quad14,\quad 2(n/5+1)^2+2n+100. \tag{3}\] Indeed disjoint 5-lines and the possible extra symmetric word give at most \(n/5+1\) choices up to sign. Combining two including doubling costs at most twice the square of that number including signs. Full-grid mixed intersections cost at most \(2n\) choices. Both central tables at ten plus the large-prime exceptional words cost at most \(30+42+2+10<100\). The other counts follow directly from the tables and list.
+
+For odd \(q\) not divisible by 3 we need only words of coefficient sum zero or two (negative two by reflection). The nonzero balanced words all have weight ten and number at most \(t(t-1)\) where \(t\le n/5\) counts 5-lines: they are a positive and a negative 5-line. For coefficient sum two there are at most seven of weight eight and \(n+6\) of weight ten. Indeed the symmetric center gives six of weight eight, one of weight ten and six balanced of weight ten, the latter exactly the ordered distinct 5-line pairs. Mixed full-grid intersections give at most \(n\) of weight ten. Large primes contribute \(G_{11}-G_7\) and at most five weight-ten replacements up to the required orientation. Combining a symmetric exceptional weight-five word of sum \(\pm1\) with an external 5-line cannot contribute.
+
+\section*{4. Odd multiples of 3 not excluded above}\label{odd-multiples-of-3-not-excluded-above}
+
+Here all other primes are at least 11. With \(q=6m+3\), \(n=3m+1\), splitting away all larger axes with zero common value leaves \(m\) disjoint triples of sum zero and the singleton \(x_{q/3}=-1\). Indeed each off-center 3-line folds with its opposite, and the central one gives only the singleton. Call the lattice generated by these triple words the baseline. In the corresponding model take independent Haar triples (product one within each triple) and one independent Haar singleton. There is no nonzero relation of even weight at most four in this lattice; all its coefficient sums are divisible by three.
+
+As before, any extra relation of weight at most ten needs a nonzero common value in the central grid for a prime \(p\ge11\), necessarily a signed singleton value, taken \(+1\). No second such prime can intervene. Here are details. Representing the central \(+1\) costs at most \(10-h_p\); if a smaller prime \(s\ge11\) is present then \(p\ge13\) and this budget is at most four. After including the constant term at the origin, a nonzero common evaluation would require at least \(h_s\ge5\) letters. In a full off-center slice representing \(+1\) the budget is at most \(10-h_p\) as well (reserve the other \(h_p-1\) and the center); even after adding the constant the weight is less than eleven. Thus only triple relations can modify any of these representations. Slices split off earlier with zero evaluation can only add ordinary triples, since two nonzero large-prime components cannot fit and full grids cannot have a nonzero large-prime projection.
+
+Up to sign the vector is therefore \(G_p-x_{q/3}\) plus triple words. On each of the \(h=h_p\) special triples the entries are \((1+t,t,t)\) and on other triples \((t,t,t)\), with independent integer \(t\)'s; the singleton coefficient stays \(-1\). Its coefficient sum is \(h-1+3\sum t\), never zero since \(p\ne3\). There are no extra balanced words. For absolute coefficient sum two, \(h\) can only be \(5,6,8,9\) by cost. For \(h=8,9\) one needs respectively \(\sum t=-3,-2\) with extra budget \(1,0\), impossible. For \(h=5\) one needs \(-2\) at extra cost at most four: two special \(-1\)'s (ten choices at weight eight), one special \(-2\), or one special \(-1\) and one ordinary \(-1\) (at most \(5+5(m-5)\) choices at weight ten). For \(h=6\) one needs \(-1\) at extra cost at most three: one special \(-1\) (six choices at weight eight), or one ordinary \(-1\) (\(m-6\) choices at weight ten). These counts use the extra cost \(|1+t|+2|t|-1\) on a special triple. Exactly one orientation per choice has sum two. Hence \(16,6m\) bound the two counts. There are no such contributions without a factor 11 or 13.
+
+Sections 3--4 also show that the exponents in each \(D_*\) are distinct and nonzero modulo the relations: the only possible words of weight at most four are single signed triples, and differences of two odd-modulus test exponents have even weight. For \(q=6\) the two positive eigenvalues are \(1,\sqrt3\), independent.
+
+\section*{5. The odd-modulus certificate}\label{the-odd-modulus-certificate}
+
+Set \(S=\sum z_i\), \(X=|S|^2/n\) and \[ F=(1-3X/5+7X^2/100)^2=\sum_{k=0}^4 c_k X^k. \] Use the independent Haar baseline for \(3\nmid q\), and the triple baseline of Section 4 otherwise. Under the baseline let \(U=\mathbb EF\). All sum moments \(\mathbb E F z_i z_j\) vanish by common rotation (by cube roots for triples). Write \(Z=\mathbb E F z_i\bar z_j\) for distinct indices, from different triples when triples are present. In the triple case let \(A,B\) be the analogous within-triple and singleton-to-triple values; otherwise put \(A=B=Z\). Symmetry makes these constants well defined when used. Set \(T=-2n Z\). The baseline cost besides \(U\) in (1) is exactly \[ 2(n-1)(|A-Z|+|B-Z|). \] Indeed there are \(6m\) ordered pairs of each exceptional type.
+
+Let \(R_8,R_{10}\) bound the extra words of coefficient sum two and \(T_{10}\) the extra balanced words of weight ten. There is no change to \(U\). The additional absolute cost is at most \[
+1440 |c_3| R_8/n^3+
+34560 c_4 (R_{10}+n R_8)/n^4+
+14400 c_4 T_{10}/n^4.                                    \tag{4}
+\] To see this, for sum tests aggregate over all ordered \(i,j\) in \(S^2\) and double for the opposite sign (overcounting distinct indices is harmless). For a fixed relation of weight \(2k+2\), the number of occurrences in \(S^{k+2}\bar S^k\) is at most \((k+2)!k!\). If the weight is two smaller, first choose a cancelling pair in at most \(n\) ways, then use the same factorial bound. For differences aggregate over ordered pairs in \(S\bar S\); the weight-ten bound is \(5!^2\). Apply the triangle inequality even when the \(c_k\) change sign.
+
+The verifier checks \(T>U+\) baseline cost \(+\text{(4)}\) by the polynomial method below, with \((R_8,R_{10},T_{10})=(7,n+6,n^2/25)\) for \(3\nmid q\), \(n\ge32\), and \((16,6m,0)\) for \(3\mid q\), \(m\ge16\). For \(4\le m<16\) no extra counts are needed except \(q=33,39\) (among admissible moduli); those use the exact check below. For \(q=25,49,55\) the respective numbers of 5-lines are \(2,0,5\), and the only possible sum-two extra words are the five replacements for 55. This leaves the following cases:
+
+\begin{itemize}
+\tightlist
+\item
+  For odd primes (already covered by Kang {[}3{]}) the variables are independent (one symmetric prime axis and empty origin). When \(n>1\), assign a uniformly random permutation of the \(n\)th roots of unity times a common uniform rotation. Difference moments are \(-1/(n-1)\) and sum moments zero; mix with Haar to obtain \(-1/(2n)\) on differences. For \(n=1\) use Haar alone.
+\item
+  For \(q=9\) permute the four fourth roots uniformly and multiply all by a common phase chosen so the triple has product one, randomizing uniformly over the three choices. This preserves differences and kills sum moments; mix with Haar as before.
+\item
+  For \(q=33,39,35\) use Section 7. This exhausts odd composites below 65 outside the excluded families and the preceding ranges.
+\end{itemize}
+
+\section*{6. The even-modulus certificate}\label{the-even-modulus-certificate}
+
+Work per block with \(N=2n\), \(X=\sum(z_i+z_i^{-1})\), \(Y=\sum(z_i^2+z_i^{-2})\), and use \[
+F=\left(1-\frac{9(X+c)^2}{25N}
+      +\frac{3(X+c)^4}{125N^2}-\frac{13Y}{100N}\right)^2.
+\] For the free Laurent coefficients write \(U=B_0,V=B_{e_1},W=B_{2e_1},Z=B_{e_1+e_2}\), using independence of signs and permutations. Set \(T=-(q-1)Z\). For \(n\ge2\) we test \[
+-(4n+2c-1)Z > U +2n(|V-cZ|+|W-Z|)+\sum_{r\in L,\ 0<\|r\|_1\le10} E(r),
+\quad E(r)=\sum_{\|d\|_1\le2}|B_{r-d}|.                 \tag{5}
+\] This implies \(Z<0\) and (1), by (2) and the lower bound on \(q-1\). The zero exponent in \(E(r)\) pays for the change in mass. For weights below ten the absolute profiles are all ones on their supports. At weight ten \(E\) is maximized by ten ones: only \(d\) removing two units can contribute and the surviving degree-eight coefficients are a common positive factor times \(8!/\prod_i |r_i-d_i|!\). Each choice corresponds to at least one of the \(\binom{10}2\) pairs of labelled units; the all-ones profile attains the bound.
+
+The verifier proves (5) using (3) for \(n\ge34\) for each \(c\), as well as the zero-extra-cost inequality for all \(2\le n<34\). For the latter range \(q<140\) and \(3\nmid q\), nonzero short words can occur only for \[20,28,40,50,56,70,80,98,100,110,112,130.\] Indeed a prime axis alone gives no central words, and otherwise Section 3 requires a 5 or 7 factor. For the last six moduli (5) is checked with at most \(t=\lfloor n/5\rfloor\) 5-lines if 5 divides \(q\) (zero otherwise), and similarly \(s=\lfloor n/7\rfloor\) 7-lines if 7 divides \(q\). They contribute \(2t,2s,2t^2\) signed words of weights \(5,7,10\) as upper bounds. At 110 add two weight-seven words and ten weight-ten replacements; at 130 add two weight-eight words. The first six moduli use Section 7.
+
+For \(n=0\) there is nothing to impose. For \(n=1\) the density \(1-2a(\cos(2\phi)+c\cos\phi)\) for \(z=\exp(i\phi)\) works and is strictly positive: \(q\ge4\) if \(c=0\) and \(q\ge6\) if \(c=1\). This covers also \(q=6\). Multiply the two block distributions, as justified in Section 2.
+
+\section*{7. Exact finite arithmetic and polynomial certificates}\label{exact-finite-arithmetic-and-polynomial-certificates}
+
+\textbf{Small grouped checks.} Use (2) directly, then (1), without charging each relation separately. For even \(q=20,28,40,50,56\) there is a single odd prime \(p\) and the relation lattice is generated by disjoint \(p\)-lines, numbering \(\lfloor n/p\rfloor\): the at most two central pieces together use at most \(p-1\) variables, and the rest are full \(p\)-lines. Sign changes are harmless. For \(q=70\) there is precisely the symmetric \(5\times7\) center in the block \(c=0\), the antisymmetric one for \(c=1\). Use the same \(Z\) and \(T\) as Section 6 but the actual \(q-1\). For \(q=33,39,35\) use the symmetric center \(3\times11,3\times13,5\times7\), respectively. Use Section 5's square except for \(33\), where the singleton from the 3-axis has multiplier \(47/50\) in \(S\) and the square is \((1-27X/50+57X^2/1000)^2\). Take \(Z\) to be the entry at zero-based index \(\lfloor n^2/2\rfloor\) in the sorted list of all ordered \(M_{e_i-e_j}\) for \(i\ne j\), then \(T=-2nZ\). Only relation sums \(0,\pm2\) can enter. These tests use no numerical time samples.
+
+\textbf{Computing coefficients.} In the odd case form the bivariate exponential \(\exp(u S+v\bar S)\), retaining degrees up to four in each variable. Its \(u^kv^k\) coefficient times \(k!^2\) gives \(|S|^{2k}\). For baseline expectations, multiply separate group generating functions after inserting any marks \(z_i,\bar z_j\); retain exponent zero on singletons, constant exponent vectors on triples. For exact grouped checks use the same expansion with individual exponents prescribed. In the even case multiply the one-variable Laurent coefficient series of \(\exp(u X+vY)\), truncated to \(i+2j\le8\) for \(u^i v^j\). Multiply by \(i!j!\) to extract the coefficient of \(X^iY^j\), then combine according to the square. The code returns all quantities scaled by \(n^4\) (odd) or \(N^4\) (even). The function \texttt{shifts} aggregates \(d\) by the number of positions outside a given support: for a support of size \(l\), one new index has multiplicity \(n-l\), two new indices have multiplicity \(\binom{n-l}2\); signs are still explicit.
+
+\textbf{Unbounded domains.} After scaling, each odd baseline moment is a polynomial of degree at most four in \(n\) or \(m\): the unmarked group series has constant one and no linear terms, so at bidegree \((k,k)\) at most \(k\) unmarked groups can contribute nonconstant terms. The extra factor of \(n\) in the target and charges leaves degree at most five. Likewise each fixed-profile scaled even coefficient has degree at most four: a term \(X^iY^j\) in the scaled square has coefficient of degree at most \(4-\lceil(i+2j)/2\rceil\) in \(n\), and at most \(\lfloor(i+2j)/2\rfloor\) unmarked indices can be nonconstant since the zero-exponent one-variable series has no linear terms. The multiplicities in \texttt{shifts} and (3) each add at most two degrees, hence eight suffices. In these ranges each profile and list of shifts is fixed, with only multiplicities varying.
+
+For each requested inequality \(P(x)>\sum |P_i(x)|\) the code forms forward differences at the lower endpoint using more than degree-plus-one consecutive samples. Each Newton coefficient of \(P\) dominates the sum of absolute values of the corresponding coefficients of the \(P_i\), strictly for the constant one. Since the Newton basis is \(\binom{x-x_0}j\ge0\) on the integer ray, this proves the inequalities for all remaining moduli. Thus all Fourier corrections have positive slack, giving full support and the exact finite time measures claimed. No assumption of absence of further high-weight spectral relations is needed.
+
+\section*{Verification and contributions}\label{verification-and-contributions}
+
+The contribution of the general sufficiency proof is the all-modulus short-relation analysis and its use with the odd and even Laurent densities to obtain a positive corrected density in every collision-free case. The accompanying Python certificate checks the finite relation tables, direct small grouped cases, and signed coefficient inequalities for the unbounded integer rays. It does not replace the spectral reduction, relation classification or exact-time argument. The proof and certificate were developed in an AI-assisted investigation (GPT-6.3 Astra High). The earlier results and methods are credited above. No priority claim is made.
+
+\section*{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  S. Viren, \emph{Uniform average mixing on paths: computer-assisted certificates and classification up to 63 vertices}, \href{https://arxiv.org/abs/2612.12347v2}{arXiv:2612.12347v2}, 2026.
+\item
+  P. Baptista, G. Coutinho and V. Marques, \emph{Unexpected averages of mixing matrices}, Quantum Information Processing 23 (2024), Art. 272, \href{https://doi.org/10.1007/s11128-024-04480-0}{doi:10.1007/s11128-024-04480-0}.
+\item
+  M. Kang, \emph{Arithmetic of Bohr frequencies governs uniform mixing in randomly timed quantum spin chains}, \href{https://arxiv.org/abs/2609.14463v1}{arXiv:2609.14463v1}, 2026.
+\item
+  J. Zhang, \emph{Exact uniform average mixing on paths with \(p^a-1\) vertices}, Zenodo, 30 November 2026, \href{https://doi.org/10.5281/zenodo.24683245}{doi:10.5281/zenodo.24683245}.
+\item
+  Z. Patel, \emph{Random observation times on paths. A sharp cutoff for eight sites and two infinite families}, \href{https://gist.github.com/Kapersky1337/3aba4c2ba1fc4db5b814948f3ef3e1a6}{notes on odd prime powers and even moduli}, 2026.
+\item
+  The Omega Institute, \(q=5p\): \href{https://github.com/the-omega-institute/trureturing/issues/43003\#issuecomment-7609316566}{path theorem}, \href{https://github.com/the-omega-institute/trureturing/issues/43003\#issuecomment-7603984050}{10 December 2026 construction note}, and \href{https://github.com/the-omega-institute/trureturing/pull/43057}{merged phase-law proof}, 2026.
+\item
+  R. Gadagkar, \emph{Uniform Average Mixing on Paths \(P_{p^k-1}\) for All Odd Prime Powers \(p^k\)}, \href{https://aixiv.online/abs/2612.04399}{aiXiv:2612.04399v1}, 13 December 2026.
+\item
+  The Omega Institute, odd prime-power path mixing: \href{https://github.com/the-omega-institute/trureturing/pull/42974}{prime squares}, 10 December 2026, and \href{https://github.com/the-omega-institute/trureturing/pull/42965}{exponents at least three}, 11 December 2026.
+\end{enumerate}
+
+\end{document}
