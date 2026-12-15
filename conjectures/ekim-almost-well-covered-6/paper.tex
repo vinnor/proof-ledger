@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ball}{\mathcal B}
+\newcommand{\gap}{\mu}
+\title{Recognizing almost well-covered graphs\\of girth at least six}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic polynomial-time algorithm to decide whether the
+largest and smallest maximal independent sets differ in size by exactly
+one. For graphs of girth at least six with difference at most one, we
+bound the order of every component left after removing leaves, their
+neighbors and isolated vertices. The key is a reciprocal degree cost:
+if too many neighbors of a vertex have bounded cost, three of them can
+be made leaves simultaneously. We allow cycles of length seven throughout.
+\end{abstract}
+
+\section{The decision problem}
+Graphs are finite, simple and undirected. Write $\alpha(G)$ and $i(G)$
+for the largest and smallest cardinalities of inclusion-maximal independent
+sets. Both are zero in the null graph. The independence gap is
+$\gap(G)=\alpha(G)-i(G)$; gap zero means \emph{well-covered} and gap one
+means \emph{almost well-covered}. Having exactly two sizes does not
+suffice: the claw has sizes one and three.
+
+\begin{theorem}\label{thm}
+On graphs of girth at least six, one can decide in deterministic
+polynomial time whether $\gap(G)=1$.
+\end{theorem}
+
+This answers Question~1 of Ekim, G\"oz\"upek, Hujdurovi\'c and
+Milani\v c \cite[p.~14]{E}. The input may be disconnected; forests have
+infinite girth. Theorem~3.10 of \cite{E} excludes $C_7$ in addition to
+$C_3,C_4,C_5$. Corollary~3.4 and Theorem~3.7 there treat respectively
+two and one internal vertices with two leaf neighbors.
+Cappelle, Dias and Santos \cite[Theorem~2 and Corollary~1]{CDS}
+and Cappelle, Nascimento and Santos
+\cite[Theorem~4.5 and Corollary~4.6]{C} state characterizations and
+polynomial-time recognition corollaries for gap $r-1$ for
+$r\ge2$ on connected graphs of girth at least six with exactly two
+type-$r$ vertices (vertices adjacent to exactly $r$ leaves).
+The structural statements additionally exclude vertices of higher type;
+the corollaries do not impose that extra promise.
+We do not rely on these general-$r$ claims. At $r=2$, the case of
+exactly two type-$2$ vertices was already treated by Ekim et al.~\cite[Corollary~3.4]{E}.
+No cycle graph has two such vertices.
+
+Ekim, G\"oz\"upek, Hujdurovi\'c and Milani\v c
+\cite[Corollary~2.9, p.~6 of the preprint]{M} give a polynomial-time
+test for gap at most $k$ on $K_p$-free perfect graphs for fixed $p,k$.
+Taking $p=3$ and comparing the tests at $k=0$ and $k=1$ decides
+gap one on bipartite graphs. The girth condition alone does not
+ensure perfection: $C_7$ has clique number two and chromatic number three.
+Earlier results concern
+exactly two sizes at girth at least eight \cite{F8}, or few sizes with
+minimum degree at least two and girth at least seven \cite{B}.
+Our enumeration extends the bounded-witness argument of
+\cite[Lemma~2.8 and Theorem~2.9]{E} to arbitrary support weights.
+
+We use one external structural theorem, due to Finbow, Hartnell and
+Nowakowski \cite{F}, in the form of \cite[Proposition~3.1]{E}:
+in a connected well-covered graph of girth at least six other than
+$K_1$ and $C_7$, the edges incident to leaves form a perfect matching.
+We apply this necessity only to individual components.
+
+\paragraph{Reduction.}
+For a vertex set $I$, write $N_G(I)$ for the union of its open
+neighborhoods and $N_G[I]=I\cup N_G(I)$. Subtraction means induced
+deletion. If $I$ is independent then
+$\gap(G-N_G[I])\le\gap(G)$: every maximal independent set of the
+remainder becomes maximal in $G$ on adjoining $I$. Gaps add over
+components, since maximal independent sets are assembled componentwise.
+In particular one can discard isolated vertices and isolated edges
+without changing the gap. Continue to denote the remaining graph by $G$.
+
+Let $L$ be the leaves, $P=N_G(L)$ their supports and $H=G-(L\cup P)$
+the \emph{core}. No two leaves are adjacent. Every core vertex has
+degree at least two in $G$ and no leaf neighbor in $G$. For any independent
+$J\subseteq P$, put $I=J\cup(L\setminus N_G(J))$. Then $I$ is independent,
+and the unchosen supports are all dominated by their leaves. Hence
+\begin{equation}\label{res}
+ H-N_G(J)=G-N_G[I],\qquad \gap(H-N_G(J))\le\gap(G).
+\end{equation}
+Taking $J=\varnothing$ also bounds the gap of each component of $H$.
+The key point is to use \emph{all} these bounds, not just the one
+for $H$ itself. For instance, a tree with a private leaf attached at
+each vertex can be well-covered and arbitrarily large. We will show
+that an oversized component of $H$ has two far-apart obstructions to
+well-coveredness, possibly after choosing one or two supports. First
+we must ensure that local balls around many potential obstructions
+have bounded order, even though degrees in $G$ may be unbounded.
+
+\section{Bounding the number of inexpensive neighbors}
+For $u\in V(H)$ define its cost by
+\[
+ a(u)=\sum_{b\in N_H(u)}\frac1{s_b},\qquad
+ s_b=\max\{1,d_H(b)-1\}.
+\]
+We first explain why it is useful to charge reciprocal sizes.
+\begin{lemma}\label{cost}
+If $\gap(G)\le1$, then for every positive integer $C$, each vertex
+$x$ of $H$ has at most $F(C)$ neighbors $u$ in $H$ with $a(u)\le C$,
+for an effective function $F$ independent of the graph.
+\end{lemma}
+
+\paragraph{The branches at $x$.}
+Make one branch for each such $u$. For every child
+$b\in N_H(u)\setminus\{x\}$ in that branch form the set
+$S_b=N_H(b)\setminus\{u\}$ if this is nonempty. Otherwise use a
+singleton consisting of a support adjacent to $b$: there is one by
+the degree and leaf conditions in $G$. Thus $|S_b|=s_b$ and in each
+branch the reciprocal sizes sum to at most $C$.
+
+Each candidate $z\in S_b$ lies at distance three from $x$ in $G$.
+Indeed $x,u,b,z$ is a simple path (a return to $x$ gives a triangle);
+a shorter route produces a cycle of length at most five. Within a branch,
+the sets are disjoint by absence of $4$-cycles, and their union is
+independent: an edge makes a triangle through one child or a $5$-cycle
+through two children and $u$. Across branches, sets may overlap.
+A candidate can be adjacent to at most one member of any fixed set,
+since two such edges give a $4$-cycle through its child. Thus the
+adjacency relation between two sets has at most one entry in each row
+and column. Equality across sets causes no conflict.
+
+Suppose one could choose one representative from each set of three
+branches with independent union. Split this union into $J\subseteq P$
+and $W\subseteq V(H)$, counting repeated choices just once.
+Pass to \eqref{res} and then delete the closed neighborhood of $W$ in
+the remainder; $W$ survives the first deletion by independence. The
+vertex $x$ and the three branch neighbors survive by distance, but
+every child has been removed. Thus there are three leaves at $x$
+in a graph of gap at most one. This is impossible: in a maximal
+independent set containing $x$, replace $x$ by the three leaves and
+extend to maximality, gaining at least two. We will force just such
+a choice if there are sufficiently many branches.
+
+\subsection{A survival estimate}
+Suppose the current sets in one branch have sizes at least two and
+reciprocal sum at most a positive integer $B$. Independently select a
+uniform representative from each. In one target set of size $r$ in
+another branch, mark the vertices adjacent to any selection. Each trial
+marks at most one vertex, and for each fixed vertex its probability
+$p$ of being marked by that trial is at most the reciprocal trial-set
+size. In particular the probability it remains unmarked is at least
+$4^{-B}$, by multiplying $1-p\ge 4^{-p}$ for $0\le p\le1/2$
+(concavity of $\log(1-p)$).
+
+For every subfamily of target vertices the probability all are marked
+is at most the product of their individual marking probabilities.
+To see this, fix one vertex $h$. Conditional on missing $h$, the trials
+remain independent with their individual laws conditioned on missing
+$h$. Couple to the original trials by redrawing only the outcomes that
+marked $h$, using those conditioned laws. No mark elsewhere can be lost.
+For the event $A$ that a specified list of other vertices are all marked,
+$\Pr(A\mid h\text{ missed})\ge\Pr(A)$. Subtraction gives
+$\Pr(A,\ h\text{ marked})\le\Pr(A)\Pr(h\text{ marked})$.
+Iterating under the original law proves the assertion.
+
+Write $X$ for the number marked and $\epsilon_B=4^{-B}/2$.
+For $t\ge0$, expand $e^{tX}$ as the product over $h$ of the factors
+$1+(e^t-1)\mathbf 1_{\{h\text{ marked}\}}$. Applying the product
+bound term by term and then $1+y\le e^y$ gives
+\[
+ \E e^{tX}\le \exp\big((e^t-1)\E X\big),\qquad
+ \E X\le(1-2\epsilon_B)r.
+\]
+Take $t=\epsilon_B/2$. Since $e^t-1\le t+t^2$ for $0\le t\le1$
+by the power series, Markov's inequality gives
+\[
+ \Pr(r-X<\epsilon_B r)
+ \le \exp\!\big(r[-\epsilon_B t+(1-2\epsilon_B)t^2]\big)
+ \le e^{-\epsilon_B^2r/4}\le\frac{32}{\epsilon_B^4r^2}.
+\]
+The last step uses $e^z\ge z^2/2$ for $z\ge0$. For any family of
+target sets of minimum size $m$ and reciprocal sum at most $A$, a union
+bound gives failure probability at most $32A/(\epsilon_B^4m)$, since
+$\sum r^{-2}\le A/m$. Target sets need not be disjoint or independent.
+
+\subsection{Combining small and large sets}
+We use the elementary Ramsey bound $R_q(k)=(q+1)^{q(k-1)+1}$.
+In a $q$-edge-coloring of a complete graph of this order, successively
+select a vertex and keep its largest monochromatic forward neighborhood.
+From at least $(q+1)^h$ vertices one retains at least $(q+1)^{h-1}$
+when $h\ge1$. Among $q(k-1)+1$ selected vertices, $k$ have the same
+forward color and form a homogeneous set.
+
+\begin{proof}[Completion of Lemma~\ref{cost}]
+Set $B=2C$, $\epsilon=\epsilon_B$, $B'=B/\epsilon$ (an integer) and
+$\epsilon'=\epsilon_{B'}$. Choose
+\[
+ M=2+64B/\epsilon^4+32B'/((\epsilon')^4\epsilon).
+\]
+This is an integer with $\epsilon M\ge2$ and
+$64B/(\epsilon^4 M)<1$, $32B'/((\epsilon')^4\epsilon M)<1$.
+Use thresholds $T_j=2M\cdot 2^j$ for $0\le j\le16C$.
+In each branch assign a threshold $T$ for which
+$\#\{b:s_b\le T\}\le T/8$. Such a threshold exists because
+\[
+ \sum_j\frac{\#\{b:s_b\le T_j\}}{T_j}
+ \le 2\sum_b\frac1{s_b}\le2C<\frac{16C+1}{8}
+\]
+by summing a geometric series for each child.
+
+Put $K=T_{16C}$, $q=1+4K^2$, and $F(C)=(16C+1)R_q(4)$.
+If there are more than $F(C)$ branches, at least $R_q(4)$ share one
+threshold $T$. In each of these branches preselect one entry of each
+set of size at most $T$ and order these choices in a list.
+Order the branches. Color a pair with color zero if the two lists have
+independent union. Otherwise choose a conflicting edge, recording its
+positions $i,j$ in the earlier and later lists respectively, and two
+bits: do the entries at position $i$ agree across the lists, and do
+those at $j$ agree? A missing position means no agreement. This uses
+at most $q$ colors.
+
+A homogeneous four must have color zero. Indeed, for a conflicting
+color, agreement at $i$ would put the edge inside the later list,
+and agreement at $j$ inside the earlier list. Both bits are therefore
+false. In the first two lists the $i$ entries exist and are distinct;
+in the last two the $j$ entries exist and are distinct. All four cross
+edges are present, so the two pairs are disjoint and give a $4$-cycle.
+
+Keep three branches of this four. Remove neighbors of their preselected
+entries from every remaining set. Only the other two lists can remove
+entries, at most $2T/8$ in total per set. Thus each remaining set keeps
+at least half its size and at least $M$ entries. The reciprocal sum
+per branch is now at most $B$. Apply the survival estimate from branch
+one to branches two and three together, with $A=2B$ and $m=M$.
+The first strict bound on $M$ gives an outcome keeping at least fraction
+$\epsilon$ in every target set. Fix it and discard blocked entries.
+Now the sums are at most $B'$ and sizes at least $\epsilon M\ge2$.
+Apply the estimate from branch two to branch three with $A=B'$ and
+$m=\epsilon M$. The second strict bound gives positive survival
+in each set. Choose freely in branch three. Empty families require no
+choices. The resulting independent union contradicts the three-leaf
+argument.
+\end{proof}
+
+\section{A uniform bound on component order}
+Assume still that $\gap(G)\le1$. Fix a component $D$ of $H$, of
+order $n$. In this section degrees, distances and closed balls
+$\ball_j(x)$ of radius $j$ refer to $D$ unless otherwise specified.
+We have
+\[
+ \sum_{u\in V(D)}a(u)=
+ \sum_{b\in V(D)}\frac{d(b)}{\max\{1,d(b)-1\}}\le2n.
+\]
+Thus at most $2n/C$ vertices have cost greater than $C$. The sum of
+degrees of all other vertices is at most $nF(C)$, by counting at the
+opposite endpoints using Lemma~\ref{cost}. For positive integers $C,K$,
+\[
+ \frac{|\{v:d(v)>K\}|}{n}\le \frac2C+\frac{F(C)}K.
+\]
+Also $a(u)\le d(u)$, so each vertex has at most $F(K)$ neighbors of
+degree at most $K$.
+
+\paragraph{Packing.}
+For $j=0,\ldots,15$ take successively
+\[
+ P_j=\prod_{i<j}F(K_i),\qquad C_j=128P_j,\qquad K_j=64P_jF(C_j).
+\]
+Here $P_0=1$. At most $n/(32P_j)$ vertices have degree above $K_j$.
+Count paths of length $j$ ending at such vertices with degrees of their
+first $j$ vertices bounded respectively by $K_0,\ldots,K_{j-1}$.
+Counting backwards gives at most $P_j$ paths per endpoint. Thus for
+each $j$ at most $n/32$ roots begin such a path, including the case
+$j=0$. At least half the vertices never do. At any such root, by the
+first violation along a shortest path, the entire radius-$15$ ball
+has degrees bounded by $K_*=\max_j K_j$ and hence size at most $V$,
+where we set
+\[
+ V=\sum_{j=0}^{15}K_*^j,\qquad
+ Q=R_{2+2V}(4),\qquad c=2V(Q+1)+8.
+\]
+If $n>c$, greedily pack $Q+1$ such roots at pairwise distance at
+least $16$: each selection eliminates at most $V$ candidates.
+
+\paragraph{Two local defects.}
+In any graph, suppose two centers are at distance at least $12$
+(possibly infinite) and, at each, every induced subgraph retaining
+its radius-four ball has a non-well-covered component containing the
+center. Choose a maximal independent set outside the two closed
+radius-five balls, meaning maximal in that induced complement. Delete
+its closed neighborhood in the graph. Both radius-four balls survive,
+and the remainder lies in the two radius-five balls, with no edge
+between them. By additivity its gap is at least two, so the initial
+graph had gap at least two.
+
+We now construct these defects in $D$ or a suitable residue. Call
+vertices of degree at least two in $D$ internal. Near each packed root
+choose an internal vertex $x$ within one step, taking the root itself
+if possible. This exists since $D$ is connected and $n>c$. It has
+an internal neighbor $y$, for otherwise $D$ is a star with at least
+three leaves, impossible by \eqref{res} and the three-leaf argument.
+Leaves of $D$ need not be leaves in $G$.
+
+\paragraph{Type A.}
+If either $x$ or $y$ does not have exactly one leaf neighbor, choose
+that vertex as center. In any induced subgraph retaining its radius-four
+ball the center remains internal and the degrees of its neighbors
+are unchanged. The pendant edges either miss the center or clash
+there. Its component cannot be $K_1$. If that component were $C_7$,
+every cycle vertex would be within distance three of the center,
+so all its neighbors in $D$ would have been retained. By connectivity,
+$D$ would itself be $C_7$, contrary to $n>c$. The pendant matching
+criterion therefore proves the required defect.
+
+\paragraph{Type B.}
+Otherwise choose $x$ as center. Let $b$ be its unique leaf neighbor
+and select $s\in P$ adjacent to $b$ in $G$; this is possible since
+$b$ has degree at least two in $G$ and no neighbors in other components
+of $H$. No other vertex of $\ball_2(x)$ is adjacent to $s$:
+a path of length at most three from $b$ to that vertex in $D$ would
+give a cycle of length at most five in $G$.
+
+Delete exactly $b$ in $\ball_2(x)$, allowing arbitrary deletions
+outside. The neighbor $y$ retains both its leaf and $x$ as neighbors.
+If $d_D(x)=2$, $x$ becomes a second leaf at $y$. If $d_D(x)>2$, $x$
+remains internal without leaf neighbors: every remaining neighbor
+of $x$ retained all its original neighbors, since $b$ was a leaf at
+$x$. Either way the pendant matching criterion fails, and the leaf at
+$y$ excludes both exceptional components. Moreover $\ball_2(x)$ minus
+$b$ still lies within two steps of $x$ since no shortest path to any
+remaining vertex used the leaf internally. Thus the same reasoning
+holds in every further induced subgraph keeping the new radius-four
+ball. This gives the defect after the indicated deletion.
+
+\paragraph{Compatibility.}
+All centers lie within two steps of their roots, hence at mutual
+distances at least $12$. Two type A centers would give gap at least two
+in $D$, a contradiction. Thus at least $Q$ centers are of type B.
+Their radius-two balls are disjoint, each of size at most $V$ by
+containment in its root's radius-$15$ ball.
+
+If two chosen supports coincide, take that support alone for $J$.
+Otherwise order the centers and order each ball. Color a pair a
+success if the supports are nonadjacent and neither has an edge into
+the other's ball. Give a second color to pairs with adjacent supports.
+For any remaining pair, record an offending edge by its direction
+and the position of the attacked vertex in the other ball. This needs
+at most $2V$ further colors. In a homogeneous four, adjacency is
+impossible by triangle-freeness. A fixed offending direction and
+position gives all four edges between two distinct supports and two
+distinct ball vertices (use the first two and last two indices).
+The supports are outside $H$, so this is a $4$-cycle. A successful
+pair therefore exists; take its two supports for $J$.
+
+In either case $J$ is independent, and $D-N_G(J)$ has exactly the
+required deletion in both balls. The centers are still at distance
+at least $12$, so the two defects force gap at least two. Yet this
+residue is a union of components of $H-N_G(J)$, contradicting
+\eqref{res}. We have proved that \emph{every component of $H$ has
+order at most $c$}.
+
+\section{Recognition}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+One may first check the girth restriction by testing for cycles of lengths
+three through five. Remove isolated vertices and isolated edges, and form
+$L,P,H$ as above. Reject if any component of $H$ exceeds $c$, by the
+order bound. For a support $s$ put $w(s)=|N_G(s)\cap L|-1\ge0$.
+
+Fix the independent set $J$ of supports chosen in a maximal independent
+set. Exactly the leaves outside $N_G(J)$ must be included. The remaining
+choices are precisely the maximal independent sets in $H-N_G(J)$,
+by \eqref{res} and the domination of omitted supports. The supports
+and leaves together contribute $|L|-\sum_{s\in J} w(s)$. In particular
+the largest size is $|L|+\alpha(H)$, attained with empty $J$, since
+deletion cannot increase the independence number. Hence, with $D$
+ranging over components of $H$,
+\[
+ \gap(G)=\max_{\substack{J\subseteq P\\J\ \mathrm{independent}}}
+ \left(\sum_{s\in J}w(s)+
+ \sum_D\big[\alpha(D)-i(D-N_G(J))\big]\right).
+\]
+Denote the score inside the maximum by $f(J)$, and let $k$ be the
+maximum of $1$ and the orders of the core components. For any positive
+integer $t$ we have
+\[
+ \gap(G)\ge t \quad\Longleftrightarrow\quad
+ \exists J'\subseteq P\text{ independent},\quad
+ |J'|\le tk,\quad f(J')\ge t.
+\]
+Only the forward implication needs proof. Take $J$ attaining the
+maximum. Each component term is nonnegative because
+$i(D-N_G(J))\le\alpha(D-N_G(J))\le\alpha(D)$. Thus we can select
+at most $t$ positive integer terms whose sum is at least $t$.
+Retain the support for each selected weight. For each selected component
+$D$ retain, for every $v\in V(D)\cap N_G(J)$, one support in $J$
+adjacent to $v$. The union $J'$ has size at most $tk$ and is independent.
+For every selected $D$ we have
+$V(D)\cap N_G(J')=V(D)\cap N_G(J)$: the choices ensure one inclusion
+and $J'\subseteq J$ the other. All selected terms are therefore unchanged
+and all others are still nonnegative. We need no monotonicity of $i$.
+
+Enumerate the independent support sets of size at most $2k$, computing
+each component term by exhaustive subsets. Reject as soon as a score
+of at least two is found. Otherwise accept if and only if some score
+is one. The equivalence at $t=1,2$ gives correctness; the null graph
+has only the zero score. For example, four disjoint three-vertex paths
+give $k=1$ and gap four: this search finds at most two, which suffices.
+
+To implement the cutoff test for an input of order $N$, one need not
+write down enormous integers. In the formula for $M$ use
+$E=2\cdot4^B$, $B'=BE$, $E'=2\cdot4^{B'}$ and
+$M=2+64BE^4+32B'(E')^4E$. With $K=2M\cdot2^{16C}$ the formula for
+$F(C)$ and then the fixed recurrences for $c$ use only sums, products,
+maxima and powers of positive integers (the constant term of $V$ is $1$).
+Evaluate every quantity capped at $N+1$. This gives exactly
+$\min(c,N+1)$: the cap commutes with these operations if also applied
+to their output, since for powers a base of one is harmless and
+$2^h\ge h$ for $h\ge1$. Capped binary powering takes polynomial time
+in the bit length of $N+1$.
+
+Once the cutoff test passes, $k\le c$. There are
+$O((N+1)^{2c})$ enumerated sets, with per-set work bounded by a
+function of $c$ times a polynomial in $N+1$. The proof uses random
+choices only to bound the core. The algorithm itself is deterministic;
+the resulting polynomial is not intended as a practical estimate.
+\end{proof}
+
+\paragraph{Provenance.}
+The argument, exposition and supplementary computations were developed
+with OpenAI AI agents. The computations check examples and finite
+inequalities; they are not premises of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{E}
+T.~Ekim, D.~G\"oz\"upek, A.~Hujdurovi\'c and M.~Milani\v c.
+\href{https://doi.org/10.23638/DMTCS-20-2-17}{On almost well-covered
+graphs of girth at least 6}. \emph{Discrete Math. Theor. Comput. Sci.}
+20(2), article 17 (2018). \href{https://arxiv.org/pdf/1708.04632v4}{arXiv:1708.04632v4}.
+\bibitem{CDS}
+M.~R.~Cappelle, M.~C.~Dias and V.~G.~Santos.
+\href{https://doi.org/10.59254/sbpo-2020-122670}{Independence gap in graphs
+of girth at least 6}. \emph{Anais do LII Simp\'osio Brasileiro de
+Pesquisa Operacional} (SBPO, 2020).
+\bibitem{C}
+M.~Cappelle, J.~Nascimento and V.~Santos.
+\href{https://doi.org/10.1051/ro/2024110}{Distinct sizes of maximal
+independent sets on graphs with restricted girth}.
+\emph{RAIRO Oper. Res.} 58 (2024), 2379--2391.
+\bibitem{M}
+T.~Ekim, D.~G\"oz\"upek, A.~Hujdurovi\'c and M.~Milani\v c.
+\href{https://doi.org/10.1016/j.disc.2020.111943}{Mind the independence gap}.
+\emph{Discrete Math.} 343 (2020), 111943.
+\href{https://arxiv.org/pdf/1812.05316v1}{arXiv:1812.05316v1}.
+\bibitem{F8}
+A.~Finbow, B.~Hartnell and C.~Whitehead.
+\href{https://doi.org/10.1016/0012-365X(94)90156-2}{A characterization
+of graphs of girth eight or more with exactly two sizes of maximal
+independent sets}. \emph{Discrete Math.} 125 (1994), 153--167.
+\bibitem{B}
+R.~Barbosa, M.~R.~Cappelle and D.~Rautenbach.
+\href{https://doi.org/10.1016/j.disc.2013.04.019}{On graphs with maximal
+independent sets of few sizes, minimum degree at least 2, and girth at
+least 7}. \emph{Discrete Math.} 313 (2013), 1630--1635.
+\bibitem{F}
+A.~Finbow, B.~Hartnell and R.~J.~Nowakowski.
+\href{https://doi.org/10.1006/jctb.1993.1005}{A characterization of well
+covered graphs of girth 5 or greater}. \emph{J. Combin. Theory Ser. B}
+57 (1993), 44--68.
+\end{thebibliography}
+\end{document}
