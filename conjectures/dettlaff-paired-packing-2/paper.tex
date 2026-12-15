@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\gpr}{\gamma_{\mathrm{pr}}}
+\newcommand{\layer}{\mathcal{L}_{n,k}}
+\newcommand{\floorfamily}{\mathcal{F}_{n,k}}
+\newcommand{\rooffamily}{\mathcal{H}_{n,k}}
+\newcommand{\subg}{\preceq}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Paired domination and 3-packing:\par}
+\smallskip
+{\LARGE\bfseries the graphs between two templates\par}
+\medskip
+{\small Proof Ledger \enspace$\cdot$\enspace Written proof with finite Python checks}
+\end{center}
+
+\begin{abstract}
+We characterize the graphs in which the minimum paired domination number
+is twice the maximum 3-packing number. The construction starts with
+disjoint double stars and allows arbitrary extra edges up to a graph built
+from cliques. For each fixed order and packing number, the two template
+families give exactly the inclusion extrema. Counting the edges between
+them gives the full spectrum of possible sizes.
+\end{abstract}
+
+\section*{1. The question and the construction}
+Dettlaff, G\"oz\"upek and Raczek~\cite{DGR} ask in Section~5, Problem~2,
+for a characterization beyond trees. We work with finite simple undirected
+graphs without isolated vertices, allowing disconnected graphs. Distances
+across components are infinite. A \emph{3-packing} consists of vertices
+at pairwise distance at least four; its largest size is $\rho_3(G)$.
+A \emph{paired dominating set} is a set $D$ such that every vertex
+outside $D$ has a neighbor in $D$ and $G[D]$ contains a perfect matching.
+It may contain other edges. The smallest such size is $\gpr(G)$.
+
+Fix $n\ge2$ labeled vertices and $1\le k\le\lfloor n/2\rfloor$.
+Write $F\subg G$ for inclusion of edge sets on these same vertices.
+Our object is the layer
+\[
+  \layer=\{G: \gpr(G)=2k,\ \rho_3(G)=k\}.
+\]
+Two recipes use only $n$ and $k$; neither requires computing a graph parameter.
+\begin{description}
+\item[Lower family $\floorfamily$.]
+Choose $k$ disjoint edges. Attach each unused vertex by one edge to any
+endpoint of a chosen edge. These are forests of $k$ double stars; either
+side of each double star may have no leaves.
+\item[Upper family $\rooffamily$.]
+For $k=1$ use just $K_n$. Otherwise partition the vertices into a possibly
+empty core $S$ and $k$ bags $B_i$ of size at least two. Make each part a
+clique. Mark one vertex $r_i$ in each bag. Join every core vertex to
+every \emph{unmarked} bag vertex. Add no other edges.
+\end{description}
+
+\begin{theorem}\label{structure}
+A graph $G$ belongs to $\layer$ if and only if there exist
+$F\in\floorfamily$ and $H\in\rooffamily$ with $F\subg G\subg H$.
+The minimal and maximal elements of $\layer$ under $\subg$ are precisely
+$\floorfamily$ and $\rooffamily$, respectively.
+\end{theorem}
+
+\newpage
+\section*{2. Why any intermediate graph works}
+\begin{proof}[Proof of Theorem~\ref{structure}]
+The endpoints of any maximal matching dominate: an undominated vertex
+would have an unmatched neighbor, contradicting maximality. Thus $\gpr$
+exists and is even. For an edge $uv$, any two vertices in the union of
+the closed neighborhoods $N[u]\cup N[v]$ are at distance at most three.
+For a perfect matching of $G[D]$ with $D$ paired dominating, these
+unions cover the graph and each contains at most one packed vertex.
+This proves the bound $2\rho_3\le\gpr$ of Bre\v{s}ar, Henning and
+Rall~\cite{BHR}, who also established equality on nontrivial trees.
+
+If $F\subg G$, the original $k$ edges of $F$ certify a paired dominating
+set of size $2k$. If $G\subg H$ and $k\ge2$, the marked vertices give a
+3-packing: their closed neighborhoods in $H$ are the bags, disjoint with
+no edges between them. A path of length at most three would force two
+neighborhoods to meet or be joined by an edge. For $k=1$ take any vertex.
+Together the two certificates give
+\[
+ k\le \rho_3(G)\le \gpr(G)/2\le k .
+\]
+Conversely, in a layer member choose a minimum paired dominating set,
+keep a perfect matching on it and one edge to it from every outside
+vertex. This gives $F$. For $k\ge2$ take a maximum 3-packing
+$r_1,\ldots,r_k$ and let $B_i=N_G[r_i]$. Each bag has size at least two.
+A common vertex or an edge between distinct bags would give a walk
+of length at most three between the corresponding packed vertices.
+There is no edge from any $r_i$ to the leftover set $S$. Completing
+the allowed pairs gives $H$; for $k=1$ simply take $K_n$.
+
+Every lower template belongs to the layer: its initial edges give the
+dominating pairs and one vertex per component gives a packing.
+All have $n-k$ edges and every member contains one, proving minimality
+in both directions. Every upper template contains a lower template:
+for $k\ge2$ pick $t_i\in B_i\setminus\{r_i\}$, keep $r_it_i$, attach the
+rest of each bag to $t_i$ and all of $S$ to $t_1$. For $k=1$ take a
+spanning star. Hence every upper template is in the layer.
+
+For maximality, $K_n$ needs no argument. For $k\ge2$ with $S$ empty,
+adding any missing edge merges two cliques into a component of diameter
+at most three. At most $k-1$ vertices can then be packed. For $S$ nonempty,
+every core vertex is within two steps of every vertex, using an unmarked
+vertex in the destination bag if needed. Every unmarked bag vertex is
+therefore within three steps of every vertex. Only the $k$ marked vertices
+can form a size-$k$ packing. A new edge between bags places their marks
+within three steps; a new edge from $r_i$ to $s\in S$ gives the path
+$r_i,s,t_j,r_j$ for any $j\ne i$. Either way that packing is lost.
+Further additions cannot create a packing. This proves maximality, and
+every maximal member must equal an upper template since it lies under one.
+\end{proof}
+
+\newpage
+\section*{3. Counting edges and distinguishing the extrema}
+\begin{theorem}
+The possible edge counts in $\layer$ are precisely the integers in
+\[
+ \begin{cases}
+ [n-1,\binom n2], & k=1,\\[2pt]
+ [n-k,\binom n2-k(n-2)], & k\ge2 .
+ \end{cases}
+\]
+The lower endpoint is attained exactly by the lower templates.
+The upper endpoint is attained by $K_n$ for $k=1$ and otherwise exactly
+by the upper templates in which at most one bag exceeds size two
+if $k=2$, and no bag does if $k\ge3$.
+\end{theorem}
+\begin{proof}
+The lower endpoint follows from containment and the common size of
+the lower templates. A graph with the most edges must be inclusion
+maximal. For $k\ge2$ write $|B_i|=2+x_i$, $X=\sum_i x_i$ and
+$s=|S|=n-2k-X$. The missing edges in an upper template are exactly
+the mark--core pairs and the cross-bag pairs, in number
+\[
+ ks+\sum_{i<j}(2+x_i)(2+x_j)
+ = k(n-2)+(k-2)X+\sum_{i<j}x_ix_j .
+\]
+All excess terms are nonnegative. They vanish together precisely under
+the stated conditions, always achievable by putting every spare vertex
+in the core. For any $k$, take a maximizing upper template, which for
+$k=1$ is $K_n$. Start with a lower template inside it and add the remaining
+edges one by one. Theorem~\ref{structure} keeps every step in the layer.
+\end{proof}
+
+\paragraph{Examples and boundaries.}
+Two disjoint triangles are maximal for $n=6,k=2$ but have six edges
+rather than the maximum seven. To see why components need not align
+with bags, take bags $\{0,1\},\{3,4,5\}$, marks $0,5$ and core $\{2\}$.
+The path $0,1,2,3$ together with the edge $45$ is a lower template
+inside this upper template. Adding $34$ and $24$ gives a connected
+unicyclic example. In contrast, a triangle with a leaf at each vertex
+has diameter three and no dominating pair: each of the three leaf--parent
+pairs must meet every dominating set. This is a negative example
+from~\cite{DGR}.
+
+The extrema refer to fixed $k$, not the union of the layers.
+For $n=2k$ only perfect matchings occur. The order-zero graph has
+both parameters zero by the empty matching and packing; order one
+is excluded. Thus taking all layers characterizes the equality on the
+whole domain, without asserting efficient recognition.
+
+\begin{thebibliography}{9}\small
+\bibitem{BHR} B.~Bre\v{s}ar, M.~A.~Henning and D.~F.~Rall.
+\href{https://pure.uj.ac.za/en/publications/paired-domination-of-cartesian-products-of-graphs/}{Paired-domination of Cartesian products of graphs}.
+\emph{Utilitas Math.} \textbf{73} (2007), 255--265.
+\bibitem{DGR} M.~Dettlaff, D.~G\"oz\"upek and J.~Raczek.
+\href{https://doi.org/10.1007/s10878-022-00873-y}{Paired domination versus domination and packing number in graphs}.
+\emph{J. Comb. Optim.} \textbf{44} (2022), 921--933.
+\href{https://arxiv.org/abs/1911.04098v1}{arXiv:1911.04098v1}, pp.~1--2 and p.~13.
+\end{thebibliography}
+\end{document}
