@@ -1,0 +1,22 @@
+{
+  "slug": "erdos-556",
+  "title": "The Bondy–Erdős bound for three-colour Ramsey numbers of cycles",
+  "short_title": "Three-colour Ramsey numbers of cycles",
+  "original_authors": ["Paul Erdős"],
+  "original_paper_title": "Some new problems and results in graph theory and other branches of combinatorial mathematics",
+  "source_location": "Lecture Notes in Mathematics 885 (1981), p. 13, (15), problem of Bondy and Erdős. Scan: users.renyi.hu/~p_erdos/1981-32.pdf#page=5",
+  "result_type": "Proof",
+  "plain_english_summary": "The proposed upper bound forces a simple monochromatic cycle of length exactly n in every three-colouring of the edges of the complete graph on 4n−3 vertices, for every integer n ≥ 4. Chords are allowed.",
+  "statement_markdown": "For every integer $n \\ge 4$, $R_3(C_n) \\le 4n-3$.",
+  "layout": "lake-package",
+  "root_module": "Erdos556.Main",
+  "statement_name": "Erdos556.Statement",
+  "main_theorem_name": "Erdos556.erdos_556",
+  "spec_sha256": "f9c9905c2054513ff5fc6c266673221dc3f70c344ec5cf7a9bd66ec04ffd91ba",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_date": "2026-12-14",
+  "lean_signature": "Erdos556.erdos_556 : Erdos556.Statement",
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "check_summary": "Clean local Lean 4.33.1 build of 169 modules plus wrapper; exact locked statement, all-owned audit of 165594 declarations (163762 theorems), leanchecker replay and selected supplementary arithmetic checks passed. The verification date refers to the Lean sources."
+}
