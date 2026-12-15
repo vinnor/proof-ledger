@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\setlength{\emergencystretch}{2em}
+\newcommand{\pc}{\chi_\rho}
+\newcommand{\zz}{\mathsf Z}
+\newcommand{\st}{\ast}
+\newcommand{\NN}{\mathbb N_0}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Packing-critical cacti of radius two and diameter four:\\
+a finite family with independent inflations}
+\author{}
+\date{}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Packing-critical cacti of radius two and diameter four}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the packing-chromatic-critical cacti of radius two and
+diameter four without bounding their packing chromatic number. At a center
+we keep at most seven terminal triangles per neighbor and then at most
+ten branches of each resulting type. We give a bounded arithmetic test
+for the resulting seeds. Every passing seed generates only critical graphs
+under independent reversal of these two truncations, and every graph in
+question arises this way.
+\end{abstract}
+
+\section{Problem and conventions}
+G\"ur, G\"oz\"upek and Alizadeh~\cite[p.~26]{gga} pose two classification
+problems. We address the cactus clause only, not the classification of
+arbitrary critical trees. A cactus is a finite simple connected graph whose
+blocks are edges or cycles; in particular, trees are allowed. A packing
+coloring with palette $[k]=\{1,\ldots,k\}$ requires equal labels $i$ at
+distinct vertices to have distance \emph{strictly greater} than $i$.
+Write $\pc(G)$ for the smallest possible $k$. As in~\cite[pp.~2--3]{gga},
+critical means
+\[
+               \pc(H)<\pc(G)\quad\text{for every proper subgraph }H.
+\]
+Distances are those in $H$, infinite across components. In particular
+testing only vertex deletions would change the problem.
+
+Theorems 4.5 and 5.1 of~\cite{gga} concern diameters two and three.
+Earlier results include the diameter-two and diameter-three block-graph
+cases in~\cite{bf} and the classification at fixed $\pc=4$ in~\cite{ferme}.
+We include overlapping cases without claiming them as new. Our argument
+does not invoke these classifications.
+
+\section{The family}
+At a vertex called a hub, a \emph{fan} $(\ell,t)\in\NN^2$ attaches
+$\ell$ leaves and $t$ triangles, all otherwise disjoint. Set
+\[
+ \zz=(0,0),\qquad
+ \mathcal A=\{(0,t):0\le t\le7\}\cup\{(1,0),(2,0),(3,0),(1,1)\}.
+\]
+A branch meets the rest of the graph just at a common root $o$. Its
+\emph{species} is one of the following:
+\begin{itemize}
+\item $E(a)$: an edge from $o$ to a hub with fan $a\in\mathcal A$;
+\item $C_r(a,b)$: a cycle of length $r\in\{3,4,5\}$ through $o$,
+with fans $a,b\in\mathcal A$ at the two neighbors of $o$. The pair is
+unordered, with repetition allowed. No other cycle vertices have fans.
+\end{itemize}
+There are $12+3\binom{13}{2}=246$ species. A \emph{seed} takes from zero
+to ten copies of each, identifying only their roots. A branch is
+\emph{deep} if its core is a square or pentagon or some fan is nonzero.
+Use the following three filters:
+\begin{enumerate}
+\item There are at least two deep branches, or a square or pentagon with
+both fans nonzero.
+\item If there are $p>0$ copies of $E(\zz)$ and $s$ copies of
+$C_3(\zz,\zz)$, then $p+2s\le3$.
+\item The arithmetic test in Section~\ref{sec:rules} passes.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+The critical cacti of radius two and diameter four are exactly the
+following graphs, with the root forgotten. Start with a seed passing
+the three filters.
+\begin{enumerate}
+\item Replace each multiplicity ten independently by any integer at least
+ten.
+\item In every resulting branch, replace every fan $(0,7)$ independently
+by $(0,t)$ for any integer $t\ge7$.
+\end{enumerate}
+The choices need not agree even on two copies of the same species.
+\end{theorem}
+
+Equivalently, at \emph{any} center of a cactus with the given radius and
+diameter, reject if a fan with $\ell>0$ has $\ell+2t>3$. Otherwise cap the
+triangle counts at seven, then cap multiplicities of the resulting species
+at ten and apply the three filters. The test never depends on the unbounded
+parameters. There are at most $11^{246}$ indices to the family before
+filtering; we need not generate a list of all passing seeds.
+
+\section{Arithmetic test}\label{sec:rules}
+For a fixed $j\in\{3,4,5,6\}$ a table assigns nonnegative costs to some
+vectors in $\{0,1,\ldots,j,\infty\}^j$. Always retain the least cost per
+vector, replacing distances above $j$ by $\infty$. Write $m(U)$ for the
+least cost in a table $U$. Let $I$ contain only the all-infinite vector at
+cost zero. Let $A$ contain that vector at cost one and every vector with
+one zero and all other entries infinite at cost zero.
+
+\paragraph{Product.} For entries $(x,w)$ and $(y,v)$ from two tables
+use $(\min(x,y),w+v)$, the minimum taken coordinatewise, precisely when
+$x_i+y_i>i$ for each $i\in[j]$. This product has identity $I$.
+\paragraph{Core.} A core on $0,\ldots,r-1$ is a cycle in this order, or
+a single edge for $r=2$. Opening a cycle at $h$ deletes the edge from
+$h$ to $h+1$ modulo $r$: use the path ordered $h+1,\ldots,h+r$ modulo
+$r$ instead. Write $d$ for distances in the specified core.
+The operation $P$ takes one table at each nonzero position. For a choice
+$(x(u),w(u))$ at each such $u$, require
+\[
+         x_i(u)+d(u,v)+x_i(v)>i
+       \quad(i\in[j],\ u,v\ne0,\ u\ne v).
+\]
+Output the vector with coordinates $\min_{u\ne0}(d(0,u)+x_i(u))$ at
+cost $\sum_{u\ne0}w(u)$. Write $L,T,S$ for the results with every
+input $A$ on an edge, a triangle and a triangle opened at $0$, respectively.
+
+\paragraph{Assembly.} Use $A L^\ell T^t$ for a fan. For a branch apply
+$P$ to its edge or cycle, using fan tables at the neighbors of $o$ and
+$A$ at any other nonzero positions. Take the product of $A$ and all branch
+tables, one per copy, to get $R_j$. First compute
+\[
+                   K=3+m(R_3),\qquad q=K-1 .
+\]
+Reject if $q<3$. Otherwise, for each present species choose one copy.
+Make each applicable modification in the following table \emph{separately}
+to that copy, trying every indicated position and either fan when present.
+The table gives a bound $D$ for each modification.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Modification & $D$\\
+\midrule
+Replace $E(\zz)$ by $I$ & 4\\
+Open a branch cycle of length $r$ at any $h$ & $r+2$\\
+Remove one factor $L$ in a fan & 4\\
+Replace one factor $T$ in a fan by $L^2$ & 4\\
+Replace one factor $T$ in a fan by $S$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each modification use $j=\min(q,D-1)$ throughout the corresponding
+modified product $R'_j$. Pass precisely when every modification satisfies
+\[
+                          m(R'_j)\le q-j .
+\]
+These operations involve at most $8^6$ keys per table and at most four
+inputs to a core. In particular this is a bounded arithmetic filter, not
+a call to a test for criticality of an arbitrary input graph.
+
+\section{Why the test works on seeds}
+\subsection{Geometry and the necessary deletions}
+Root the cactus at a center $o$ of eccentricity two. A path outside a
+block cannot join two different vertices of it: that would put an edge
+in two cycles or put a bridge on a cycle. Thus blocks attach in a tree
+structure, and their internal distances are unchanged. A cycle through
+$o$ has length at most five. A vertex at depth two has no further block
+away from $o$; at a depth-one hub only edges and triangles can extend
+away from the root block. This gives precisely the branch description
+before imposing numerical bounds.
+
+Depth-two vertices in different branches have distance four. Within one
+branch all core distances are at most two, so distance four requires two
+terminal vertices on distinct nonadjacent hubs, exactly the remaining
+case of filter 1. Hence that filter is equivalent to diameter four, which
+also forces radius at least two. The construction gives radius at most two.
+
+Restriction to a subgraph preserves legality of a coloring, since distances
+cannot decrease. As there are no isolates in the intact graph, every
+proper subgraph misses an edge. In fact it suffices to test all pendant
+and cycle edges. If a nonpendant bridge is cut, each shore contains a
+cycle edge or an original pendant edge: in a tree shore take a leaf
+other than the cut endpoint. Each shore is therefore a subgraph of a
+tested deletion on the opposite shore, and the packing chromatic number
+of a disjoint union is the maximum over components. For a deleted pendant
+edge we discard the resulting isolated leaf. All tests now concern
+connected graphs.
+
+\begin{lemma}\label{lem:leaf}
+If a vertex has $\ell>0$ terminal leaves and $t$ terminal triangles
+with $\ell+2t>3$, the graph is not critical.
+\end{lemma}
+\begin{proof}
+Delete a leaf and optimally color the remainder. If the vertex has
+label other than 1 we can put back the leaf with label 1. Otherwise its
+remaining terminal neighbors use at least three distinct labels greater
+than 1, being pairwise within distance two. One label is at least 4 and
+is unique in the whole remainder, of diameter at most four. Move it to
+the vertex and give the donor label 1: its only other possible neighbor,
+a triangle mate, was not 1. Again restore the leaf with 1, without
+shortening any old distance.
+\end{proof}
+At a hub this gives precisely the allowed letters after truncation. At
+$o$ it gives filter 2.
+
+The modifications in the test represent all required edge deletions up
+to symmetry. Removing the base of a terminal triangle leaves two leaves;
+removing a spoke leaves a path of length two from its hub. Removing a
+leaf or a base keeps the diameter at most four, and removing a spoke
+raises this bound to five. After opening a branch cycle the furthest
+vertex in it is at most $r$ from $o$, and distances within it are at most
+$r+1$, allowing one extra edge at each end of a path of length $r-1$.
+Other branches have depth at most two. This proves all the stated bounds.
+After leaf removal at least four vertices of a diametral path remain in
+sequence, while connected cycle-edge deletions cannot decrease the
+diameter. Thus all test graphs, like the intact graph, have $\pc\ge3$:
+a path on four vertices cannot alternate labels 1 and 2 legally.
+
+\subsection{Cost and boundary data}
+Let $F_j$ be the minimum number of stars in a labeling by $[j]$ and $\st$,
+subject to the packing constraints only on numerical labels. Each star
+can receive its own fresh color. For diameter at most $j+1$, every
+color above $j$ is a singleton, so $\pc=j+F_j$ whenever $\pc\ge j$.
+More generally, for diameter at most $D$ and $j=\min(q,D-1)$,
+\[
+                     \pc\le q\iff F_j\le q-j.
+\]
+Indeed if $j=q$ this asks for a labeling without stars; otherwise all
+colors above $j$ occur at most once.
+
+A vector lists the distances from an attachment vertex to the nearest
+occurrence of each numerical label in a piece, with cost the star
+count. The attachment need not yet be labeled: $I$ leaves it empty,
+while $A$ labels it. When pieces meet only at the attachment and at
+most one labels it, every cross-distance adds through the attachment.
+The pair of nearest occurrences therefore tests the constraint for all
+cross-pairs of a given label. This proves the product rule, including
+associativity. On a core the cross-distance adds the two local distances
+and the core distance between positions, giving exactly $P$ with
+position zero unlabeled. No outside constraint distinguishes two
+labelings with the same vector. These observations inductively prove
+$m(R_j)=F_j$ and likewise for the modified products, with the actual
+damaged distances. Hence $K$ is the intact packing chromatic number,
+and the filter is exact for every seed.
+
+\section{Why the parameters are free}
+We compare the intact graph and each graph with one test deletion,
+calling the deletion a \emph{mark}. It suffices to preserve the signs of
+all differences between the intact and the respective marked scores
+$\pc$. Both the diameter bounds and the lower bound three apply equally
+before and after expansion.
+
+\begin{lemma}[One more triangle]
+At a hub with $t\ge7$ terminal triangles, adding one more increases
+the intact and each corresponding marked score by one.
+\end{lemma}
+\begin{proof}
+Match the mark by type and position, keeping the added triangle intact.
+A mark on a new triangle has an equivalent old location. At least six
+intact pairs of children remain at this hub even if one triangle is
+marked. In a labeling for $F_6$, at most one vertex per pair can be 1
+and at most five of all these children together can carry labels
+$2,\ldots,6$, since they are pairwise within distance two. A star is
+forced among them. If the hub is 1, exchange it with this star; the
+child's mate was not 1. Thus we may assume the hub is not 1 at optimum,
+and add a triangle labeled $1,\st$ on its children. Conversely remove
+an intact triangle containing a star from a larger optimum. All intact
+triangles here are interchangeable. These bounds give exactly one extra
+star. Since $F_6$ was positive and all diameters are at most seven, this
+is precisely an increment of one in $\pc$.
+\end{proof}
+
+Call a branch ordinary if it does not carry the mark. For a fixed
+ordinary species $B$ let $b(B)$ be the minimum number of stars on its
+vertices other than $o$ when depth-one labels are restricted to
+$\{1,\st\}$ and depth-two labels to $\{1,2,3,\st\}$. Measure distances
+with $o$ present but unlabeled. Call a copy obeying these restrictions
+regular.
+\begin{lemma}[One more branch]
+With at least nine ordinary copies of $B$, adding one ordinary copy
+increases every $F_j$ for $3\le j\le6$ by $b(B)$, and also increases
+$\pc$ by $b(B)$.
+\end{lemma}
+\begin{proof}
+In any labeling for $F_j$, at most five ordinary branches are not
+regular: at depth one there is at most one 2 and one 3, and each of
+$4,\ldots,j$ appears at most once on ordinary vertices, whose mutual
+distances are at most four. Thus at least four copies of $B$ are regular.
+
+In an optimum at least one regular copy of $B$ must cost $b(B)$.
+Otherwise turn $o$ and all depth-one occurrences of 2 and 3, including
+any in the marked branch, into stars. This costs at most three and
+changes no regular copy. Replace every regular copy of $B$ by a minimum
+regular pattern. This saves at least four and is legal: cross-branch
+1's are at distance at least two and a new 2 or 3 is at depth two,
+with every matching exterior occurrence also at depth at least two.
+The net saving contradicts optimality.
+
+Duplicate such a minimum regular copy in the \emph{original} optimum.
+Its compatibility with the exterior is unchanged and it is compatible
+with itself across $o$. Conversely a larger optimum has a regular copy
+that can be erased, removing at least $b(B)$ stars. This proves the
+claimed increments for $F_j$. If $b(B)>0$, then already $F_6>0$ by
+existence of a regular copy, and $\pc=6+F_6$. If $b(B)=0$, all four
+costs stay fixed. The score is then unchanged too: it is the first
+$j\in\{3,4,5,6\}$ with $F_j=0$, or $6+F_6$ if none exists.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At multiplicity ten there are at least nine ordinary copies even if
+one is marked. Before any triangle expansions, a mark in a new copy can
+be matched to one in an old copy. Thus branch expansion gives the same
+increment to every score. Now expand triangles one at a time; these
+increments also cancel in every comparison, without requiring equal
+fan sizes on copies. The geometry and leaf filters are preserved: in
+particular a root with a terminal leaf cannot have a freely expandable
+number of bare edges or bare triangles in a passing seed.
+
+Conversely start from any critical graph in the specified class.
+The leaf lemma excludes all forbidden fans and the forbidden root
+counts. Cap triangle counts first and then multiplicities. Reversing
+the two comparisons proves that the seed is still critical and hence
+passes the arithmetic test. This proves both directions.
+\end{proof}
+
+In particular, the exact score of an expansion is $K$ plus $b(B)$ for
+each extra copy of a capped species $B$, plus one for each extra triangle.
+A species with $b(B)=0$ cannot occur ten times in a passing seed: erasing
+one whole copy would leave the intact score unchanged.
+
+\section{Examples and finite checks}
+Take $m\ge2$ edge branches $E((0,t_i))$ with arbitrary $t_i\ge3$. Then
+\[
+                         \pc=3+\sum_{i=1}^m(t_i-1).
+\]
+Indeed at least $t_i+1$ vertices of a branch are not 1 (if the hub is 1,
+all $2t_i$ children are not 1). At most two of these can carry 2 or 3
+within its diameter two, and all higher labels are globally unique.
+For equality give the center 1, the hubs fresh high labels, and each
+triangle one 1. In each branch label the remaining children with 2,
+3 and fresh high labels. Losing a triangle base permits both children
+to take 1; the remaining pairs still accommodate 2 and 3. Losing a
+spoke leaves a two-edge path from the hub; give its new vertices 1
+then 4, reusing 4 from a child in another branch at distance five.
+Either change saves a high label, so the family is critical by the
+bridge argument.
+
+The accompanying \texttt{verify.py} constructs all rooted forms through
+nine vertices by taking multisets of branches within the size bound and
+unordered pairs of fans on cycles. It checks the diameter filter by
+breadth-first search, then compares the arithmetic with direct label
+backtracking, recomputing distances after every edge deletion.
+For orders five through nine the counts of (valid, critical) forms are
+$(1,0),(6,0),(28,1),(83,1),(225,7)$, with 3,121 edge deletions.
+The script also tests two pitfalls:
+\begin{itemize}
+\item Two copies of $C_3(\zz,(0,1))$ give score five. Every vertex
+deletion lowers it, but deleting a root edge to an undecorated hub
+does not.
+\item For $E((0,1))$ together with $C_3(\zz,(0,2))$ the score is five.
+Open the triangle at the root edge to its decorated hub. The score
+becomes four, whereas forcing all colors above three to remain
+singletons incorrectly gives five.
+\end{itemize}
+An opened pentagon can even give diameter seven. These finite checks
+are not used to prove the unbounded result.
+
+\begin{thebibliography}{9}
+\bibitem{gga} A.~G\"ur, D.~G\"oz\"upek and H.~Alizadeh,
+\emph{Packing chromatic critical graphs with radius at most 2},
+\href{https://arxiv.org/abs/2605.03912v1}{arXiv:2605.03912v1}.
+\bibitem{bf} B.~Bre\v{s}ar and J.~Ferme,
+\emph{Graphs that are critical for the packing chromatic number},
+\href{https://arxiv.org/abs/1904.10212}{arXiv:1904.10212}.
+\bibitem{ferme} J.~Ferme,
+\emph{A characterization of $4$-$\chi_\rho$-(vertex-)critical graphs},
+\href{https://arxiv.org/abs/2103.10871}{arXiv:2103.10871}.
+\end{thebibliography}
+\end{document}
