@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={A four-leaf threshold for subdivision regularity of tree-convex bipartite graphs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bp}{\operatorname{bp}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\HH}{\widetilde H}
+\newcommand{\del}{\setminus}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\kk}{\mathbf{k}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\title{A four-leaf threshold for subdivision regularity\\of tree-convex bipartite graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+\begin{abstract}
+For a fixed tree on one shore of a bipartite graph, require the neighbourhood
+of each vertex on the other shore to induce a subtree. We characterize
+the trees for which the regularity of every such graph's one-subdivision
+equals the original order minus the biclique vertex partition number.
+Over any field the answer is exactly the trees with at most four leaves.
+The positive direction uses a reduction to a strip of three-point intervals;
+five leaves furnish a ten-cycle obstruction that persists even for arbitrarily
+large host trees.
+\end{abstract}
+
+\section{Statement and conventions}
+Write $S(G)$ for the graph obtained from a finite simple graph $G$ by
+subdividing each edge once. Call the vertices of $G$ old and the added
+vertices edge points. Fix an arbitrary field $\kk$. As in
+\cite[Definition~8]{cddy}, put
+\[
+ \reg F=\max\{j: \HH_{j-1}(\Ind(F[U]);\kk)\ne0
+                  \text{ for some }U\subseteq V(F)\},
+ \qquad r(G)=\reg S(G),
+\]
+where $\Ind$ denotes the independence complex. We use augmented
+simplicial chains, so the complex on the empty induced graph contributes
+$j=0$. Write $\bp(G)$ for the minimum number of parts in a partition of
+the \emph{vertices} into bicliques, permitting singletons. All other parts
+must support a complete bipartite subgraph with two nonempty shores.
+The empty graph on no vertices costs zero parts.
+
+\begin{theorem}\label{thm:main}
+For a finite nonempty tree $T$, the following are equivalent:
+\begin{enumerate}
+\item $T$ has at most four leaves.
+\item For every finite simple bipartite graph $B=(X,Y;E)$ with $X=V(T)$
+and every $N_B(y)$, $y\in Y$, inducing a subtree of $T$,
+\[
+                         r(B)=\card{V(B)}-\bp(B).
+\]
+\end{enumerate}
+The equivalence still holds if empty neighbourhoods are allowed.
+It also holds if the equality is required only for graphs admitting a
+partition into bicliques with both shores nonempty, using just those
+bicliques. The one-vertex host is included.
+\end{theorem}
+
+This is the host classification in \cite[Question~36, p.~17]{cddy}.
+The lower bound is their Theorem~1 and the equality for chordal
+bipartite graphs is their Theorem~3. We give the needed lower bound
+below as part of a common homology calculation.
+
+\paragraph{Why specify the domain?}
+The notation $K_{p,q}$ in \cite[p.~3]{cddy} has $p,q\ge1$, but the host
+condition alone allows isolated vertices in $X$. For example, a single
+singleton neighbourhood leaves every other host vertex isolated.
+With two positive shores required, there is no numerical minimum on such
+inputs. If one assigned $+\infty$ to the empty minimum and allowed
+$Y=\varnothing$, no host could satisfy the literal all-input equality.
+
+In the singleton convention, take an optimum with fewest singletons.
+If a singleton has a neighbour, that neighbour cannot be another
+singleton, since they could be paired. If the neighbour is alone on its
+own shore, add the singleton to the opposite shore of that biclique.
+Otherwise remove the neighbour from its shore and pair it with the
+singleton. Each operation improves the optimum or the tie-break.
+Thus only isolates need singletons. The strict domain is exactly the
+isolate-free graphs, with the same optimum there. Removing an isolate
+lowers both order and partition number by one and leaves $r$ unchanged:
+a witness containing an isolated vertex is a cone.
+
+\section{The homological reduction}
+
+All homology below has coefficients in $\kk$. Two elementary facts
+about regularity will be used. It adds under disjoint union: on induced
+sets the complexes are joins, whose augmented chains are the suspended
+tensor product, so over a field the maxima add. Also
+\begin{equation}\label{eq:del}
+  \reg F\le\max\{\reg(F-v),\,1+\reg(F-N_F[v])\}.
+\end{equation}
+Indeed, on a witnessing induced set containing $v$, the complex is the
+union of the deletion and a cone with intersection the link. Use reduced
+Mayer--Vietoris, or the deletion alone if the witness omits $v$.
+
+\begin{lemma}\label{lem:dual}
+For a graph $H$ of order $n\ge3$ with an edge, and $j\ge1$,
+\[
+       \HH_{j-1}(\Ind(S(H)))\cong
+       \HH^{\,n-1-j}(\Ind(H)).
+\]
+\end{lemma}
+\begin{proof}
+We recall the homological form of Csorba's subdivision duality
+\cite{csorba} and combinatorial Alexander duality \cite{bt}.
+Let $K=\Ind(H)$ and let $\Delta$ be the simplex on the old vertices.
+In $\Ind(S(H))$ the union $D$ of the closed stars at the edge points
+is acyclic: every nonempty collection of these stars intersects in
+the star of the indexed face. In fact edge points are mutually
+independent, and face compatibility is pairwise. All such intersections
+are cones and contain the simplex of edge points, so the nerve is a
+simplex. We have
+\[
+ \Ind(S(H))=\Delta\cup D,\qquad
+ \Delta\cap D=K^\vee
+   =\{U\subseteq V(H):V(H)\del U\notin K\},
+\]
+since an old set can be extended by the point of an edge precisely
+when it misses both endpoints. Mayer--Vietoris and the pair sequence
+identify the group on the left in the lemma with
+$\HH_{j-2}(K^\vee)\cong H_{j-1}(\Delta,K^\vee)$.
+
+For the signs, order the old vertices from $0$ to $n-1$. A relative
+$i$-face $U$ maps to the basis cochain of $V(H)\del U$ in degree
+$n-i-2$, multiplied by $(-1)^{\sum_{u\in U}u}$. This is a bijection
+of augmented bases. The zero-based positions for deleting a vertex
+from $U$ and inserting it into its complement sum to that vertex's
+label, so relative boundary becomes coboundary. This gives the stated
+degree over every field.
+\end{proof}
+
+For a biclique on $s\ge3$ vertices, its independence complex is the
+disjoint union of its two shore simplices. The lemma gives a witness
+of regularity index $s-1$ after subdivision. For $s=2$ the subdivision
+is a three-vertex path, giving index one. Keep all old vertices and
+just the edge points within the chosen bicliques of a partition. The
+result is an induced disjoint union of these subdivisions and any
+singleton parts. Additivity gives
+\begin{equation}\label{eq:lower}
+                        r(G)\ge \card{V(G)}-\bp(G).
+\end{equation}
+
+\begin{lemma}\label{lem:critical}
+In a hereditary class of bipartite graphs, let $G$ be a counterexample
+of smallest order $n$ to equality in \eqref{eq:lower}, and put
+$k=\bp(G)$. Then $G$ is connected, of minimum degree at least two,
+and on each shore the open neighbourhoods of distinct vertices are
+incomparable. Moreover,
+\[
+           \bp(G-v)=k-1\quad(v\in V(G)),\qquad k\ge4,
+           \qquad \min\{\card X,\card Y\}\ge5 .
+\]
+\end{lemma}
+\begin{proof}
+Both sides of \eqref{eq:lower} are additive, so $G$ is connected,
+and $G$ is neither a singleton nor a single edge (for the latter
+every induced independence complex of its subdivision has no positive
+homology).
+
+Fix an old vertex $v$. We first bound the deletion of $v$ \emph{alone}
+in the subdivision:
+\begin{equation}\label{eq:pending}
+ \reg(S(G)-v)\le
+ \max_{L\subseteq N_G(v)}
+ \bigl(\card L+r(G-(\{v\}\cup L))\bigr)\le n-k.
+\end{equation}
+Here $S(G)-v$ consists of $S(G-v)$ with one pendant point at each
+neighbour of $v$. For a pendant point $p$ with support $w$ in $F$,
+\eqref{eq:del} at $w$ bounds $\reg F$ by the maximum of
+$\reg(F-p)$ and $1+\reg(F-N_F[w])$: in $F-w$ the point is isolated,
+and regularity is monotone on induced subgraphs. The first option
+discards $p$; the second removes $w$ and all incident edge points,
+charging one. The other pending supports and points survive. Iterating
+with $L$ the charged supports yields the first inequality. For the
+second use minimality and $\bp(G-(\{v\}\cup L))\ge k-1$, since
+$\{v\}\cup L$ forms a star or singleton.
+
+By contrast, deleting the \emph{closed neighbourhood} of $v$ in $S(G)$
+leaves $S(G-v)$. Applying \eqref{eq:del} and \eqref{eq:pending} gives
+\[
+ n-k<1+r(G-v)=n-\bp(G-v).
+\]
+Adding back a singleton costs at most one, so $\bp(G-v)=k-1$.
+If $N_G(u)\subseteq N_G(v)$ for distinct vertices on one shore,
+take a partition of $G-v$ of minimum size with fewest singletons.
+The vertex $u$ still has a neighbour, and $v$ can join its shore in
+its part, a contradiction. A degree-one vertex would give such an
+inclusion unless the graph were a single edge.
+
+By \eqref{eq:pending}, an induced witness for $j=r(G)$ contains
+every old vertex and therefore induces $S(H)$ for a spanning subgraph
+$H$ of $G$. It has at least one edge since $j>0$. By Lemma~\ref{lem:dual},
+$K=\Ind(H)$ has nonzero reduced cohomology in degree
+$q=n-1-j\le k-2$. This degree is nonnegative. If $q=0$, the two
+shore simplices cannot be joined even by one missing cross edge of $H$,
+so $H$, and hence $G$, is complete bipartite. This contradicts $k\ge2$.
+
+If $q=1$, let $A$ be the disjoint union of the shore simplices in $K$
+and $D$ the bipartite graph of cross edges absent from $H$.
+Relative to $A$ there are no vertices and the $1$-chains are exactly
+the edges of $D$, oriented from $X$ to $Y$. Each mixed triangle
+identifies two edges sharing an endpoint; every such pair gives a
+triangle, and there are no further boundary relations. Thus $H_1(K,A)$
+has one basis vector for each edge-bearing component of $D$.
+Each maps to the same nonzero difference in $H_0(A)$. Since $H_1(A)=0$
+and $H_1(K)\ne0$ by field duality, exactness requires at least two
+such components. Split the components, isolates included, into two
+groups each containing an edge, with shores $X_i,Y_i$ for $i=1,2$.
+Then $(X_1,Y_2)$ and $(X_2,Y_1)$ form a biclique partition of $H$
+and hence of $G$, impossible for $q=1\le k-2$. This leaves $q\ge2$
+and $k\ge4$.
+
+Finally, take any $y\in Y$ and two neighbours in $X$. Use one part
+for the pair and $y$, and a star or singleton for each other $X$ vertex,
+assigning each remaining $Y$ vertex touching such a centre to one of
+them. All unassigned $Y$ vertices have both of the chosen neighbours
+by minimum degree, and join the first part. Hence $k\le\card X-1$,
+and symmetrically $k\le\card Y-1$.
+\end{proof}
+
+\section{The four-leaf case}
+
+Fix a host $T$ with at most four leaves. We allow $X$ to be
+\emph{any} subset of $V(T)$ and take $Y$-neighbourhoods to be empty
+or traces on $X$ of subtrees of $T$. This is hereditary, unlike the
+requirement that the retained points themselves induce a tree.
+Equivalently, between any two neighbours of $y$, every retained point
+along the path is also a neighbour of $y$: take the hull of the
+neighbours for the converse.
+
+Suppose there is a smallest counterexample $G$ in this enlarged
+class. Use Lemma~\ref{lem:critical} and its notation throughout.
+The hull of $X$ has at most four leaves, since each hull leaf can
+be extended outward to a distinct leaf of $T$, possibly itself.
+Its leaves belong to $X$. On a terminal arm from a leaf $x$ up to
+and including the first branch vertex, no other point of $X$ occurs:
+otherwise choose the first such point $z$. Every path from $x$ to
+another retained point passes through $z$. Each neighbour of $x$
+has degree at least two, so path closure gives
+$N_G(x)\subseteq N_G(z)$, impossible. The same argument with the
+next retained point excludes a path hull.
+
+In a tree with $\ell$ leaves the branch vertices contribute
+$\ell-2$ to the sum of degree minus two. One branch vertex would
+therefore leave at most four retained points. The only possibility
+is two trivalent branches, with leaves $a,b$ at the left, $c,d$ at
+the right, and retained points $1,\ldots,m$ in order on the open
+trunk between the branches. Here $m\ge1$, and the labels are ranks,
+not distances.
+
+\subsection*{Forcing the columns}
+Refer to a vertex of $Y$ as a column, identified with its neighbourhood
+in $X$. These form an antichain without repetitions. Some column
+contains $a$ but not $1$ by incomparability on $X$. It must be
+$P=\{a,b\}$ by path closure and minimum degree. Similarly $Q=\{c,d\}$
+occurs. All other columns touch the trunk and contain neither pair.
+If $m=1$, then $P,Q$ with their respective pairs and the star at $1$
+using all other columns cost three parts, impossible.
+
+Take $m\ge2$. A column containing $1$ but not $2$ must use exactly
+one left leaf. Relabel so that this is $A=\{a,1\}$; at the other end
+take $C=\{m,c\}$. No further column can use $a$ or $c$, since any
+such column meets the trunk and would contain $A$ or $C$.
+Consequently all remaining columns are intervals of size at least
+two in the list
+\[
+                     0=b,\ 1,\ldots,m,\ m+1=d .
+\]
+Their starts are distinct and their ends increase strictly with
+their starts. Minimum degree at $b,d$ gives an interval $U$ starting
+at $0$ and an interval $W$ ending at $m+1$.
+
+\begin{lemma}\label{lem:hex}
+There is no induced six-cycle in $G$ with all external contacts at
+one of its vertices.
+\end{lemma}
+\begin{proof}
+Write the cycle as $v_0,\ldots,v_5$ cyclically, with external
+neighbours allowed only at $v_0$. Delete $v_3$. In an optimum
+partition the parts of $v_2,v_4$ are distinct and confined to the
+cycle: these vertices are now leaves at distinct vertices $v_1,v_5$
+which have no external neighbours. Any part meeting both the cycle
+and its exterior must use $v_0$. If it contains another cycle vertex,
+that vertex has no external neighbour, so all the outside vertices
+are on its shore and opposite $v_0$. Thus removing the extra cycle
+vertices leaves a biclique. Discard the cycle-only parts and use
+$\{v_1,v_2,v_3\}$ and $\{v_4,v_5,v_0\}$, omitting $v_0$ if
+already covered. This restores $G$ at no increase, contrary to
+$\bp(G-v_3)=k-1$.
+\end{proof}
+
+The induced cycle $1,A,a,P,b,U$ has possible external contacts only
+at $1,U$. If $U$ ends at $1$ then $U$ has no external contact, so the cycle is
+forbidden. If no interval starts at $1$, then $1$ has none, another
+contradiction. Symmetrically $W$ starts before $m$ and there is an
+interval ending at $m$. Each $2\le i\le m-1$ requires a start at $i$
+and an end at $i$, by comparing $i$ with $i-1$ and $i+1$ respectively;
+none of $P,Q,A,C$ can witness these comparisons. Since $W$ is last
+and $U$ first, the starts are exactly $0,\ldots,m-1$ and the ends
+exactly $2,\ldots,m+1$. Matching their ranks forces the strip
+\[
+                    I_i=\{i-1,i,i+1\}\quad(1\le i\le m).
+\]
+This includes $m=2$, with no interior comparisons needed.
+
+\subsection*{The strip cannot be critical}
+The strip has $n=2m+8$ vertices. We claim
+\begin{equation}\label{eq:strip}
+                   \bp(G)\le 3+\floor{m/2}\le \bp(G-1),
+\end{equation}
+where $G-1$ deletes the first retained trunk point.
+
+For even $m$, the left six-cycle with $U=I_1$ and its right counterpart
+with $W=I_m$ are disjoint. Split each into two three-vertex paths.
+Pair the remaining indices $2,\ldots,m-1$ consecutively: each pair
+of points with its two corresponding columns forms a square. This
+costs $4+(m-2)/2$ parts.
+
+For odd $m$, first use $\{P,a,A\}$. For each odd index $i$ use one
+star, centred at $I_i$ if $i\equiv1\pmod4$ and at the point $i$ if
+$i\equiv3\pmod4$. The former takes the points $i-1,i,i+1$; the
+latter takes the columns $I_{i-1},I_i,I_{i+1}$, with $I_{m+1}$
+here interpreted as $C$. At each odd index both its point and
+column are used. The flanking stars split each even index, one
+taking its point, the other its column. On the left $I_1$ takes $b$.
+At the right the remaining triple is $\{C,c,Q\}$ if $m\equiv1\pmod4$
+and $\{c,Q,d\}$ otherwise. Both are stars. This costs $2+(m+1)/2$.
+
+For the lower bound each part has size at most four, even before
+deletion. Indeed, maximum degree is three and no pair on either shore
+has three common neighbours. Two windows overlap in at most two points;
+any pair of points belongs to at most two windows, while each exceptional
+pair $P,Q,A,C$ is distinct and contains $a$ or $c$, hence belongs
+to no window. Moreover the parts of $a,c$ are distinct and each has
+size at most three: their neighbourhoods are disjoint, each has only
+two neighbours of degree at most two, and those neighbours share
+only the given leaf. Thus $G-1$ needs at least
+$\ceil{(n-1+2)/4}=3+\floor{m/2}$ parts. This proves
+\eqref{eq:strip}, contradicting Lemma~\ref{lem:critical} and establishing
+the positive direction.
+
+\section{The obstruction on five leaves}
+
+Suppose that $T$ has at least five leaves. Choose distinct leaves
+$x_0,\ldots,x_4$ and put $R=V(T)\del\{x_0,\ldots,x_4\}$.
+The remainder is a nonempty connected subtree, and each selected
+leaf has its neighbour in $R$. Take $X=V(T)$ and five vertices $y_i$
+on the other shore, with indices modulo five and
+\[
+                   N_B(y_i)=R\cup\{x_i,x_{i+1}\}.
+\]
+These induce subtrees; there are no isolates. The ten marked vertices
+$x_i,y_i$ induce a cycle $C_{10}$.
+
+A part of a biclique partition meets at most two selected leaves.
+Hence a partition with at most three parts would have exactly three,
+each meeting a selected leaf. Such a part contains at most three
+marked vertices: unless it is a singleton it has both shores represented
+among the marked vertices, and $C_{10}$ has maximum degree two and
+no square. This cannot cover ten vertices, so $\bp(B)\ge4$.
+
+The inclusion $\Ind(C_{10})\subseteq\Ind(B)$ has a simplicial
+retraction fixing the marked vertices and sending all of $R$ to
+$x_0$. Indeed an independent set meeting $R$ avoids every $y_i$.
+The cycle has nonzero reduced independence homology in degree two:
+for a path $P_s$ on $s\ge4$ vertices, deleting its second vertex
+leaves an isolate and deleting its closed neighbourhood gives
+$P_{s-3}$. Mayer--Vietoris for the deletion and star therefore
+shifts reduced homology up by one from $\Ind(P_{s-3})$ to
+$\Ind(P_s)$. Now $\Ind(P_3)$ has two components and $\Ind(P_4)$
+is a path. Thus $\Ind(P_9)$ has nonzero $\HH_2$, whereas
+$\Ind(P_7)$ is acyclic. Vertex deletion and link in $\Ind(C_{10})$
+give these two complexes, respectively, so the class survives.
+
+The retraction injects that class into $\HH_2(\Ind(B))$ via inclusion,
+so $\HH^2(\Ind(B))\ne0$ over $\kk$. With $n=\card{V(B)}$,
+Lemma~\ref{lem:dual} gives a witness on the \emph{whole} subdivision:
+\[
+        \HH_{n-4}(\Ind(S(B)))\ne0,\qquad
+        r(B)\ge n-3>n-\bp(B).
+\]
+This proves the converse of Theorem~\ref{thm:main}. No step depends
+on the characteristic of the field.
+
+\paragraph{Reproduction and credit.}
+The accompanying Python program checks finite examples independently
+of the proof, including boundary ranks over two finite fields and
+exact partition searches. The classification does not rely on these
+computations. The argument, exposition and checks were developed with
+assistance from OpenAI models.
+
+\begin{thebibliography}{9}
+\bibitem{bt} A.~Bj\"orner and M.~Tancer,
+Combinatorial Alexander duality: a short and elementary proof,
+\emph{Discrete Comput. Geom.} \textbf{42} (2009), 586--593.
+\href{https://arxiv.org/abs/0710.1172}{arXiv:0710.1172}.
+
+\bibitem{cddy} Y.~Civan, Z.~Deniz, O.~Duginov and M.~A.~Yetim,
+Chordal bipartite graphs, biclique vertex partitions and
+Castelnuovo--Mumford regularity of 1-subdivision graphs,
+\href{https://arxiv.org/abs/2410.15213v1}{arXiv:2410.15213v1} (2024).
+
+\bibitem{csorba} P.~Csorba,
+Subdivision yields Alexander duality on independence complexes,
+\emph{Electron. J. Combin.} \textbf{16} (2009), no.~2, R11.
+\href{https://doi.org/10.37236/77}{doi:10.37236/77}.
+\end{thebibliography}
+\end{document}
