@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\title{Reversing twenty-four doubled piles\\in 376 exchanges}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The minimum number of adjacent single-card exchanges required to
+reverse twenty-four doubled piles is \(376\). This gives \(a(24)=376\)
+for OEIS A013927, the smallest case left open by Strehler. The upper
+bound is an explicit word of exchanges; the lower bound is Winkler's
+pair count.
+\end{abstract}
+
+\section{Statement}
+Begin with \(24\) piles in a line, pile \(i\) consisting of two cards
+of label \(i\). The cards within a pile are unordered. In one move,
+exchange one card from each of two neighboring piles. The goal is
+to have two cards of label \(25-i\) in pile \(i\), for each \(i\).
+Strehler \cite[Sect.~5, p.~7]{Strehler} records \(376\) as the lower
+bound for this case. We show it is attainable.
+
+\section{Lower bound}
+We give a sign-variation form of Winkler's pair count
+\cite{Winkler,West}; see also Strehler's potential argument
+\cite[Theorem~3]{Strehler}. Track the identities of all \(48\)
+physical cards. For each unordered pair of cards, choose an ordering
+\((u,v)\) and track the sign of the difference of their pile indices.
+A move changes the sign for the exchanged pair by magnitude \(2\).
+It changes the sign by magnitude \(1\) for each of the four pairs
+formed by one moving card and one of the two stationary cards in
+the affected piles. All other signs stay the same, by adjacency.
+Thus the sum of all sign variations is \(6m\) in \(m\) moves.
+
+Cards that start in different piles end in the reverse relative
+order, so their pair has variation at least \(2\). The two cards
+that start in the same pile must both leave it, since no pile has
+its original label at the goal. Only one card leaves a pile per
+move, so the pair separates at least once. As its sign starts and
+ends at zero, its variation is also at least \(2\). Therefore
+\[
+ 6m\ge 2\binom{48}{2}=2256,\qquad m\ge 376 .
+\]
+
+\newpage
+\section{Exact upper bound}
+Use the original card labels. Read the word below from left to
+right and top to bottom. Letter \texttt{A} means the boundary between
+piles \(1\) and \(2\), \texttt{B} means between piles \(2\) and \(3\),
+and so on up to \texttt{W}, between piles \(23\) and \(24\).
+At each boundary exchange the smaller label in the left pile
+with the larger label in the right pile.
+
+{\small
+\begin{verbatim}
+WVUTSRQPONMLKJIHGFEDCBAWVUTSRQPONMLKJIHGFEDCBAVUTSRQPONMLKJI
+HGFEDCBWVUTSRQPONMLKJIHGFEDCBUTSRQPONMLKJIHGFEDCWVUTSRQPONML
+KJIHGFEDCTSRQPONMLKJIHGFEDVUTSRQPONMLKJIHGFEDSRQPONMLKJIHGFE
+JKLMNOPQRSTUVWIJKLMNOPQRSTUVWKLMNOPQRSTUVHIJKLMNOPQRSTUVSRQP
+ONMLKJIHGFENMLKJIHGFTSRQPONMLKJIHGFKJILKJMLKMLOPQPONMONRQPOS
+TRQPSRQPUTSRQTSRUTSNLMJIHIJKLMNOPQRSQROPNOMNJKLGHIJKLMNOPQRH
+IJKLMGHIJKLMNOPQ
+\end{verbatim}
+}
+
+The direct replay starts from \([(1,1),\ldots,(24,24)]\).
+For a letter with boundary \(i\), sort the two pairs only in
+notation, as \((a,b)\) and \((c,d)\), with \(a\le b\) and \(c\le d\).
+Replace the two pairs by \((b,d)\) and \((a,c)\).
+For the displayed word this calculation takes \(376\) steps,
+has \(a\ne d\) at every step, and ends at
+\([(24,24),(23,23),\ldots,(1,1)]\).
+The companion \texttt{verify.py} performs the whole replay directly
+using unordered piles and exact integers. Combined with the lower
+bound, this proves \(a(24)=376\).
+
+The exchange word was found in an AI-assisted investigation
+(GPT-6.3 Astra High). The proof uses only its direct replay and
+the lower bound, not the completeness of a search. No claim is
+made for \(n=26\) or the general conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{Winkler}
+P.~Winkler, \emph{Mathematical Puzzles: A Connoisseur's Collection},
+A K Peters, 2004, problem \emph{Sorting pairs in bins}, pp.~143 and 149--151.
+\bibitem{West}
+D.~B.~West, \emph{Sorting pairs in bins}, REGS (2008),
+\href{https://dwest.web.illinois.edu/regs/sortpair.html}{open-problem note}.
+\bibitem{Strehler}
+M.~Strehler, \emph{Reversing piles of two cards by adjacent transpositions:
+values of OEIS A013927 up to \(n=27\)},
+\href{https://arxiv.org/abs/2612.11309v1}{arXiv:2612.11309v1} (2026).
+\end{thebibliography}
+\end{document}
