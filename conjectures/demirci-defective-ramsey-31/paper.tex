@@ -1,0 +1,795 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ord}[1]{\lvert #1\rvert}
+\newcommand{\R}{R^{\mathrm{PG}}_1}
+\title{A common step for defective Ramsey numbers\\in perfect graphs}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed defect of one and dense side of size four, we prove the
+fixed-step conjecture of Demirci, Ekim and Y{\i}ld{\i}z. Every sufficiently
+large factorial is a valid step, uniformly in the sparse side. In a sequence
+of perfect graphs without four-cycles, if disjoint mutually anticomplete
+sparse sets of any fixed size with closed neighborhood at most three
+times that size pack only in sublinear numbers, then sparse sets occupy
+asymptotically at least four ninths of the graph.
+The argument uses structural results on Berge graphs but requires no
+computed Ramsey table.
+\end{abstract}
+
+\section{The problem and the obstruction to a bad step}
+All graphs are finite and simple. A graph is perfect if every induced
+subgraph has chromatic number equal to its clique number. A set is
+\emph{sparse} if it induces maximum degree at most one, and \emph{dense}
+if it is sparse in the complement. Write $R(j)=\R(4,j)$ for the least
+order at which every perfect graph contains a dense four-set or a sparse
+$j$-set. Demirci, Ekim and Y{\i}ld{\i}z \cite[Conjecture 3.1]{DEY} ask
+whether there is one integer $\ell\ge3$ with the following property.
+\begin{theorem}\label{main}
+For every sufficiently large integer $m$, the choice $\ell=m!$ gives
+\[
+                  R(j+\ell)\le R(j)+3\ell \qquad(j=1,2,\ldots).
+\]
+\end{theorem}
+We do not specify a numerical cutoff. The quantifier on $j$ includes
+all small indices. This is not a statement for a bipartite host class.
+
+A dense four-set is precisely a four-cycle with possible extra edges:
+the missing edges are a matching. Call a perfect graph \emph{admissible}
+if it has no four-cycle even as a subgraph. Let $d(G)$ be the largest
+size of a sparse set and define
+\[
+ f(k)=\max\{\ord{G}:G\text{ admissible},\ d(G)\le k\},\qquad k\ge0,
+\]
+where $\ord{G}$ counts vertices. The empty graph is allowed. Admissible
+graphs are three-colorable, since they contain no $K_4$; thus $f(k)\le3k$.
+Heredity gives $R(j)=1+f(j-1)$, including $f(0)=0$. Disjoint union
+preserves admissibility and adds $d$, so by superadditivity and Fekete's lemma
+\[
+               \lim_{k\to\infty} f(k)/k=\lambda=\sup_{k>0}f(k)/k.
+\]
+
+\paragraph{A lower bound without enumeration.}
+We need only $\lambda\ge7/3$. Demirci, Ekim and Y{\i}ld{\i}z
+\cite[Theorem 3.3, Figure 5]{DEY} proved $R(10)=22$. We reconstruct
+their graph $G_5$ as the line graph of the Heawood graph and verify
+the required lower bound without enumeration. Take two
+copies of $\mathbb Z/7$ as points and lines, joining line $a$ to
+$a,a+1,a+3$. This cubic bipartite graph has no four-cycle: the six
+ordered differences among $0,1,3$ are distinct. Its line graph, with
+the 21 edges as vertices and incidence as adjacency, is perfect by
+K\"onig's edge-coloring theorem applied to every edge subset (in a
+bipartite graph a clique of edges is a star). It has no four-cycle:
+if the successive meeting points of four cyclically incident distinct
+edges repeat consecutively, three edges share a point; the fourth
+would force degree four or a triangle. Without a consecutive repeat,
+an opposite repeat would identify two edges, so the root would contain
+a four-cycle. Sparse sets of edges consist of vertex-disjoint single
+edges and two-edge paths. They use at least three root vertices per
+two edges, so on 14 vertices have size at most nine. Thus $f(9)\ge21$.
+
+\paragraph{Moves.}
+A \emph{move} is a nonempty sparse set $S$ of cost
+$\ord{N[S]}\le3\ord{S}$, counting its closed neighborhood. It is
+strict if the inequality is strict; a $q$-move has size $q$.
+Disjoint pairwise anticomplete moves (no edges between sets) have a
+union which is a move. Suppose Theorem~\ref{main} fails. Along a sequence
+$m\to\infty$, take $\ell=m!$ and any offending $k=j-1\ge0$, so that
+\[
+ n=f(k+\ell)>f(k)+3\ell .
+\]
+An extremal admissible graph $G$ of this order with $d(G)\le k+\ell$
+has no $\ell$-move: outside its closed neighborhood the sparse capacity
+would be at most $k$ but the order would exceed $f(k)$. For each fixed
+$q\ge1$, eventually $q\mid\ell$, so any packing of disjoint pairwise
+anticomplete $q$-moves has size less than $\ell/q$.
+
+We will show $\lambda<3$, then $\ell=o(n)$ on this sequence. The
+packing restriction will then force $d(G)/n\ge4/9-o(1)$, incompatible
+with $1/\lambda\le3/7$. To obtain both conclusions we first isolate
+a finite surplus bound and the structure that makes it useful.
+
+\section{Structural input and a surplus}
+A clique cutset is a clique whose deletion disconnects the graph; we
+allow the empty clique. Blocks are maximal nonseparable subgraphs, and
+the blocks used below contain cycles. We prove the following lemma
+in Appendices~\ref{structure} and~\ref{wheel}.
+
+\begin{lemma}\label{str}
+Let $H$ be admissible, have no clique cutset and be a subdivision of
+a simple 3-connected graph of order at least four. Then at least one holds:
+\begin{enumerate}
+\item $H=L(D)$ for a connected simple bipartite graph $D$ with all
+degrees in $\{2,3\}$;
+\item $H$ is bipartite;
+\item $H$ is obtained from a connected bridgeless graph $F$ whose blocks
+are induced bipartite subgraphs of $H$ of order at least six. Each added
+edge $ab$ is assigned a cut vertex $x$ of $F$, where $xa,xb$ are edges
+of $F$ and $a,b$ are in different components of $F-x$. At each $x$ the
+assigned pairs form a matching.
+Each triangle of $H$ consists of such a pair and its assigned center.
+\end{enumerate}
+\end{lemma}
+
+Write $p(G)=3d(G)-\ord{G}\ge0$. Choosing a sparse set $S$ and continuing
+outside $N[S]$ gains at least $3\ord{S}-\ord{N[S]}$ in surplus over that
+remainder. We describe a useful choice in case 3. If there are multiple
+blocks, take a leaf block with sole cut vertex $x$ and interior $U$,
+of size $s\ge5$. Let $r$ be the size in $U$ of the shore containing $x$.
+The $r$ vertices have neighbors only in $U$. Indeed an added edge from
+$U$ to the exterior must have center $x$, so must start at a neighbor
+of $x$ in $F$. There are at most $r$ such neighbors: each has a further
+block neighbor in the $r$-set, distinct for different neighbors since
+there is no four-cycle. The opposite shore can thus reach outside $U$
+only to $x$ and at most $r$ partners. Both shores in $U$ are independent.
+Their respective sizes and cost bounds are
+\[
+                  (r,s),\qquad(s-r,s+1+r).                 \tag{1}
+\]
+
+\begin{lemma}\label{surplus}
+For admissible $G$ of order $n$, the surplus is at least three for
+$n=2,3$ and at least four for every $n\ge4$.
+\end{lemma}
+\begin{proof}
+Any pair is sparse. Any four vertices contain a sparse triple:
+otherwise every triple has at least two edges, so missing edges are a
+matching. This proves the assertions through order five.
+
+At order six we show $d\ge4$. A vertex of degree at most one leaves
+at least four outside its closed neighborhood. Otherwise, if triangle-free,
+the graph is bipartite by perfection, and has a cycle by minimum degree.
+It must be a chordless six-cycle, which has a sparse four-set. Given a
+triangle instead, each external vertex sees at most one of its vertices,
+by the four-cycle prohibition. Thus the three external vertices induce a
+triangle or a two-edge path. Between disjoint triangles all joining
+edges must form a matching and two would give a four-cycle, so take
+two vertices on each side avoiding the possible joining edge. For
+a path $u,v,w$, the ends must see distinct triangle vertices (a shared
+one gives a four-cycle). The middle sees none, as its triangle contact
+would have to coincide with each end's contact to avoid a four-cycle.
+Take $u,v$ and the two triangle vertices missing $u$.
+
+Induct for $n\ge7$. A vertex of degree at most two costs at most three,
+leaving at least four vertices, so assume minimum degree at least three.
+Then $n\ge8$: counting pairs of neighbors gives
+$3n\le\sum_v\binom{\deg v}{2}\le\binom n2$, with equality at seven
+requiring an impossible cubic graph. If a separator of size $b\le2$,
+or a clique separator of size three, splits off two nonempty
+anticomplete sides, neither is a singleton by minimum degree and the
+clique bound. Combine sparse sets on the sides, losing only $b$ in
+surplus. For $b\le2$ this gives at least $3+3-2=4$; for $b=3$ at least
+one side has size four or more unless both have size at most three.
+In fact a side of size at most three at a separating triangle would
+have to be a triangle with every vertex joined to the separator. Distinct
+contacts make a four-cycle, identical ones a $K_4$. Thus the required
+bound follows.
+
+We may now apply Lemma~\ref{str} without subdividing edges. In the
+bipartite case $p\ge n/2$. For case 3 a single block is bipartite;
+otherwise choose a smallest leaf interior, so $5\le s\le(n-1)/2$ by
+two disjoint leaf interiors omitting a cut vertex. If $3r\ge s$ in (1)
+the first choice leaves at least four vertices. Otherwise the second
+has gain at least $2s-4r-1>2s/3-1>0$ and leaves at least
+$n-4s/3-1\ge(n-1)/3$, hence at least four vertices by integrality
+and $n\ge11$. Apply induction.
+
+Finally let $H=G=L(D)$. No edge of $D$ joins two degree-two vertices,
+and $D$ has no four-cycle. If there is a degree-two vertex, choose an
+incident edge. Its other end is cubic. In $G$ its vertex has degree three;
+pair it with a neighbor in the triangle at the cubic end. Their closed
+neighborhoods have at least three common vertices, hence union size
+at most $4+5-3=6$. Here $n\ge10$: a cubic root vertex has three neighbors
+and at least three distinct second neighbors. At order seven in the root
+that exhausts all vertices and forces each first neighbor to have degree
+two, leaving second neighbors of degree one by bipartiteness. Thus
+$\ord D\ge8$. With $a$ cubic vertices $n=\ord D+a/2$; $a$ is positive
+and even, and $a=2$ would allow at most three degree-two vertices by
+counting incidences. So the pair leaves at least four, as needed.
+
+For a cubic root, either shore has at least seven vertices by the same
+second-neighbor count with six second neighbors. Thus $n\ge21$.
+Two colors of a proper three-edge-coloring form a spanning union of
+cycles. Each cycle of length $h$ is even with $h\ge6$. Select
+$\lfloor2h/3\rfloor$ edges with no cyclic run of three, using repetitions
+of $110$ with suffix empty, $0$ or $10$ according to $h\bmod3$.
+This is at least $3h/5$ (check six and eight, then use rounding loss
+at most $2/3$). The cycles are vertex-disjoint, so the selection is sparse
+in $G$. Therefore $d(G)\ge3\ord D/5=2n/5$ and $p(G)\ge n/5>4$.
+\end{proof}
+
+\section{Two sparse-packing regimes}
+Consider sequences of admissible graphs $G$ of order $n\to\infty$.
+We will rule out regime (A) and prove $d(G)\ge4n/9-o(n)$ in regime (B):
+\begin{description}
+\item[(A)] $p(G)=o(n)$.
+\item[(B)] For each fixed $q\ge1$, the maximum number of disjoint
+pairwise anticomplete $q$-moves is $o(n)$.
+\end{description}
+
+\paragraph{Marks.}
+In (A) disjoint pairwise anticomplete strict moves number at most
+$p(G)$: their union gains at least one unit per move over a remainder
+of nonnegative surplus. Also only $o(n)$ vertices have degree at most
+three. Indeed each class of any proper three-coloring has size
+$n/3+o(n)$, being bounded above by $d(G)=n/3+o(n)$. For two distinct
+classes $I,J$, let $z,t$ count vertices of $I$ with zero and one
+neighbors in $J$, respectively, and let $a$ count the distinct contacts
+in $J$ of the latter group. Sparse sets of sizes
+$\ord J+z+a$ and $\ord J-a+z+t$ result by taking $J$ and the zero group,
+then either adding one vertex per contact, or deleting the contacts
+and adding the whole one-neighbor group. Both sizes are at most $d(G)$;
+thus $z+a=o(n)$ and $t=o(n)$. Every vertex of degree at most three
+is counted for some ordered pair. Mark these vertices in (A).
+
+For each fixed bound $B$, take for each $q\le B$ a maximal packing of
+disjoint pairwise anticomplete $q$-moves, using strict moves only in (A)
+and all moves in (B). Mark their closed neighborhoods. This costs $o(n)$
+and meets every such move by maximality. We may let $B$ grow slowly to
+infinity: for each integer $i$ choose strictly increasing sequence
+indices beyond which bound $i$ costs at most $n/i$, using the last
+attained $i$ at each index. Thus all moves of the relevant kind and
+bounded size eventually meet marks. Subsequent decompositions add
+$o(n)$ marks. The restrictions persist for sets of unmarked vertices
+whose original incident edges are unchanged.
+
+\paragraph{Tree count.}
+We use forests of tree decompositions. Bags cover vertices, each edge
+lies in a bag and bags containing a given vertex form a connected subtree.
+Suppose adjacent bags meet in at most three vertices and neither contains
+the other. Suppose also total underlying order is $O(n)$, the number of
+trees is $o(n)$ and there are $o(n)$ marked vertices, all counted across
+the forest. For a connected group of bags its \emph{interior} consists
+of the vertices occurring exclusively in that group. Neighbors outside
+the interior belong to intersections on edges leaving the group.
+On a degree-two path an interval of $L$ bags has interior size at least
+$L-6$, since each successive bag introduces a fresh vertex and only
+the two boundary intersections can be lost.
+
+We claim the number of bags is $o(n)$ if the following holds for each
+fixed $M$ eventually: every leaf bag of order at most $M$ and every
+interval of 40 degree-two bags of total order at most $M$ contains a
+mark in its interior. Indeed, rooting each tree, every nonroot bag
+introduces a new vertex. The total bag order $W$ is $O(n)$, since
+repetitions cost at most three per tree edge by connected occurrences.
+Small leaf interiors are disjoint, so the leaf count is at most
+$o(n)+W/M$, hence $o(n)$ by first letting $n$, then $M$, grow.
+Isolated bags are already $o(n)$. The forest degree sum now gives
+$o(n)$ branching nodes and $o(n)$ total degree at them, leaving $o(n)$
+paths of degree-two bags. Partition each into intervals of 40 with a
+shorter leftover. Small groups have disjoint marked interiors and large
+groups number at most $W/M$. The same limit argument proves the claim.
+
+For the interval test when the underlying graphs are admissible, split
+the 40 bags into four successive tens. Each smaller interior has size
+at least four and surplus at least four by Lemma~\ref{surplus}. They
+are pairwise anticomplete by edge coverage, and miss at most nine
+vertices of the whole interior, in the three intervening intersections.
+Thus its surplus is at least $16-9=7$, exceeding the boundary cost of
+six. A largest sparse set in this interior is a bounded strict move
+for fixed $M$. If there were no mark there, this would contradict the
+marking rule.
+
+\section{Decomposition with negligible interfaces}
+First split on clique cutsets, including the empty one. Replace a bag
+by two adjacent bags consisting of the separating clique together with
+one of two nonempty anticomplete sides each. Attach incident subtrees
+to a child containing their old intersection; this is possible since a
+clique cannot straddle the sides. This preserves connected occurrences
+and all intersections are cliques of size at most three. Recurse on
+strictly smaller bags, then contract any adjacent containment, retaining
+the larger bag. Connected occurrences ensure that other intersections
+are unchanged. The remaining bags induce graphs without clique cutsets.
+
+In a bounded leaf interior of order $s\ge4$, surplus at least four
+beats a boundary of size at most three. If $s\le3$, each interior
+vertex has at most two boundary neighbors, at most one at a triangle.
+In (A), for $s\le2$ degrees are at most three, and likewise for $s=3$
+at a triangle; for $s=3$ at smaller boundaries surplus three suffices
+for a strict move. In (B) a singleton is a move, and for $s=2,3$
+surplus three suffices. Thus every bounded leaf interior contains a
+mark. By the tree count there are $o(n)$ bags. Mark all copies of
+intersection vertices. Total order becomes $n+o(n)$ and total marks
+$o(n)$ since repetitions cost at most three per tree edge. Unmarked
+vertices retain all their neighbors, and in different bags are
+distinct and nonadjacent.
+
+Each bag of order at least four induces a 2-connected graph $P$.
+Split each such $P$ on two-vertex cuts $\{u,v\}$, keeping both vertices
+in both children and adding $uv$ if absent. Edges not in $P$ are
+\emph{virtual}; the augmented bags are called torsos. Reattach incident
+subtrees as before: each old intersection is an edge of the current
+torso, hence belongs to one child or both. Each child is 2-connected:
+after deleting a vertex, excursions of connecting paths into the other
+side can be replaced by $uv$ or trimmed when returning at the same
+end. Both children have at least three vertices. Recursion terminates
+at triangles or simple 3-connected torsos. Each virtual edge in a final
+torso still has an incident tree edge with that intersection, since
+an old pair lying in both children is the new splitting pair itself.
+Conversely every intersection is virtual: its deletion separates
+nonempty parts of $P$ by connected occurrences and noncontainment,
+so it cannot be a clique in $P$.
+
+Apply the same tree count in the graphs $P$, using only original edges
+to test moves. For a bounded leaf interior of size at least two, surplus
+at least three beats boundary two; a singleton has degree at most two
+in $P$, hence is marked in (A) or a move in (B) if not already marked.
+The interval test is unchanged. There are $o(n)$ torsos and $o(n)$
+virtual incidences. Mark the intersection pairs on both sides. All
+pieces of order at most three, including earlier tiny clique pieces,
+can be discarded at total cost $o(n)$.
+
+\paragraph{Expanding each 3-connected torso.}
+Realize each virtual pair $uv$ by a shortest $u,v$-path with interior
+in a chosen adjacent subtree along that pair. Such a path exists:
+every component of $P-\{u,v\}$ has neighbors at both ends by
+2-connectivity. Distinct pairs use different subtrees, so the interiors
+are disjoint, have no edges between them and meet the bag only at
+their respective ends. As $uv$ is absent in $P$, the resulting
+subdivision $H$ is induced in $P$.
+
+It has no clique cutset. A clique of original torso vertices cannot
+delete both ends of a virtual path. If its deletion separates surviving
+torso vertices in $H$, it does so in $P$: every excursion through
+a neighboring subtree between surviving endpoints can be replaced by
+the corresponding path. This contradicts the choice of $P$. A clique
+meeting a path interior is a singleton or an adjacent pair. Removing
+it loses at most one edge route or one core vertex, leaving the core
+connected by 3-connectivity and all remaining path portions attached.
+
+Replace paths of length at least eight by paths of length six or seven
+of the same parity. The clique cutset argument persists, no four-cycle
+is created and any new odd hole (induced odd cycle of length at least
+five) would expand to one before shortening. Odd antiholes (complements
+of odd holes) of order at least seven cannot contain a degree-two vertex;
+order five is a hole. Thus $H$ remains perfect by the strong perfect
+graph theorem \cite{SP}. Mark all path interiors. With bounded lengths
+the total order of the graphs $H$ is $n+o(n)$ and total marks $o(n)$.
+Every unmarked vertex still has exactly its original neighbors: only
+marked endpoints meet new paths. Consequently unmarked moves transfer
+back with their costs, and arbitrary sparse sets chosen in these pieces
+combine after dropping marks to give a sparse set of $G$, losing $o(n)$.
+
+\section{Counting in the three types of pieces}
+Use Lemma~\ref{str} in each $H$, choosing one type if several apply.
+All estimates below are summed across pieces, on the original scale $n$.
+Bipartite graphs give independent sets of at least half their order.
+
+\paragraph{Bipartite blocks with extra edges.}
+In case 3 the total number of blocks is $o(n)$. To prove this, take the
+block-cut trees with a node for each block and each cut vertex, joined
+by incidence. Total block order is $O(n)$ since successive blocks each
+add at least five vertices. In any bounded leaf block the interior must
+contain a mark by (1): at least one of $3r-s$ and $2s-4r-1$ is positive
+for $s\ge5$. Hence the large/small count above gives $o(n)$ leaves,
+and again we have $o(n)$ branching nodes with summed degree $o(n)$ and
+$o(n)$ paths of degree-two nodes. One-block trees number $o(n)$ too.
+
+On these paths take windows of $L$ consecutive block nodes with
+intervening cut nodes. Their union $U$ has size at least $5L+1$
+and boundary consisting of two cut vertices. The union in $F$ is
+bipartite by aligning shores at cut vertices. Delete from $U$ its
+at most $L+1$ cut vertices; the remaining induced graph in $H$ is
+bipartite too, since any added edge internal to $U$ has center in $U$
+(every path in $F$ between its ends passes through the center). Indeed every
+triangle of $H$ has exactly one erased edge and contains its center
+by the construction in Appendix~\ref{structure}, so none survives.
+Perfection now gives bipartiteness; we do not keep the old coloring
+across an added edge. Take a larger shore of this new graph. Its closed neighborhood lies in $U$
+apart from at most the sum of the orders of the two end blocks.
+Indeed an added edge from a non-cut vertex to the exterior must go via
+a boundary center in its unique block, and there is at most one partner
+per neighbor of each center. No original $F$-edge from such a vertex
+goes outside.
+
+If each end block has order at most $M$, the gain is at least
+\[
+       \tfrac12(\ord U-3(L+1))-2M\ge L-1-2M .
+\]
+Set $L=2M+3$. Use \emph{all} sliding windows: their number is at least
+the number of degree-two block nodes minus $o(n)$ for fixed $M$.
+At most twice the number of blocks larger than $M$ occur as windows
+with a large end. Windows of total block order exceeding $T$ number
+$O(Ln/T)$ by multiplicity. Every other window gives a bounded strict
+move for fixed $T$, so meets a mark at a non-cut vertex, counted at
+most $L$ times. Divide by $n$ and take limits first in $n$, then $T$,
+then $M$; the large-end term is $O(1/M)$ independently of $L$.
+This proves the block count. The cut vertices therefore number $o(n)$
+as well, and deleting them destroys all triangles by the same argument.
+Perfection again gives a bipartite graph, hence half the total order
+up to $o(n)$.
+
+\paragraph{Line graphs.}
+Write $N$ for the summed order of line-graph pieces, $V$ for that of
+their roots $D$, so $2N/3\le V\le N$. In a line graph here degrees
+are at most four. In (A) all vertices of degree below four are marked.
+In (B) degree at most two yields a singleton move; a degree-three
+vertex pairs with a triangle neighbor at cost at most six as in
+Lemma~\ref{surplus}. Thus in either regime vertices of degree below
+four lie on or next to marks and number $o(n)$. In the roots there
+are consequently $o(n)$ degree-two vertices.
+
+Use two colors of a proper three-edge-coloring in each root. All cubic
+vertices have degree two in this subgraph; it consists of cycles and
+$o(n)$ paths, allowing isolated vertices. On a path of $h$ vertices
+select at least $2h/3-2$ edges by a repeating $110$ pattern. On a cycle
+select at least $3h/5$ as before. These selections yield at least
+$3V/5-o(n)\ge2N/5-o(n)$ sparse vertices. Combined with the other types,
+$d(G)\ge2n/5-o(n)$, excluding (A).
+
+In (B) we improve this bound. For fixed $h_0$, only $o(n)$ of the
+two-color cycles have length at most $h_0$. Indeed, inside the root
+subgraph induced by such a cycle's vertices, take a shortest cycle $C$.
+It is chordless of even length $h\ge6$. Unless it meets a degree-two
+vertex, every vertex has a third neighbor outside $C$. Append zero,
+one or two vertices to make the order a multiple $3t$ of three and
+retain a spanning path: cut one cycle edge and, as needed, extend the
+path at one or both ends. The two outside neighbors are distinct by
+bipartiteness. These $3t$ vertices span at least $3t$ edges since the
+cut edge still counts. Partition the path into consecutive triples and
+select the two path edges per triple. They form a sparse $2t$-set in
+the line graph and their closed neighborhood costs at most
+$9t-3t=6t$, counting incident root edges and subtracting internal
+double counts. This bounded move must meet a mark. Every short cycle
+therefore meets a degree-two vertex or a marked root edge's endpoint.
+Vertex-disjointness proves the count.
+
+Select $\lfloor2h/3\rfloor$ edges on each cycle. Rounding loss is
+$o(n)$ on short cycles for fixed $h_0$ and $O(n/h_0)$ on longer ones.
+Letting $h_0$ grow gives $2V/3-o(n)\ge4N/9-o(n)$ sparse vertices.
+Including the other pieces yields $d(G)\ge4n/9-o(n)$ in (B).
+
+\section{Uniformity}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $\lambda=3$, extremizers of order $f(k)$ as $k\to\infty$ have
+$p\le3k-f(k)=o(f(k))$, impossible by (A). Thus $\lambda<3$.
+On the offending sequence in Section~1,
+\[
+       3\ell<f(k+\ell)-f(k)=\lambda\ell+o(k+\ell).
+\]
+Indeed the error at $k$ is $o(k+\ell)$ even without $k\to\infty$:
+for any $\epsilon>0$ its absolute value is at most
+$\epsilon k+O_\epsilon(1)$. Hence $\ell=o(k+\ell)=o(n)$.
+The factorial packing bound gives (B), contradicting
+\[
+    4/9-o(1)\le d(G)/n\le(k+\ell)/f(k+\ell)\longrightarrow1/\lambda
+      \le3/7<4/9.
+\]
+This excludes infinitely many failing factorial indices even when a
+different, unrestricted $k\ge0$ is chosen for each.
+\end{proof}
+
+\appendix
+\section{Proof of the structural lemma}\label{structure}
+We use local attachment results of Chudnovsky, Robertson, Seymour and
+Thomas \cite{SP} and Chudnovsky and Lo \cite{CL}, not a global assertion
+about 2-joins of line graphs. Throughout, $H$ satisfies the hypotheses
+of Lemma~\ref{str}. It is Berge by perfection, and diamond-free and
+$K_4$-free by absence of four-cycles. Call the original core vertices
+\emph{real}. Three internally disjoint paths in the core show that
+deleting at most two vertices of $H$ cannot separate surviving real
+vertices. Each triangle vertex is real, since otherwise its two
+neighbors form a clique cutset. Every exterior vertex sees at most
+one member of a triangle, and every neighborhood induces a matching
+plus isolated vertices. In particular adjacent vertices have at most
+one common neighbor.
+
+We will use a two-terminal observation. Suppose a strip, including
+any assigned exterior components, meets the rest only through one or
+two real terminals, and some real vertex lies outside. All its other
+vertices are non-real by the deletion observation. They have degree
+two. Thus when there is a specified route between distinct terminals,
+there is room for no further vertices: by 2-connectivity any extra
+component would be another route between them. Two such routes,
+including a possible direct edge, would duplicate an edge of the
+simple core. For a single terminal 2-connectivity alone excludes extras.
+
+\subsection{Appearances and prisms}
+An \emph{appearance} is an induced line graph of a bipartite subdivision
+of a simple 3-connected graph $J$. A \emph{prism} consists of two
+disjoint triangles and three disjoint paths joining corresponding
+corners, with no other edges. Its three paths, or rungs, have common
+parity by the absence of odd holes; at most one has length one by
+absence of four-cycles. We show that either configuration implies case 1.
+
+\paragraph{Appearance.}
+Choose $J$ maximizing its number of edges among appearances. Its degrees
+are three by 3-connectivity and the clique bound. The degeneracies in
+\cite[Section~5]{SP} require a four-cycle in the root, which would give one
+in $H$. No $J$-enlargement has an appearance: it is 3-connected and
+contains a subdivision of $J$ as a proper subgraph, so has strictly
+more edges. No $K_4$ appearance is overshadowed in the sense of
+\cite[Section~6]{SP}: the branch of odd length at least three would have
+disjoint end triangles, and no vertex sees two vertices in each,
+even if on one triangle.
+
+Start a $J$-strip system as in \cite[Section~8]{SP} with one rung per branch,
+allowing length zero for a single root edge. The special-rung parity
+condition holds because the branch lengths are the rung lengths plus
+one and the root is bipartite. Extend to a maximal system. The strips
+for different edges of $J$ are disjoint. At each $u\in V(J)$ the
+incidence sets in its three strips are nonempty and pairwise complete;
+these joins account for all interstrip edges. Each incidence set is a
+singleton, since two vertices in one and one in each other give a
+four-cycle. Thus the incidences remain the original ones and the
+original rungs persist, including possible coincident terminals.
+There is no outside major vertex: saturation would require seeing
+at least two members of a branch triangle.
+
+Consequently \cite[8.5]{SP} applies, including the nondegeneracy and
+no-overshadowing requirements when $J=K_4$. Each outside component
+attaches only within one branch triangle or one strip. The former
+gives a clique cutset. Include components of the latter kind in
+their respective strips. The two-terminal observation now leaves
+exactly the original rungs, since there are real triangle vertices
+elsewhere. We retain the original appearance itself, giving case 1.
+
+\paragraph{Even prism, no appearance.}
+Take a maximal hyperprism as in \cite[Definition 3.5.2]{CL}, starting
+from an even prism. Its three strips have singleton end sets by the
+same four-cycle argument. No outside vertex is major for any choice
+of prism, since that would require two neighbors on a triangle.
+There is no nondegenerate $K_4$ appearance. By
+\cite[Lemma 3.5.3]{CL} (the local assertion in the proof of
+\cite[10.6]{SP}), all outside components again attach within a
+triangle or a strip. As before the graph consists of the three
+chosen rungs with the end triangles. This prism is the line graph
+of three internally disjoint paths with common ends and lengths one
+more than the rung lengths. These lengths have common parity and
+are at least two, giving a simple bipartite root as required.
+
+\paragraph{Odd prism, no appearance or even prism.}
+Fix any rung $a_0 R_0 b_0$ of length at least three. In the terminology
+of \cite[Sections~11--12]{SP}, the other two rungs form a step in a
+step-connected strip $S=(A,C,B)$, with end pairs $A,B$ and interiors
+$C$. A left-star outside $S$ is complete to $A$ and anticomplete
+to the rest of $S$; right-stars are symmetric. A banister is a path
+outside $S$ between such stars whose interior misses $S$ and has no
+neighbors there. Thus $R_0$ is a banister, giving a staircase.
+Extend to a maximal staircase by inclusion of the three strip sets
+with strict growth of their union, not requiring $R_0$ to remain
+the banister. Both original adjacent pairs remain. Their unique common
+neighbors force the stars to be $a_0,b_0$. Step-connectivity makes
+each end set connected by stepped edges, so each is still the original
+pair since its star's neighborhood has maximum degree one.
+
+There is no 1-breaker by \cite[Lemma 3.6.5]{CL} (diamond-free perfect,
+no $K_4$ appearance, no even prism). By \cite[12.1]{SP} a major vertex
+outside the maximal staircase would be diagonal or central and thus
+complete to an end pair, impossible by uniqueness. Therefore
+\cite[12.3]{SP} says that any connected set outside the enlarged strip
+containing $a_0$ and attaching to $B\cup C$ contains a banister, hence
+$b_0$, and symmetrically at the other end. This assertion allows the
+set to meet the new banister.
+
+The original $R_0$ cannot enter the enlarged strip internally: the
+segment before first entry, from $a_0$, would attach to $C$ without
+containing $b_0$. The component of its interior off the strip and
+the two stars has no attachment to the strip: append $a_0$ if it
+attaches to $B\cup C$, or $b_0$ for an attachment to $A$. Hence the
+two-terminal observation shows its interior consists of degree-two
+vertices. Repeating for each long rung, every component outside the
+original prism can attach only on the triangles.
+
+Suppose one touches both triangles and touches the end $a_0$ of a
+long rung, relabeling if needed. Take a route through the component
+from $a_0$ to the other triangle. Its interior avoids $A,B$, which
+are original prism vertices. First entry into $C$ or arrival in $B$
+would again contradict 12.3. Thus it ends at $b_0$ and misses the
+strip. The same component argument now gives a parallel route to
+$R_0$, impossible. The remaining possibility for contact with both
+triangles uses just the ends of the sole short rung, a clique cutset.
+Contact with only one triangle likewise gives a clique cutset. Thus
+$H$ is the prism, giving case 1 as above.
+
+\subsection{From triangles to bipartite blocks}
+We may assume there is no appearance or prism. If there is no triangle,
+perfection gives case 2. We explain why \emph{each} triangle $T$
+has a vertex $x$ such that the opposite edge $ab$ is on a wheel rim
+with hub $x$, following the proof of \cite[Lemma 3.8.1]{CL}. Here a
+wheel rim is an induced cycle of length at least six with two disjoint
+edges having both ends adjacent to the hub outside it.
+
+Indeed $H-T$ is connected and every triangle vertex has a neighbor
+there. Take a smallest connected vertex set there touching all three
+and a spanning tree on it. Each leaf is the unique contact for a
+different triangle vertex, by minimality. In the three-leaf case
+the tree is a subdivided claw. Each arm is chordless and the only
+possible extra edges are between first vertices of different arms
+from the fork: otherwise bypass an internal vertex while keeping all
+three contacts connected. Two such edges would allow omitting the
+fork. One gives a prism with $T$; none gives three paths from the
+fork to $T$ with no extra edges except those of $T$. Two of the paths
+have the same parity and close with a triangle edge to an odd hole.
+All these outcomes are impossible.
+
+Thus the tree is a path, with leaves the unique contacts for $a,b$
+and an interior contact for $x$. A chord must skip \emph{all}
+$x$-contacts, or we could bypass its interior. It can skip only one
+vertex: retain the skipped segment up to the first $x$-contact from
+one end and use the chord for connectivity, choosing the end so at
+least one vertex is saved if two or more were skipped. Thus any chord
+skips the sole $x$-contact, and is unique. It would give a prism with
+$T$. The chordless path closes with $a,b$ and $ab$ to a hole of even
+length at least six. Between consecutive neighbors of $x$ on it every
+gap longer than one edge is even, since otherwise it closes with $x$
+to an odd hole. Hence there are an even number of edges with both
+ends adjacent to $x$, including $ab$, and these are a matching.
+
+By Appendix~\ref{wheel}, $a,b$ are separated in
+\[
+                D_x=H-x-E(H[N(x)]) .
+\]
+The separating center of $T$ is unique. Let $B$ be the component of
+$b$ in $D_x$. It contains another vertex since $b$ has a neighbor
+outside $T$. In the connected graph $H-\{x,b\}$ it must be possible
+to leave $B$ to reach $a$. Thus a matching edge of $H[N(x)]$ crosses
+from some $b'\in B$ other than $b$. Only $b$ in $B$ can see $a$, by
+that matching. A path in $B$ from $b$ to $b'$ followed by $b'x$ thus
+survives in $D_a$, so $a$ does not separate; similarly for $b$.
+
+For each triangle erase the edge opposite its separating center, forming
+$F$. An edge lies in at most one triangle, so each erased edge $ab$
+is replaced by retained edges $ax,xb$ and $F$ is connected.
+Every retained edge of $H[N(x)]$ has its ends in the same component
+of $D_x$, else its triangle would also have center $x$. Hence $F-x$
+still separates $a,b$. The erased pairs at $x$ form a matching.
+
+If $uv$ were a bridge of $F$, any erased edge crossing its two sides
+would have its replacement path using $uv$, so would touch $u$ or $v$.
+Two nonsingleton sides would make $\{u,v\}$ a clique cutset in $H$.
+A singleton side has degree at most two in $H$ since $uv$ is in at
+most one triangle, giving a pendant vertex or a degree-two triangle
+vertex, both impossible. Thus $F$ has no bridge. Its blocks are induced
+in $H$ because erased pairs are separated by their centers. They are
+triangle-free, hence bipartite by perfection, and contain cycles of
+length at least six. This proves case 3 and completes Lemma~\ref{str}
+subject to the following argument.
+
+\section{Separation with the hub deleted}\label{wheel}
+Continue in the prism-free and appearance-free case of
+Appendix~\ref{structure}. Fix $x$ and put $M=E(H[N(x)])$, a matching.
+The common-edge argument below parallels the secured $1$-rack
+argument of Chudnovsky and Lo \cite[Lemmas 3.7.5--3.7.7]{CL}.
+We give the argument for the present class and derive separation
+directly for routes avoiding $x$, rather than invoking
+\cite[Lemma 3.7.11]{CL}.
+
+On any hole off $x$ the number of $M$-edges is even unless $x$ sees
+exactly two consecutive vertices. For at least three neighbors use
+the gap argument above; for fewer inspect directly. Call the exception
+\emph{anchored} at its one $M$-edge. On a wheel rim $W$ label vertices
+by the parity of $M$-edges along $W$ from a fixed start; this is
+well-defined. We use the attachment rule of \cite[Lemma 3.7.1]{CL}:
+a connected set outside $W$ and $x$ with no neighbor at $x$ attaches
+on $W$ only to vertices of one parity or just the ends of an $M$-edge.
+
+Here are the complementary exclusions for that rule. An even or
+long odd prism in the complement would give a diamond in $H$ by
+\cite[Lemma 3.6.9]{CL}. A bipartite subdivision of $K_4$ contains
+two vertex-disjoint paths of length two: in a $2+2$ shore split of
+branch vertices use the two same-shore branches; for three on one
+shore use the branch between the first two and the two incident edges
+at the third toward those two. Same-shore branches have length at
+least two. Thus the complement of its line graph contains a four-cycle
+between the two pairs of edge vertices. This excludes a complementary
+$K_4$ appearance. Equivalently, $H$ is in class $\mathcal F_6$ of
+\cite{SP} (also no double diamond), and the alternatives of
+\cite[16.2]{SP} would require another hub vertex sharing two neighbors
+with $x$ or three consecutive $x$-neighbors on the rim, both impossible.
+
+\paragraph{No common edge.}
+We show no $uv\in M$ lies on both a wheel rim $W$ and an anchored
+hole $P$. Write each as $uv$ and a route from $u$ to $v$, with interiors
+$W^*,P^*$; $P^*$ misses $N(x)$. If $P^*$ meets $W^*$, follow the
+$P$-route between successive visits to $W$, including $u,v$. Each
+segment preserves parity: a single edge is a rim edge outside $M$;
+for a longer segment apply the attachment rule to its interior
+(the adjacent exceptional endpoints would chord $P$). This contradicts
+the opposite labels of $u,v$. Thus the interiors are disjoint, and
+applying the rule to $P^*$, which sees both $u,v$, makes them
+anticomplete.
+
+Since $\{u,v,x\}$ is not a clique cutset, take a connector
+$f_1,\ldots,f_m$ outside the holes and $x$ from $P^*$ to $W^*$:
+$f_1$ touches $P^*$ and $f_m$ touches $W^*$. Minimize the total
+number of vertices in the configuration and take a shortest connector
+there. It is induced, and only its first and last vertices can touch
+the respective interiors. The connector sees $x$, by the rule applied
+to its union with $P^*$ otherwise. No connector vertex sees both $u,v$;
+one seeing either cannot see $x$, since it is exterior to the triangle
+$uvx$.
+
+\paragraph{Both ends see the connector.}
+Among contacts along the connector take consecutive ones of different
+types. Their segment closes with $u,v,uv$ to a hole, anchored or a
+wheel rim. If anchored, keep $W$ and replace $P$; otherwise keep $P$
+and replace $W$. The remaining connector to the kept hole is available
+along the old one (direct contact of interiors was excluded). This
+omits the replaced hole's old interior, contradicting minimality.
+
+\paragraph{Only one end sees the connector.}
+Say this is $u$. Write the $W$-route as $u,w_1,\ldots,w_r,v$.
+Let $f_i$ be the last $u$-contact and $k$ largest with $f_mw_k$ an
+edge. For $k>1$ the hole $u,f_i,\ldots,f_m,w_k,\ldots,w_r,v,u$
+would either give a smaller wheel configuration with $P$, omitting
+$w_1$, or be anchored. If anchored, the suffix $f_i,\ldots,f_m$
+misses $N(x)$ yet attaches to nonadjacent $u,w_k$ of opposite rim
+parities (the route from $w_k$ to $v$ has no $M$-edge). Thus $k=1$.
+
+Go from $v$ through $P^*$ to $f_1$ by a shortest such route, follow
+the connector, and return via $w_1,\ldots,w_r,v$. This hole has even
+$M$-count since it contains $v$ and another rim $M$-edge disjoint
+from $uv$. As $w_1$ misses $x$ and the $W$-route has odd $M$-count,
+the connector has odd $M$-count. But split it at all $u$-contacts.
+The head closes via $u$ and a shortest route from $u$ through $P^*$
+to $f_1$, each middle interval via $u$, and the tail via $w_1,u$.
+Each nonzero interval closes to a hole or triangle, with no added
+$M$-edge and with $u$ an isolated $x$-neighbor on this cycle. It thus
+has even $M$-count (in a triangle both neighbors of $u$ miss $x$).
+Zero intervals count zero, a contradiction.
+
+\paragraph{Neither end sees the connector.}
+For each end form a hole from it through $P^*$ to $f_1$, along the
+connector and back through $W^*$ to that end, using closest contacts
+from the chosen end on both routes. Each hole has even $M$-count
+since the chosen end is an isolated $x$-neighbor there. Now combine
+the $P$-side at $v$ with the $W$-side at $u$, closing by $uv$. If
+chordless its count differs by one from the $u$-hole (the $P$-side
+adds none), impossible since the connector sees $x$ and so this
+cannot be anchored. The only possible chords are from $u$ to its
+first $P$-interior vertex, or from $v$ to its first $W$-interior
+vertex. Thus either $f_1$ touches $P^*$ solely at its first vertex
+from $u$, or $f_m$ touches $W^*$ solely at its first from $v$.
+Interchanging $u,v$ gives the reverse disjunction. Since each interior
+has distinct first and last vertices, $f_1,f_m$ must attach solely at
+the first vertices from the same end on their respective routes.
+Then the two original holes have opposite $M$-parities: the shared
+connector and its incident edges cancel and the $W$-route contains
+an odd number of $M$-edges. This finishes the common-edge exclusion.
+
+\paragraph{From holes to separation.}
+Suppose a wheel edge $ab\in M$ admits a route from $a$ to $b$ in
+$D_x=H-x-M$. Choose a shortest one over all such wheel edges for
+this $x$. All its chords in $H$ lie in $M$. If the only chord is
+$ab$, closing gives an anchored hole (a triangle would give another
+common neighbor), just excluded. Otherwise traverse the route taking
+forward shortcuts along chords other than $ab$ whenever encountered.
+The result closes with $ab$ to a chordless cycle: any surviving chord
+would have been taken at its first endpoint since $M$ is a matching.
+At least one shortcut was taken. Thus the cycle has two disjoint
+$M$-edges, so it is a wheel rim. Any shortcut edge has a strictly
+shorter original subroute in $D_x$, contradicting minimality. This
+proves the required separation.
+
+\paragraph{Contributions.}
+The research system was designed and directed by vinnor. GPT-6.3 Astra
+agents developed and checked the argument, including a separate
+derivation of the hub-deleted separation, and prepared this exposition
+and the accompanying finite checks.
+
+\begin{thebibliography}{9}
+\bibitem{DEY}
+Y.~E. Demirci, T{\i}naz Ekim and M.~A. Y{\i}ld{\i}z,
+\href{https://doi.org/10.1007/s00373-023-02612-4}{Defective Ramsey
+numbers and defective cocolorings in some subclasses of perfect graphs},
+\emph{Graphs and Combinatorics} \textbf{39}, article 18 (2023).
+\href{https://arxiv.org/abs/2107.12031v1}{arXiv:2107.12031v1}.
+\bibitem{SP}
+M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n1-p02.pdf}{The strong perfect graph theorem},
+\emph{Annals of Mathematics} \textbf{164} (2006), 51--229.
+\bibitem{CL}
+M. Chudnovsky and I. Lo,
+\href{https://web.math.princeton.edu/~mchudnov/cliquecolor.pdf}{Decomposing
+and clique-colouring (diamond, odd-hole)-free graphs}.
+Numbering refers to the manuscript dated April 20, 2015.
+\end{thebibliography}
+\end{document}
