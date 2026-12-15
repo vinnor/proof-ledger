@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\textup{QED}\par}
+\newcommand{\chs}{\chi_S}
+\title{A twelve-vertex counterexample to the\\ \textit{S}-packing bridge inequality}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every packing sequence beginning \(2,4,s_3\) with \(s_3\ge9\),
+we give a twelve-vertex tree \(G\) with a bridge \(e\) for which
+\(\chs(G-e)=4\) and \(\chs(G)=8\). This answers the universal
+bridge question of Boruzanl{\i} Ekinci, Bujt\'as, G\"oz\"upek
+and Klav\v{z}ar negatively in their second-term-\(4\) regime.
+\end{abstract}
+
+\section{The question}
+Let \(S=(s_1,s_2,\dots)\) be an infinite nondecreasing sequence of
+positive integers. For a finite simple graph \(G\), an \(S\)-packing
+\(k\)-coloring uses labels \(1,\ldots,k\) and requires distinct
+vertices with common label \(i\) to have graph distance greater
+than \(s_i\); vertices in different components have infinite
+distance. Write \(\chs(G)\) for the least such \(k\); labels may
+be unused. We use the framework of Goddard and Xu~\cite{GX}.
+
+Boruzanl{\i} Ekinci, Bujt\'as, G\"oz\"upek and Klav\v{z}ar
+~\cite[Theorem 5.2]{EBGK} prove the half bound \(2\chs(G-e)\ge
+\chs(G)\) for all edges. Their Proposition 5.4 strengthens it
+to \(2\chs(G-e)\ge\chs(G)+1\) for bridges provided \(s_2\le2\)
+and \(\chs(G-e)\ge2\). In \cite[\S6, p.~85, third bullet]{EBGK}
+they ask about the stronger bound for bridges when \(s_1=2\)
+and either \(s_2=3\) with \(3\le s_3\le10\), or \(s_2=4\)
+with no additional restriction on \(s_3\). The example below
+answers the universal assertion in the second regime. It meets
+the nonvacuity condition of Proposition 5.4 and leaves two
+nontrivial components. It does not address the first regime.
+
+\begin{theorem}
+For every packing sequence \(S\) with \(s_1=2\), \(s_2=4\) and
+\(s_3\ge9\), there is a twelve-vertex tree \(G\) with a bridge
+\(e\) such that \(\chs(G-e)=4\) and \(\chs(G)=8\).
+Thus \(2\chs(G-e)<\chs(G)+1\).
+\end{theorem}
+
+\begin{proof}
+Take two vertex-disjoint paths \(A_0A_1\cdots A_5\) and
+\(B_0B_1\cdots B_5\), and join them by \(e=A_1B_1\). Within either
+side, distances are absolute index differences both before and
+after the deletion. The cross-distances in \(G\) are
+\(d_G(A_i,B_j)=|i-1|+1+|j-1|\), shown below.
+\[
+\begin{array}{c|rrrrrr}
+ i\backslash j&0&1&2&3&4&5\\ \hline
+ 0&3&2&3&4&5&6\\
+ 1&2&1&2&3&4&5\\
+ 2&3&2&3&4&5&6\\
+ 3&4&3&4&5&6&7\\
+ 4&5&4&5&6&7&8\\
+ 5&6&5&6&7&8&9
+\end{array}
+\]
+The diameter is nine, so any label at least three can be used
+at most once in \(G\), or once per component in \(G-e\).
+
+Call labels 1 and 2 low. Three uses of label 1 on a side would
+span at least six edges, and a repeated label 2 must use indices
+0 and 5. Thus at most four vertices in a side have low labels.
+If there are four, label 2 uses 0 and 5, and label 1 must use
+1 and 4, the sole pair at distance at least 3 among indices
+1 through 4. Consequently each side needs at least four labels.
+The row \( (2,1,3,4,1,2) \) colors a side with four labels,
+and may be reused in the other component of \(G-e\). Thus
+\(\chs(G-e)=4\).
+
+In \(G\), if each side has at most three low vertices, the total
+is at most six. Otherwise, say \(A\) has four and hence the
+forced pattern. Label 1 at \(A_1\) restricts uses of label 1 on
+\(B\) to indices 3, 4 and 5, which allow at most one use.
+Label 2 at \(A_0\) restricts uses of label 2 on \(B\) to
+indices 4 and 5, which also allow at most one. Thus the total
+of low vertices is at most six in all cases. The remaining
+at least six vertices need distinct labels at least three,
+so \(\chs(G)\ge8\).
+
+Conversely, the rows
+\[
+\begin{array}{c|rrrrrr}
+ A & 2&1&3&4&1&2\\
+ B & 5&6&7&8&1&2
+\end{array}
+\]
+give a valid coloring. In the order of the table, the cross
+pairs with label 1 have distances 4 and 7, and those with
+label 2 have distances 6 and 9. The repeated labels within
+\(A\) have distances 3 and 5, respectively; every other
+label is a singleton. This proves \(\chs(G)=8\).
+\end{proof}
+
+\section{Finite controls and scope}
+The accompanying standalone Python checker finds all distances
+by breadth-first search and tests every vertex subset for each
+possible label class. It starts with the empty union, adds disjoint
+classes label by label, and tests whether the full vertex set
+is reached. By induction each union is reachable exactly when
+it has a valid labeling by the colors processed. It checks
+the exact optima for \(G-e,G\) with the constant tail 9
+and tests an alternate tail 8, for which the optima are 4 and 7
+on these same graphs. The tail-8 witness repeats label 3 at
+distance nine, which fails at radius nine and tests the strict
+distance requirement. The computation is not needed by the proof.
+
+Holub, Jakovac and Klav\v{z}ar
+(\href{https://doi.org/10.1016/j.dam.2020.04.023}{Theorem~5.1(3)})
+prove \(\chs(P_5)=4\) for \(s_1=2\) and \(s_2\ge3\).
+Boruzanl{\i} Ekinci et al.~\cite[Theorem~3.8(vi)]{EBGK}
+recall this vertex-critical result and establish criticality for
+proper subgraphs. Restricting to a five-vertex subpath gives the
+component lower bound \(\chs(P_6)\ge4\) for the sequences here.
+This lower bound supplies neither the matching four-colouring
+of a component nor the obstruction in the joined tree.
+The two-copy bridge template already appears in the sharpness examples for \cite[Theorem~5.2(i), p.~83]{EBGK}; here we join two copies of \(P_6\) at their second vertices for the regime \(s_1=2,\ s_2=4,\ s_3\ge9\).
+
+The graph attains the known half bound. For comparison, the
+question paper's \(P_{14}\) example uses initial terms \(2,3\)
+and third term at least 11 \cite[\S6, pp.~84--85]{EBGK}.
+The path formulas of Boruzanl{\i} Ekinci et al.~
+\cite[Theorems~3.1 and~3.3(ii)]{EBGG} concern finite prefixes
+with \(s_1=1\), so they do not apply here. Their cycle results
+do not concern this bridge inequality.
+We make no minimum-order, priority or pointwise classification
+claim.
+
+\paragraph{Contributions.} The bridge question and half bound are
+due to the authors of \cite{EBGK}. The counterexample, its proof,
+and the standalone checker were prepared with AI assistance
+(GPT-6.3 Astra High).
+
+\begin{thebibliography}{9}
+\bibitem{EBGK}
+G. Boruzanl{\i} Ekinci, C. Bujt\'as, D. G\"oz\"upek and
+S. Klav\v{z}ar, \emph{\(S\)-packing chromatic critical graphs},
+Discrete Appl.\ Math.\ 385 (2026), 77--85.
+\href{https://doi.org/10.1016/j.dam.2026.01.024}{DOI};
+\href{https://arxiv.org/abs/2505.17369v1}{arXiv:2505.17369v1}.
+\bibitem{EBGG}
+G. Boruzanl{\i} Ekinci, C. Bujt\'as, D. G\"oz\"upek and A. G\"ur,
+\emph{\(S\)-packing chromatic critical paths and cycles},
+\href{https://arxiv.org/abs/2604.02267v1}{arXiv:2604.02267v1}.
+\bibitem{GX}
+W. Goddard and H. Xu,
+\emph{The \(S\)-packing chromatic number of a graph},
+Discuss.\ Math.\ Graph Theory 32 (2012), 795--806.
+\href{https://doi.org/10.7151/dmgt.1642}{DOI}.
+\end{thebibliography}
+\end{document}
