@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\textup{QED}\par}
+\title{A sharp tangency bound for bi-infinite curves\\with disjoint pairs allowed}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that the largest number of touching pairs among \(n\) arbitrary
+bi-infinite curves is \(\Theta(n\log n)\) when the arrangement is simple
+and each pair meets at most once. This closes the extremal gap recorded
+by Fuladi and Saghafian after their Theorem~6. No monotonicity or sweep
+assumption is used. The proof counts touches by splitting the cyclic
+order of the ends and using a topological first-touch argument.
+\end{abstract}
+
+\section{Statement}
+A curve is the image of an embedding \(\gamma:\mathrm R\to\mathrm R^2\)
+such that \(\|\gamma(t)\|\to\infty\) as \(t\to\pm\infty\). We consider
+finite families with no triple point and with at most one common
+point per pair. A meeting is either a crossing or a touch, according
+as the two branches of each curve alternate or do not alternate
+around the meeting. A pair may also be disjoint.
+
+\begin{theorem}\label{thm}
+Let \(T(n)\) be the maximum number of touching pairs among families of
+\(n\) such curves. Then \(T(n)=\Theta(n\log n)\) as \(n\to\infty\).
+\end{theorem}
+
+This is the arbitrary, at-most-one model defined by Fuladi and
+Saghafian~\cite[Section~1, pp.~1 and 4]{FS}. Their Theorem~6 and the
+paragraph following it give the previous gap between
+\(\Omega(n\log n)\) and \(O(n^{3/2})\). The linear bound for precisely
+one meeting per pair in their Corollary~4 is a different result.
+Our lower bound has disjoint pairs and does not address Pach's linear
+conjecture for arbitrary finite arcs with precisely one meeting per pair.
+
+\section{Disk model and separated families}
+On the one-point compactification of the plane, adjoin the common
+vertex at infinity. Subdivide the curves at the finitely many meetings
+and, if needed, at extra points so they form a finite embedded graph.
+Indeed properness extends each parameter line to a circle, and the
+quotient obtained by identifying the specified meeting points and
+the infinity points maps continuously and bijectively onto its image.
+Compactness then gives a homeomorphism. A small topological vertex disk
+at infinity can be taken to meet each incident branch once, as in
+Fuladi and Saghafian~\cite[Section~2]{FS}; all actual meetings lie outside
+it. Its complement is a closed disk \(D\) in which the curves are
+proper chords: each has two distinct boundary ends and otherwise
+lies in the open disk, and different chords have distinct ends.
+This construction is topological and needs no round circle that
+intersects every untruncated end just once.
+
+For two chords, the crossing switches sides of the other chord and a
+touch does not. By the Jordan curve theorem, with at most one meeting,
+the chords cross if and only if their four boundary endpoints alternate.
+A chord avoiding crossing another stays on one side, except possibly
+at its unique touch. Along any chord the portion strictly on a prescribed
+side of a second chord is an interval after same-family touches have
+been detached. Such detachments are possible independently in small
+pairwise disjoint meeting disks, since the two branches at a touch do
+not alternate and no third chord is present.
+
+\begin{lemma}[Separated ends]\label{sep}
+If red chords have both their ends in one boundary interval and blue
+chords both their ends in a disjoint interval, there are at most
+\(3(r+b)\) red--blue touches, where \(r,b\) are the numbers of chords.
+\end{lemma}
+\begin{proof}
+Across colours there are no crossings by endpoint parity. Detach
+touches within each colour. For any fixed red chord the red--blue
+touches on it all lie strictly on the side of each other red chord
+containing the blue interval: the blue chord does not cross that
+other red chord, and a third chord is not present at the touch.
+The intersection of these strict-side conditions along the fixed
+chord is an interval. Trim the chord to a subarc containing its
+touches and lying in that interval. Do the same for blue chords;
+ignore chords with no touches. Now same-colour subarcs are disjoint.
+At each remaining touch use a small disk to separate the two
+subarcs and join them by a short edge. The subarcs can then be
+contracted to obtain a simple planar graph whose edges are the
+touches. One edge per pair is guaranteed by the hypothesis.
+The stated linear bound follows, including families of fewer
+than three chords. The trimming reduces this lemma to a contact
+graph. Ackerman, Keszegh and P\'alv\"olgyi~\cite[Theorems~1 and~\(1'\)]{AKP}
+give the linear bound and its short-connector reformulation for
+at-most-once arrangements that are disjoint within each colour.
+Their Theorem~2 treats the different setting of grounded connectors
+without the at-most-once restriction. Here the trimming gives disjoint
+subarcs only for the separated families under consideration.
+\end{proof}
+
+\section{A topological first-touch lemma}
+There is an indirect proof of the next local bound using earlier
+results. With the two endpoint blocks \(X\cup Y\) and \(Z\) already
+given, the acyclicity argument of Fuladi and
+Saghafian~\cite[Section~3, Claim~16]{FS} and their subsequent
+source--sink augmentation apply even if some pairs are disjoint.
+That part of their proof preserves the order at the source fan and
+gives a monotone drawing with the two colours in separate start
+blocks. Ackerman and Keszegh's first-touch rule
+\cite[Section~4.1, Lemma~2]{AK} then gives the local linear bound.
+The proof below gives a direct parity argument instead, without
+imposing a common left-to-right order on the meetings.
+
+\begin{lemma}[Three intervals]\label{three}
+For three disjoint open boundary intervals \(X,Y,Z\) in cyclic order,
+orient each red chord from \(X\) to \(Z\) and each blue chord from
+\(Y\) to \(Z\). There are at most \(r+b\) red--blue touches.
+\end{lemma}
+\begin{proof}
+It suffices to prove that each red--blue touch is the first such
+touch along at least one of its two oriented chords. Otherwise let
+\(r,b\) touch at \(p\), with \(r\) touching a blue \(b'\) first
+at some earlier point \(q\), and \(b\) touching a red \(r'\) at
+an earlier point \(z\). Here \(r'\ne r\) and \(b'\ne b\).
+The initial segments of \(r,b\) up to \(p\) and the boundary arc
+joining their starts without passing through \(Z\) bound a Jordan
+disk \(P\). Write \(r_0,b_0\) for those initial segments.
+
+At the open segment \(b_0\) the inside of \(P\) is locally the side
+of \(b\) containing \(X\): it is so near the start of \(b\) and cannot
+switch along that segment. As \(r'\) starts in \(X\) and touches \(b\)
+at \(z\) without crossing it, both arms of \(r'\) at \(z\) are on
+this side, hence locally inside \(P\). In the same way both arms of
+\(b'\) at \(q\) are locally inside \(P\).
+
+After \(z\), \(r'\) must leave \(P\), since its endpoint on \(Z\) is
+outside. It cannot meet the ground boundary arc in its interior,
+cannot meet \(b\) again, and cannot pass through \(p\) since there
+are no triple points. It therefore exits by crossing \(r_0\) at a
+point \(x\). This is its unique meeting with \(r\), and \(z\) is its
+unique meeting with \(b\). Therefore the portion of \(r'\) from its
+start to \(x\) stays in \(P\), with only the auxiliary boundary touch
+at \(z\). In particular its start lies on the ground arc. Similarly
+\(b'\) starts on the ground arc, touches \(r_0\) at \(q\), and has
+a first exit across \(b_0\) at \(y\).
+
+In order around \(\partial P\), the endpoints of the two clipped
+paths to \(x\) and \(y\) are
+\[
+ \operatorname{start}(r'),\quad\operatorname{start}(b'),\quad y,\quad x .
+\]
+They do not alternate. Push their auxiliary boundary touches
+\(z,q\) slightly inside \(P\) in disjoint small disks missing the
+other path. This does not change their mutual meetings and makes
+both paths proper chords of \(P\). They cannot cross, by parity and
+the at-most-one condition. However, the two shorter paths ending at
+\(z,q\) were already proper chords of \(P\), with endpoints in order
+\[
+ \operatorname{start}(r'),\quad\operatorname{start}(b'),\quad z,\quad q .
+\]
+These ends alternate, so the shorter paths must cross. This is a
+contradiction. Thus every touch is counted by marking the first
+red--blue touch on each chord that has one.
+\end{proof}
+
+\section{Allocation to one binary split}
+Cut the boundary order at a gap and recursively split the list of
+\(2n\) endpoints into two consecutive parts with sizes differing by
+at most one. At an internal node \(u\) write \(u_L,u_R\) for its
+children. Every endpoint belongs to at most \(\lceil\log_2(2n)\rceil\)
+internal nodes. For two touching chords, call the chord with earliest
+endpoint \(A\); their word is \(AABB\) or \(ABBA\).
+
+For \(AABB\), use the node that splits the second and third
+endpoints. At that node, take the family whose later end lies in
+\(u_L\) and the family whose earlier end lies in \(u_R\).
+All ends of the first family precede the split and all ends of the
+second follow it. Lemma~\ref{sep} bounds their contacts.
+
+For \(ABBA\), let \(x_1<x_2<x_3<x_4\) be the four endpoints, and
+let \(u\) split \(x_1,x_2\) and \(v\) split \(x_3,x_4\). These nodes
+are distinct since their cuts are in disjoint gaps. Suppose \(u\)
+does not contain \(v\). The whole node \(u\) lies before \(x_4\);
+otherwise \(x_3,x_4\) would both be in \(u\), so \(v\) would be
+contained in \(u\). At \(u\), \(A\) belongs to the outer family,
+with one end in \(u_L\) and the other in the suffix after \(u\);
+the first end of \(B\) lies in \(u_R\). There are two cases.
+\begin{itemize}
+\item If the other end of \(B\) is after \(u\), use Lemma~\ref{three}
+for the two families from \(u_L,u_R\) to the suffix.
+\item If that end is in \(u_R\), treat all chords with both ends in
+\(u_R\) as the second family. The outer family has both ends in the
+complementary circular interval, so Lemma~\ref{sep} applies.
+\end{itemize}
+If \(u\) contains \(v\), reverse the endpoint order, interchanging the
+children in the \emph{same} tree. In this order the first split is
+\(v\), which does not contain \(u\), and the same rules apply.
+Intervals in these rules can be taken open and separated by gaps
+between successive endpoints.
+
+Thus at each node there are at most five family pairs: one
+\(AABB\) pair and both nested cases in each direction. Every member
+of any family has at least one end at the node. Each lemma bounds
+contacts by a constant times the membership count. Summing over the
+family pairs and then over nodes counts all touches (overcounting is
+harmless), giving \(O(n\log(2n))\) including the disk model of
+Theorem~\ref{thm}.
+
+\section{Attainment and finite controls}
+The \(x\)-monotone lower bound of Ackerman and Keszegh
+\cite[Theorems~6 and~15, Fig.~7]{AK} already lies inside our class;
+they credit Pach and Sharir~\cite[Theorem~2]{PS} for the earlier
+order bound via vertical visibility and acknowledge Rom Pinchasi
+for suggesting ingredients of their monotone arguments.
+Here is an explicit adjacent-event
+version of the two-band lower construction. At size \(2m\) put two
+\(m\)-wire arrangements in disjoint vertical bands. At their right
+ends name the wires by current order \(a_1,\ldots,a_m,b_1,\ldots,b_m\).
+For \(i=1,\ldots,m\), move \(b_i\) across \(a_m,\ldots,a_{i+1}\),
+then make it touch \(a_i\) without swapping. At each stage all these
+operations are between adjacent wires: the preceding pairs have
+already been interleaved, and the remaining \(a\)- and \(b\)-lists
+are still consecutive. Realize each swap by linear interpolation
+inside a separate horizontal interval, and a touch by making the
+two adjacent wires meet and return to their original levels.
+Other wires stay at distinct horizontal levels. Extend by horizontal
+rays at either end.
+
+Only cross-band pairs meet in this stage, each at most once, with
+\(m\) new touches and no triple points. With one wire as base this
+gives exactly \(k2^{k-1}\) touches at size \(2^k\), and the curves
+are proper. Adding disjoint horizontal wires above the arrangement
+pads the largest power of two not exceeding \(n\), giving
+\(\Omega(n\log n)\) for all sufficiently large \(n\).
+
+The standalone Python checks exhaust endpoint-pair allocations for
+lists up through 32 ends and replay the lower construction through
+512 wires, including adjacency and repeated-pair controls. They are
+not topological tests and do not replace the disk arguments.
+The upper-bound contribution is the allocation of all touching
+pairs in an arbitrary cyclic endpoint order to local family pairs
+at a single split per touch. The local first-touch bound has the
+indirect proof cited above, and the binary recurrence itself is
+already present in the monotone result~\cite[Theorem~15]{AK}.
+This work was developed and written with AI assistance
+(GPT-6.3 Astra High). No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{FS} N. Fuladi and M. Saghafian,
+\emph{Characterizing Touching Graphs of Bi-infinite 1-intersecting
+Curve Arrangements}, \href{https://arxiv.org/abs/2612.12109v1}{arXiv:2612.12109v1} (2026).
+\bibitem{AK} E. Ackerman and B. Keszegh,
+\emph{On the Maximum Number of Tangencies Among 1-Intersecting Curves},
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2026.2}{SoCG 2026, 2:1--2:15};
+full version \href{https://arxiv.org/abs/2603.11885v1}{arXiv:2603.11885v1}.
+\bibitem{AKP} E. Ackerman, B. Keszegh and D. P\'alv\"olgyi,
+\emph{On tangencies among planar curves with an application to coloring
+L-shapes}, \href{https://doi.org/10.1016/j.ejc.2023.103837}
+{European J. Combin. 121, 103837} (2024).
+\bibitem{PS} J. Pach and M. Sharir,
+\emph{On Vertical Visibility in Arrangements of Segments and the Queue
+Size in the Bentley--Ottmann Line Sweeping Algorithm},
+\href{https://doi.org/10.1137/0220029}{SIAM J. Comput. 20(3), 460--470} (1991).
+\end{thebibliography}
+\end{document}
