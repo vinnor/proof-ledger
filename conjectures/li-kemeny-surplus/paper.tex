@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Fixed-surplus maximizers of the nonbacktracking Kemeny constant}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed cyclomatic number greater than two, we classify all maximizers of the directed-edge nonbacktracking Kemeny constant at every order. The extremizers form a finite, effectively computable list of arithmetic subdivision families, with no optimization left for a given order. For cyclomatic number three, the maximizer is unique at every feasible order; from order ten onward it consists of three balanced cycles joined to a new vertex by one bridge per cycle.
+\end{abstract}
+\section*{Scope and prior work}\label{scope-and-prior-work}
+
+Let \(G\) be a connected, simple, undirected graph with \(n\) vertices, \(m\) edges and minimum degree at least two. Its cyclomatic number is \(r=m-n+1\). The nonbacktracking walk starts at a directed edge and chooses uniformly among continuations that do not reverse that edge. The Kemeny constant \(K_E^{nb}\) is the expected first hitting time of a target edge chosen uniformly from all \(2m\) directed edges, taking the self hitting time to be zero. The two orientations are different states.
+
+We answer the last question in Li, Sun and Yang (Section~6): for every fixed integer \(r>2\) and every prescribed order \(n\), determine all maximizers of \(K_E^{nb}\) among these graphs. The unrestricted leading-asymptotics question in the same section and the vertex first-hitting analogue are not addressed.
+
+Breen et al.~developed the directed-edge constant and derived cycle-barbell formulas. Li, Sun and Yang classified all bicyclic maximizers and used degree-two suppression and a weighted kernel determinant (their Section~5). We use the same underlying kernel representation and instead evaluate phase hitting times directly. The additional ingredients are strict curvature on the fixed-sum subspace, a bound on the rounding offsets, and finite comparison of affine subdivision families. The tricyclic case is also given in closed form.
+
+\textbf{Answer.} For each integer \(r>2\), the complete list, up to isomorphism, is a finite union of \textbf{arithmetic subdivision families}. Below are uniform explicit rules constructing the list from \(r\) alone. A family consists of a connected multigraph \(H\) on at most \(2r-2\) vertices and a progression of orders \(n=n_0+pt\) (\(0\le t\le T\) integral, possibly \(T=\infty\)), with an edge-length vector \(a+bt\) of integers. Replace each edge by a path of that length (a loop by a cycle), using fresh internal vertices. Include singletons. Take \textbf{all} applicable rows. No order-dependent graph search, integer optimization or implicit Kemeny test is needed to use the resulting list. Construction cost may grow rapidly with \(r\).
+
+In particular even the \textbf{number} of extremal isomorphism types is bounded solely in terms of \(r\) and eventually periodic in \(n\). On each eventual residue class, the maximum itself is a rational polynomial of degree at most two divided by \(2(n+r-1)\), minus \(1/2\). The theorem gives an effective structural classification.
+
+\section*{1. Finite cores and boxes}\label{finite-cores-and-boxes}
+
+Put \(m=n+r-1\). Make the following list without using \(n\):
+
+\begin{itemize}
+\tightlist
+\item
+  For \(1\le h\le 2r-2\), take all connected undirected multigraphs \(H\) on \(h\) labeled vertices with \(k=h+r-1\) edges and minimum degree at least three (loops count twice). Explicitly assign multiplicities totaling \(k\) to the \(h(h+1)/2\) unordered vertex pairs with repetition; discard failures. Number the edges.
+\item
+  Give each edge a lower bound \(c_i\): 3 on loops; in each nonloop parallel class, 1 on one distinguished edge and 2 on the others. Take all choices of distinguished edges, or just one per class modulo parallel permutations. Use \(x_i\ge c_i\) integral, \(\sum_i x_i=m\).
+\end{itemize}
+
+Indeed a connected graph as in the question has vertices of degree at least three since \(\sum_v(d_v-2)=2r-2>0\). Suppress all maximal degree-two stretches; no separate cycle component is possible. This preserves surplus, yields the stated vertex bound and permits loops and parallel edges. Conversely, precisely the restrictions that loops need length at least three and at most one path in each parallel class can have length one ensure simplicity. Subdivision gives \(h+m-k=n\) vertices. Graph isomorphism is exactly multigraph isomorphism preserving lengths, since the branch vertices and stretches are intrinsic.
+
+\section*{2. Matrix attached to the unweighted core}\label{matrix-attached-to-the-unweighted-core}
+
+Give every edge two distinct opposite darts, including on loops. With \(N=2k\), let \(P\) be the \(N\) by \(N\) transition matrix: uniformly choose an outgoing dart at the head other than the inverse. Only the actual inverse is excluded. Let \(J\) be the matrix with entries \(1/N\) and set \[
+Z=(I-P+J)^{-1}-J,\qquad L=Rx,\qquad (Rx)_a=x_{\mathrm{edge}(a)},\qquad S=2m.
+\] Here \(R\) is the dart-to-edge incidence matrix with one 1 in each row. Define \[
+d=R^T\operatorname{diag}(Z),\qquad
+B=R^T\left((Z+Z^T)/2-I/2\right)R,\qquad
+Q_m(x)=2m\,d^Tx-x^TBx.
+\] The diagonal is taken as a column. We claim \[
+K_E^{nb}=Q_m(x)/(2m)-1/2. \tag{1}
+\]
+
+Both row and column sums of \(P\) are one. Its underlying undirected transition graph is connected: at each vertex any two outgoing darts share an allowed predecessor since degree is at least three, and every incoming dart leads to an outgoing dart. The local sets connect along edges. A sink strongly connected component cannot have incoming mass either by double stochasticity, so the chain is irreducible. Hence \(I-P\) is invertible on the zero-sum space (a real harmonic vector is constant by propagating its maximum); \(Z\) is this inverse there and zero on constants.
+
+Expanded directed edges are pairs \((a,i)\) with \(0\le i<L_a\), counted from the start of dart \(a\). Movement along phases is deterministic, followed by a transition according to \(P\) to phase zero. This chain is irreducible and doubly stochastic as well. Hitting times have finite means by finite irreducibility (uniform positive chance to hit in a bounded block). For completeness the uniform-target mean is independent of start: for target \(b\) on any such chain of size \(s\) and matrix \(U\), the hitting column \(f_b\) satisfies \((I-U)f_b=\mathbf1-s e_b\) by first steps off \(b\) and zero column sum of the left side as a vector. Summing over \(b\) gives a harmonic vector.
+
+Let \(h_{ab}\) be the mean time from \((a,0)\) to \((b,0)\), zero at equality. First steps in whole stretches give \((I-P)h_{\cdot b}=L-S e_b\): the equation off \(b\) has cost \(L_a\) and summing determines the missing entry. Thus \[
+h_{ab}=(ZL)_a-(ZL)_b+S(Z_{bb}-Z_{ab}).
+\] The same missing entry says that first \textbf{return} to \((b,0)\) has mean \(L_b+(Ph_{\cdot b})_b=S\). Hence from \((a,i)\) to \((b,j)\) the mean is \[
+h_{ab}+j-i+S\,\mathbf1_{\{a=b,\ i>j\}}.
+\] For distinct darts the first entry must precede the target phase, and for a missed phase one must return. Average both ends independently and uniformly as in the directed-edge averaging of Li, Sun and Yang. The phase difference and the two \(ZL\) terms cancel, leaving \[
+\sum_b L_b Z_{bb}-L^TZL/S+\sum_b L_b(L_b-1)/(2S),
+\] which is (1). No periodicity assumption is involved.
+
+\section*{3. Strict curvature, even with bridges and loops}\label{strict-curvature-even-with-bridges-and-loops}
+
+For every \(v\) with \(\sum_i v_i=0\), write \(w=Rv\), \(y=Zw\). Then \(w=y-Py\) and \[
+v^TBv=w^Ty-\|w\|^2/2=(\|y\|^2-\|Py\|^2)/2\ge0.
+\] This is rowwise Jensen followed by column sums. Equality requires \(y\) constant on every row support. The common predecessor observation forces a common value \(g(u)\) on all darts leaving \(u\). Therefore \(w_{uv}=g(u)-g(v)\) is antisymmetric under inversion. But \(Rv\) is symmetric, so \(v=0\). In particular all the inverses in the following rule exist. This strictness on the fixed-sum hyperplane, not merely a low-dimensional parametrization, permits the finite classification.
+
+\section*{4. The list rule (all sizes, including all ties)}\label{the-list-rule-all-sizes-including-all-ties}
+
+For every box of Section~1 and every subset \(F\) of its edges set \(x_i=c_i\) outside \(F\). For \(F=\varnothing\) insert the single candidate \(x=c\) at \(m=\sum c_i\). Otherwise choose \(j\in F\) and put \[
+u=c+(m-\textstyle\sum c_i)e_j,\quad
+V=[e_i-e_j:i\in F\setminus\{j\}],\quad
+A=V^TBV,\quad z_*=A^{-1} V^T(md-Bu).
+\] Empty matrices for \(|F|=1\) produce just \(x=u\). For every other case calculate, once for this face, \[
+D_i=\tfrac12\sum_s |(A^{-1})_{is}|A_{ss}.
+\] Take all \[
+x=u+Vz,\qquad
+z_i=\lfloor(z_*)_i\rfloor+t_i,\qquad
+-\lceil D_i\rceil\le t_i\le\lceil D_i\rceil,\quad t_i\in\mathbb Z.
+\tag{2}
+\] Require \(x_i\ge c_i+1\) on \(F\). There are only boundedly many offsets depending on \(r\), not \(n\).
+
+\textbf{Why this contains every winner.} In any maximizing graph's box take \(F\) to be exactly the coordinates above their bounds. Write its lengths as \(u+Vz\) with \(z\) integral. Each single \(\pm1\) change of \(z_i\) is feasible in the original box, even when it changes the active face. On the face the score is a constant minus \((z-z_*)^TA(z-z_*)\). Comparing those two neighbors gives \(|[A(z-z_*)]_i|\le A_{ii}/2\). Multiplication by \(A^{-1}\) gives \(|z_i-(z_*)_i|\le D_i\), which implies (2) by integrality. No sufficiency of single exchanges is assumed.
+
+\textbf{Compile away all comparisons.} Use the lcm \(p\) of denominators of the rational slopes of the entries of all \(z_*(m)\) (empty lcm 1). In each residue \(m\bmod p\), floors in (2) are affine in the progression index. Restrict to \(n=m-r+1\ge1\) and apply the stated linear feasibility inequalities; each candidate survives on an integer interval, possibly empty, a singleton or a ray. Attach to it the rational quadratic \(Q_m(x)\) by substitution. For each row delete its overlap with each other original row \textbf{only where the other's polynomial is strictly greater}. This is explicit finite interval arithmetic: split at the real roots of the polynomial difference, keep equality endpoints, handle constant and identically zero differences directly. Rational quadratic root comparisons with integers are exact by squaring with sign checks. The remaining intervals, translated to start at index zero, are the answer. For duplicate-free rows delete agreement with any earlier surviving row under any of the finitely many core isomorphisms, including parallel-edge permutations; these are just linear equalities. All steps use \(r\) only.
+
+Every row point is a valid graph, and at each feasible order the list before deletion includes every true maximizer by the neighbor argument. Formula (1) makes precisely the strict losers disappear. This proves both directions, including small orders. Only finitely many interval endpoints occur, proving eventual periodicity of the number of isomorphism classes and the asserted value formula. In particular, after preprocessing, for a prescribed binary order the lengths are obtained by residue lookup, interval membership and affine evaluation, not enumeration of compositions of \(m\). This answers the fixed-surplus question, not the unrestricted asymptotic question.
+
+\section*{Tricyclic graphs: closed form}\label{tricyclic-graphs-closed-form}
+
+For \(r=3\) there is \textbf{exactly one} maximizer up to isomorphism at each feasible order. For \(n\ge10\), take \textbf{three disjoint cycles of as equal lengths as possible summing to \(n-1\)}, add a vertex and join it to one vertex on each cycle. With \(m=n+2\), its score \(Q_m=2m(K_E^{nb}+1/2)\) is \[
+(55/9)m^2-10m-3-(10/9)\mathbf1_{3\nmid m}.
+\] For \(n<4\), \(n+2>\binom n2\); at the remaining orders the complete table is below. Each two-digit token is an unordered edge of the core (00 is a loop), and the successive digits of the length string are its subdivision lengths in that order.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+n & edges & lengths & score \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 & 01 02 03 12 13 23 & 111111 & 139 \\
+5 & 01 01 02 02 12 & 12121 & 2846/15 \\
+6 & 00 01 02 12 12 & 31112 & 793/3 \\
+7 & 00 01 12 12 12 & 31122 & 1857/5 \\
+8 & 00 01 12 12 12 & 41122 & 2352/5 \\
+9 & 00 01 02 11 22 & 31133 & 622 \\
+\end{longtable}
+
+\subsection*{Finite certificate and passage to all orders}\label{finite-certificate-and-passage-to-all-orders}
+
+Use the notation and strict curvature of the general classification. At a nonnegative unit-sum vector \(b\) on a core, set \(a=Q_1(b)\), \(g=2(d-Bb)\), \(\ell_i=\max_j g_j-g_i\). If \(\ell^Tb=0\) then the tangent bound at \(mb\) gives \[
+Q_m(x)\le a m^2-m\ell^Tx\le a m^2-m\ell^Tc.
+\] No graph of size 1 is invoked: \(Q_1\) is the homogeneous normalization. To find witnesses, profile() tries the stationary points on each nonempty support via the face rule with lower bounds zero, retains a best nonnegative one, and checks the zero-loss condition directly. Thus the bound needs no completeness assumption on the search for witnesses.
+
+Run \textbf{python3 verify.py} (standard library, assertions enabled). It generates core edge multisets on 1 through 4 vertices of the required sizes, tests degrees and connectivity and takes lexicographically least vertex relabelings. This leaves 15 types. Parallel permutations allow one distinguished edge in each parallel class. Matrix inversion and score arithmetic are exact. The certificate checks:
+
+\begin{itemize}
+\tightlist
+\item
+  For the three-cycle star core (edges 00 01 12 13 22 33), \(a=55/9\); losses are zero on loops and \(10/3\) on each bridge. For every other type either \(a\le16/3\) or \(a=6\) and \(\ell^Tc\ge15/2\).
+\item
+  For \(6\le m\le24\), finite() tests every length vector by recursively assigning the first coordinate up to the remaining mass less required bounds, skipping a whole core only when its tangent upper bound is \textbf{strictly} below a score already attained. The assertions check the displayed exceptions and \textbf{all} maximizing length vectors for \(12\le m\le24\) against precisely the permutations of balanced loop lengths and unit bridges. They also check the stated score. As the balanced vector is affine on each residue modulo 3, three distinct checks on each residue prove the quadratic identity there for all \(m\ge12\).
+\end{itemize}
+
+Now let \(m\ge25\). The balanced score is at least \((55/9)m^2-10m-37/9\), strictly above both \((16/3)m^2\) and \(6m^2-(15/2)m\) (subtract and check positivity and positive derivatives at 25, with positive quadratic coefficients). Only the star remains. If its bridges sum to at least four, even the tangent bound \((55/9)m^2-(40/3)m\) is strictly smaller. With unit bridges the score is symmetric in the three loop lengths and strictly concave at fixed sum. A difference of at least two can be reduced by one unit transfer, a strict convex combination of the vector and its transposition, strictly improving the score. The balanced permutations are isomorphic. This proves the assertion.
+
+Additional independent controls solve the original first-hit equations on actual expanded graphs, compare the face rule to small brute-force boxes, reject non-simple subdivisions and distinguish a strictly worse imbalance. The script is a finite proof component only for this specialization.
+
+\section*{Verification and contributions}\label{verification-and-contributions}
+
+The general finite-family theorem is proved without a computer calculation. The tricyclic specialization uses the companion exact Python checker for the finite core profiles and the finite range stated above. Its separate small-box, first-hit and invalid-subdivision controls do not enumerate graph orders without bound or formally verify the proof.
+
+Li, Sun and Yang posed the fixed-cyclomatic-number problem and provided the bicyclic and kernel results. The phase-score and curvature argument, affine family rule, tricyclic specialization, and Python checks were developed in an AI-assisted investigation (GPT-6.3 Astra High). No mathematical priority claim is made.
+
+\section*{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  W. Li, W. Sun and Y. Yang, \emph{Extremal problems for nonbacktracking Kemeny's constant}, \href{https://arxiv.org/abs/2612.12817v1}{arXiv:2612.12817v1}, 2026. See Section~2 for conventions, Section~5 for the kernel calculation and Section~6 for the question.
+\item
+  J. Breen, N. Faught, C. Glover, M. Kempton, A. Knudson and A. Oveson, \emph{Kemeny's constant for nonbacktracking random walks}, Random Structures \& Algorithms, \href{https://doi.org/10.1002/rsa.21144}{doi:10.1002/rsa.21144}.
+\end{enumerate}
+
+\end{document}
