@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{thm}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\edges}{\mathcal E}
+\newcommand{\lp}{\operatorname{LP}}
+\title{A multiscale obstruction to the pair-inequality LP}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.9em}
+\begin{abstract}
+The pair inequalities in Bence-Muk's relaxation prevent two particular
+edges from both receiving weight $2/3$. We show that, at large ranks,
+one can still give this weight to nearly every edge. The construction
+measures positive and negative deviations from density $1/3$ on
+geometrically spaced prefixes.
+\end{abstract}
+
+\section{The question and the result}
+Fix an integer $r\ge 2$, set $n=3r+1$, and write $[t]=\{0,\ldots,t-1\}$.
+Let $\edges=\binom{[n]}r$ and $N=\binom nr$. For increasing tuples
+$e,a\in\edges$, write $e\succeq a$ if $e_i\ge a_i$ in every position.
+Let $\tau=(2,5,\ldots,3r-1)$. Following Bence-Muk
+\cite[Secs.~2 and 4, Lemma~4.1]{BM}, let $\lp_r$ be the maximum of
+$\sum_{e\in\edges}x_e$ over real $0\le x_e\le1$ subject to
+\begin{align*}
+\mathrm{(S)}\quad &x_u\le x_v &&\text{if }u\succeq v,\\
+\mathrm{(T)}\quad &x_e=0 &&\text{if }e\succeq\tau,\\
+\mathrm{(M)}\quad &x_a+x_b+x_c\le 2
+   &&\text{if }a,b,c\text{ are pairwise disjoint},\\
+\mathrm{(P)}\quad &x_e+x_c\le1
+   &&\text{if some }a,b\text{ satisfy }e\succeq a,\ e\succeq b\\
+&&&\text{and }a,b,c\text{ are pairwise disjoint}.
+\end{align*}
+All indices range over $\edges$. There is no disjointness requirement
+on $e,c$. The two-star, consisting of all edges meeting $\{0,1\}$,
+has size $U(n,r)=N-\binom{n-2}{r}$. Its indicator satisfies (S) and
+(T); it satisfies (M) since three disjoint edges cannot all hit two
+points. For (P), if $e$ is in the star then (S) puts both $a,b$ there,
+so $c$ is not. Is $\lp_r=U(n,r)$ for every $r\ge2$, as asked in
+\cite[Question~6.2, p.~7]{BM}?
+
+\begin{thm}
+No. For every integer $r\ge4^{600000}$ an explicit rational feasible
+vector has sum greater than $U(3r+1,r)+(29/1500)N$. In fact
+\[
+\lim_{r\to\infty}\frac{\lp_r}{N}=\frac23,\qquad
+\lim_{r\to\infty}\frac{U(3r+1,r)}N=\frac59.
+\]
+\end{thm}
+This concerns the fractional LP only, not the integer Erd\H{o}s
+Matching Conjecture. We do not determine the first failing rank.
+
+\newpage
+\section{How the pair rows restrict the support}
+Choose any integer $m\ge1$ with $T=4^m$ and $T^3\le r$.
+For $j=1,\ldots,m$ set
+\[
+t_j=4^j,\qquad
+W_j(e)=\frac{3|e\cap[t_j]|-t_j}{2^j},
+\qquad L_\pm(e)=\frac1m\sum_{j=1}^m(\pm W_j(e))_+,
+\]
+where $z_+=\max(z,0)$. Use the rational vector
+\[
+G=\{e\in\edges:L_+(e)>3/8,\ L_-(e)<3/4\},\qquad
+x_e=\tfrac23\,\mathbf 1_{\{e\in G\}}.
+\]
+If $u\succeq v$, each prefix contains at most as many points of $u$
+as of $v$. Thus $L_+(u)\le L_+(v)$ and $L_-(u)\ge L_-(v)$, proving
+(S). Since $|\tau\cap[t]|=\lfloor t/3\rfloor$ for $0\le t\le n$,
+$L_+(e)=0$ for $e\succeq\tau$, proving (T). The box and (M) follow
+from $0\le x_e\le 2/3$.
+
+For any witnesses in (P) and any prefix,
+\[
+2|e\cap[t]|+|c\cap[t]|
+\le |a\cap[t]|+|b\cap[t]|+|c\cap[t]|\le t.
+\]
+Hence $-W_j(c)\ge 2W_j(e)$. Taking positive parts and averaging gives
+$L_-(c)\ge2L_+(e)$. If $e\in G$, then $L_-(c)>3/4$, excluding $c$
+from $G$. Thus (P) holds even for $e=c$. This is why the construction
+tests deviations in both directions.
+
+\section{Concentration on independent prefixes}
+First replace membership on $[T]$ by independent Bernoulli$(1/3)$
+indicators. In this model $W_j$ sums $t_j$ independent copies of $Y$
+and divides by $\sqrt{t_j}$, where $Y$ is $2$ with probability $1/3$
+and $-1$ otherwise. Its mean, second and fourth moments are $0,2,6$.
+Only one index repeated four times or two indices repeated twice each
+contribute to the fourth moment, so
+\[
+\E W_j=0,\quad \E W_j^2=2,\qquad
+\E W_j^4=\frac{6t_j+24\binom{t_j}2}{t_j^2}=12-6/t_j.
+\]
+By H\"older,
+$2=\E W_j^2\le(\E |W_j|)^{2/3}(\E W_j^4)^{1/3}$.
+Using Cauchy--Schwarz for the upper bound and centring to split the
+absolute value, we obtain
+\[
+\frac38+\frac1{40}<\frac1{\sqrt6}
+\le\E(\pm W_j)_+=\tfrac12\E|W_j|
+\le\frac1{\sqrt2}<\frac34-\frac1{40}.
+\]
+Both tests thus have a margin greater than $1/40$ in expectation.
+
+\newpage
+The prefixes are nested, not independent. Fix either $f(w)=(\pm w)_+$.
+For $i<j$ we have $W_j=dW_i+Z$, with $d=2^{i-j}$ and $Z$ independent
+of $W_i$. The map $g(w)=\E f(dw+Z)$ is $d$-Lipschitz. Then
+$\Var g(W_i)\le\E(g(W_i)-g(0))^2\le2d^2$ and $\Var f(W_i)\le2$.
+Conditioning on $W_i$ and applying Cauchy--Schwarz yields
+\[
+|\Cov(f(W_i),f(W_j))|=|\Cov(f(W_i),g(W_i))|\le2d.
+\]
+Counting both orders of each off-diagonal pair,
+$\Var L_\pm\le(2+4\sum_{h\ge1}2^{-h})/m=6/m$.
+Chebyshev's inequality and a union bound now put the probability of
+failing at least one strict test at most $2\cdot40^2\cdot6/m=19200/m$.
+
+\section{The uniform layer and the limit}
+A uniform $e\in\edges$ gives the first $T$ draws without replacement
+from $n$ labelled objects with $r$ marked. Couple to draws with replacement:
+keep the labels if distinct, otherwise resample without replacement.
+The resulting tuple is uniform among distinct tuples, and the chance
+of a collision is at most $\binom T2/n$. With replacement the marks
+are independent Bernoulli$(r/n)$. Coupling them to Bernoulli$(1/3)$
+by the same independent uniforms costs at most $T|r/n-1/3|=T/(3n)$.
+As $\binom T2+T/3<T^2/2$ and $n>3T^3$,
+\[
+1-|G|/N\le 19200/m+\binom T2/n+T/(3n)<19200/m+1/(6T).
+\]
+For $m=200000$, $T^3=4^{600000}$, and the right side is at most
+$12/125+1/24=413/3000$. Therefore
+\[
+\frac{\sum_e x_e}{N}>\frac23(1-413/3000)=\frac59+\frac{29}{1500},
+\qquad \frac{U(n,r)}N=1-\frac{(2r+1)2r}{(3r+1)3r}
+=\frac{5r+1}{9r+3}<\frac59.
+\]
+For the limit take instead the largest $m$ with $4^{3m}\le r$.
+Then $m,T\to\infty$ and $|G|/N\to1$. Conversely a random permutation
+of $[n]$ gives three disjoint consecutive blocks of size $r$ and one
+unused point. Each block is uniform in $\edges$, so averaging (M)
+bounds $3\sum_e x_e/N$ by $2$ for every feasible vector. This proves
+the theorem. \hfill$\square$
+
+\newpage
+\section*{Related work and verification}
+Bence-Muk \cite[pp.~6--7]{BM} reports tightness for $2\le r\le7$,
+and describes the constant $2/3$ obstruction without threshold and
+pair inequalities. Hughes \cite[Theorems~13--14]{H} studies other
+barrier weights; \cite[p.~6]{BM} reports failures of (P) in examples
+of those constructions. In fact, using Hughes's one-based coordinates
+for this comparison only, take $r\ge4$ and $C=\{1\}\cup\{r+4,\ldots,2r+2\}$.
+Split the first $2r$ elements of its ordered complement alternately
+into $A,E$ so that $E\succeq A$. Taking $a=A$, $b=e=E$ and $c=C$
+gives a pair row. Both weights of \cite[Definition~16]{H} are $1$
+on $C$ and positive on $E$: its first entries are $3,5$, so $E$ is
+not a Raney set, and it has $\lfloor(r+2)/2\rfloor\ge3$ elements
+among the first $2r+2$ points. Thus neither weight works here.
+
+The rank-eight investigation \cite{rank}
+reports bounds and a restricted computation, not a counterexample.
+The large-rank family result and the biased-measure statement about
+fractional matching number in \cite{families} are different from
+optimizing fractional edge coordinates under (S)--(P).
+None of these computations or results is needed in the proof.
+
+The accompanying \texttt{verify.py} checks exact scalar arithmetic,
+enumerates local rows on small test grids, and exhibits a pair-row
+failure when the negative-part test is suppressed. It does not
+instantiate the large-rank vector or certify the asymptotic argument.
+The construction, proof and checks were developed with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{BM} D.-A. Bence-Muk,
+\emph{The Erd\H{o}s Matching Conjecture for families with no three
+pairwise disjoint edges: the cases $r=4,5$ and $6$},
+\href{https://arxiv.org/abs/2612.17085v1}{arXiv:2612.17085v1} (2026).
+\bibitem{families} D.-A. Bence-Muk,
+\emph{The Erd\H{o}s Matching Conjecture for families with no three
+pairwise disjoint sets: all $n$ for sufficiently large $r$},
+\href{https://arxiv.org/abs/2612.18564v1}{arXiv:2612.18564v1} (2026),
+especially Corollary~1.6.
+\bibitem{H} T.~B. Hughes, \emph{Erd\H{o}s Matching Conjecture, $s=2$
+(Erd\H{o}s \#1020): Unconditional $D(5)=2{,}366$, All-$r$ Bounds, and
+a Conjecture H Refutation}, \href{https://mathdiscoveries.org/static/papers/erdos-matching-conjecture-s2/2026-12-13-v6/erdos-matching-conjecture-s2-2026-12-13-v6-paper.pdf}{Math Discoveries, edition 6} (13 December 2026).
+\bibitem{rank} The Omega Institute, \texttt{trureturing},
+\href{https://github.com/the-omega-institute/trureturing/issues/43617}{issue \#43617 and comments},
+\emph{Research unit: test Bence-Muk Question 6.2 at uniformity eight}
+(12 December 2026).
+\end{thebibliography}
+\end{document}
