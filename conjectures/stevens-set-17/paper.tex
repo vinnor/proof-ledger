@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{The maximum number of SETs on seventeen cards is thirty}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the maximum number of SETs among seventeen distinct cards
+in the ordinary four-property deck. An explicit board attains thirty.
+To prove the upper bound we count point, pair, and triple incidences with
+affine hyperplanes, then use a separate count for ten points in
+three-dimensional affine space. No exhaustive search is needed for the proof.
+\end{abstract}
+
+\section{Statement and construction}
+
+Represent the deck by \(\mathbb F_3^4\). Three distinct cards form a
+SET if, in every coordinate, their values are all equal or all
+different. Equivalently their vector sum is zero, so SETs are
+exactly the full affine lines. They are counted as unordered triples.
+Let \(M(n,d)\) denote the maximum number of such lines in an
+\(n\)-element subset of \(\mathbb F_3^d\).
+
+Stevens \cite[Section VI, p.~4]{Stevens} asks about the values beyond
+sixteen cards and specifically identifies \(M(17,4)=30\) as the first
+unresolved case. Vinci \cite[Table 1 and the \(N=17\) diagrams]{Vinci}
+already gives four-property boards with thirty SETs, without an
+exhaustive upper bound. Thirty is also the known maximum for seventeen
+cards with \emph{three} properties
+\cite[Section VI-B, Table V, p.~6]{SWK}. Table VI of the same paper gives thirty
+for four properties by consecutive maximization, a lower bound.
+The relation between the maxima in different
+dimensions was posed more generally by Kaplan
+\cite[Conjecture 2012.1, p.~22]{Kaplan}. We prove only the stated
+four-property case.
+
+\begin{theorem}
+\(M(17,4)=30\).
+\end{theorem}
+
+The board below extends Stevens's displayed sixteen-card construction
+\cite[Section V-E, p.~4]{Stevens} by the card \((0,1,2,0)\).
+Work in coordinates \((x,y,z,w)\). Take the nine cards \((x,y,0,0)\) with \(x,y\in\mathbb F_3\). In
+each layer \(z=1,2\), take \((x,0,z,0)\) for every \(x\), and
+\((0,1,z,0)\). The full plane contains \(\binom{9}{2}/3=12\)
+lines, and each four-card layer contains precisely its displayed
+three-card line. For each of the \(4\cdot4=16\) pairs with one
+card in each of the two smaller layers, the unique completing card
+is in the full plane. A line is either internal to a layer or meets
+all three, so the total is \(12+1+1+16=30\).
+
+\section{An upper bound for an arbitrary board}
+
+Let \(S\) be any board of seventeen cards, let \(L\) be its number of
+lines, and put \(x_H=|S\cap H|\) for an affine hyperplane \(H\).
+Davis and Maclagan~\cite[Propositions~4--5]{DM} give the flat-incidence formula and use a linear combination of pair and triple counts in their argument for four-dimensional caps.
+There are 40 directions of hyperplanes, obtained from nonzero linear
+forms up to nonzero scalar multiples, and three translates in each
+direction. An affine \(r\)-flat lies in \((3^{4-r}-1)/2\) hyperplanes:
+the form must vanish on the flat's direction space, and then its
+value on the flat fixes the translate. A triple spans a plane unless
+it is a full line. Counting incidences with points, pairs, and
+triples, respectively, gives
+\[
+ \sum_H x_H=680,\qquad
+ \sum_H\binom{x_H}{2}=1768,\qquad
+ \sum_H\binom{x_H}{3}=2720+9L.
+\]
+Here each point, pair, and noncollinear triple lies in 40, 13, and 4
+hyperplanes, respectively, and a collinear triple lies in 13.
+The collinear/noncollinear split also occurs in Eriksson's proof of Theorem~1(B)~\cite[Section~2]{Eriksson} for affine one-point hitting. The cubic below is chosen to force a large section of a seventeen-card board.
+Expanding the cubic in binomial coefficients gives
+\[
+ (9-x)(x-5)^2=225-97x+32\binom{x}{2}-6\binom{x}{3}.
+\]
+Since there are 120 hyperplanes, summing yields
+\[
+ \sum_H (9-x_H)(x_H-5)^2=54(24-L).
+\]
+If \(L\le24\) there is nothing left to prove. Otherwise the sum
+is negative, so some hyperplane meets \(S\) in \(a\ge10\) points.
+Let the two parallel layers meet \(S\) in \(b,c\) points,
+and put \(s=b+c=17-a\).
+
+For \(10\le a\le13\), each internal line uses three pairs from its
+own layer. Each other line uses a distinct pair with one point in
+each smaller layer. As \(4bc\le s^2\), we obtain
+\[
+ \begin{aligned}
+ 6L &\le a(a-1)+b(b-1)+c(c-1)+6bc\\
+    &= a(a-1)+s(s-1)+4bc\\
+    &\le a(a-1)+s(s-1)+s^2.
+ \end{aligned}
+\]
+For \(a=10,11,12,13\) the last expression is \(181,176,177,184\),
+respectively, each strictly less than \(6\cdot31\).
+
+For \(14\le a\le17\), let \(T=H\setminus S\) have \(t=27-a\) points
+and write \(N(T)\) for its number of full lines. The hyperplane \(H\)
+contains 117 lines, with 13 lines through each point and one through
+each pair. Inclusion--exclusion gives
+\[
+ \#\{\text{lines in }S\cap H\}=117-13t+\binom{t}{2}-N(T).
+\]
+A line not contained in \(H\) has at least two points outside it,
+so the number of such lines in \(S\) is at most \(\binom{s}{2}\).
+For \(a=14,15,16\), this gives the upper bounds \(29,28,29\)
+even before subtracting \(N(T)\). At \(a=17\), it gives
+\(L=32-N(T)\), with \(|T|=10\).
+The three-property maximum \(M(17,3)=30\)~\cite[Table~V]{SWK} already implies \(N(T)\ge2\) by this identity. We give an independent analytic proof, extending Davis and Maclagan's parallel-plane count against ten-point caps~\cite[Proposition~3]{DM} to rule out exactly one line as well.
+
+\begin{lemma}
+Every ten-point subset \(T\) of \(\mathbb F_3^3\) contains at least
+two full affine lines.
+\end{lemma}
+
+\begin{proof}
+Five points in an affine plane contain a line. Otherwise no
+parallel line contains three of the five points, and each of the
+four directions contributes at most two pairs. This counts at most
+eight pairs, rather than ten. Six or more points in a plane therefore
+contain two distinct lines: remove one point on a first line and
+apply the five-point fact to five remaining points.
+
+Suppose \(T\) contains at most one line. Each plane meets \(T\)
+in at most five points, and every plane with five points contains
+the unique line, if it exists. Two distinct planes containing a
+common line intersect exactly in that line. Thus the two points
+off the line used by each five-point plane cannot be used by another
+five-point plane. There are at most three such planes, since at
+most seven points lie off the line.
+
+There are 13 parallel classes of planes. A class with no
+five-point plane has sizes \((4,4,2)\) or \((4,3,3)\) up to
+permutation, contributing at most 13 within-plane pairs. A class
+with a five-point plane has at most one, since two such planes
+must share the unique line. Its possible sizes are \((5,4,1)\)
+and \((5,3,2)\), contributing at most 16 within-plane pairs.
+Thus the total pair count is at most
+\(13\cdot13+3(16-13)=178\). But each pair lies in exactly four
+planes, by counting nonzero linear forms vanishing on its
+direction up to scalar. The total must be
+\(4\binom{10}{2}=180\), a contradiction.
+\end{proof}
+
+The lemma gives \(L\le30\) in the remaining case \(a=17\). This
+completes the proof for arbitrary boards in the four-property deck.
+
+\section*{Verification and contributions}
+
+The lower value was known from earlier constructions. The contribution
+here is the universal upper bound obtained from the hyperplane
+incidence identity and the ten-point lemma, developed in an
+AI-assisted investigation (GPT-6.3 Astra High). The Python checker
+uses exact arithmetic to replay the sharp board, geometric counting
+controls, and the finite inequalities. The written proof does not
+depend on the checker. No claim is made about other board sizes,
+higher dimensions, or classification of all maximizing boards.
+
+\begin{thebibliography}{9}
+\bibitem{Stevens}
+J. Stevens, \emph{The Maximum Number of Sets for 16 Cards is 26},
+\href{https://arxiv.org/abs/2611.18722v1}{arXiv:2611.18722v1} (2026),
+Section VI.
+
+\bibitem{Vinci}
+J. Vinci, \emph{The Maximum Number of Sets for N Cards and the Total
+Number of Internal Sets for All Partitions of the Deck} (2009),
+\href{https://www.playmonster.com/wp-content/uploads/2019/10/SETPROOF.pdf}{SET Game notes}.
+
+\bibitem{SWK}
+J. Stevens, D. Wilson and R. Kelley,
+\emph{The Maximum Number of Sets for 12 Cards is 14},
+\href{https://arxiv.org/abs/2501.12565v2}{arXiv:2501.12565v2},
+Section VI-B, Table V, p.~6; Table VI, p.~7.
+
+\bibitem{Kaplan}
+N. Kaplan, question in S. J. Miller,
+\emph{Combinatorial and Additive Number Theory Problem Sessions: '09--'15},
+\href{https://www.theoryofnumbers.com/cant/CANTProblemSessions.pdf#page=22}{Conjecture 2012.1, p.~22}.
+\bibitem{DM} B.~L. Davis and D. Maclagan, \emph{The Card Game SET}, Math. Intelligencer \textbf{25}(3) (2003), 33--40, \href{https://doi.org/10.1007/BF02984846}{doi:10.1007/BF02984846}, Propositions~3--5.
+\bibitem{Eriksson} L. Eriksson, \href{https://airr.science/papers/ARR-2026-0G0VDWMF4H96S9G5/ARR-2026-0G0VDWMF4H96S9G5-v1.pdf}{AIRR.SCIENCE, ARR-2026-0G0VDWMF4H96S9G5, v1} (7 December 2026), Sections~2--3.
+\end{thebibliography}
+
+\end{document}
