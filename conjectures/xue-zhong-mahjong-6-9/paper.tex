@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{The maximum meld count of a minimal full-sided wait}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Xue and Zhong's Conjecture~6.9 in its unrestricted single-suit
+model. On \(3n\) ranks, the maximum meld count of a minimal full-sided
+wait is \(2\) for \(n=1\) and \(\lfloor 9n/2\rfloor-3\) for every \(n\ge2\).
+The proof is computer-assisted: an exact finite automaton recognizes
+minimal waits, and a coordinatewise comparison of two max-score vectors
+proves the upper bound for all orders. The same automaton independently
+verifies the two previously proposed attaining families.
+\end{abstract}
+
+\section{Statement and reductions}
+
+Let \(n\ge1\). A hand is a nonnegative integer vector \(c\) on the
+ordered ranks \(1,\dots,3n\). A meld is either \(3e_j\) or
+\(e_j+e_{j+1}+e_{j+2}\) within the rank range, where \(e_j\) is a unit
+vector. A full-sided \((n,m)\)-wait has size \(3m+1\) and, for every
+draw rank \(i\), some rank \(j\) such that \(c+e_i-2e_j\) is a sum of
+\(m\) melds. The pair rank \(j\) may depend on \(i\). A full-sided
+wait is minimal if it is not the sum of another full-sided wait and a
+nonzero sum of melds. We use Definitions~2.2 and~6.3 of
+Xue and Zhong~\cite{XZ}, with no copy limit or liveness requirement.
+
+\medskip
+\noindent\textbf{Theorem.}
+Let \(M(n)\) be the largest \(m\) for which a minimal full-sided
+\((n,m)\)-wait exists. Then
+\[
+ M(1)=2,\qquad M(n)=\lfloor9n/2\rfloor-3\quad(n\ge2).
+\]
+This is Conjecture~6.9 of~\cite{XZ}. It does not classify or count all minimal waits.
+
+\medskip
+We call a word \emph{winning} if it consists of one pair and some
+melds, and \emph{full} if increasing any digit by one gives a winning
+word. On nonempty words this forces size \(3m+1\), with the same
+\(m\ge0\) for every draw. For the automata, allow arbitrary lengths
+and treat the empty word as vacuously full. We only use lengths \(3n>0\)
+in the theorem.
+
+Adding a meld preserves fullness by adding it to the winning
+decomposition for each draw. Hence minimality is equivalent to forbidding
+removal of a \emph{single} meld: if several melds could be removed at once,
+remove just one and keep the others added to the smaller full word.
+This criterion is also formalized in~\cite{LL}, which we do not use as
+a proof premise.
+
+In any winning decomposition, three sequences with the same starting
+rank can be replaced by a triplet at each of the three ranks. Thus
+there is a decomposition with at most two sequences at each start.
+Six copies at most of a given rank are in sequences, and at most two
+more are in the pair. If a full hand has at least nine copies at one
+rank, then for \emph{each} draw a chosen such decomposition uses a
+triplet at that rank. Removing that same rank's triplet leaves a full
+hand. Thus minimal hands use digits \(0,\dots,8\), and draws require
+digits through \(9\). This bound and the underlying canonicalization
+are from~\cite[Propositions 3.4 and 6.8]{XZ}.
+
+\section{Recognizing winning and full words}
+
+For \(K=3\), evima's official 2023 editorial~\cite{Evima} replaces
+three sequences with the same starting rank by one triplet at each
+of their three ranks, then determines sequence counts by a left-to-right
+residue scan. Xue and Zhong~\cite[Section~3.2]{XZ} credit this
+antecedent and formalize the canonicalization, triplet-greedy scan,
+and meldability criterion (Proposition~3.4, Definition~3.5, and
+Proposition~3.6).
+The 18-state winning transition, including the pair-used bit, is
+already in Zhong's released Lean implementation and correctness
+proof~\cite{ZhongDP}; its two sequence-age coordinates are listed
+in reverse order from the convention below.
+
+To read a winning word, a partial decomposition is represented by
+\((a,b,z)\), where \(a,b\in\{0,1,2\}\) are the numbers of sequences
+that started two and one ranks ago, respectively, and \(z\) indicates
+whether a pair has already been used. Start at \((0,0,0)\). At digit
+\(x\), choose \(h\in\{0,1\}\) with \(z+h\le1\) and \(x\ge a+b+2h\).
+The next state is
+\[
+ (b,\ (x-a-b-2h)\bmod 3,\ z+h).
+\]
+Indeed \(a+b\) copies are already committed and \(2h\) form the new
+pair if any. The remaining copies are allocated to new sequences
+and triplets, so the number of new sequences is their residue in
+\(\{0,1,2\}\). The final state \((0,0,1)\) enforces exactly one pair
+and no unfinished sequence. Keeping all possible partial states in
+a subset gives a deterministic automaton on digits \(0,\dots,9\).
+Write \(W\) for its transition, \(0\) for its initial state, and \(F\)
+for its accepting set. The empty subset is a rejecting sink.
+
+Now read possible full words on digits \(0,\dots,8\). Maintain the
+undrawn \(W\)-state \(w\) and the set \(U\) of states obtained by
+drawing once somewhere in the prefix. Start at \((0,\varnothing)\).
+Reading \(x\) updates them to
+\[
+ \bigl(W(w,x),\ \{W(w,x+1)\}\cup\{W(u,x):u\in U\}\bigr).
+\]
+This is exactly the distinction between a draw at the current
+position and an earlier draw. Zhong's prior fixed-hand test also
+uses forward prefix states and backward suffix compatibility to
+test every one-tile draw~\cite{ZhongDP}. Final acceptance is \(U\subseteq F\).
+If \(U\) contains the rejecting sink, collapse the whole state to
+a rejecting sink: no extension can repair that draw. Write \(A\)
+for the resulting automaton, \(B\) for its accepting set, and \(d\)
+for its rejecting sink. Write \(A(i,v)\) also for iteration on a word.
+
+The checker constructs each reachable state set by closure under its
+successor maps. It then partitions by finality and repeatedly
+refines by the old class and the tuple of successor classes. Stable
+classes have equal finality and corresponding successor classes,
+conditions checked explicitly. By induction on suffix length this
+quotient preserves acceptance. The winning counts (reachable,
+quotient, accepting quotient) are \((68,56,12)\); the fullness
+counts are \((46{,}327,917,120)\).
+
+\section{A two-sided graph for minimality}
+
+For a suffix \(u\) write
+\[
+ S(u)=\{i:A(i,u)\in B\},\qquad
+ S(xu)=\operatorname{pre}_x(S(u)),\quad
+ \operatorname{pre}_x(T)=\{i:A(i,x)\in T\}.
+\]
+The \(917\) possible subsets are obtained by closure of \(B=S(\varnothing)\)
+under all nine preimage maps. The rejecting sink \(d\) belongs
+to none.
+
+At a cut with prefix \(v\) and suffix \(u\) use a vertex \((p,S,g,h)\).
+Here \(p=A(0,v)\), \(S=S(u)\), \(g\) is the state obtained after reading
+the prefix with just its last digit decreased by one, and \(h\) is the
+state obtained if both its last two digits are decreased by one. Use
+\(d\) for a modified prefix with insufficient length or a negative digit.
+The start vertices are \((0,S,d,d)\) with \(0\in S\), and a vertex is
+final when \(S=B\).
+
+From \((p,S,g,h)\) an edge labelled \(x\) may use a new suffix set \(T\)
+only when \(\operatorname{pre}_x(T)=S\). Omit the edge if either
+\[
+ x\ge3\ \text{and}\ A(p,x-3)\in T,\qquad
+ x\ge1\ \text{and}\ A(h,x-1)\in T.
+\]
+The first test is for removing a triplet here; the second is for
+removing a sequence ending here. For \(x\ge1\) the destination is
+\((A(p,x),T,A(p,x-1),A(g,x-1))\); for \(x=0\) it is
+\((A(p,0),T,d,d)\).
+
+On any path from a start to a final vertex, backward induction from
+\(B\) forces every stored suffix set to be the true one. Therefore
+\(0\) in the initial suffix set enforces fullness. In the other
+direction along the path, forward induction verifies the stated
+interpretation of \(p,g,h\). The two tests consequently exclude exactly
+the placements of a single removable meld, each tested at its last
+position. Conversely the true states for a minimal full word give an
+accepted path, because none of its single-meld removals leaves a
+full word. This proves the graph recognizes exactly the required words.
+
+Enumerate reachable vertices and edges; then delete vertices that
+cannot reach a final vertex. This preserves all accepting paths.
+The respective counts of vertices, edges, starts, and finals are
+\[
+ (87{,}442,\ 166{,}948,\ 120,\ 31),\qquad
+ (27{,}801,\ 59{,}384,\ 29,\ 31).
+\]
+
+\section{The all-order upper bound}
+
+Give an edge labelled \(x\) score \(2x-9\). Let \(D_k(j)\) be the
+maximum score of a length-\(k\) path from a start to vertex \(j\),
+with \(-\infty\) when none exists. Start at score zero on starts
+and \(-\infty\) elsewhere. At each destination use
+\[
+ D_{k+1}(j)=\max_{i\xrightarrow{x}j}\bigl(D_k(i)+2x-9\bigr).
+\]
+This is the same coordinatewise order-preserving map at each step.
+The checker computes exactly
+\[
+\begin{array}{c|rrrrrrrrr}
+k&3&6&9&12&15&18&21&24&27\\ \hline
+\max_{\text{final }j}D_k(j)&-13&-16&-19&-16&-19&-16&-19&-16&-19 .
+\end{array}
+\]
+It also gives \(D_{28}\le D_{22}\) on \emph{every} vertex, including
+the \(-\infty\) entries. The vectors have the same \(25{,}639\) finite
+coordinates, with strict inequality at \(6{,}724\).
+Applying the common transition proves \(D_k\le D_{k-6}\) for every
+\(k\ge28\). A multiple of three above \(27\) can therefore be reduced
+by six until it reaches \(24\) or \(27\), preserving the parity of \(n\)
+when \(k=3n\). Thus the upper score is \(-13\) at \(n=1\), \(-16\)
+for even \(n\ge2\), and \(-19\) for odd \(n\ge3\).
+A full-sided wait of meld count \(m\) has score
+\[
+ 2(3m+1)-9(3n)=6m+2-27n.
+\]
+The three score bounds give \(m\le2\), \(m\le9n/2-3\), and
+\(m\le(9n-7)/2=\lfloor9n/2\rfloor-3\), respectively.
+
+\section{Attainment and exact controls}
+
+The length-three maximum is attained by \(313\). For \(n\ge2\), use
+the two words proposed by Xue and Zhong~\cite[Section~6]{XZ} and
+already proved minimal in the public Lean development~\cite{LL}:
+\[
+ P(545454)^a 22,\qquad
+ P=\begin{cases}
+ 2463 & n=2a+2,\\
+ 2463354 & n=2a+3,
+ \end{cases}
+ \qquad a\ge0.
+\]
+For a vertex set \(V\) and word \(w\) let \(V.w\) be the set reached
+by following \(w\). If \(I\) is the set of starts, set \(U=I.P\)
+and \(T=U.545454\). The checker finds \(|U|=55\) and \(32\),
+respectively, and in each case \(|T|=15\) and \(T.545454=T\).
+Both \(U.22\) and \(T.22\) meet the finals. This gives a separate
+automaton verification of all repeats, not an assumption of the
+prior lower bound. The two base digit sums are \(19\) and \(31\).
+Each repeat adds \(27\) while increasing \(n\) by two, so these
+words attain the claimed meld counts.
+
+As an independent small-instance check, the companion program
+generates winning words of lengths three and six from each possible
+pair by adding melds, with digit cap nine. Since additions are
+coordinatewise nonnegative, the cap excludes no decomposition of
+a tested winning word. It then checks all candidate digit words by
+direct draws and single deletions, and compares their full accepted
+sets with the graph. At length three all six minimal words have
+sum seven. At length six the numbers at sums \(10,13,16,19\) are
+\(8,42,34,4\), respectively. Words \(613\) and \(424\) are full
+but fail minimality by a triplet and a sequence, respectively;
+\(007\) is not full.
+
+\paragraph{Credits and reproduction.}
+The companion \texttt{verify.py} runs with Python 3.12 and uses only
+the standard library and exact integers. Its finite certificates,
+together with the characterizations above, prove the all-order
+result. Xue and Zhong posed the problem and supplied the canonical
+meld framework and proposed extremal words. Their prior residue scan
+and Zhong's winning and fixed-hand waiting algorithms are credited
+above. The companion visualization project~\cite{NinegatesViz} ports
+Zhong's wait test and reports prior exhaustive data for orders \(2\)
+and \(3\). These are finite data, not an all-order bound; the checker
+here generates its own finite controls without importing code or data.
+Luna Luteus's public
+formalization verifies their minimality and meld counts, the
+single-meld criterion, the digit bound, and the \(n=1\) value;
+it leaves the sharp general upper bound open. The contribution here
+is the finite weighted-automaton certificate for the sharp universal
+upper bound. This computer-assisted argument and its checker were
+developed with AI assistance (GPT-6.3 Astra High). The package is not
+a proof-assistant formalization, and no priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{XZ}
+S. Xue and X. Zhong,
+\emph{Beyond Nine Gates: Classification of Full-Sided Mahjong Waits
+with \(3n\) Ranks},
+\href{https://arxiv.org/abs/2611.06944v2}{arXiv:2611.06944v2},
+14 November 2026. Definitions 2.2 and 6.3 and Conjecture 6.9.
+
+\bibitem{LL}
+Luna Luteus, \emph{Structural formalization of Beyond Nine Gates},
+\href{https://github.com/sun123zxy/ninegates-lean4/pull/2}{public pull request \#2},
+16 November 2026.
+\href{https://github.com/lunaluteus/ninegates-lean4/tree/7b379afe7f54f34c59c8abdfc8e6fa5f0bee952a/Ninegates/Minimal}{Pinned Lean files},
+especially \texttt{Criterion.lean}, \texttt{Maximum.lean},
+\texttt{Upper.lean}, and \texttt{Alternating/Minimal.lean}.
+
+\bibitem{Evima}
+evima, \emph{D -- Mahjong}, official editorial for AtCoder Regular
+Contest 160, May 2023.
+\href{https://atcoder.jp/contests/arc160/editorial/6385}{Editorial}.
+
+\bibitem{ZhongDP}
+X. Zhong, \emph{Ninegates Lean formalization},
+\href{https://github.com/sun123zxy/ninegates-lean4/releases/tag/v4.35.0}{release v4.35.0},
+8 November 2026.
+Pinned sources:
+\href{https://github.com/sun123zxy/ninegates-lean4/blob/e45fd512ebb2cd0bac7d69690f3163647bdc3bc8/Ninegates/Winning/Decide.lean}{winning transition},
+\href{https://github.com/sun123zxy/ninegates-lean4/blob/e45fd512ebb2cd0bac7d69690f3163647bdc3bc8/Ninegates/Winning/Decidable.lean}{correctness}, and
+\href{https://github.com/sun123zxy/ninegates-lean4/blob/e45fd512ebb2cd0bac7d69690f3163647bdc3bc8/Ninegates/Wait/Decidable/Algo.lean}{fixed-hand wait test}.
+
+\bibitem{NinegatesViz}
+\emph{Ninegates visualization}, companion project,
+November 2026:
+\href{https://github.com/sun123zxy/ninegates-viz/blob/6dd6e2f8b9f978e863e0773e81c17ddeef94cc14/src/plugins/waitingTiles.ts}{TypeScript port of the Lean wait test}, and
+\href{https://github.com/sun123zxy/ninegates-viz/blob/6dd6e2f8b9f978e863e0773e81c17ddeef94cc14/src/core/minimalWaitData.ts}{reported finite enumeration}.
+
+\end{thebibliography}
+\end{document}
