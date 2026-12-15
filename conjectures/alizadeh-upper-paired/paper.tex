@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pr}{\Gamma_{\mathrm{pr}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Triangle-free graphs with upper paired domination\\[.22em]
+twice their upper domination\par}
+\end{center}
+\begin{abstract}
+Alizadeh and G{\"o}z{\"u}pek ask whether their characterization of
+triangle-free cacti with $\pr=2\Gamma$ extends to all triangle-free
+graphs. We give connected counterexamples of arbitrarily large minimum
+degree. A matching forces a large minimal paired dominating set; expansion
+on a graph of sixteen rows limits the size of every minimal dominating set.
+\end{abstract}
+
+\section{The question and the answer}
+
+In a finite simple undirected graph $G$, a set dominates if it meets every
+closed neighborhood. A dominating set is \emph{paired} if its induced
+subgraph contains a perfect matching; other edges are allowed. Write
+$\Gamma(G)$ and $\pr(G)$ for the largest sizes of inclusion-minimal
+dominating and inclusion-minimal paired dominating sets, respectively.
+We consider nonempty graphs without isolated vertices.
+
+The question following Theorem~19 of Alizadeh and G{\"o}z{\"u}pek
+\cite[pp.~13--14]{AG} asks whether, for triangle-free $G$,
+\[
+ \pr(G)=2\Gamma(G) \quad\Longleftrightarrow\quad
+ \text{every component of $G$ is $K_2$ or $C_5$}.
+\]
+The reverse implication holds: the two numbers $(\Gamma,\pr)$ are
+$(1,2)$ on $K_2$ and $(2,4)$ on $C_5$, and minimality for either
+property is componentwise. Indeed, on $C_5$ every triple contains a
+nonadjacent pair, which dominates, whereas no edge dominates and any
+four vertices form a path with a perfect matching.
+It is the forward implication that fails.
+
+\medskip
+\noindent\textbf{Theorem.} \emph{For every integer $L\ge20$ there is
+a connected triangle-free graph $G_L$ with}
+\[
+ |V(G_L)|=96L,\quad \delta(G_L)=10L+1,\quad
+ \Gamma(G_L)=32L,\quad \pr(G_L)=64L .
+\]
+In particular, $G_{20}$ has $1920$ vertices and minimum degree $201$,
+with upper numbers $640$ and $1280$. It is neither a single edge nor a
+pentagon.
+
+\section{An expanding set of rows}
+
+Let $H$ have as vertices the sixteen even subsets of $\{1,2,3,4,5\}$.
+Two are adjacent when their symmetric difference has size four. Each
+vertex has five neighbors. Translation by symmetric difference with
+any even set preserves adjacency. Distinct four-sets have symmetric
+difference of size two, so the neighborhood of the empty set, and
+therefore every neighborhood, is independent. Thus $H$ is triangle-free.
+Every two-set is the symmetric difference of two four-sets, so the
+four-sets generate all even sets and $H$ is connected.
+
+\paragraph{Independence.} The independence number of $H$ is five. Translate any nonempty independent
+family to include the empty set. The other members must be pairwise
+intersecting two-sets. At most four can share a common point. If there
+is no common point, two pairs $ab,ac$ force a pair avoiding $a$ to be
+$bc$, and no fourth distinct pair meets all three. The empty set and
+the four pairs through a fixed point attain five.
+
+\paragraph{Expansion.} For nonempty independent $I$ write $Y=N_H(I)$ for the union of its open
+neighborhoods. Let $F$ be a uniformly random translate of a fixed
+independent five-set. The set $(F\setminus(I\cup Y))\cup I$ is independent,
+so $|F\cap(I\cup Y)|\ge |I|$. Each vertex is in $F$ with probability
+$5/16$. Since $I$ and $Y$ are disjoint, taking expectations gives
+\begin{equation}\label{eq:exp}
+ 5|Y|\ge11|I|,\qquad |Y|\ge2|I|+1.
+\end{equation}
+The second inequality uses integrality and $|I|>0$.
+
+\section{Construction and matching}
+
+Fix $L\ge20$ integral. Let $T=V(H)\times\{0,1\}\times\{1,\ldots,L\}$
+and $k=|T|=32L$. For $t=(h,c,j)$ call $h$ its row and $c$ its side.
+The vertices of $G_L$ form three copies $A,B,X$ of $T$, with vertices
+$a_t,b_t,x_t$, respectively. Use just the following undirected edges:
+\begin{itemize}
+\item $a_ta_u$ and $a_tb_u$ for all ordered pairs $(t,u)$ in adjacent rows;
+\item $b_tx_t$ for all $t$;
+\item $x_tx_u$ when $t$ and $u$ have different sides.
+\end{itemize}
+The degrees on $A,B,X$ are $20L,10L+1,16L+1$, respectively.
+The graph on $A$ is connected: paths between distinct rows lift from
+$H$, and any two vertices of one row have a common neighbor.
+Each $b_t$ has neighbors in $A$, and each $x_t$ is joined to $b_t$.
+A triangle in $A\cup B$ would project to a triangle in $H$; the graph
+on $X$ is complete bipartite. No triangle crosses the cut since its
+crossing edges form a matching. Edges in $X$ lie on multiple $4$-cycles,
+so this is not a cactus.
+
+Every $a_t$ has a neighbor in $B$, and each $x_t$ sees its mate there.
+Thus $B$ dominates; independence makes it minimal. The set
+$P=A\cup B$ dominates and admits a perfect matching: match each $b_t$ to
+the $A$ vertex obtained by translating its row by one fixed four-set,
+leaving both other coordinates unchanged. Any dominating subset of $P$
+must retain all of $B$, since $x_t$ sees only $b_t$ in $P$. Matching
+these $k$ independent vertices requires $k$ distinct partners in $A$.
+Thus $P$ is minimal paired dominating even if rematching is allowed.
+
+The bound $\pr(G)\le 2\Gamma(G)$ of Henning and Pradhan
+\cite[Lemma~6 and Corollary~6.1]{AG} has a short proof. Given a minimal
+paired dominating set $Q$, fix a perfect matching on it and take a minimal
+dominating subset $D\subseteq Q$. Each matching edge meets $D$: otherwise
+removing both endpoints leaves a set still containing $D$ and matched by
+the remaining edges. This contradicts minimality of $Q$.
+Hence $|Q|\le2|D|\le2\Gamma(G)$. In view of $B$ and $P$, it remains only
+to prove $\Gamma(G_L)\le k$.
+
+\section{Counting vacant pairs}
+
+Let $D$ be any minimal dominating set and call its vertices selected.
+A selected $d$ has a \emph{witness} $z$ with $N[z]\cap D=\{d\}$, since
+removing $d$ loses domination somewhere. A witness inside $D$ can certify
+only itself, and only if isolated in $G_L[D]$.
+
+Conversely, the existence of a witness for every selected vertex in a
+dominating set ensures minimality: any proper subset misses the closed
+neighborhood of a witness for a removed vertex.
+
+Write $s=|D\cap A|$. Call an index $t$ double if both $b_t,x_t$ are
+selected and vacant if neither is. Let $v,w$ count double and vacant
+indices. Counting first one vertex per pair gives
+\begin{equation}\label{eq:count}
+ |D|=k+s+v-w .
+\end{equation}
+\newpage
+\noindent\textbf{Witness bounds.}
+The repeated neighborhoods in the construction limit how many vertices can have the following types of witnesses.
+\begin{enumerate}
+\item At most sixteen selected vertices of $A$ are nonisolated in
+$G_L[D]$. Each needs an outside witness, which cannot distinguish two
+selected vertices of the same row of $A$: they have equal open neighborhoods.
+\item At most sixteen selected vertices of $B$ have witnesses in $A$.
+The vertices of each row of $A$ see exactly the same selected vertices
+of $B$, so that row can certify at most one of them.
+\item On each side, at most one selected vertex of $X$ has a witness in
+$X\setminus D$. Such a witness sees every vertex on the selected side.
+\end{enumerate}
+At a double index $t$, the selected $x_t$ can use neither itself nor $b_t$
+as witness. Its witness $x_u\in X\setminus D$ forces $b_u\notin D$,
+so $u$ is vacant. Witnesses of distinct vertices are distinct. By the
+third limit we have $v\le\min\{2,w\}$. This proves $|D|\le k$ when $s=0$.
+If $D$ misses $X$, domination forces $B\subseteq D$, hence $D=B$ by
+minimality. Assume now that $D$ meets both $A$ and $X$.
+
+\paragraph{A common block estimate.}
+Fix a selected $x_q$. For any nonempty set $R$ of rows containing selected
+$A$ vertices, take the block of indices on the side opposite $q$ with
+row in $N_H(R)$. In each pair of this block, $b_t$ sees a selected
+$A$ vertex and $x_t$ sees $x_q$. Thus neither member can witness itself
+or its mate. A selected $x_t$ needs a witness in $X\setminus D$ and a
+selected $b_t$ needs a witness in $A$. The block occupies just one side,
+so it contains at most one such $x_t$ and sixteen such $b_t$.
+
+\paragraph{Isolated selections in $A$.}
+Let $I$ be the rows with a selected $A$ vertex isolated in $G_L[D]$.
+If $I\ne\varnothing$, it is independent in $H$. In the block for $R=I$
+no $b_t$ can be selected, by isolation. At most one index in the block
+is therefore occupied. Using \eqref{eq:exp}, and counting at most $2L$
+isolated selections per row of $I$, gives
+\[
+ w\ge L|N_H(I)|-1\ge 2L|I|+19,\qquad s+v\le 2L|I|+16+2 .
+\]
+If instead $I=\varnothing$, the first limit gives $s+v\le18$.
+Take $R$ to be a single row containing a selected $A$ vertex.
+The block has $5L$ indices and at most $17$ occupied indices, so
+$w\ge5L-17\ge83$.
+
+In both cases $w\ge s+v$, proving $|D|\le k$ by \eqref{eq:count}.
+This finishes the proof of the theorem. \hfill$\square$
+
+\paragraph{Background.} The row graph $H$ is the folded $5$-cube, also
+called the $5$-regular Clebsch graph. The first bound in \eqref{eq:exp}
+is the case $|I|/|I\cup Y|\le 5/16$ of Zhang's independent-set ratio
+for vertex-transitive graphs \cite[Prop.~2.3, p.~3]{Z}. We proved it
+directly above.
+
+\paragraph{Contributions.} The research system was designed and directed
+by \texttt{vinnor}. AI agents developed and checked the construction and
+proof. GPT-6.3 Astra prepared this exposition and the accompanying checks.
+
+\begin{thebibliography}{1}
+\bibitem{AG} H.~Alizadeh and D.~G{\"o}z{\"u}pek.
+Upper paired domination versus upper domination.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 23:3 (2021),
+no.~17. \href{https://doi.org/10.46298/dmtcs.7331}{doi:10.46298/dmtcs.7331};
+\href{https://arxiv.org/abs/2104.02446v3}{arXiv:2104.02446v3}.
+\bibitem{Z} Huajun Zhang.
+Primitivity and independent sets in direct products of vertex-transitive
+graphs. \href{https://arxiv.org/abs/1007.0655v1}{arXiv:1007.0655v1} (2010).
+\end{thebibliography}
+\end{document}
