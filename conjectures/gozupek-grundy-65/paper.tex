@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\GG}{\Gamma_\rho}
+\newcommand{\supp}{\mathcal L}
+\newcommand{\bad}{\mathcal B}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries When must an optimal greedy packing colouring\\[3pt]
+use a larger first class?}\par\medskip
+{\small A neighbourhood criterion for diameter-three graphs}
+\end{center}
+
+\begin{abstract}
+We characterize the graphs of diameter three in which every order attaining
+the Grundy packing chromatic number uses more than the independent
+domination number of vertices in colour one. The test compares local
+neighbourhood patterns with obstructions to extending independent sets.
+It handles ties without listing maximal independent sets. A row construction
+gives arbitrarily large forced excess and shows that both the class and
+its complement contain every finite graph as an induced subgraph.
+\end{abstract}
+
+\section{The question and the criterion}
+All graphs are finite and simple. Unless stated otherwise, $G$ is connected,
+has diameter three, and has $n$ vertices. For an order of $V(G)$, assign
+each vertex the least positive integer $j$ for which no earlier vertex
+of colour $j$ is at distance at most $j$ in the \emph{original} graph.
+The maximum number of colours so obtained is $\GG(G)$.
+An independent dominating set is a maximal independent set; write $i(G)$
+for its minimum possible size. Following Algorithm~1 and Section~3
+of G\"oz\"upek and Peterin~\cite{gp}, we ask which graphs satisfy
+\[
+  \text{every greedy order attaining }\GG(G)
+  \text{ has more than }i(G)\text{ vertices of colour one.} \tag{*}
+\]
+This is their Problem~6.5. One tied optimum with a minimum first class
+rules out~(*). Their Theorem~5.3 optimizes over maximal independent
+sets and maximal cliques of a residual distance-three graph. Here the
+two pattern families are defined directly on $G$, without those lists.
+
+\paragraph{Extension obstructions.}
+Use $N_H[S]$ for the union of closed neighbourhoods in $H$, omitting
+$H$ for $G$; $N(v)$ is open. For any induced graph $H$ put
+\[
+ a(\varnothing)=0,\qquad
+ a(H)=1+\min_{v\in N_H[u]} a(H-N_H[v])\quad (u\in V(H)).
+\]
+For independent $S\subseteq V(G)$ define
+$e(S)=|S|+a(G-N[S])-a(G)$.
+For $j\ge1$, let $\bad_j$ consist of the inclusion-minimal independent
+sets $S$ with $e(S)\ge j$.
+
+\paragraph{Neighbourhood supports.}
+Choose $t\ge1$ centres $P$ whose closed neighbourhoods are pairwise
+disjoint. Let $p$ be the largest possible $t$. The \emph{shadow} $R(P)$
+is the set of vertices at distance greater than two from every centre.
+Require it to be independent. Choose one neighbour from each $N(v)$,
+$v\in P$, so that the chosen set $T$ is independent. The
+\emph{support} $R(P)\cup T$ is independent too: a shadow vertex cannot
+be adjacent to a neighbour of a centre. If either requirement fails
+there is no support for $P$. Let $\supp_t$ consist of the inclusion-minimal
+supports among all choices with exactly $t$ centres.
+
+\newpage
+\begin{theorem}\label{main}
+Property~(*) holds if and only if some integer $2\le b<p$ passes
+both tests:
+\begin{enumerate}
+\item \textbf{Blocking.} For every $1\le t\le b$, each $S\in\supp_t$
+contains a member of $\bad_1$.
+\item \textbf{Escape.} For some $1\le t<b$, some $S\in\supp_t$
+contains no member of $\bad_{b-t+1}$.
+\end{enumerate}
+\end{theorem}
+
+Containment, not intersection, is required. An empty family contributes
+nothing to an existential test. In particular $p\le2$ rules out~(*).
+For $p=3$ one needs precisely blocking at orders one and two and escape
+at order one from $\bad_2$.
+
+\section{Why the test works}
+An independent dominating set in $H$ meets $N_H[u]$. On choosing
+$v$ in this intersection, its other members form an independent
+dominating set of $H-N_H[v]$: they cannot be adjacent to $v$, and every
+vertex left over still needs domination. Conversely any such remainder
+works with $v$. Thus $a(H)=i(H)$, independently of the pivot.
+More generally, the smallest independent dominating set containing
+independent $S$ has size $|S|+a(G-N[S])$. Such extensions exist by
+maximality in a finite graph. Hence $e(S)$ is nonnegative and monotone
+under inclusion of independent sets. It reaches $j$ exactly when $S$
+contains a member of $\bad_j$. Thus blocking asks for $e(S)\ge1$,
+and escape for $e(S)\le b-t$. Both tests are unchanged if we use
+\emph{all} supports: any support contains a minimal one at the same
+order, with no larger excess.
+
+\begin{lemma}\label{pairs}
+A pair $(A,P)$ occurs as the first two colour classes precisely when
+$A$ is independent dominating and contains a support with centres $P$.
+Every such order uses $n+2-|A|-|P|$ colours.
+\end{lemma}
+\begin{proof}
+Every vertex outside $A$ saw colour one at a neighbour. Some vertex
+receives colour two, since $G$ has an edge and the first vertex outside
+$A$ can use two. Members of $P$ have pairwise distance three, equivalently
+disjoint closed neighbourhoods. Every vertex with a higher colour saw
+two within distance two, so $R(P)\subseteq A$. Choosing an $A$-neighbour
+of each centre gives the required distinct representatives.
+
+Conversely $A$ avoids $P$ by independence and the representatives.
+Process $A$ first, then $P$, then the rest. The centres see one and
+do not block two at one another. Every remaining vertex sees one at
+distance one and two within distance two. All colours at least three
+are singletons by diameter, and greedy colouring never skips an unused
+smaller colour. The count follows, even if there is no remainder.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+Minimizing $|A|+|P|$ maximizes the colour count. Escape and the
+extension formula provide a pair of total size at most $i(G)+b$.
+An equally good or better pair beginning with $|A|=i(G)$ would have
+$|P|\le b$ and would supply a support of excess zero, contrary to blocking.
+
+Conversely, suppose (*) holds. Choose any optimum and put $|A|=i(G)+d$,
+$|P|=t$ and $b=t+d$. Then $d\ge1$. Processing a minimum independent
+dominating set first gives exactly that first class. Every such order
+must fare strictly worse, so its second class has size greater than $b$.
+Hence $2\le b<p$. A support with at most $b$ centres and zero excess
+would extend to a minimum first class and give a tie or improvement by
+Lemma~\ref{pairs}, proving blocking. Our optimum supplies a support at
+$t<b$ with excess at most $d=b-t$, proving escape.
+\end{proof}
+
+\paragraph{An implicit test.}
+Write $D(H,U)$ for the minimum size of an independent dominating set
+of $H$ avoiding $U\subseteq V(H)$, using infinity if impossible.
+Vertices of $U$ still need domination. With $D(\varnothing,\varnothing)=0$,
+the pivot argument gives
+\[
+ D(H,U)=1+\min_{v\in N_H[u]\setminus U}
+     D(H-N_H[v],\,U\setminus N_H[v]).
+\]
+For each nonempty centre set $P$ with independent shadow $R$, use
+\[
+       |R|+D(G-N[R],P)-a(G).
+\]
+The centres survive this deletion. A completion of $R$ avoiding $P$
+must dominate every centre and hence contains a transversal. Conversely
+a support forces avoidance of $P$. The displayed value is therefore
+the least excess over these supports, infinite precisely if none exist.
+This minimum suffices for both tests. One can enumerate the at most
+$2^n$ centre sets, retaining $p$ even for inadmissible shadows. The
+shared table has at most $3^n$ states (absent, forbidden or available),
+each requiring only polynomial work once its smaller states are known.
+This is an exponential criterion, not a tractability claim.
+
+\paragraph{Two distinctions.}
+The equality in Problem~6.4, $\GG(G)=n-i(G)+1$, requires a minimum
+first class \emph{and} a singleton second class. Failure of equality alone
+does not imply (*), as the examples below illustrate.
+
+If a $\GG(G)$-colouring meant merely any packing colouring with
+that many colours, not necessarily greedy, the answer would instead be
+empty. Start a greedy order with a minimum independent dominating set.
+If the second class has size $s$, then
+$n+2-i(G)-s\le\GG(G)\le n+1-i(G)$.
+Keep the first class and exactly $n+2-i(G)-\GG(G)$ of the second
+(between one and $s$), assigning distinct fresh colours from three up
+to all remaining vertices. This is a packing colouring of the prescribed
+size. Our characterization uses the greedy meaning throughout.
+
+\newpage
+\section{A family with unbounded excess}
+Given any graph $H$ on $m\ge1$ vertices and $k\ge m+2$, form $F$ from
+$k$ rows of $m$ cells, with a hub adjacent precisely to the cells of
+its own row. Make each column a clique and put $H$ on row one. These
+are all the edges. Call rows other than the first ordinary.
+
+\begin{theorem}\label{rows}
+$F$ has diameter three, $i(F)=k$, and satisfies (*) exactly when
+$i(H)<m-\Delta(H)$. In that case every optimal pair has sizes
+$(k+i(H)-1,1)$.
+\end{theorem}
+\begin{proof}
+Distinct hubs are at distance three. Any hub is within two of any cell
+via its column, and any two cells are within three via a hub and a column.
+An independent dominating set $A$ meets each row including its hub;
+all hubs work. Thus $i(F)=k$. If $s$ hubs are omitted and $c$ cells
+chosen, then $|A|=k-s+c$ and $s\le c\le m$, by column cliques. Omitting
+an ordinary hub forces $c=m$, since every cell in that row needs its
+column occupied. If only the first hub is omitted, its row must supply
+an independent dominating set of $H$, and any such set works.
+
+The second class is a maximal set at pairwise distance three outside $A$
+by Lemma~\ref{pairs} and its proof. It consists entirely of hubs or
+entirely of cells. In the hub case all $s$ omitted hubs occur, so the
+two sizes sum to $k+c\ge k+i(H)$, with equality attainable by omitting
+only the first hub.
+
+For a cell class put $q=m-\Delta(H)$. Its rows and columns are distinct.
+For extension by an ordinary cell in an unused row, each ordinary
+selection bars just its column. A first-row selection in column $j$
+bars $N_H[j]$: for distinct columns only a first-row edge can supply
+a common neighbour. Fewer than $q$ selections therefore bar fewer than
+$m$ columns and leave at least two ordinary rows unused, since
+$k-1\ge m+1$. In a free column at most one cell belongs to $A$.
+Thus a maximal cell class has at least $q$ members. With all hubs first,
+take a first-row cell of maximum $H$-degree and one cell in distinct
+ordinary rows for each column outside its closed $H$-neighbourhood.
+These $q$ cells are compatible and block all others, including the
+entire first row.
+
+Now $i(H)\le q$ by extending a maximum-degree vertex to a maximal
+independent set. The minimum sum is $k+i(H)$. Equality $i(H)=q$
+permits all hubs first at optimum. Under strict inequality an optimum
+can neither use cells second nor omit an ordinary hub, proving the claim.
+\end{proof}
+
+For $h\ge2$ disjoint cliques of size $L\ge2$, $i(H)=h$ and
+$q=(h-1)L+1>h$, so the forced excess is $h-1$. For a single edge and
+one isolate, $q=i(H)=2$: Problem~6.4's equality fails but (*) is false.
+Finally any nonempty graph $J$ embeds induced in $H$ obtained by adding
+a universal vertex ($i=q=1$), and also in two disjoint copies of that
+augmentation ($i=2<q=|V(J)|+2$). Row one proves induced universality on
+both sides, excluding even a relative forbidden-induced-subgraph
+description within diameter three.
+
+\medskip
+{\small\noindent\textbf{Credit.} This AI-assisted work developed the
+neighbourhood and row arguments and finite checks. No priority is claimed.\par}
+\begin{thebibliography}{1}\small
+\bibitem{gp} D.~G\"oz\"upek and I.~Peterin, Grundy packing coloring of graphs,
+\emph{Discrete Applied Mathematics} \textbf{371} (2025), 17--30.
+\href{https://doi.org/10.1016/j.dam.2025.03.024}{doi:10.1016/j.dam.2025.03.024}.
+Numbering: \href{https://arxiv.org/abs/2409.00697v2}{arXiv:2409.00697v2},
+pp.~3--4, 11--12, 14.
+\end{thebibliography}
+\end{document}
