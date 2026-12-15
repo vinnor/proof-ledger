@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{A proof of the Nikolov--Rafailov conjecture\\by triangularly tapered transforms}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that \(n\) distinct planar points with constant sum of \((2n-2)\)-th powers of distances on a single circle form a regular polygon with the same center as the testing circle. The points may have arbitrary radii. A positive polynomial iteration for the radial modes reduces Khandhawit's paired scalar test to positivity of triangularly tapered Fourier transforms. A finite exact calculation verifies the bounded part of those inequalities.
+\end{abstract}
+
+\section{The conjecture and the preceding bounds}
+
+Let \(\Gamma\) be a circle of positive radius in the Euclidean plane, and let \(w_1,\ldots,w_n\) be \(n\) distinct planar points, with \(n\ge3\). Then
+\[
+ z\longmapsto \sum_{j=1}^{n}|z-w_j|^{2n-2}
+\]
+is constant on \(\Gamma\) if and only if the points are the vertices of a regular \(n\)-gon centered at the center of \(\Gamma\). The two circles may have different radii. We impose no restriction on the positions of the points relative to the testing circle.
+
+\medskip
+\noindent\textit{Two-point convention.}
+The original formulation treats \(n=2\) as immediate
+\cite[Conjecture~1 in the preprint version]{NR13}. Translate the testing
+center to \(0\). On \(|z|=R>0\) the squared-distance sum equals
+\[
+ 2R^2+|w_1|^2+|w_2|^2-2\operatorname{Re}\bigl(z\overline{w_1+w_2}\bigr).
+\]
+It is constant exactly when \(w_1+w_2=0\); distinctness makes this an
+antipodal pair at positive radius, the degenerate two-vertex case.
+The polygon proof below is for \(n\ge3\).
+
+This is the unshifted single-circle conjecture of Nikolov and Rafailov
+\cite[Conjecture~1 in the preprint version]{NR13}; see also
+\cite[Remark~2.3]{NR11}. Their preprint contains the three-point case
+and an argument under the stronger assumption of constancy on every
+concentric testing circle. Bosuwan and Ruengrot \cite[Theorem~1 and
+Propositions~1--3]{BR} give the Fourier characterization and several
+special cases.
+
+Shmalo \cite[Theorem~1.2(a)]{Shmalo} proves rigidity for the shifted
+sum with summands \((H+|z-w_j|^2)^{n-1}\) for every \(H\ge0\) through
+\(n=18\) without restrictions on the norms. His Theorem~1.2(b) works for
+all \(n\) and \(H\ge0\) if \(ab\le R^2+H\) for each source norm \(a<b\),
+where \(b\) is the largest source norm and \(R\) is the testing radius.
+At \(H=0\) this includes the closed testing disk and also some cases
+with \(b>R\). Khandhawit \cite[Theorems~1.1--1.2 and p.~2]{Kh} proves
+unrestricted unshifted rigidity for \(3\le n\le606\) and the closed
+testing-disk case for all \(n\ge3\); he records the independent overlap,
+including the outermost-point test and the minimum-principle argument.
+
+Shmalo \cite[Proposition~1.4 and Sect.~9]{Shmalo} and Khandhawit
+\cite[Sect.~3]{Kh} show that the one-sided scalar test fails from
+\(n=19\), already at \(H=0\). Separately, at \(n=607\) Khandhawit's
+coefficient and logarithmic-generator matrix criteria first fail
+\cite[Theorem~6.1]{Kh}. These failures do not refute either the paired
+scalar criterion or geometric rigidity.
+
+We prove that paired scalar criterion for all \(n\ge3\). We use Khandhawit's paired Fej\'er weights and radial-mode equation \cite[Sects.~3, 6 and 7]{Kh}. The new step is to expand the integrated radial modes by a positive polynomial iteration and prove positivity for each triangularly tapered power that occurs. Neither logarithmic-generator positivity nor paired matrix positivity is needed. The proof below does not depend on a smaller-\(n\) rigidity certificate. It does not address the shifted conjecture.
+
+\section{Triangular-power lemma}\label{triangular-power-lemma}
+
+Let \(p\ge2\) be an integer, \(2/3\le a\le 1\), and
+\(f(t)=(1-at)(1-t^2)^p\) on \([0,1]\). We prove \[
+ F(x)=\int_0^1 f(t)\cos(xt)\,dt>0\qquad(x\ge0).
+\] The small finite part uses \textbf{verify.py} in this directory
+(standalone Python 3.12, exact integer and rational arithmetic).
+
+\subsection{Low frequencies for large
+powers}\label{low-frequencies-for-large-powers}
+
+Put \(A(t)=(1-t^2)^p\). Differentiating \((1-t^2)f\) gives
+\(-2(p+1)tf-a(1-t^2)^{p+1}\). Integrating against \(\sin(xt)\) and
+integrating the left side by parts gives \[
+ F''+\frac{2(p+1)}x F'+F=\frac a x S(x),\qquad
+ S(x)=\int_0^1 (1-t^2)^{p+1}\sin(xt)\,dt.
+\] For \(x>0\), \(S(x)>0\): integrate by parts with primitive
+\((1-\cos(xt))/x\), since the weight is strictly decreasing on \((0,1)\)
+and vanishes at 1. Hence \(Y=x^{p+1}F\) satisfies \[
+ Y''=\big(p(p+1)/x^2-1\big)Y+a x^p S(x).
+\] It starts positive and increasing for small positive \(x\) as
+\(F(0)>0\) and \(F\) is smooth. Before a hypothetical first zero of
+\(Y\) in \((0,p]\), the displayed coefficient is nonnegative and the
+forcing term is strictly positive. Thus \(Y\) is strictly convex until
+that zero, contradicting its initial positivity and increase. This
+covers \(p\ge64\) and \(0\le x\le p\).
+
+\subsection{Tail for powers eight and larger}\label{tail-for-pge8}
+
+For \(x\ge\max(64,p)\) integrate \(F\) by parts eight times. Derivatives
+of \(f\) through order 7 vanish at 1. At 0 the contributions from odd
+orders \(2j+1\) are \[
+ \frac{(-1)^{j+1}f^{(2j+1)}(0)}{x^{2j+2}}
+ =\frac{a(2j+1)!\binom p j}{x^{2j+2}}>0,
+\] while even orders give zero. Thus
+\(F(x)\ge a/x^2-\|f^{(8)}\|_1/x^8\), with norms on \([0,1]\).
+
+Write \(I_q=\int_0^1 (1-t^2)^q\,dt\). For \(r=7,8\) the polynomial
+\(P=A^{(r)}/(1-t^2)^{p-r}\) has degree \(r\) and leading coefficient
+\((-1)^r(2p)!/(2p-r)!\). Integrating \(\int_{-1}^1 A^{(r)}P\) by parts
+\(r\) times and halving by parity gives \[
+ \int_0^1 (1-t^2)^{p-r}P^2\,dt
+ =r!\frac{(2p)!}{(2p-r)!} I_p.
+\] Boundary terms vanish because \(r\le p\). Cauchy--Schwarz therefore
+gives \(\|A^{(r)}\|_1\le\sqrt{r!(2p)^r I_p I_{p-r}}\). Since
+\(\|f^{(8)}\|_1\le\|A^{(8)}\|_1+8\|A^{(7)}\|_1\), this yields \[
+ \|f^{(8)}\|_1\le (201\cdot16+8\cdot72\cdot4)p^4=5520p^4,
+\] using \(\sqrt{128/p}\le4\). For \(p\ge16\) both \(I_p\) and
+\(I_{p-r}\) are at most \(I_8<1/3\), so the bound improves to
+\(1840p^4\). This is \(<a x^6\) since \(x\ge p\) and \(x\ge64\). For
+\(8\le p<16\), \(5520\cdot16^4<(2/3)64^6\) suffices.
+
+\subsection{Two exact finite checks}\label{two-exact-finite-checks}
+
+Linearity in \(a\) allows both checks at \(a=2/3,1\) only.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(2\le p\le7\) and \(x\ge64\), integrate by parts until the
+  polynomial is exhausted. The endpoint at 0 still contributes at least
+  \(a/x^2\) by the odd-order formula above. Since \(f(1)=f'(1)=0\), it
+  suffices to verify \(\sum_{j=2}^{2p+1}|f^{(j)}(1)|64^{1-j}<a\). The
+  routine \textbf{tail} checks this using polynomial coefficients.
+\item
+  For \(2\le p\le63\) and \(0\le x\le64\), put \(u=x^2/64^2\). The
+  cosine Taylor polynomial through degree \(2L\) with \(L=117\) is a
+  global lower bound: start with \(1\ge\cos z\), integrate twice from 0
+  to reverse the inequality in the next cosine truncation, and iterate;
+  the odd indices give lower bounds. Since \(f\ge0\), we need only check
+  positivity on \([0,1]\) of \(\sum_{k=0}^L c_k u^k\) with \[
+   c_k=\frac{(-64^2)^k}{(2k)!}\big(J_{2k}-aJ_{2k+1}\big),\qquad
+   J_d=\int_0^1 t^d(1-t^2)^p\,dt.
+  \] The code uses expansion for \(J_0,J_1\) and
+  \(J_{d+2}/J_d=(d+1)/(d+2p+3)\) from integrating the derivative of
+  \(t^{d+1}(1-t^2)^{p+1}\). Its Bernstein coefficients of degree \(L\)
+  are \(\sum_{k\le i}\binom i k c_k/\binom L k\) for \(0\le i\le L\), by
+  binomial expansion. The basis \(\binom L i u^i(1-u)^{L-i}\) is
+  nonnegative with sum one. Check all coefficients strictly positive,
+  subdividing at the midpoint when needed. For coefficients \(b_i\),
+  form rows \(b_i^{(0)}=b_i\),
+  \(b_i^{(j+1)}=(b_i^{(j)}+b_{i+1}^{(j)})/2\). The left half has
+  coefficients \(b_0^{(j)}\) in increasing \(j\), the right half
+  \(b_{L-j}^{(j)}\) in decreasing \(j\) (expand the basis at \(u=v/2\)
+  and use reversal). Clearing common positive denominators leaves
+  integer sign tests. The exact run yields 73 and 68 positive leaves
+  respectively over the 62 powers at each endpoint. Controls include a
+  negative transform without the taper at \(p=2,x=8\) by an upper Taylor
+  polynomial.
+\end{itemize}
+
+Together these ranges prove the lemma.
+
+\subsection{Sampling consequence}\label{sampling-consequence}
+
+For \(m=n-1\ge2\), \(a=m/(m+1)\), define \(D_k=m^2-k^2\). The lemma
+implies for every integer \(p\ge2\) and every real \(\theta\), \[
+ \sum_{k=-m}^m(1-|k|/n)D_k^p e^{ik\theta}\ \ge\ 0. \tag{1}
+\] Indeed, the even continuous extension \(g(t)=f(|t|)\) for \(|t|\le1\)
+and zero elsewhere has Fourier transform \(2F\), even, nonnegative and
+integrable (two integrations by parts give \(O(x^{-2})\)). Fourier
+inversion shows \([g((i-j)/m)]_{0\le i,j<N}\) is positive semidefinite:
+its quadratic form is an integral of a squared modulus against this
+nonnegative density divided by \(2\pi\). Test on \((e^{ij\theta})_j\),
+divide by \(N\), and let \(N\to\infty\). Each nonzero lag coefficient
+then has factor \(1-|k|/N\to1\), and only finitely many lags contribute.
+Multiplying by \(m^{2p}\) gives (1). The analogous \(p=0\) polynomial,
+taking all powers as 1, is just the Fejér kernel
+\(F_n(\theta)=|\sum_{j=0}^{n-1}e^{ij\theta}|^2/n\ge0\).
+
+\section{A positive polynomial iteration for the radial
+modes}\label{a-positive-polynomial-iteration-for-the-radial-modes}
+
+Normalize the testing circle by translation and scaling to \(|z|=1\);
+this multiplies the potential by an overall positive constant. For
+\(w_j=r_j e^{i\theta_j}\) and \(0\le k\le m\) write \[
+ f_k(r)=\sum_{j=0}^{m-k}\binom m j\binom m{j+k}r^{2j+k},
+ \qquad h_k(y)=e^{-my}f_k(e^y).
+\] Each \(h_k\) is positive and even by binomial symmetry. It is the
+\(k\)th Fourier coefficient in \(\phi\) of \((2\cosh y+2\cos\phi)^m\),
+by binomial expansion. The latter function is annihilated for \(y>0\) by
+\(\partial_y^2+\partial_\phi^2-2m\coth(y)\partial_y+m^2\). Indeed for
+\(U=\cosh y+\cos\phi\) one has \(\Delta U=\cosh y-\cos\phi\) and
+\(|\nabla U|^2=U\Delta U\), giving \(\Delta U^m=m^2 U^{m-1}\Delta U\).
+Consequently \(h_k''-2m\coth(y)h_k'+D_k h_k=0\).
+
+Set \(b_k=h_k'/h_k\). On \(y\ge0\), \(0\le b_k\le m-k\) since \(h_k\) is
+an even positive combination of exponentials with exponents between
+\(-(m-k)\) and \(m-k\). In particular \(b_0(y)<m\) for every finite
+\(y\), as more than one exponent has positive weight. For \(y>0\) the
+differential equation gives \[
+ b_k'=2m\coth(y)b_k-D_k-b_k^2,\qquad
+ b_k(y)=\int_y^\infty
+ \left(\frac{\sinh y}{\sinh t}\right)^{2m}
+ (D_k+b_k(t)^2)\,dt. \tag{2}
+\] Here the integrating factor is \((\sinh y)^{-2m}\) and the boundary
+term at infinity vanishes by boundedness.
+
+Starting with \(P_0(y,D)=0\), define \[
+ P_{\ell+1}(y,D)=\int_y^\infty
+ \left(\frac{\sinh y}{\sinh t}\right)^{2m}
+ (D+P_\ell(t,D)^2)\,dt.
+\] These are polynomials in \(D\) with nonnegative bounded coefficient
+functions of \(y>0\) and zero constant term. Indeed the kernel is at
+most \(e^{-2m(t-y)}\) for \(t\ge y>0\), so each step preserves
+boundedness of all coefficients. By (2),
+\(0\le P_\ell(y,D_k)\le b_k(y)\), and for \(1\le k\le m\), \[
+ \sup_{y>0}(b_k(y)-P_{\ell+1}(y,D_k))
+ \le\frac{m-k}{m}\sup_{y>0}(b_k(y)-P_\ell(y,D_k)).
+\] This follows by factoring the difference of squares and bounding
+their sum of bases by \(2(m-k)\). Thus convergence is uniform for each
+\(k>0\). At \(k=0\) we need only the upper bound.
+
+\section{Strict paired scalar
+positivity}\label{strict-paired-scalar-positivity}
+
+For positive radii \(r,s\) put \(\delta=|\log r-\log s|\) and let
+\([\alpha,\beta]\) have endpoints \(|\log r|,|\log s|\). Write \[
+ H_k=\int_\alpha^\beta b_k(y)\,dy,\qquad
+ Q_\ell(D)=\int_\alpha^\beta P_\ell(y,D)\,dy.
+\] An endpoint at 0 causes no problem by boundedness; integrals may be
+taken as improper. By evenness and monotonicity,
+\(H_k=|\log(h_k(\log r)/h_k(\log s))|\). For \(k>0\),
+\(Q_\ell(D_k)\to H_k\), while \(0\le Q_\ell(D_0)\le H_0\). The
+polynomial \(Q_\ell\) has nonnegative coefficients and no constant term.
+Thus every \(Q_\ell^{2j}\) for \(j\ge1\) has only powers at least 2 (or
+is identically zero), with nonnegative coefficients. Apply (1) term by
+term in the absolutely convergent cosh series, using the Fejér kernel
+for its constant: \[
+ \cosh Q_\ell(D_0)+
+ 2\sum_{k=1}^m(1-k/n)\cosh Q_\ell(D_k)\cos(k\theta)\ge0.
+\] Replace the initial term by \(\cosh H_0\), which cannot decrease it,
+and pass to the limit. If \(r\ne s\), then \(H_0<m\delta\): for
+\(\alpha<\beta\) integrate \(b_0<m\) and use \(\beta-\alpha\le\delta\);
+otherwise \(H_0=0<m\delta\). Therefore \[
+ \cosh(m\delta)+
+ 2\sum_{k=1}^m(1-k/n)\cosh H_k\cos(k\theta)>0 \quad (r\ne s). \tag{3}
+\] At \(r=s\) the expression is \(F_n(\theta)\ge0\).
+
+\section{Closing the geometric
+argument}\label{closing-the-geometric-argument}
+
+Expanding the original potential on the unit circle shows that its
+constancy is equivalent to \(\sum_j f_k(r_j)e^{ik\theta_j}=0\) for
+\(1\le k\le m\): the actual coefficients at negative frequencies carry
+the harmless factor \((-1)^k\). For a point of zero radius take any
+angle. If \(s=r_i>0\), define \[
+ K(r,s,\theta)=1+2\sum_{k=1}^m(1-k/n)\frac{f_k(r)}{f_k(s)}\cos(k\theta).
+\] Summing \(K(r_j,r_i,\theta_j-\theta_i)\) over \(j\) gives \(n\), all
+accounted for by \(j=i\) because \(F_n(0)=n\). Multiply the zero
+off-diagonal sum by \(r_i^{2m}\) and sum over \(i\) with \(r_i>0\). Each
+unordered pair with both radii positive contributes \[
+ s^{2m}K(r,s,\theta)+r^{2m}K(s,r,\theta).
+\] Divided by \(2(rs)^m\), this is exactly the left side of (3), since
+\(f_k(r)=r^m h_k(\log r)\). It is nonnegative, and strictly positive for
+distinct radii. A pair with just one positive radius \(s\) contributes
+\(s^{2m}>0\) because \(f_k(0)=0\) for \(k\ge1\). Two zeros contribute
+nothing. There is at least one positive radius by distinctness, and the
+aggregate is zero, so all radii coincide and are positive.
+
+Every \(f_k\) at this common radius divides out. The unit phases have
+zero power sums of orders 1 through \(n-1\), so Newton identities give
+their monic polynomial as \(X^n-c\) with \(c\ne0\). They form a regular
+polygon. Conversely its power sums at those orders vanish by geometric
+summation, giving constancy. This completes the proof of the theorem.
+
+\section{Verification and
+contributions}\label{verification-and-contributions}
+
+The Python checker verifies the finite part of the triangular-power
+lemma, including the two parameter endpoints, the required finite tail
+bounds, and a negative control without the triangular taper. It does not
+formalize the analytic or geometric argument. The tapered-transform
+proof, positive polynomial iteration, and finite checks were developed
+in an AI-assisted investigation (GPT-6.3 Astra High).
+
+\clearpage
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{NR11} N.~Nikolov and R.~Rafailov, On the sum of powered distances to certain sets of points on the circle, Pacific J. Math. \textbf{253} (2011), 157--168. \href{https://doi.org/10.2140/pjm.2011.253.157}{doi:10.2140/pjm.2011.253.157}.
+\bibitem{NR13} N.~Nikolov and R.~Rafailov, On extremums of sums of powered distances to a finite set of points, Geom. Dedicata \textbf{167} (2013), 69--89. \href{https://arxiv.org/abs/1211.2975}{arXiv:1211.2975}.
+\bibitem{BR} N.~Bosuwan and P.~Ruengrot, Constant Riesz potentials on a circle in a plane with an application to polarization optimality problems, ScienceAsia \textbf{43} (2017), 267--274. \href{https://doi.org/10.2306/scienceasia1513-1874.2017.43.267}{doi:10.2306/scienceasia1513-1874.2017.43.267}.
+\bibitem{Shmalo} Y.~Shmalo, Constant powered-distance sums on a circle: regular polygons with at most eighteen vertices, Zenodo, version 1, 3 December 2026. \href{https://doi.org/10.5281/zenodo.24787840}{doi:10.5281/zenodo.24787840}.
+\bibitem{Kh} T.~Khandhawit, Constant sums of powered distances on a circle and the Nikolov--Rafailov conjecture, 2026. \href{https://arxiv.org/abs/2612.15239v1}{arXiv:2612.15239v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
