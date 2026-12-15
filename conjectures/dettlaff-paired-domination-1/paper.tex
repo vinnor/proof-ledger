@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\gp}{\gamma_{\mathrm{pr}}}
+\newcommand{\gevd}{\gamma_{\mathrm{ev}}}
+\newcommand{\interior}{\mathcal I}
+\newcommand{\red}{\mathcal R}
+\newcommand{\blue}{\mathcal B}
+\newcommand{\blockfam}{\mathcal F}
+\setlength{\emergencystretch}{1.3em}
+\renewcommand{\labelitemi}{$\bullet$}
+\raggedbottom
+\title{When is paired domination twice domination?\\
+\large A forbidden tree criterion on minimal closed neighbourhoods}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Start with any finite simple graph. Add pairwise nonadjacent roots,
+each joined to a nonempty set of original vertices, with these sets
+together covering all original vertices. We give a forbidden configuration
+using a tree, coloured blocks of minimal closed neighbourhoods and a
+tight family of sponsors. An isolate-free graph has paired domination
+number twice its domination number if and only if it arises as such
+an extension avoiding the configuration. In every avoiding extension
+the roots form a minimum dominating set. If a configuration exists,
+there is one with a fixed subset of roots and fixed coloured blocks
+for which every assignment of listed owners admits a compatible tree
+on that subset. The tree, its labels and its witnesses may depend on
+the assignment.
+A family built from triangles realizes every nontrivial tree shape as a
+minimal obstruction in the given rooting.
+\end{abstract}
+
+\section{Question and criterion}
+For a finite simple graph $G$ without isolated vertices, a dominating set
+meets each closed neighbourhood $N[v]=\{v\}\cup N(v)$, where $N(v)$
+consists of the neighbours of $v$. Its least possible size is $\gamma(G)$.
+If the induced graph on the set must also have a perfect matching, the
+minimum is $\gp(G)$. This matching need not be induced: additional edges
+are allowed. We permit the null graph, with both numbers zero.
+
+Dettlaff, G\"oz\"upek and Raczek \cite[Section 5, item 1]{DGR} ask for a
+characterization of $\gp=2\gamma$ beyond trees. We give one on the whole
+domain, without connectedness or a bound on degrees. This is not the
+question about the upper paired domination number, nor either packing
+question in the same list. The tree result of \cite[Theorem 3]{DGR} is
+not needed; in contrast with that case we make no claim of a polynomial
+test (see also \cite[Theorem 2]{DGR}).
+
+\paragraph{Rooted construction.}
+Choose any finite simple graph $H$ on $W$. Add pairwise nonadjacent
+vertices $D$, the \emph{roots}. Join each root to a nonempty subset of
+$W$, with the subsets together covering $W$. Thus $G[W]=H$ and $D$
+is independent and dominating. Conversely, every independent dominating
+set of an isolate-free graph gives such a construction.
+
+For each distinct inclusion-minimal member of $\{N[v]:v\in V(G)\}$,
+choose just one vertex realizing it, called a \emph{probe}. Its list is
+$L(v)=N[v]\cap D\ne\varnothing$. For $A\subseteq D$ put
+\[
+  \interior(A)=\{v\mid v\text{ is a probe and } L(v)\subseteq A\}.
+\]
+Write $C(X)=\bigcap_{v\in X}N[v]$, with $C(\varnothing)=V(G)$.
+For each nonempty set $P$ of probes record:
+\begin{itemize}
+\item its \emph{shadow}
+$s(P)=\{d\in D:N(d)\cap C(P\setminus N[d])\ne\varnothing\}$;
+\item whether it is \emph{split}: for some partition
+$P=X\mathbin{\dot\cup}Y$, allowing an empty side, there is an edge of
+$H$ from $C(X)\cap W$ to $C(Y)\cap W$.
+\end{itemize}
+
+\paragraph{Forbidden configuration.}
+Choose $\varnothing\ne A\subseteq D$ and partition $\interior(A)$
+into nonempty blocks, coloured red or blue. Either colour family $\red$
+or $\blue$ can be empty. Write $s(\blockfam)=\bigcup_{P\in\blockfam}s(P)$ for a
+family of blocks, in particular $s(\varnothing)=\varnothing$.
+Require the following three conditions.
+\begin{enumerate}
+\item \textbf{Tree.} Every red block is split. Label the edges of a tree
+on $A$ bijectively by the red blocks, so that an edge $ab$ labelled
+$R$ has distinct witnesses $x,y\in R$ with $a\in L(x)$ and $b\in L(y)$.
+A singleton has an edgeless tree.
+\item \textbf{Exterior Hall condition.} For all $\blockfam\subseteq\blue$,
+$|s(\blockfam)\setminus A|\ge|\blockfam|$.
+\item \textbf{Tight barrier.} Some $\blue_0\subseteq\blue$ satisfies
+\[
+ s(\red)\subseteq Q=s(\blue_0)\subseteq D\setminus A,\qquad
+ |Q|=|\blue_0|.
+\]
+This uses full shadows, not shadows with $A$ removed.
+\end{enumerate}
+
+In the \emph{robust} version, keep the same $A$, colours and blocks,
+but for every choice $o(v)\in L(v)$ on $\interior(A)$ require a tree
+using $o(x)=a,\ o(y)=b$ for the witnesses. The tree, labelling and
+witnesses may depend on $o$.
+
+\begin{theorem}\label{main}
+For a fixed rooted construction the following are equivalent:
+\begin{enumerate}
+\item $\gp(G)<2|D|$;
+\item a robust forbidden configuration exists;
+\item a forbidden configuration exists.
+\end{enumerate}
+Consequently the graphs satisfying $\gp=2\gamma$ are exactly those
+admitting a construction without a forbidden configuration. Its roots
+are then minimum, and every minimum dominating set of an equality graph
+gives such a construction. Changing the probe representatives does not
+affect the test.
+\end{theorem}
+
+The construction uses only incidences, not either optimum. Its search
+may be exponential. It suffices to seek the tree on root pairs at
+distance at most five: two probes of one split block are at distance
+at most three. Also any shadow root of an interior block is at distance
+at most three from $A$, by using one of its probes. In particular the
+test is local to one component at a time.
+
+\section{Why the criterion works}
+
+Say an edge $uv$ covers $N[u]\cup N[v]$. The least length of an edge
+list covering $V(G)$ is the edge--vertex domination number $\gevd(G)$:
+repetitions are harmless. The following is the known edge--vertex
+identity \cite{HHH}, also recalled before Theorem 11 in \cite{BC}.
+We give the conversion explicitly because our lists need not be matchings.
+
+\begin{lemma}\label{edge}
+A list of $k$ edges covering the graph yields a paired dominating set
+of size at most $2k$. In fact $\gp=2\gevd\le2\gamma$, with strict
+inequality in the last comparison if a minimum dominating set contains
+an edge.
+\end{lemma}
+\begin{proof}
+Take a maximal submatching of the list and let $U$ be its endpoints.
+Each discarded edge meets $U$. Each original endpoint not in $U$ is
+therefore adjacent to $U$, and there are at most as many such vertices
+as discarded entries. Process each of these vertices $w$ once. If a
+neighbour of $w$ is still uncovered, add an edge pairing $w$ to such
+a neighbour. This neighbour cannot be an original endpoint or an
+endpoint already used, since all those vertices are covered. In
+particular $w$ has not itself been used by an earlier addition.
+This remains a matching with at most $k$ edges. At the end all
+original endpoints and all their neighbours are covered.
+
+Conversely the perfect matching on a paired dominating set is a
+covering list. Take one incident edge per member of a minimum
+dominating set to get $\gevd\le\gamma$; one edge can serve two
+adjacent members, saving an entry.
+\end{proof}
+
+A list covers the graph if it covers the probes: every closed
+neighbourhood contains a minimal one, and coverage of its probe means
+a list endpoint lies in that minimal neighbourhood. A block is split
+exactly when one edge of $H$ covers it (assign doubly covered probes
+to either end). Its shadow contains $d$ exactly when a single edge
+incident to $d$ covers the block. These rules and the lists depend on
+a probe only through its closed neighbourhood, proving invariance.
+
+\paragraph{A configuration saves one edge.}
+By Hall's theorem \cite{Hall}, match the blue blocks to distinct
+exterior roots in their shadows. For each such root take an incident
+edge covering its assigned block. Give every other exterior root any
+incident edge. Together these cover every probe outside $\interior(A)$
+because its list contains an exterior root. Each red block needs just
+one internal edge. The list length is $|D|-|A|+(|A|-1)=|D|-1$, proving
+(3) implies (1) by Lemma~\ref{edge}. Clearly (2) implies (3).
+The barrier and tree witnesses will be forced in proving (1) implies (2).
+
+\paragraph{Minimal loss.}
+Assume (1). Take a nonempty set $A$ of minimum cardinality allowing
+a covering list with one designated incident edge for each exterior
+root in $D\setminus A$, and fewer than $|A|$ extra edges anywhere.
+Initially $A=D$ works by Lemma~\ref{edge}. Restoring a root of $A$
+means moving it outside and providing a designation for it.
+
+There are exactly $|A|-1$ extras: with slack, one could restore a
+root using any incident edge. No extra meets $A$, since otherwise it
+could itself become the designation for a restored root. In both
+arguments a restoration is needed only if $|A|\ge2$. These facts hold
+for every feasible list at this $A$.
+
+Make all extras internal. For an extra $dw$ with $d$ exterior and
+$w\in W$, the designation for $d$ already covers $N[d]$. If $w$
+has a neighbour in $W$, replace $dw$ by that internal edge. Otherwise
+$w$ and its exterior neighbours are already covered by designations.
+If these also cover its entire remaining neighbourhood, delete $dw$,
+contradicting the exact count. If not, replace $dw$ by $wa$ for
+one remaining neighbour $a\in A$. This still covers all of $N[w]$
+but produces an extra meeting $A$, also impossible.
+
+Assign each interior probe to any entry covering it. Nonempty blocks
+assigned to designated entries are blue; those assigned to extras
+are red. No extra can be unused, since designations cover all
+noninterior probes and deleting an unused extra contradicts the
+count. Thus exactly $|A|-1$ red blocks occur, all split. The used
+designations match the blue blocks to distinct exterior shadow roots,
+so exterior Hall holds.
+
+\paragraph{Why there is a tight barrier.}
+Use the bipartite graph of blocks against \emph{all} shadow roots.
+Start at all red blocks, traversing from blocks to every neighbour
+and from each matched root to its matched blue block. If an unmatched
+root were reached, a shortest path to it would alternate. Reassign
+along it, covering one more block (the starting red one), keeping
+every previously used root and adding the final root. Here a used
+root means one assigned a block; any other exterior root still has
+a designation.
+
+Change the incident edges accordingly, using the shadow rule. Every
+exterior root still covers its own closed neighbourhood, so noninterior
+probes are safe. Drop the extra for the starting block. If the final
+root was exterior, this contradicts the extra count. Otherwise we
+have restored it with one fewer extra, contradicting minimality of
+$A$ (a red start implies $|A|\ge2$). Thus the reached roots are all
+matched and exterior. Their matched blue blocks form $\blue_0$.
+Every shadow of a reached block is reached, and each reached root
+lies in its matched block's shadow. Hence $s(\blue_0)$ is exactly the
+reached root set, contains $s(\red)$ and has size $|\blue_0|$. This
+also works with no red blocks.
+
+\paragraph{Why every owner choice works.}
+Fix any owner assignment $o$ after fixing the partition. Put
+$S_R=\{o(v):v\in R\}$ for each red block. For every nonempty
+$\mathcal J\subseteq\red$ we claim
+\begin{equation}\label{exp}
+ \left|\bigcup_{R\in\mathcal J} S_R\right|\ge |\mathcal J|+1.
+\end{equation}
+Otherwise the union $U$ is nonempty and $|U|\le|\mathcal J|\le |A|-1$.
+Restore all of $U$ with arbitrary incident edges and discard the extras
+for $\mathcal J$. The owners now cover the discarded blocks; all other
+probes retain coverage. The extra count is
+$|A|-1-|\mathcal J|\le |A\setminus U|-1$, contradicting minimality.
+
+We recall the hypertree shrinking principle of Lov\'asz \cite{Lovasz}
+and include a proof for indexed families.
+\begin{lemma}
+If $n-1$ subsets of an $n$-element ground set satisfy \eqref{exp} for
+every nonempty subfamily, one can select a pair in each subset so
+that the selected edges form a tree.
+\end{lemma}
+\begin{proof}
+Induct on $n$, with $n=1,2$ immediate. If some nonempty proper
+subfamily of $j$ sets has union of size $j+1$, build its tree by
+induction and contract the union in the remaining sets. Any nonempty
+remaining subfamily meeting the union still satisfies \eqref{exp}:
+adjoin the $j$ sets in the original inequality, then subtract $j$
+from the union size. Disjoint subfamilies are unchanged. There are
+$n-j-1$ sets on $n-j$ vertices. Apply induction and lift each incidence
+at the contracted vertex to any original representative belonging to
+that particular set. If no proper nonempty subfamily is tight, choose
+any two vertices of one set, keep their edge, discard that set and
+contract the pair. A nonempty remaining subfamily had at least one
+unit of slack and loses at most one vertex, so the same argument
+applies. In both cases the lifted edges together with the contracted
+part form a connected graph with $n-1$ edges, necessarily a tree.
+\end{proof}
+
+Apply the lemma on $A$ to the indexed sets $S_R$. Two chosen owners
+in the same block must come from different probes. This proves (2).
+Finally, absence of an obstruction gives
+$2|D|\le\gp\le 2\gamma\le2|D|$. Conversely, in an equality graph
+every minimum dominating set is independent by Lemma~\ref{edge};
+taking it as $D$ rules out (1). The empty graph has the empty
+construction and no nonempty $A$. This proves Theorem~\ref{main}.
+
+\section{What the obstruction detects}
+
+\paragraph{Roots and competition matter.}
+On the three-vertex path the centre alone works, but choosing both
+leaves as roots gives an obstruction. Thus the construction is
+existential, not a test that every rooting must pass.
+On $C_5$ in cyclic order $0,\ldots,4$, use roots $0,2$. All vertices
+are probes. Losing only $0$ leaves probes $0,4$ in the interior.
+The other root can sponsor either singly, but no incident edge covers
+both. Two singleton blocks would violate exterior Hall. Losing $2$
+is symmetric; losing both would require one edge covering all five
+vertices, impossible. By contrast opposite roots of $C_4$ permit a
+singleton loss: its sole interior probe is that root, sponsored from
+the opposite one.
+
+\paragraph{Tightness need not mean emptiness.}
+Use roots $a,b,c,d$, with leaves at $c,d$ and further vertices
+$x,y,z,t,u,w,p$. Take precisely the two leaf edges and
+\[
+ ax,az,by,bt,xu,yu,zw,tw,cu,cw,uw,ap,bp,dp .
+\]
+Choose $A=\{a,b\}$. Directly from the closed neighbourhoods its
+interior is $\{a,b,x,y,z,t\}$. Use red $\{x,y\}$ split by $uw$ and
+blue $\{a,b\},\{z,t\}$ sponsored via $dp,cw$, respectively. The
+shadows in this order are $\{c\},\{a,b,d\},\{c\}$. The last blue
+block supplies a tight barrier and the red shadow prevents an empty
+one \emph{for this partition}. Another partition has red
+$\{x,y,z,t\}$ and blue $\{a,b\}$ with empty barrier.
+
+\begin{proposition}
+Let $K$ be any finite simple graph without isolates. Use its vertices
+as roots. For each edge $ij$ add a separate path $xuvy$ in $H$ and
+join $i$ to $x,u$ and $j$ to $v,y$. The resulting graph satisfies
+$\gp=2\gamma$ if and only if $K$ has no tree component.
+\end{proposition}
+\begin{proof}
+The minimal closed neighbourhoods are exactly the two incidence
+triangles per edge: each is realized at its terminal $x$ or $y$,
+and every port or root neighbourhood contains such a triangle.
+All triangles have size three, so none contains a smaller closed
+neighbourhood. Choose terminal probes; their lists are singletons.
+One such neighbourhood per root gives pairwise disjoint sets, proving
+$\gamma=|D|$. Each terminal is at least three steps from any other
+root, so exterior sponsors cannot cover interior probes. Each split
+block is confined to one gadget, as its covering edge lies in $H$.
+
+A forbidden tree stays in one component. A proper nonempty $A$ of
+that component of $K$ meets at least $|A|$ edges: each component on
+$A$ contributes at least its order minus one internal edges and
+one exit. Thus at least $|A|$ blocks would be needed. For a whole
+component the budget $|A|-1$ is possible only for a tree. Conversely,
+in a tree component group the two terminals per edge, split by
+$uv$. Each block has empty shadow, the component supplies the tree,
+and the empty barrier works. This proves the claim, including the
+failure of equality in the latter case since the roots are minimum.
+\end{proof}
+In particular taking $K$ itself to be a nontrivial tree forces its
+entire shape in this rooting: the budget permits only one block per
+edge, so both terminals must occur together. No proper subset of
+these roots suffices. This does not assert uniqueness across rootings.
+
+\paragraph{Scope and credits.}
+The proof is written, with separate finite checks. OpenAI models assisted
+in developing the construction, proof, exposition and checks.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{BC} R. Boutrig and M. Chellali, Well ev-covered trees,
+\emph{RAIRO Oper. Res.} \textbf{57} (2023), 1481--1489.
+\href{https://doi.org/10.1051/ro/2023088}{doi:10.1051/ro/2023088}.
+\bibitem{DGR} M. Dettlaff, D. G\"oz\"upek and J. Raczek,
+Paired domination versus domination and packing number in graphs,
+\href{https://arxiv.org/abs/1911.04098v1}{arXiv:1911.04098v1} (2019),
+\href{https://doi.org/10.1007/s10878-022-00873-y}{journal version}.
+\bibitem{Hall} P. Hall, On representatives of subsets,
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+\bibitem{HHH} S. M. Hedetniemi, S. T. Hedetniemi and T. W. Haynes,
+Two parameters equivalent to paired-domination,
+\emph{Graph Theory Notes of New York} \textbf{66} (2014).
+\bibitem{Lovasz} L. Lov\'asz, A generalization of K\"onig's theorem,
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{21} (1970), 443--446.
+\end{thebibliography}
+\end{document}
