@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\out}{d^{+}}
+\newcommand{\inp}{d^{-}}
+\newcommand{\ZBG}{\textup{Zhou--Bang-Jensen--Gao}}
+\title{The sharp semidegree threshold for\\packing spanning strong digraphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite formula for the least semidegree in Problem~4.1 of
+Zhou, Bang-Jensen and Gao, for every pair of integers \(k\ge2\),
+\(\ell\ge0\). The key is a polynomial order bound, up to squared
+logarithms, on all \(k\)-arc-strong obstructions with at most
+\(\ell\) non-neighbours per vertex. It allows digons and requires no
+additional semidegree condition. The resulting formula is exact but
+not intended for practical evaluation.
+\end{abstract}
+
+\section{Statement and exact formula}
+
+A digraph here is finite and simple: loops and parallel arcs are
+excluded, but a pair of opposite arcs is allowed. Two distinct vertices
+are neighbours if at least one arc joins them. Fix integers \(k\ge2\) and
+\(\ell\ge0\). Call a digraph \emph{eligible} if each vertex has at most
+\(\ell\) non-neighbours and each nonempty proper vertex set sends at
+least \(k\) arcs to its complement. Equivalently, it is \(k\)-arc-strong
+with underlying minimum degree at least \(|V|-\ell-1\).
+Write \(\delta^0\) for the minimum of the minimum outdegree and
+minimum indegree. Call a digraph \emph{packable} if it contains
+\(k\) pairwise arc-disjoint spanning strongly connected subdigraphs.
+A singleton, if included, needs no arcs in any of the \(k\) colours.
+
+The question~\cite[Problem 4.1, p.~16]{ZBG} is the least
+nonnegative \(d(k,\ell)\) such that every eligible digraph with
+\(\delta^0\ge d(k,\ell)\) is packable. There is no order restriction in
+the question, and no arc budget on the packed subdigraphs.
+Set
+\begin{align*}
+ m&=k+\ell, & b&=\ell+3k, & h&=2b(2b+\ell+1),\\
+ B_0&=h+4k, & M&=B_0+2k(k+1)(B_0^2-1), & L&=(1+b)M+5k,\\
+ H&=1000m^2L, & J&=\lceil\log_2 H\rceil, & N&=HJ^2.
+\end{align*}
+
+\begin{theorem}[Order bound]
+Every eligible digraph of order at least \(N\) is packable.
+In particular, all obstructions have order less than
+\(N=O(m^9\log^2 m)\).
+\end{theorem}
+
+For each \(k+1\le s<N\), let \(\mathcal C_s\) be the zero-diagonal
+binary \(s\times s\) matrices satisfying
+\[
+ \sum_{j\ne i}(1-C_{ij})(1-C_{ji})\le\ell\quad(i\in[s]),
+ \qquad |E_X|\ge k\quad(\varnothing\ne X\subsetneq[s]).
+\]
+Here \(E=\{(i,j):C_{ij}=1\}\) and \(E_X=\{(i,j)\in E:i\in X,\ j\notin X\}\).
+For \(C\in\mathcal C_s\), let \(\sigma(C)\) be the minimum of its row
+and column sums, and let
+\[
+ P(C)=\sum_{f:E\to[k]}
+ \prod_{\varnothing\ne X\subsetneq[s]}\prod_{a=1}^k
+ \left(1-\prod_{e\in E_X}\bigl(1-[f(e)=a]\bigr)\right),
+\]
+where brackets denote the truth value. Then the exact answer is
+\[
+ \boxed{d(k,\ell)=\max\bigl(\{0\}\cup
+ \{(1+\sigma(C))[P(C)=0]: k+1\le s<N,\ C\in\mathcal C_s\}\bigr).}
+\]
+Indeed \(P(C)\) counts full colourings having an arc of every colour
+out of every nontrivial cut. For a given colour this is equivalent to
+strong connectivity: if the colour is not strong, a proper reachable
+set has no outgoing arc of that colour. A packing conversely extends
+to such a colouring by assigning the unused arcs arbitrarily.
+Nonsingleton eligible digraphs have order at least \(k+1\) by
+singleton cuts. The order bound therefore omits no obstruction.
+If one exists, a maximizing matrix witnesses failure at one less than
+the displayed threshold; otherwise the answer is zero. Direct enumeration
+uses at most \(2^{O(m^{18}\log^5 m)}\) bit operations: the number of
+matrices, arc colourings and cuts is bounded by
+\(2^{N^2}\), \(k^{N^2}\), and \(2^N\) per order, and the counters have
+polynomial bit lengths in \(N\) and \(\log k\).
+
+\section{Packing tools}
+We use Schrijver's bibranching theorem in the form of
+Keijsper and Schrijver~\cite[p.~185, Lemma 2]{KS}. For a vertex partition
+\((S,T)\), there are \(k\) arc-disjoint systems in each of which
+every \(S\)-vertex reaches \(T\) and every \(T\)-vertex is reachable
+from \(S\), if every nonempty subset of \(S\) has at least \(k\) exits
+and every nonempty subset of \(T\) has at least \(k\) entrances.
+In particular, orienting a bipartite graph from one side to the other
+shows that minimum degree at least \(k\) gives \(k\) disjoint edge covers.
+We also use the directed unit-capacity form of Menger's theorem.
+
+We will use labelled exit ports on an induced set \(X\). Suppose there are
+exactly \(k\) ports with locations in \(X\), possibly repeated, and every
+nonempty \(R\subseteq X\) has at least \(k\) exits when counting
+arcs from \(R\) to \(X\setminus R\) and port locations in \(R\)
+with multiplicity. Then there are disjoint internal arc sets, one
+per port, in which every vertex of \(X\) reaches the corresponding
+location. Indeed, put \(X\) and \(k\) dummy sources on side \(S\);
+put \(k\) distinct new vertices, one per port, on side \(T\). Add each
+port arc to its own new vertex, and all arcs from the dummy sources to
+\(T\). Keep only these and the internal arcs of \(X\). The cut conditions
+hold, and an \(X\)-vertex cannot reach a dummy source. Each of the \(k\)
+systems must therefore use one port arc and there are just \(k\),
+forcing the desired internal reachability. Reversing arcs gives
+the analogous entrance-port statement.
+
+\section{Deleting an unmarked vertex}
+The marking estimate below is from the proof of Lemma~3.3,
+Equations~(2)--(3), of~\cite{ZBG}. Their Lemma~3.1 is the precedent
+for retaining a minimal port set, uncrossing tight cuts, assigning
+direct and through-vertex routes with branchings on either side, and
+using reverse edge covers. The version here selects \(k-q\) ports
+directly on either side of a minimum cut of size \(q<k\) after
+deletion, also when digons occur; it does not split off the deleted
+vertex first. Compare also~\cite[Theorem~3.5]{BJY}, which treats
+\(k\)-arc-strong semicomplete digraphs with a nontrivial cut of exactly
+\(k\) outgoing arcs, with exception \(S_4\).
+
+Mark targets of arcs whose tails have outdegree at most \(b\), and
+sources of arcs whose heads have indegree at most \(b\). At most \(h\)
+vertices are marked: the \(s\) low-outdegree vertices span at least
+\(s(s-1-\ell)/2\) arcs, and at most \(bs\), so \(s\le2b+\ell+1\) if
+\(s>0\). They mark at most \(bs\) targets. The reversal bounds the
+other marks.
+
+\begin{lemma}
+If an eligible digraph \(D\) is not packable and \(v\) is unmarked,
+then \(G=D-v\) is eligible and not packable.
+\end{lemma}
+\begin{proof}
+If \(G\) were packable, at least \(k\) arcs into and \(k\) out of \(v\)
+would let us attach \(v\) to every colour. Deletion preserves the
+non-neighbour condition. Suppose a nonempty proper \(R\subset V(G)\)
+has \(\out_G(R)<k\). Eligibility of \(D\) gives an arc \(uv\) with
+\(u\in R\). Since \(v\) is unmarked,
+\[
+ b<\out_D(u)\le |R|-1+(k-1)+1,
+ \qquad\text{so}\qquad |R|>\ell+2k.
+\]
+Two disjoint outgoing deficient sets are impossible: between
+\(R,R'\) there would be at least \(|R|(|R'|-\ell)>2k-2\) arcs, more than
+their two outgoing cuts can contain together. The same statements hold
+for incoming deficient sets after reversal.
+
+If \(G\) is not \(k\)-arc-strong, take a minimum outgoing cut with sides
+\(X,Y\) and size \(q=\out_G(X)=\inp_G(Y)<k\). Both sides have size
+larger than \(\ell+2k\). Choose an inclusion-minimal set \(I\) of arcs from
+\(X\) to \(v\) so that, for every nonempty \(R\subseteq X\),
+\[
+ g(R):=\out_G(R)+|I\cap(R\to v)|\ge k.
+\]
+All arcs from \(X\) to \(v\) satisfy the inequalities by eligibility.
+Each retained arc has its tail in a tight set, since removing it
+would otherwise preserve all constraints. The cut function, and hence
+\(g\), is submodular. Intersecting tight sets therefore have tight
+union, using the inequality on their nonempty intersection.
+Maximal tight sets that contain a retained tail are consequently
+either equal or disjoint. They are outgoing deficient in \(G\), so they
+cannot be disjoint. Also \(q+|I|\ge k\), so exactly one such maximal
+tight set \(R_*\) contains all tails. Since \(R_*\) is proper in \(G\),
+\[
+ k=\out_G(R_*)+|I|\ge q+|I|.
+\]
+Thus \(|I|=k-q\). Reversing the argument on \(Y\) retains exactly
+\(k-q\) arcs from \(v\) to \(Y\) with the entrance inequalities.
+
+Pair the retained arcs to form \(k-q\) two-arc routes through \(v\),
+and add the \(q\) actual arcs from \(X\) to \(Y\) as single-arc routes.
+The port statements on \(X\) and \(Y\) apply: their internal exit or
+entrance counts plus their labelled ports are exactly the cut functions
+just bounded, since all original \(X\)-to-\(Y\) arcs are now ports.
+Assign one of the \(k\) routes and its internal systems to each
+colour, so every \(X\)-vertex can reach every \(Y\)-vertex.
+The bipartite arcs \(Y\to X\) have minimum degree at least
+\(\min(|X|,|Y|)-\ell-q\ge k\): a missing reverse arc either has
+no adjacency or contributes an oppositely oriented cut arc.
+One disjoint edge cover per colour now makes each colour strong
+on \(X\cup Y\) and includes \(v\) in each indirect-route colour.
+At least \(q\) arcs each way at \(v\) are unused, enough to attach it to
+the \(q\) direct-route colours. This contradicts nonpackability.
+\end{proof}
+
+\section{An induced transitive tournament of order \texorpdfstring{\(L\)}{L}}
+
+The use of an induced obstruction minimal subject to containing \(Z\),
+and the bound on the number of vertices outside \(Z\), follow
+\cite[Claim~3.1]{ZBG}. The deletion lemma above allows this step
+without an extra semidegree assumption in the digon-allowing case.
+
+Suppose an eligible nonpackable digraph contains an induced transitive
+tournament \(Z\) of order \(L\). Take a smallest eligible nonpackable
+induced subdigraph \(U\) containing \(Z\). By the deletion lemma,
+all vertices off \(Z\) are marked relative to \(U\), so at most \(h\)
+lie off \(Z\). Let \(P,Q\) be the first and last \(2k\) vertices of the
+transitive ordering. Set \(X'=(V(U)\setminus Z)\cup P\cup Q\), of
+size at most \(B_0\).
+
+We use the shortest-path core from~\cite[Claims 3.2--3.3]{ZBG}.
+Fix \(r\in X'\). For each other \(x\in X'\) take a family of \(k\)
+arc-disjoint paths from \(r\) to \(x\) of minimum total length, and
+likewise a family from \(x\) to \(r\). Different families need not
+be disjoint. Let \(W\) be the union of their vertices. A consecutive
+run in \(Z\setminus X'\) on any one path has length at most \(k+1\):
+otherwise the arcs from its first vertex to vertices numbered
+\(3,\ldots,k+2\) give \(k\) forward shortcuts. At most \(k-1\) of
+these can be used by the other paths of the family, so an unused
+shortcut contradicts minimality. There are at most \(|X'|+1\) such
+runs per path, giving
+\[
+ |W|\le |X'|+2k(|X'|-1)(|X'|+1)(k+1)\le M.
+\]
+To see that \(U[W]\) is \(k\)-arc-strong, take a nonempty subset
+not containing \(r\). If it meets \(X'\), the paths to and from an
+included terminal witness its incoming and outgoing cuts. Otherwise
+\(P,Q\) are outside it and give at least \(k\) arcs in each required
+direction. Complements cover all remaining cuts.
+
+The next construction adapts the paired-hub bibranching in
+\cite[Lemma~3.2 and Claim~3.4]{ZBG} and the attachment immediately
+after Claim~3.4. In that argument \(2k\) fixed vertices are uniformly
+adjacent in the required directions to the two core parts. Here the
+window of \(k\) hubs moves along the ordering and per-vertex edges
+use the earlier and later intervals, so no such uniform adjacency
+to the hubs is required.
+
+List the \(s\) vertices of \(Z\setminus W\) as \(z_1,\ldots,z_s\).
+For a start \(j\) consider \(k\) consecutive hubs
+\(z_j,\dots,z_{j+k-1}\), and require at least \(2k\) earlier and
+\(2k\) later vertices, called \(E\) and \(F\).
+A start is bad for \(w\in W\) if \(w\) sends fewer than \(k\) arcs
+to \(E\) and receives fewer than \(k\) from \(F\).
+If \(j<j'\) are both bad, the overlap between the later interval
+for \(j\) and the earlier interval for \(j'\) implies
+\(j'-j-k\le 2(k-1)+\ell\). In that overlap the two possible
+arc types each occur at most \(k-1\) times, and at most \(\ell\)
+vertices are non-neighbours. Hence at most \(b-1\) starts are bad
+for any one \(w\). There are
+\[
+ s-5k+1\ge L-M-5k+1=bM+1
+\]
+available starts, so one is good for all \(W\).
+
+Partition \(W=A\mathbin{\dot\cup}B\) so each \(A\)-vertex sends at
+least \(k\) arcs to \(E\) and each \(B\)-vertex receives at least \(k\)
+arcs from \(F\). By the ordering we can require \(P\subseteq A\),
+\(Q\subseteq B\). Apply bibranching to \((B,A)\) inside \(W\).
+For colour \(i\) take its hub \(p_i=z_{j+i-1}\), all arcs \(E\to p_i\)
+and \(p_i\to F\), one per-vertex arc from \(A\) to \(E\), and one
+per-vertex arc from \(F\) to \(B\), distinct over the colours.
+For \(P\) use \(k\) disjoint perfect matchings to any fixed \(2k\)
+vertices of \(E\), for instance cyclic shifts, and for \(Q\) use
+the analogous incoming matchings from a \(2k\)-subset of \(F\).
+The bibranching then makes all of \(W\) mutually reachable with
+\(p_i\): all \(A\) reach the hub, the hub reaches all \(B\), and the
+bibranching goes from \(B\) to \(A\) in both required senses.
+For every \(z\in Z\setminus W\), at least \(k\) of the arcs from
+\(P\) to \(z\) and at least \(k\) from \(z\) to \(Q\) remain unused
+globally by the matching choice. Give one each to every colour.
+These attachments are disjoint from the hub-to-interval arcs,
+whose endpoints are both outside \(W\); they yield a spanning
+strong packing of \(U\), a contradiction.
+
+\section{Lifting a packed core}
+Suppose \(D[C]\) is packable with \(|C|\ge\ell+2k-1\).
+Partition the outside vertices into \(A\), sending at least \(k\)
+arcs to \(C\), and \(B\), receiving at least \(k\) from \(C\).
+Such a partition exists since every outside vertex has at least
+\(2k-1\) distinct neighbours there. Reserve one such arc for each
+vertex in each colour, disjointly.
+
+Build an auxiliary digraph retaining the arcs within \(A\cup B\),
+representing arcs \(C\to A\) from source copies of vertices of \(C\),
+and arcs \(B\to C\) into sink copies. Add all arcs from sources to
+sinks and apply bibranching with sides \(B\) plus sources and \(A\)
+plus sinks. A subset of the first side containing a source has
+at least \(|C|\ge k\) dummy exits, and a pure \(B\)-subset retains
+all its original exits. The entrance proof on the other side is
+the reversal. Discard dummy arcs and identify copies back in the
+packed core. A path from \(B\) cannot visit a dummy source and
+reaches \(A\) or the core. A path to \(A\) cannot traverse a dummy
+sink, so it starts at \(B\) or the core. The reserved arcs from \(A\)
+to \(C\) and from \(C\) to \(B\) then give mutual reachability with
+the core in each colour. These directions were not represented
+in the auxiliary digraph, so the colours remain disjoint.
+
+\section{Finding one of the two configurations}
+Take any \(N\) vertices of an eligible digraph of order at least
+\(N\), and set \(t=(20mJ)^2\). Then
+\(N\ge(2t+\ell+1)L\) and \(\log N\le2J\) for the natural logarithm:
+\(N/L-2t=200m^2J^2\ge\ell+1\) and
+\(\log_2 N\le J+2\log_2 J\le2J\), since \(J\ge4\).
+
+If there is an induced \(t\)-arc-strong subdigraph \(R\) of order
+at least two, it has order at least \(t+1\) by singleton cuts.
+Colour its arcs independently and uniformly with the \(k\) colours.
+For a fixed set cardinality \(a\) and outgoing cut size \(q\ge t\),
+fix one member \(X_0\) of the class if nonempty. Any other member
+\(X\) satisfies \(u(u-\ell)\le 2q\), where
+\(u=|X\setminus X_0|=|X_0\setminus X|\): each arc between the two
+differences is counted in one of the two outgoing cuts.
+Thus \(u\le\ell+\sqrt{2q}\). Encoding both differences as
+increasing padded lists gives a class size of at most
+\((N+1)^{2(\ell+\sqrt{2q})}\le N^{4(\ell+\sqrt{2q})}\).
+
+For comparison, Misra, Saurabh, Sharma and Zehavi
+(\href{https://doi.org/10.1007/s00453-022-01093-w}{Algorithmica 85
+(2023), Lemma~1.4, p.~2069 and Section~2}) bound all directed cuts of
+size at most \(q\) under a bound on the independence number.
+The count here fixes the tail-set cardinality and uses the bound on
+non-neighbours at each vertex. Comparing two cuts directly gives
+an exponent additive in \(\ell\) and \(\sqrt q\), even with digons.
+
+A specified colour misses a specified cut with probability at most
+\(\exp(-q/k)\). For each class and colour the union bound is
+strictly less than \(N^{-4}\), since
+\[
+ q/k\ge20J\sqrt q\ge10\sqrt q\log N,\qquad
+ 4+4(\ell+\sqrt{2q})<10\sqrt q.
+\]
+The last inequality uses \(\sqrt q\ge20mJ\).
+There are at most \(N^4\) choices for \(a,q\), and the colour
+(\(N\), \(N^2\), and \(N\), respectively). Hence a packing of \(R\)
+exists. Since \(t+1\ge\ell+2k-1\), lift it to \(D\).
+
+Otherwise recursively split each nonsingleton induced piece into
+two nonempty parts with fewer than \(t\) arcs from the second to
+the first, putting the first before the second. Such a split
+exists because the piece is not \(t\)-arc-strong. In the final
+order there are at most \((t-1)(N-1)\) backward arcs, since each
+pair is separated at only one split. Use a simple undirected
+conflict graph with edges for backward pairs and non-neighbour
+pairs. Its average degree is at most \(2(t-1)+\ell\).
+A graph of average degree \(d\) has an independent set of size
+at least \(N/(d+1)\): in a uniform random ordering select the
+vertices preceding all their neighbours, and use the
+arithmetic--harmonic mean inequality on the expectation.
+The independent set has size at least \(L\). Its vertices induce
+a transitive tournament in the split order because every pair
+is adjacent and no pair has a backward arc. The preceding
+transitive tournament argument proves the order theorem.
+
+\paragraph{Credits and exact controls.}
+The question is due to Zhou, Bang-Jensen and Gao~\cite{ZBG};
+their ingredients used or adapted above are credited at each step.
+The source's Theorems 1.5--1.6 additionally bound the arc counts of
+the packed subdigraphs, with an extra semidegree assumption for
+general digraphs or restriction to oriented graphs. Our order
+theorem does not assert an arc count. Its case \(\ell=0\) also
+gives the finite-exception assertion for semicomplete digraphs
+asked by Bang-Jensen and Yeo~\cite[Conjecture 6.4]{BJY}.
+Their two-colour semicomplete characterization
+\cite[Theorem~4.1]{BJY} already gives \(d(2,0)=3\): the unique
+obstruction \(S_4\) has semidegree two. Their Theorem~5.4 also gives
+a packing in a \(k\)-arc-strong tournament of semidegree at least
+\(37k\). Neither it nor the exact-cut case of their Theorem~3.5
+settles the all-order problem with non-neighbours and digons.
+The companion \texttt{verify.py} checks this obstruction and
+positive small instances, cut versus reachability counts,
+truncated enumeration, exit ports, and the moving threshold
+on finite examples. It does not enumerate to \(N\).
+The contribution here is the direct digon-compatible \(q<k\)
+port argument, the moving-window construction and their use in
+the universal polynomial order bound (up to squared logarithms)
+and the resulting effective exact threshold.
+The argument and checks were prepared with AI assistance
+(GPT-6.3 Astra High); no priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{ZBG} J. Zhou, J. Bang-Jensen and Y. Gao,
+\emph{Sparse arc-disjoint spanning strong subdigraphs in dense digraphs},
+\href{https://arxiv.org/abs/2612.07611v1}{arXiv:2612.07611v1}, 2026.
+\bibitem{KS} J. Keijsper and A. Schrijver,
+\emph{On packing connectors}, J. Combin. Theory Ser. B
+73 (1998), 184--188.
+\href{https://ir.cwi.nl/pub/1289/1289D.pdf\#page=2}{Lemma 2}.
+\bibitem{BJY} J. Bang-Jensen and A. Yeo,
+\emph{Decomposing \(k\)-arc-strong tournaments into strong spanning
+subdigraphs}, Combinatorica 24 (2004), 331--349.
+\href{https://doi.org/10.1007/s00493-004-0021-z}{Published article};
+\href{https://pure.royalholloway.ac.uk/ws/files/889922/paper_yeo_2.pdf}{author manuscript}.
+\end{thebibliography}
+\end{document}
