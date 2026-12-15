@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{lemma}{Extension lemma}
+\title{A one-vertex exchange for sparse sets\\in triangle-free graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A vertex set $S$ in a finite simple graph $G$ is \emph{$k$-sparse} if
+$\Delta(G[S])\le k$. Let $T_k(j)$ be the least order at which every
+triangle-free graph has a $k$-sparse set of size $j$. A triangle-free
+graph of order $T_k(j)-1$ with no such set is called \emph{extremal}
+\cite[pp.~386, 389]{EEG}.
+
+\begin{theorem}[Conjecture 5.1 of Ekim, Erdem and Gimbel]
+For all integers $2\le i\le k$,
+\[
+                       T_k(k+i)=k+2i-1,
+\]
+and the complete bipartite graph $K_{i-1,k+i-1}$ is extremal.
+\end{theorem}
+
+The threshold for bipartite graphs is already known. For $k\ge 2$,
+$k+2\le j\le 2k$ and a dense target $h\ge 2k+3$,
+Demirci, Ekim, Gimbel and Y{\i}ld{\i}z
+\cite[Theorem~5.5, p.~18 of the preprint]{DEGY} give
+$R_k^{\mathrm{BIP}}(h,j)=2j-1-k$. A $k$-dense $h$-set has at most $k$
+non-neighbours per vertex within the set. In a bipartite graph this
+requires at most $k+1$ vertices per side, so the dense alternative is
+absent here. The lower example in \cite{DEGY} is $K_{j-k-1,j-1}$,
+which is $K_{i-1,k+i-1}$ when $j=k+i$.
+
+Ekim, Erdem and Gimbel restate this obstruction on p.~403
+of \cite{EEG} and prove the triangle-free cases $i=2,3,4$ in
+Theorems 3.3, 3.7 and 3.8, respectively. Their Table~1 gives further
+individual values. For the upper bound we prove that any prescribed
+independent set of size $k$, when one exists, can be retained.
+
+\begin{lemma}
+Let $2\le i\le k$ be integers and let $G=(V,E)$ be triangle-free
+with $|V|=k+2i-1$. Every independent $k$-set $A$ in $G$ is contained in
+a $k$-sparse $(k+i)$-set.
+\end{lemma}
+\begin{proof}
+Among the $i$-subsets $U$ of $V\setminus A$, choose one minimizing
+$e(S)$, the number of edges induced by $S=A\cup U$. Such a choice exists
+since $|V\setminus A|=2i-1\ge i$. Every vertex of $A$ has at most
+$i\le k$ neighbours in $S$. If $S$ is $k$-sparse we are done. Otherwise
+some $y\in U$ has at least $k+1$ neighbours in $S$.
+
+Set $C=S\setminus\{y\}$ and $R=V\setminus C$. For every $z\in R$,
+including $y$, the set $C\cup\{z\}$ is an admissible choice
+of vertex set: it still contains $A$ and has size $k+i$. Consequently,
+\[
+ |N_G(z)\cap C|=e(C\cup\{z\})-e(C)
+ \ \ge\ e(S)-e(C)=|N_G(y)\cap C|\ \ge\ k+1.
+\]
+For any distinct $u,v\in R$, inclusion-exclusion now gives
+\[
+ |N_G(u)\cap N_G(v)\cap C|
+ \ \ge\ 2(k+1)-|C|=k+3-i\ \ge\ 3.
+\]
+An edge $uv$ would thus complete a triangle. So $R$ is independent.
+Since $|R|=i$ and $A\subseteq C$, the disjoint union of the vertex
+sets $A$ and $R$ has size $k+i$. Its induced graph has edges only
+between the two sets and hence maximum degree at most $\max\{i,k\}=k$.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of the theorem]
+Put $j=k+i$ and $n=k+2i-1$. Consider any triangle-free graph
+$G$ on $n$ vertices. If $\Delta(G)\le k$, any $j$ vertices work.
+Otherwise a vertex of degree greater than $k$ has $k$ distinct
+neighbours that form an independent set: an edge between two of them
+would create a triangle. Apply the extension lemma with this set as $A$.
+This proves the upper bound, and the same forcing property holds
+at any larger order by taking an induced subgraph on $n$ vertices.
+
+For completeness, $K_{i-1,k+i-1}$ is triangle-free and has $n-1$
+vertices. Each $j$-set meets the smaller part, since the larger part
+has only $j-1$ vertices. Each selected vertex of the smaller part has
+at least $j-(i-1)=k+1$ neighbours in the set. Thus no $j$-set works,
+and by monotonicity the least forcing order is exactly $n$.
+\end{proof}
+
+\paragraph{Why the exchange matters.}
+The minimizing set itself need not be sparse. In $K_{i,k+i-1}$, take
+$A$ in the larger part. Every $(k+i)$-set containing $A$ takes
+$r$ vertices from the smaller part for some $1\le r\le i$.
+It induces $r(k+i-r)$ edges. The increase from $r$ to $r+1$ is
+$k+i-2r-1\ge k-i+1>0$ for $r<i$. Thus a minimum uses just one
+vertex of the smaller part; this vertex sees $k+i-1>k$ neighbours.
+The lemma replaces the extension by the entire smaller part, giving
+$K_{k,i}$. Even at $i=k$, where both sides reach the degree limit,
+the construction works.
+
+\paragraph{Scope and contributions.}
+This proves the threshold throughout $k+2\le j\le 2k$.
+We do not classify or count extremal graphs. Indeed, for $i=3$,
+deleting one edge of the stated example gives another extremal
+graph \cite[Theorem~3.7]{EEG}. The extension argument and the
+accompanying finite checks were developed with AI assistance.
+The proof does not rely on computation.
+
+\begin{thebibliography}{9}
+\bibitem{DEGY}
+Yunus Emre Demirci, T{\i}naz Ekim, John Gimbel and Mehmet Akif Y{\i}ld{\i}z,
+\emph{Exact values of defective Ramsey numbers in graph classes},
+Discrete Optimization \textbf{42} (2021), 100673.
+\href{https://doi.org/10.1016/j.disopt.2021.100673}{doi:10.1016/j.disopt.2021.100673}.
+Preprint: \emph{Defective Ramsey Numbers in Graph Classes},
+\href{https://arxiv.org/abs/1912.03705v1}{arXiv:1912.03705v1}.
+\bibitem{EEG}
+T{\i}naz Ekim, Burak Nur Erdem and John Gimbel,
+\emph{Sparse sets in triangle-free graphs},
+Mathematica Bohemica \textbf{151} (2026), no.~3, 385--405.
+\href{https://doi.org/10.21136/MB.2025.0079-24}{doi:10.21136/MB.2025.0079-24}.
+See also \href{https://arxiv.org/abs/2406.03290v2}{arXiv:2406.03290v2},
+Conjecture~5.1, p.~19.
+\end{thebibliography}
+\end{document}
