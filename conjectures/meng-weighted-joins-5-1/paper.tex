@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\title{A bounded-run classification for complementary weighted joins}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an exact value and equality rule for the complementary weighted-join problem of Meng, Zhang and Zhang. For positive weight every maximizing pair consists of threshold graphs with at most 23 creation runs in total. This leaves a polynomial-size list of bounded-degree algebraic tests, which covers all positive real weights and preserves all ties. At zero weight every pair maximizes.
+\end{abstract}
+
+\section{Scope and result}
+
+For positive integers \(a,b\), let \(G,H\) be simple undirected graphs on \(a,b\) vertices. For \(\tau\ge 0\) use the matrices and objective of Meng, Zhang and Zhang \cite[Definition~2.1]{MZZ}:
+\[
+ W_{\tau}^{a,b}(G,H)=
+ \begin{pmatrix}\tau A(G)&J_{a,b}\\J_{b,a}&\tau A(H)\end{pmatrix},
+ \qquad
+ F_\tau^{a,b}=\lambda_{\max}\!\big(W_\tau^{a,b}(G,H)\big)+
+             \lambda_{\max}\!\big(W_\tau^{a,b}(\overline G,\overline H)\big).
+\]
+Here \(J\) denotes the all-one matrix of the indicated size. Only the internal graphs are complemented; the join edges are present in both terms. Problem~5.1 asks for the maximum and every maximizing pair for each \((a,b,\tau)\). The balanced value and equality cases are given in \cite[Theorem~3.1]{MZZ}; the zero-weight case is noted in \cite[Definition~2.1]{MZZ}. The same paper reduces the maximization to threshold pairs and studies extreme weights and counterexamples to a universal complete--empty rule \cite[Theorem~4.1 and Section~4]{MZZ}.
+
+He \cite[Theorems~1--3]{He} gives the strict Perron edge condition at all positive weights, the complete phases and ties at part sizes \((2,b)\) for \(3\le b\le7\), and the eventual maximizing types for each \(b\ge6\) with one part of size two. These statements also apply with the parts exchanged. The public Omega discussion \cite{Omega27} gives the strict condition and an exact phase comparison at \((2,7)\); subsequent notes cover small positive weights for general orders and eventual optimizers for a size-two part \cite{OmegaSmall,OmegaLarge}. The bound on the number of runs and its uniform value and equality rule below handle both equal and unequal orders, including singletons, with no genericity or tie assumptions.
+
+A threshold graph is constructed by adding vertices one at a time; a 0 adds an isolate and a 1 adds a dominator relative to its predecessors. Use the convention that the first bit equals the second if the order is at least two, and use 0 for a singleton. A creation run is a maximal block of equal bits.
+
+\noindent\textbf{Theorem.}
+At \(\tau=0\), the maximum is \(2\sqrt{ab}\), and every pair attains it. At \(\tau>0\), every maximizing pair is a threshold pair whose run counts \(k,l\) satisfy
+\[
+ \max(k-2,0)+\max(l-2,0)\leq 19 .
+\]
+In particular \(k+l\leq 23\). The rule in Section~\ref{sec:rule} gives the exact maximum and all equality cases using \(O((a+b)^{21})\) bounded-degree sum polynomials, and a finite phase diagram in the parameter. Here the size estimate is in the graph orders, not their binary encoding lengths.
+
+\section{Strict threshold condition}
+
+The bare all-threshold conclusion also follows by making the Kelmans comparison in \cite[Theorem~4.1]{MZZ} strict on an incomparable pair: if the two Perron coordinates agree, a proper transfer leaves the trial Rayleigh value unchanged but changes the eigenvector equation at the benefiting vertex while leaving the opposite block untouched. The first spectral term then strictly increases, and the complementary term does not decrease. We give the strict edge criterion of He \cite[Theorem~1]{He}, also in the public \((2,7)\) discussion \cite{Omega27}, to set up the proof.
+
+The zero-weight assertion follows because both matrices then equal \(A(K_{a,b})\). For \(\tau>0\) divide both matrices by \(\tau\), so the internal edges have weight one and the external edges have weight \(\gamma=1/\tau>0\). Write \(M,N\) for the two scaled joins, \(\lambda,\mu\) for their largest eigenvalues and \(x,y\) for their positive unit Perron vectors. Positivity follows from irreducibility: both nonempty blocks are joined across all cross pairs.
+
+In an optimal pair, flip one internal adjacency \(ij\). The two old vectors give a strict improvement if an edge is absent with \(x_i x_j>y_i y_j\), or present with the reverse strict inequality. Equality of the products is impossible: after the flip the old two Rayleigh quotients still sum to the old objective, but \(x\) is not an eigenvector of the new first matrix. Indeed the change applied to \(x\) is nonzero on \(i,j\) and zero on the opposite block; it cannot be a scalar multiple of \(x\). Thus the first quotient is strictly below the new largest eigenvalue. Hence \(ij\) is present if and only if \(x_i x_j>y_i y_j\).
+
+Take weights \(\log(x_i/y_i)\) on each internal block. No sum of two weights is zero, and the edge test is that this sum be positive. In any remaining induced block of size at least two, if the smallest weight plus the largest is negative, the smallest vertex is isolated; if the sum is positive, the largest vertex dominates. Removing that vertex and reversing the deletion order gives a threshold construction. This proves the threshold claim for \emph{every} optimizer.
+
+\section{Two-sided cloning}
+
+Fix a non-end run \(D\) of size \(d\) in one of the two words. Choose one vertex from each immediately flanking run. They have the same bit \(c\): both earlier and later flank vertices agree on adjacency to every vertex other than each other and \(D\), and have mutual adjacency \(c\). They differ on exactly \(D\), which is a clique when \(c=0\) and independent when \(c=1\). Let \(i\) be the flank that sees \(D\) and \(j\) the one that misses it. The two modifications are to make both flanks see \(D\) (plus), or make both miss \(D\) (minus), with all other edges preserved. For \(N\) these same two alternatives have reversed orientation and replace \(c\) by \(1-c\).
+
+For \(M\) define
+\[
+\begin{gathered}
+ s=\lambda+c,\qquad p=\sum_{v\in D}x_v,\qquad r=p^2/d,\qquad
+ B=x_i-x_j=p/s,\\
+ T=x_i+x_j,\qquad A=x_i^2-x_j^2=TB,\qquad L=\lambda-(1-c)(d-1).
+\end{gathered}
+\]
+The equation \(sB=p\) comes from subtracting the two Perron equations. For \(c=0\) the clique on \(D\cup\{i\}\) gives \(\lambda\ge d\); for \(c=1\) the star on these vertices gives \(\lambda\ge\sqrt d\). In both cases \(0<L\le s\) and \(B^2\le r\).
+
+For a sign \(t=\pm1\), copy the coordinate of the favored flank into the other coordinate (copy \(x_i\) in the plus case, and \(x_j\) in the minus case), then add \(th\) at every vertex of \(D\), with \(h=T/(3s)\). The squared norm of this test vector is \(P+tQ\), where
+\[
+ P=1+dh^2,\qquad Q=A+2ph .
+\]
+Both norms are positive because the opposite block is untouched. In the shifted quadratic form of the new matrix minus \(\lambda I\), the coordinate copy by itself contributes \(-\lambda B^2\) relative to the old matrix because \(x\) is its eigenvector and the diagonal is zero. The changed edges add \(2x_i p\) in the plus sign or \(-2x_j p\) in the minus sign. The shifted form before adding \(th\) is therefore \(cB^2+tsA\).
+
+Before adding \(th\), at every vertex of \(D\) the residual of the new shifted matrix on the copied vector is \(t x_i\) for either sign: the old contribution from the flanks was \(x_i\) and is now \(2x_i\) or zero. The perturbation adds \(2d h x_i-dLh^2=dTh+dBh-dLh^2\). The complete shifted form is
+\[
+ E+tO+(1-t)dBh,\qquad E=cB^2+dTh-dLh^2,\qquad O=sA+dBh.
+\]
+In particular the minus form is \emph{strictly larger} than \(E-O\). Signed test vectors are valid for the Rayleigh principle.
+
+Averaging the new largest eigenvalues minus \(\lambda\) now gives a lower bound \((EP-OQ)/(P^2-Q^2)\). With \(\alpha=1/3\), substitution gives
+\begin{align*}
+ \frac{s(EP-OQ)}{dT^2}
+ &=\frac{cr}{sT^2}-r
+  +\alpha(1-B^2-2r)
+  +\alpha^2\big((c/s-2)B^2-L/s\big)\\
+ &\quad+\frac{d\alpha^3T^2}{s^2}(1-\alpha L/s)\\
+ &>-r+\alpha(1-3r)-\alpha^2(2r+1)=(2-20r)/9 .
+\end{align*}
+The strict sign uses the positive last term and the bounds \(B^2\le r\), \(0<L\le s\). Thus \(r\le 1/10\) forces a strictly positive average gain.
+
+Apply the same argument to \(N\), with the two modifications interchanged. If both values of \(r\) were at most \(1/10\), the average gain for the sum would be positive and one of the two valid modifications would beat the optimum. By Cauchy--Schwarz it follows for every non-end run that
+\(\sum_{v\in D}(x_v^2+y_v^2)>1/10\). These runs are disjoint across the two blocks, and the total squared mass is two. There are at most 19 non-end runs.
+
+\section{Exact value, phases, and equality cases}\label{sec:rule}
+
+Enumerate the admissible run counts, initial bits, and compositions of the two orders into positive run sizes. Impose first-run size at least two for nonsingletons and the singleton convention above. For fixed \(k,l\) there are \(O((a+b)^{k+l-2})\) size patterns, hence the total bound in the theorem. A pattern \(u\) describes a pair up to permutations within the prescribed blocks.
+
+For parameter \(t\) in the original normalization, set \(m=k+l\) and let \(Q_u(t)\) be the \(m\)-by-\(m\) quotient of the first weighted join on its run partition. Writing \(n_j\) for the size of run \(j\), cross entry \(ij\) is \(n_j\); a same-block off-diagonal entry is \(t n_j\) times the bit of the later run, and a diagonal entry is \(t(n_i-1)\) times its bit. Use the same run partition with all bits complemented (order unchanged) to get \(R_u(t)\) for the second join. The quotient matrices are similar, by scaling coordinates by square roots of cell sizes, to real symmetric matrices. For \(t>0\) their top eigenvalues lift to the full top eigenvalues: run permutations preserve the full matrices, so the positive unit Perron vectors are constant on each run.
+
+Meng, Zhang and Zhang use equitable quotients and a resultant whose roots are sums of quotient eigenvalues in \cite[Example~4.3]{MZZ}. He uses the same spectral encoding for small larger-part orders in \cite[Appendix~A]{He}, and the \((2,7)\) comparison in \cite{Omega27} uses equitable Kronecker-sum quotients. Here we apply the encoding to the bounded-run family above.
+
+Form the monic polynomial
+\[
+ f_u(z,t)=\det\big(z I_{m^2}-Q_u(t)\otimes I_m-I_m\otimes R_u(t)\big).
+\]
+Its integer coefficients have total degree at most \(m^2\le529\) as a polynomial in \(z,t\), and all its \(z\)-roots at real \(t\) are real. Its largest root at \(t>0\) is the value of the pattern by the Kronecker-sum eigenvalue rule.
+
+For a given \(t>0\), take the unique \(z\) such that at least one \(f_u(z,t)=0\) and
+\[
+ \partial_z^j f_v(z,t)\ge0
+ \quad\text{for every pattern \(v\) and }0\le j\le\deg_z f_v.
+\]
+For a real-rooted monic polynomial these derivative conditions mean exactly that no root is greater than \(z\). One direction follows by expanding the product \(f_v(z+s,t)\) when all its roots are at most \(z\). The other follows by Taylor expansion: the highest coefficient is positive and no coefficient is negative, so the polynomial is positive for every \(s>0\). Therefore \(z\) is the largest root from all the patterns. The patterns with \(f_u(z,t)=0\) are exactly the maximizing ones. Retain all these patterns and allow every relabeling within each block.
+
+For a phase diagram independent of \(t\), take all distinct irreducible factors of the monic polynomials in \(\mathbb Q[t,z]\), normalized to be monic in \(z\). Split the positive \(t\)-axis at the positive zeros of their nonzero \(z\)-discriminants and pairwise \(z\)-resultants. Distinct factors are coprime over \(\mathbb Q(t)\) by Gauss's lemma, and the factors are separable in characteristic zero. Between cuts the real roots vary continuously and do not cross. One rational sample fixes the winning factor root on each interval and hence all winning patterns there, including persistent ties from shared factors. At every cut use the same derivative tests at the algebraic value of \(t\). The degrees of all cut polynomials are bounded independently of the orders, and the number of cuts is polynomial in the orders. This gives exact values and all equality cases with no genericity assumption.
+
+\section*{Verification and contributions}
+
+The previous results supply the threshold setting, strict edge condition, and quotient-based spectral comparisons credited above. The contribution here is the two-sided cloning bound of 19 interior and 23 total runs, and the exact value and all-tie phase rule based on it for all orders and weights. This argument and its finite checks were developed in an AI-assisted investigation (GPT-6.3 Astra High). No priority claim is made.
+
+The companion Python checker tests both cloning signs on exact rational Perron rays, including small-mass cases and a counterexample to omitting the strict minus correction. It does not replace the proof, enumerate a phase diagram, or formally verify the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{He} Z.\ He,
+\emph{Phase transitions and eventual optimizers for complementary weighted joins},
+Zenodo, 13 December 2026.
+\href{https://doi.org/10.5281/zenodo.25146827}{doi:10.5281/zenodo.25146827}.
+\bibitem{Omega27} The Omega Institute, public discussion of complementary weighted joins,
+\href{https://github.com/the-omega-institute/trureturing/issues/43896\#issuecomment-7667822231}{issue 43896, comment on the \((2,7)\) classification},
+13 December 2026.
+\bibitem{OmegaSmall} The Omega Institute, same discussion,
+\href{https://github.com/the-omega-institute/trureturing/issues/43896\#issuecomment-7668509167}{comment on small positive weights},
+13 December 2026.
+\bibitem{OmegaLarge} The Omega Institute, same discussion,
+\href{https://github.com/the-omega-institute/trureturing/issues/43896\#issuecomment-7669053767}{comment on eventual optimizers for a size-two part},
+13 December 2026.
+\bibitem{MZZ} X.\ Meng, Y.\ Zhang and Z.\ Zhang,
+\emph{Complementary spectral extremals for weighted joins},
+\href{https://arxiv.org/abs/2612.16427v1}{arXiv:2612.16427v1}, 2026.
+\end{thebibliography}
+\end{document}
