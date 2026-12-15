@@ -4,6 +4,7 @@ Proofs and counterexamples for published conjectures and open questions. The ver
 
 | Folder | Conjecture & Source | Result | Verification |
 |---|---|---|---|
+| [`tarhini-lobster-gap/`](tarhini-lobster-gap/README.md) | **Problem 1** · Tarhini & Gözüpek, packing colouring gap of lobsters · [arXiv:2605.16680v2](https://arxiv.org/abs/2605.16680v2) | **Disproved** (90 vertices, gap 4) | Written proof · exact Python checks of all central paths and single-vertex deletions |
 | [`partition-parity-10-3/`](partition-parity-10-3/README.md) | **Conjecture 10.3** — Partitions with parts separated by parity · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (5,288 lines, zero deps) · `verify.py` |
 | [`partition-parity-10-1/`](partition-parity-10-1/README.md) | **Conjecture 10.1** — Non-unitary partitions with parts separated by parity · [arXiv:2611.38934v1](https://arxiv.org/abs/2611.38934v1) | **Proved** (both parts) | Lean 4.33.1 (4,085 lines, zero deps) · `verify.py` |
 | [`line-graph-randic-3-5/`](line-graph-randic-3-5/README.md) | **Problem 3.5** — Line-graph Randić bound $R(L(F)) > |E(F)|/4$ · [arXiv:2612.04870v1](https://arxiv.org/abs/2612.04870v1) | **Disproved** ($F(400,998402,1200)$) | Lean 4.33.1 + Mathlib4 (642 lines) · `verify.py` |

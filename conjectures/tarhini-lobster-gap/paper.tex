@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{lemma}{Arm lemma}
+\title{A lobster with packing colouring gap four}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+In a packing colouring with palette $\{1,\dots,k\}$, distinct vertices
+assigned the same colour $i$ must be at distance strictly greater than $i$.
+Let $\chi_p(G)$ be the least such $k$. Tarhini and G\"oz\"upek
+\cite[Definition 1]{TG} define the packing colouring gap by
+\[
+  \mu_p(G)=\chi_p(G)-\min_{v\in V(G)}\chi_p(G-v).
+\]
+Distances in $G-v$ are measured after deletion; different components
+can reuse the same palette, as in \cite[Sec.~6]{TG}.
+
+A lobster is a tree $T$ with a path $P$ within distance two of every
+vertex. For each vertex of $P$, count its neighbours outside $P$ of
+degree at least four in $T$; write $c_T$ for the largest count.
+Tarhini and G\"oz\"upek \cite[Sec.~7, Problem 1, pp.~20--21]{TG}
+report examples with $c_T\le1$ and gap three, and ask whether
+$c_T\le1$ implies $\mu_p(T)\le3$ for lobsters.
+We give a negative answer.
+
+\begin{theorem}
+There is a $90$-vertex lobster $T$ with $c_T=1$ for every choice
+of central path, $\chi_p(T)=8$ and $\mu_p(T)=4$.
+\end{theorem}
+
+\paragraph{Construction.}
+Start with the path $P=v_0v_1v_2v_3v_4$ and a vertex $h$ joined to $v_2$.
+Set
+\[
+ A=\{v_0,v_2,v_4\},\qquad B=\{v_1,h,v_3\}.
+\]
+Give each member of $B$ seven pendant leaves. At each $x\in A$ attach
+seven \emph{arms}: each consists of a centre joined to $x$ and two leaves
+joined to that centre. Use fresh vertices throughout, with no further
+edges. These attachments give a tree of order $6+3\cdot7+3\cdot7\cdot3=90$.
+
+All vertices are within distance two of $P$. The arm centres have degree
+three; $h$ has degree eight and is the only vertex outside $P$ of degree
+at least four. In fact, a path omitting $v_0$ lies in one component of
+$T-v_0$, leaving a leaf of some other arm at $v_0$ at distance at least
+three from that path. Thus a central path contains $v_0$ and, symmetrically,
+$v_4$. It contains all of $P$ and can extend only into endpoint arms.
+Hence $h$ stays off the path and $c_T=1$.
+
+\begin{lemma}
+If the subtree on $x$ and its seven arms is packing coloured from
+$\{1,\dots,7\}$, some arm has centre coloured $1$ and leaves coloured
+$2$ and $3$. In particular $x$ has colour at least $4$.
+\end{lemma}
+\begin{proof}
+Call colours $4$ through $7$ high. Any two vertices among the arms
+are at distance at most four, so each high colour occurs at most once.
+At most four arms therefore contain a high colour. Since centres are
+pairwise at distance two, at most two arms have centres coloured $2$ or $3$.
+These exclusions cover at most six arms. A remaining arm has centre
+coloured $1$. Its leaves cannot use $1$ by adjacency and cannot both use
+$2$ or both use $3$ at distance two. This proves the asserted pattern,
+which bars $1$, $2$ and $3$ at $x$ by distances one, two and two.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose seven colours suffice. The lemma forces every member of $A$
+to be high. Every member of $B$ is adjacent to $v_2$, so it lies at
+distance three from the forced $3$-leaf at $v_2$ and cannot use $3$.
+Nor can it use $1$: its seven pendant leaves would then need seven
+distinct colours in $\{2,\dots,7\}$, since they are pairwise at distance two.
+Distance three from the $2$-leaf does allow $2$, but at most one member
+of $B$ can use it because the members are pairwise at distance two.
+Hence at least five vertices of $A\cup B$ must be high. They are at
+pairwise distance at most four, so four high colours cannot suffice.
+
+Here are matching colourings for the tree and the forest obtained by
+deleting $v_2$. On the six original vertices use the following table:
+\[
+\begin{array}{c|ccccc|c}
+  &v_0&v_1&v_2&v_3&v_4&h\\ \hline
+ T     &4&5&6&7&8&2\\
+ T-v_2 &4&2&-&2&4&2
+\end{array}
+\]
+Give all pendant leaves of vertices in $B$ colour $1$. Give each arm
+still attached to its host a centre of colour $1$ and leaves of colours
+$2$ and $3$. On each detached arm use $2$ at the centre and $1$ on both
+leaves.
+
+In both rows the $1$-class is independent. Like-coloured leaves in
+different attached arms are at distance at least four. In the first row
+$h$ is at least three steps from any arm leaf, and colours $4$ through $8$
+each occur once. In the second row the two path-side components each
+have just one original vertex of colour $2$, three steps from each arm
+leaf on that side, and only one vertex of colour $4$. All remaining
+components are stars with centres coloured $2$. This proves
+$\chi_p(T)=8$ and $\chi_p(T-v_2)\le4$.
+
+Finally, the two subtrees consisting of an endpoint of $P$ together
+with its seven arms are disjoint. Every single deletion leaves at least
+one intact, with all its internal paths unchanged. A three-colouring
+of the remainder would restrict to one on that subtree, contradicting
+the arm lemma. Thus $\min_v\chi_p(T-v)=4$, attained at $v_2$, and
+$\mu_p(T)=8-4=4$.
+\end{proof}
+
+\paragraph{Related work.}
+Argiroffo, Nasini and Torres \cite[Theorem~3.8]{ANT} show that $c_T\le1$
+implies $\chi_\rho(T)\le15$, a bound on the packing chromatic number,
+not the deletion gap. Their proof already uses the low-colour pattern
+of our first row: colour $1$ on arm centres, $2,3$ on their leaves
+and $2$ on the high-degree off-path neighbour. We do not invoke their bound.
+
+\paragraph{Scope and contributions.}
+No universal upper bound or minimality is claimed. An AI-assisted
+investigation proposed saturating path vertices with small arms.
+Building on that idea, ChatGPT (GPT-6.2) supplied the construction and
+the drop of four at the middle vertex. The subsequent proof used
+disjoint endpoint subtrees to establish the maximum over all deletions.
+The argument does not depend on computation.
+
+\begin{thebibliography}{1}
+\bibitem{TG} B. Tarhini and D. G\"oz\"upek,
+\emph{On the Packing Coloring Gap of Graphs},
+\href{https://arxiv.org/abs/2605.16680v2}{arXiv:2605.16680v2} (2026).
+\bibitem{ANT} G. Argiroffo, G. Nasini and P. Torres,
+\emph{The packing coloring problem for lobsters and partner limited graphs},
+Discrete Appl. Math. \textbf{164} (2014), 373--382.
+\href{https://doi.org/10.1016/j.dam.2012.08.008}{doi:10.1016/j.dam.2012.08.008}.
+\end{thebibliography}
+\end{document}
