@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The co-criticality exponent of two equal cycles}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Question 2 of Attwa, Bishnoi, Fabian and Spiegel for all cycle
+lengths at least five. The construction joins successive edges by negative
+signal senders on a common vertex set. A random process supplies short
+paths of either forced color between every two large sets while avoiding
+any specified vertex outside them. This bounds the maximum degree even
+after maximal completion and arbitrary recoloring.
+\end{abstract}
+
+\section{The question}
+All graphs in the problem are simple and finite. Call a red-blue edge coloring
+\emph{good} if it contains no monochromatic $C_\ell$. A noncomplete graph
+$G$ is $(C_\ell,C_\ell)$-Ramsey co-critical if it has a good coloring, but
+$G+e$ has none for each missing edge $e$ (recoloring is allowed).
+The exponent $\alpha(C_\ell,C_\ell)$ is the infimum of real $a$ such that
+infinitely many such graphs, up to isomorphism, satisfy $\Delta(G)\le v(G)^a$.
+
+\begin{theorem}\label{thm}
+For every fixed integer $\ell\ge5$, writing $k=\ell-1$, for every
+sufficiently large $n$ there is a $(C_\ell,C_\ell)$-Ramsey co-critical
+$n$-vertex graph with
+\[
+ \Delta(G)=O_\ell(n^{1/k}(\log n)^{6k}).
+\]
+Consequently $\alpha(C_\ell,C_\ell)=1/k$, answering Question 2 of \cite{ABFS}.
+\end{theorem}
+
+For the lower bound we recall the diameter argument of
+\cite[inequality (3) and p.~23]{ABFS}. In any good coloring of a co-critical graph, a nonedge colored red must
+close a red cycle, so its ends are at distance at most $k$. Thus
+$n\le1+\Delta+\cdots+\Delta^k$, which gives the lower bound on the infimum.
+The displayed upper bound implies the other direction since powers dominate
+polylogarithms. This does not assert that the infimum is attained.
+The case $\ell=4$ is already covered by \cite[Theorem 1.5]{ABFS}.
+For every $\ell\ge5$, \cite[Theorem 1.6 (p.~4), Definition 5.5 (p.~20),
+and Theorem 5.7, \textup{(15)} (p.~21)]{ABFS} already gives a sublinear
+maximum-degree upper bound: cycles longer than the triangle are nice.
+That bound does not give the sharp exponent $1/k$.
+All paths have length measured
+in edges. All unspecified constants may depend on the fixed cycle.
+
+\section{Forcing and completion}
+Our only specialized input is the negative cycle signal sender theorem of
+Siggers \cite[Definition 2.1 and Lemma 2.2(a)]{Sig}. For two colors and each
+$\ell\ge4$ there is a fixed finite graph $S$ of girth $\ell$ with two
+distinguished edges whose minimum endpoint distance is at least $\ell$,
+which admits a good coloring, and in \emph{every} good coloring these edges
+have distinct colors. In particular either ordered pair of different colors
+can be prescribed by interchanging colors. The cited definition requires
+edge distance at least $\ell+1$, so the weaker endpoint separation above
+suffices under either the endpoint or the line-graph convention. Call
+the four endpoints terminals.
+
+We use one fixed set of $n$ vertices even for the auxiliary parts of the senders.
+Start with one edge $e_0$. Given the graph so far and its last signal $e_{t-1}$,
+choose $e_t=xy$ disjoint from $e_{t-1}$ with $\dist(x,y)>k$ in the current
+graph (infinite distances are allowed). Insert $e_t$, obtaining $F$. Choose
+$|V(S)|-4$ auxiliary vertices in $F$ pairwise at distance $>k$ and at distance
+$>k$ from all four endpoints of $e_{t-1},e_t$. Install the edges of $S$ with
+these two signals, using these auxiliary vertices for its nonterminals.
+All choices are injective within this copy. Call this a legal step.
+
+\begin{lemma}\label{legal}
+After any sequence of legal steps a good coloring exists, and in every such
+coloring all signals of the same index parity have the same color, the two
+parities being opposite.
+\end{lemma}
+\begin{proof}
+Inserting $e_t$ alone creates no $C_\ell$ by the distance rule. The only
+edges shared by $S$ and $F$ are the signals, by the distance conditions.
+There is no cycle of length at most $\ell$ using both an edge of $F\setminus S$
+and an edge of $S\setminus F$ (differences here are of edge sets).
+Indeed, each maximal run of edges of $F\setminus S$ along such a simple cycle
+has length at most $k$ and endpoints in $V(S)$, hence both endpoints are
+terminals. A complementary run of edges of $S$ containing a nonsignal edge
+therefore joins distinct terminals. It cannot join different signals by their
+distance in $S$. Between ends of one signal it has length at least $\ell-1$
+by girth, since it cannot use that signal in the simple path. This leaves at
+most one edge to complete the cycle, which would have to be the signal itself,
+not an edge of $F\setminus S$. This is impossible.
+Thus a good coloring extends by assigning the new signal the opposite color
+and installing a compatible good coloring of $S$. In any good coloring the
+sender forces those opposite colors, proving the induction.
+\end{proof}
+
+Set, for large $n$,
+\[
+ L=\lceil\log n\rceil,\qquad d=\lfloor n^{1/k}/L^6\rfloor,\qquad
+ s=\lceil n^{1/k} L^{6k}\rceil,\qquad h=k-2.
+\]
+We seek a legal graph $H$ of maximum degree $O(dL^2)$ satisfying the following:
+for every disjoint $s$-sets $A,B$, every vertex $v\notin A\cup B$, and either
+parity, there is a simple $A$--$B$ path avoiding $v$ of length $h+1=\ell-2$
+using just signals of that parity.
+
+Given this property, extend $H$ on the same vertex set to an inclusion-maximal
+graph $G$ admitting a good coloring. Fix any such coloring. Were some vertex
+$v$ to have degree at least $4s$, one color would supply $2s$ neighbors, which
+can be split into $A,B$. By Lemma~\ref{legal} the appropriate signal parity
+gives a path of this color as above, making with $v$ a monochromatic $C_\ell$.
+Therefore $\Delta(G)<4s<n-1$ for large $n$. The graph is noncomplete and by
+maximality co-critical. This argument makes no assumption of retaining the
+original coloring during completion.
+
+\section{Random proposals and a walk bound}
+Take $k-1$ successive rounds, each of $2nd$ steps, so $m=2(k-1)nd$.
+At time zero and each step $t=1,\dots,m$, independently generate a block
+$B_t^*$ of $L$ independent ordered proposals, each a uniformly random ordered
+tuple of $|V(S)|-2$ distinct vertices from $[n]$. Its first two entries
+propose $e_t$ and the others, in fixed order, the auxiliary vertices.
+At time zero use only the first two entries of the first proposal for $e_0$.
+In each step take the first legal proposal, failing if there is none.
+The blocks are revealed in time order.
+
+Define a symmetric nonnegative matrix $M_t$ by taking every window
+$(B_{i-1}^*, B_i^*)$, $1\le i\le t$, and adding, for each unordered pair of
+distinct positions in the window with values $u,w$, the matrix
+\[
+ Y(u,w)=\mathbf e_u\mathbf e_w^\top+\mathbf e_w\mathbf e_u^\top .
+\]
+Here $\mathbf e_u$ is a coordinate vector; allow diagonal contributions
+when values repeat. Write $M=M_m$, $J=\one\one^\top$. For a successfully
+constructed prefix of length $t\ge1$ its adjacency matrix is dominated
+entrywise by $M_t$, because every sender uses only two consecutive blocks.
+
+\begin{lemma}\label{host}
+With probability $1-o(1)$, $M$ has maximum row sum $O(dL^2)$ and
+$M=bJ/n+E$ with $b=O(dL^2)$ and $\|E\|_2=O(L^3\sqrt d)$ (operator norm).
+\end{lemma}
+\begin{proof}
+Every vertex occurs $O(dL)$ times across all proposals simultaneously with
+high probability by the binomial Chernoff bound, since a proposal contains
+it with probability $(|V(S)|-2)/n$. Each position belongs to at most two
+windows of size $O(L)$, giving the row bound.
+
+For the norm bound, fix the parity of the window index and a pair of
+positions. Its contributions are $N=m/2$ independent copies of $Y(u,w)$
+since the windows are disjoint. The ordered pair is uniform either on
+$[n]^2$ or on the off-diagonal pairs, according to whether the two positions
+belong to different proposals or to one. Its mean is respectively
+$2J/n^2$ or $2(J-I)/(n(n-1))$, each with row sum $2/n$.
+
+Here are elementary details for concentration. Let $Z_i=Y_i-\EE Y_i$ for
+these copies and $p=L$. In $\EE\tr[(\sum_i Z_i)^{2p}]$ each word with a
+singleton index vanishes by independence and centering. For a word with
+$q\le p$ distinct indices expand the centering, replacing each occurrence
+of a mean in that expansion by an independent fresh copy under expectation.
+Each resulting product now uses $r\ge q$ distinct independent edge samples,
+with repeated occurrences of a given nonreplaced index using the same sample.
+For the trace to be nonzero, consecutive factors must have overlapping
+supports since the factors must trace one closed walk. Expose samples at
+their first occurrence reading from left to right. Every new sample after
+the first must meet the sample in the immediately preceding position,
+already exposed. This has conditional probability at most $4/n$ by uniform
+marginals. Thus the probability of nonzero trace is at most $(4/n)^{r-1}$.
+The trace magnitude is at most $2^{2p}$ by expanding each $Y$ into two
+matrix units. There are at most $2^{2p}$ centering terms and at most
+$N^q q^{2p}$ words with $q$ indices. For $n\ge4$ this gives
+\[
+ \EE\tr\Big[(\sum_i Z_i)^{2p}\Big]
+ \le \sum_{q=1}^p N^q q^{2p} 2^{4p}(4/n)^{q-1}
+ \le n(Cp)^{2p} d^p ,
+\]
+as $N=(k-1)nd$. Since the even trace power dominates the operator norm
+to the same power, Markov gives
+$\|\sum Z_i\|_2\le C' L\sqrt d$ except with probability at most $n^{-4}$
+on increasing $C'$. Sum by the triangle inequality and union bound over
+$O(L^2)$ position pairs and two parities. The full mean matrix agrees with
+$bJ/n$ on the constant direction, where $b$ is its row sum, and has norm
+$O(dL^2/n)$ on the orthogonal complement by the explicit means.
+This proves the assertion.
+\end{proof}
+
+Fix large enough constants in the last lemma. In particular on its good
+event we have $\|E\|_\infty=O(dL^2)$ in absolute row sum norm. Uniformly
+for $|X|=2s$ and $h\le j\le h+k=2k-2$ we have
+\begin{align*}
+ \one_X^\top M^j\one_X
+ &\le O\left(s^2(dL^2)^j/n+s(L^3\sqrt d)^j\right)\\
+ &\le O\left(s^2(dL^2)^{2k-2}/n+s(L^3\sqrt d)^{2k-2}\right)
+ =o(s^2 d^h).
+\end{align*}
+In fact the pure $E$ term uses the operator norm. In each other product
+split at one factor $bJ/n$; bound the two products on either side by
+absolute row or column sum norms (each factor is symmetric) to get the
+first term. The ratios to $s^2d^h$ are bounded by constant multiples of
+$L^{4k-4} d^k/n$ and $L^{6k-6}d/s$, both tending to zero.
+
+For clarity on conditioning, use the following stopping rules. At each
+prefix $t\ge1$ require $M_t$ to have row sums at most $D=C_0dL^2$ and
+\[
+ \sum_{j=h}^{h+k}\one_X^\top M_t^j\one_X\le
+ \eta s^2 d^h\quad\text{for every } |X|=2s,\qquad
+ \eta= 32^{-h}/8.
+ \tag{1}
+\]
+Test the new prefix after the proposed step has been carried out, and
+stop if a requirement fails; the absence of a legal proposal also stops
+the process. Here $C_0$ is sufficiently large and fixed.
+The matrix tests depend only on the revealed blocks and fail with probability
+$o(1)$ over the entire process, since $0\le M_t\le M$ entrywise and the
+bounds above hold simultaneously. The initial graph has degree one at most.
+We never condition the next block on passing a test involving it.
+
+In any continuing history the current maximum degree is at most $D$.
+A ball of radius $k$ even after inserting the proposed signal has size
+$O((D+1)^k)=o(n)$, because $D^k/n=O(L^{-4k})$. Thus the first two
+entries of a uniform proposal give a disjoint legal signal with probability
+$1-o(1)$, and conditional on \emph{any} such endpoints the auxiliary vertices
+are valid with probability $1-o(1)$ by sequential exposure and a union bound
+over constantly many balls. Hence total failure for lack of a legal
+proposal has probability at most $m(o(1))^L=o(1)$. In particular, for a
+specified collection of $P$ valid ordered signal pairs in the current
+history, the chance to use one as the first proposal with valid auxiliary
+vertices is at least $P/(2n^2)$, for all large $n$.
+
+\section{Reaching every pair of sets}
+Fix disjoint $s$-sets $A,B$, a vertex $v$ outside them, and one index parity.
+We monitor this choice without changing the process. Use the first $h$
+rounds for growth and the last one to connect. Start at $U_0=B$ and put
+\[
+ u_0=s,\qquad u_i=\lfloor du_{i-1}/16\rfloor\quad(1\le i\le h).
+\]
+For large $n$,
+$s(d/32)^i\le u_i\le sd^i$, and $sd^h=o(n)$.
+In round $i\le h$, collect a set $U_i$ of $u_i$ distinct vertices outside
+$A\cup \{v\}\cup U_0\cup\cdots\cup U_{i-1}$ by using signals of the chosen
+parity from $U_{i-1}$ to new vertices, taking them as they arrive until the
+target is met. Each collected vertex has a chosen path back to $B$ using
+one vertex per layer.
+
+Before this target is met, at least $u_{i-1}-2$ possible first endpoints
+are available in $U_{i-1}$ after excluding the preceding signal's endpoints.
+For each, all but $o(n)$ choices of second endpoint are available: exclude
+the preceding signal, the forbidden layers, $A,\{v\}$, vertices already
+collected in this round and the radius-$k$ ball of the first endpoint.
+This uses $k$ fixed and $sd^h=o(n)$. Thus at every one of the $nd$ relevant
+steps before success or stopping, the conditional probability of collecting
+a new vertex or stopping at that step is at least $u_{i-1}/(4n)$, by the first-proposal estimate.
+The probability of finishing the round without stopping but missing the
+target is at most $\exp(-cdu_{i-1})$ for an absolute $c>0$.
+Indeed, count automatic successes after stopping or meeting the target;
+indicators with conditional success probability at least $p_0$ dominate
+independent Bernoulli trials of parameter $p_0$ in their sum (couple by
+successive independent uniforms), and use the binomial lower tail.
+These bounds apply conditional on any continuing history of successful
+previous rounds.
+
+Finally set $Y=U_h$; for each $y\in Y$ fix the obtained length-$h$ path
+from $B$ to $y$. At any continuing step of the last round, the number
+of pairs $(a,y)\in A\times Y$ at current distance $\le k$ is at most the
+left side of (1) for the preceding prefix and $X=A\cup B$. Indeed, to a
+pair assign a shortest path from $a$ to $y$ followed by the reversed
+chosen path to $B$. These walks have length $h$ through $h+k$, and the
+pair is recoverable from the start and the vertex $h$ steps before the end.
+All their edges are in the current graph, so their count is bounded by
+the indicated matrix powers, regardless of repeated vertices.
+Thus at most $\eta s^2d^h\le s|Y|/8$ pairs are too close. Excluding the
+preceding signal's endpoints still leaves at least $s|Y|/2$ valid pairs,
+since at most $2(s+|Y|)$ are lost.
+At each of the $nd$ relevant steps the conditional chance of a connecting
+signal or stopping on that step is at least $s|Y|/(4n^2)$. A connection gives a simple path
+as required since the layers avoid $A$ and $v$.
+
+The probability of no connection and no stop after successful growth is
+therefore at most
+\[
+ \exp(-ds|Y|/(4n)) \le \exp(-c_k s^2 d^{k-1}/n).
+\]
+Here $s d^{k-1}/n=\Omega(L^6)$ and $d/\log n\to\infty$. Together with the
+growth bounds this permits a union bound over at most $2n^{2s+1}$ choices
+of the sets, vertex and parity. The probability of stopping anywhere is
+$o(1)$, counted once separately. Hence with probability tending to one the
+process produces the desired graph $H$. Completion as above proves
+Theorem~\ref{thm}.
+
+\paragraph{Verification scope.}
+The separate Python checker tests finite instances of the gluing,
+walk-counting and completion arguments, the small trace moments and
+the exponents in the parameter estimates. It does not supply the
+sender theorem or replace the probabilistic proof.
+
+\begin{thebibliography}{9}
+\bibitem{ABFS} Y. Attwa, A. Bishnoi, D. Fabian, C. Spiegel,
+\emph{Maximum degree of Ramsey co-critical graphs},
+\href{https://arxiv.org/pdf/2612.23273v1\#page=23}{arXiv:2612.23273v1},
+p.~23, Question 2.
+\bibitem{Sig} M. H. Siggers, \emph{On highly Ramsey infinite graphs},
+J. Graph Theory 59 (2008), 97--114,
+\href{https://doi.org/10.1002/jgt.20324}{doi:10.1002/jgt.20324}.
+\href{https://graph.knu.ac.kr/preprints/On\%20Highly\%20Ramsey\%20Infinite\%20Graphs.pdf\#page=2}{Author preprint}, p.~2, Definition 2.1 and Lemma 2.2.
+\end{thebibliography}
+\end{document}
