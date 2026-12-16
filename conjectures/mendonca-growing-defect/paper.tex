@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\title{A logarithmic depth shift for min-plus tree orbits}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer affirmatively the growing-defect question in Mendon\c ca,
+\S5, concerning the Euler asymptotic (15).
+The count is sandwiched between its leading monomial evaluated at
+depths shifted by at most a constant times the harmonic number of the
+defect. The constants are independent of the arity. We do not determine
+the optimal growth threshold or address the diagonal question (35).
+\end{abstract}
+
+\section{Statement and setup}
+In the complete rooted $q$-ary tree of depth $n$, assign value one to
+every leaf and either minimum or sum to each internal vertex. Evaluate
+from the leaves to the root. For a root value $v$ call
+$j=(q^n-v)/(q-1)$ the defect. Let $A_n(j)=A_n^{(q)}(j)$ count the
+orbits of assignments of defect $j$ under all rooted tree automorphisms;
+an impossible defect has count zero. Write $E_m$ for the number of
+alternating permutations on $m$ letters starting with a rise, with
+$E_0=E_1=1$. Put
+\[
+ c_j=\frac{E_{j-1}}{(j-1)!},\qquad
+ h_j=\sum_{k=1}^{j-1}\frac1k\quad(j\ge1),\qquad x_+=\max(x,0).
+\]
+
+\begin{theorem}\label{main}
+For all integers $q\ge2$, $n\ge1$ and $j\ge2$, with $C=10^6$,
+\[
+ c_j\pos{n-C h_j}^{j-1}\ \le\ A_n(j)\
+ \le\ c_j(n+C h_j)^{j-1}.
+\]
+Also $A_n(1)=1$. Consequently, for every fixed $q\ge2$ and every
+positive integer sequence $j=j(N)$ satisfying $j\log j=o(N)$,
+\[
+ A_N^{(q)}(j)\ \sim\ E_{j-1}\frac{N^{j-1}}{(j-1)!}.
+\]
+\end{theorem}
+
+Mendon\c ca \cite[Theorem 4 and (15)]{M} proved the stated asymptotic
+for each fixed $j$ and gives the multiset recurrence when the defect
+excludes a minimum root \cite[Lemma 3]{M}. The same paper identifies
+the stable-arity count with the classical common-level leaf array
+of \cite{HH} (OEIS A290353), obtains stabilization of high coefficients
+\cite[Proposition 8]{M}, and relates the leading coefficient to
+ranked binary skeletons and alternating permutations \cite{D}.
+The question in \cite[\S5, p.~13]{M} is whether (15) remains valid in
+the stated growing-defect regime. Neither fixed-defect polynomiality
+nor coefficient stabilization supplies the relative error estimate
+needed here. We instead compare all defects simultaneously at each
+depth, including the shallow levels where minimum roots can occur.
+This addresses the specified regime, not the largest possible regime
+or the separate diagonal asymptotic (35).
+
+\section{Euler split weights}
+\begin{lemma}\label{split}
+For $R=\pi/2$ and every $j\ge1$,
+\[
+ R^{1-j}\le c_j\le R^{2-j}.
+\]
+For $j\ge3$ the numbers
+\[
+ p_i=\frac{c_i c_{j-i}}{2(j-1)c_j}\quad(1\le i<j)
+\]
+sum to one, and the indices $j/3\le i\le2j/3$ have total mass
+$p\ge1/6$.
+\end{lemma}
+\begin{proof}
+For $m\ge2$, count alternating permutations of both orientations by
+the position $i$ of the maximum. This position fixes the orientation,
+since adjacent letters are smaller. Once the $i-1$ letters to its
+left are chosen, each side alternates in its prescribed orientation,
+with no further constraint because the maximum separates the sides.
+The two orientations have equal counts by complementation, so
+\[
+ 2E_m=\sum_{i=1}^{m}\binom{m-1}{i-1}E_{i-1}E_{m-i}.
+\]
+Taking $m=j-1$ gives the normalization.
+
+For the bounds, let $f_m(x)$ be the volume for $m-1$ numbers in
+$[0,1]$ which, followed by $x$, alternate with last comparison a
+rise; put $f_1=1$. By reflection of all preceding variables,
+\[
+ f_m(x)=\int_0^x f_{m-1}(1-y)\,dy\qquad(m\ge2).
+\]
+Indeed the preceding alternating string must end in a fall if it has
+at least two letters. Since strict orderings have equal volume,
+$\int_0^1 f_m(x)\,dx=E_m/m!$ for $m\ge1$.
+The positive integral operator above maps $s(x)=\sin(Rx)$ to $s(x)/R$:
+indeed $s(1-y)=\cos(Ry)$.
+As $s(x)/R\le f_2(x)=x\le s(x)$ by the tangent and chord bounds,
+iteration and $\int_0^1 s(x)\,dx=1/R$ give the asserted estimates
+for $j=m+1\ge3$; $j=1,2$ are immediate.
+They imply $p_i\ge1/[2(j-1)]$. The number of central indices is
+$\lfloor 2j/3\rfloor-\lceil j/3\rceil+1\ge(j-1)/3$ by considering
+$j$ modulo three. This proves the mass bound.
+\end{proof}
+
+\section{The exact difference}
+A class is uniquely determined by the root operator and an unordered
+multiset of $q$ child classes: matching child classes can be permuted
+into place and matched internally by automorphisms. At the step from
+$n$ to $n+1$, a sum adds child defects, whereas a minimum gives
+$q^n$ plus the largest child defect. Indeed the minimum of the
+values $q^n-(q-1)a$ is attained at the largest child defect $a$;
+subtracting it from $q^{n+1}$ and dividing by $q-1$ gives $q^n+a$.
+All child classes still count, not just those attaining the minimum. This also proves integrality
+and nonnegativity inductively from defect zero at depth zero.
+There is one zero-defect class, the all-sum tree. For $n\ge1$ there
+is one defect-one class, by induction from depth one. For defect two,
+the sum with two defect-one children adds one new class at every step
+from $n\ge1$; a minimum adds one only when $q=2,n=1$, with all children
+of defect zero. Thus
+\[
+ A_n(2)=n-1+I,
+\]
+where $I$ is one if $q=2$ and $n\ge2$, and zero otherwise.
+
+For $j\ge3$, define $D_n(j)=A_{n+1}(j)-A_n(j)$.
+A sum with just one positive child accounts exactly for the subtracted
+term. Splitting the remaining classes gives
+\begin{align}
+ D_n(j)&=B+L+\sum_{r=3}^{\min(q,j)} U_r+V,\label{diff}\\
+ B&=\tfrac12\sum_{i=1}^{j-1} A_n(i)A_n(j-i),\notag
+\end{align}
+where $L=A_n(j/2)/2$ if $j$ is even and $L=0$ otherwise.
+Here $B+L$ counts precisely unordered pairs of positive child classes,
+since an identical pair needs the extra half weight; $U_r$ counts
+sums with $r$ positive children, and $V$ counts minimum roots. We use
+\[
+ 0\le U_r\le\sum_{\substack{i_1+\cdots+i_r=j\\ i_a\ge1}}
+ \prod_{a=1}^r A_n(i_a),\qquad 0\le V\le4^j .
+\]
+The first bound orders the positive children, the zeros being unique.
+For the second, $V=0$ unless $j\ge q^n$, in which case even the
+number of all plane assignments is
+$2^{(q^{n+1}-1)/(q-1)}\le 2^{2q^n}\le4^j$.
+
+\section{Induction on depth}
+At $n=1$ the only positive defect is one, proving the bounds there.
+The formulas for $j=1,2$ prove their cases at every depth.
+Assume the bounds at $n$ for every defect. Fix $j\ge3$ and put
+$d=j-2$. In products with a defect-one factor, a zeroth power
+always means one. For a central split both indices $a=i,j-i$ satisfy
+\[
+ h_j-h_a=\sum_{k=a}^{j-1}1/k\ge (j-a)/(j-1)\ge1/3.
+\]
+For all other splits these differences are nonnegative.
+
+\subsection*{Lower comparison}
+Set $x=n-Ch_j$. Using just $B$ in \eqref{diff}, the induction
+hypothesis and Lemma~\ref{split} give
+\[
+ \frac{D_n(j)}{(j-1)c_j}
+ \ge (1-p)(x_+)^d+p\pos{x+C/3}^{d}
+ \ge \pos{x+pC/3}^{d}\ge\pos{x+1}^{d}.
+\]
+Indeed the two exponents sum to $d$, the positive-part power is
+convex, and $pC/3\ge1$. Since
+$\pos{x+1}^{d+1}-(x_+)^{d+1}\le(d+1)\pos{x+1}^{d}$ by integration,
+adding the induction bound for $A_n(j)$ proves the new lower bound.
+
+\subsection*{Upper comparison}
+Write
+\[
+ T=n+Ch_j,\quad T_a=n+Ch_a,\quad
+ W=(j-1)c_j T^d,\qquad \delta=\min(1,Cj/T).
+\]
+In particular $T\ge C$ and $1/T\le\delta/C$.
+For central splits both $T_a/T\le1-C/(3T)$. All split ratios
+are at most one. Using the normalized weights of Lemma~\ref{split},
+\[
+ B/W\le 1-p\left(1-e^{-Cd/(3T)}\right)
+ \le 1-\delta/108.
+\]
+Here $d\ge j/3$ and $1-e^{-u}\ge\min(u,1)/2$ for $u\ge0$.
+
+To estimate the higher arities, the upper induction bound and
+$1<R<2$ give
+\[
+ \frac{U_r}{W}\le
+ \frac{4^r}{(j-1)T^{r-2}}
+ \sum_{\substack{i_1+\cdots+i_r=j\\i_a\ge1}}
+ \prod_{a=1}^r (T_{i_a}/T)^{i_a-1}.
+\]
+Designate a largest part (at most $r$ choices of position). Each other
+part $k$ is at most $j/2$, so $h_j-h_k\ge1/2$ and its factor
+is at most $\exp(-C(k-1)/(2T))$. The designated part is determined
+by the others and costs at most one. Summing the other bounds
+independently for $1\le k\le j$ gives an upper bound $r b^{r-1}$
+on the displayed sum, where
+\[
+ b=\min(j,3T/C).
+\]
+In fact the geometric series is at most $1+2T/C\le 3T/C$, and
+the trivial bound per part is $j$. Since $b/(j-1)\le3/2$ and
+$b/T\le3\delta/C$, we obtain
+\[
+ \sum_{r=3}^{\min(q,j)} U_r/W
+ \le 24\sum_{r=3}^\infty r(12\delta/C)^{r-2}
+ \le 2304\,\delta/C .
+\]
+The last inequality uses $\sum_{k\ge1}(k+2)y^k\le8y$
+for $0\le y\le1/2$ by geometric summation.
+
+For $j=2m\ge4$ we have
+\[
+ L/W\le\frac{R^{m+1}}{2(2m-1)T^{m-1}}\le8/T,
+\]
+and for all $j\ge3$,
+\[
+ V/W\le\frac{(4R)^j}{(j-1)T^{j-2}}\le512/T.
+\]
+For the diagonal term, the coefficient ratio is at most
+$R^{m+1}<2^{m+1}$ and $T^{m-1}\ge 2^{m-2}T$.
+For the minimum, $T^{j-2}\ge 8^{j-3}T$. These estimates give the
+displayed (non-sharp) bounds.
+Thus all terms beyond $B$ cost at most $2824\,\delta/C$
+in units of $W$, less than $\delta/108$. Hence
+\[
+ D_n(j)\le W\le c_j\big((T+1)^{j-1}-T^{j-1}\big).
+\]
+Adding the old upper bound proves the new one and finishes the
+induction.
+
+\section{Conclusion}
+For $j\ge2$, $h_j\le 1+\log j$ and $(j-1)Ch_j/N=o(1)$
+along the stated sequences. The lower and upper ratios to
+$c_j N^{j-1}$ are therefore squeezed to one, by Bernoulli's
+inequality and $1+u\le e^u$ respectively. The lower ratio is eventually at least $1-(j-1)Ch_j/N$,
+and the upper ratio is at most $\exp((j-1)Ch_j/N)$. This needs
+neither monotonicity nor divergence of $j(N)$. At $j=1$ the ratio
+is identically one. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{M} J.~R.~G. Mendon\c ca,
+\emph{Euler zigzag numbers in symmetry-reduced min-plus evaluation trees},
+\href{https://arxiv.org/pdf/2612.25142v1}{arXiv:2612.25142v1} (2026).
+\bibitem{HH} B.~A. Huberman and T. Hogg, \emph{Complexity and adaptation},
+Physica D 22 (1986), 376--384.
+\bibitem{D} R. Donaghey, \emph{Alternating permutations and binary
+increasing trees}, J. Combin. Theory Ser. A 18 (1975), 141--148.
+\end{thebibliography}
+\end{document}
