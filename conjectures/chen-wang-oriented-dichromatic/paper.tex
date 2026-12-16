@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=0.95in,vmargin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}{\chi}
+\newcommand{\pair}{\Rightarrow}
+\title{Complete pairs in tournaments at the dichromatic threshold three}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Question 10.1 of Chen and Wang affirmatively. In an order
+with bounded local chromatic number, cyclic triangles in gaps let us
+turn an odd cycle of selected backedges into an obstruction to two
+colors. To find a complete partner, we expose the cycle one vertex at
+a time, watching two outside intervals. As soon as one interval has
+enough contacts, two contacts of the same parity permit a new odd cycle
+while the other interval still has a large untouched part.
+\end{abstract}
+
+All tournaments are finite. Write $\ch(X)$ for the dichromatic number
+of the induced tournament on $X$: the least number of transitive sets
+partitioning $X$, with value zero for the empty set. A tournament is
+transitive exactly when it has no directed triangle: in the absence
+of a directed triangle, its arc relation is transitive. We write
+$A\pair B$ for disjoint sets with every arc between the sets directed
+from $A$ to $B$.
+
+\begin{theorem}\label{main}
+There exists an integer $N$ such that every tournament $T$ with
+$\ch(V(T))\ge N$ contains a complete pair $A\pair B$ satisfying
+$\min(\ch(A),\ch(B))\ge 3$.
+\end{theorem}
+
+This answers \cite[Question 10.1]{CW}. The two sets need not cover
+$V(T)$, nor are they required to lie in prescribed parts. This matters:
+Chen, van der Holst and Wang \cite{CHW} show that in two prescribed
+parts even a complete pair of directed triangles need not exist, despite
+arbitrarily large dichromatic numbers in both parts. With free choice
+the threshold three is sharp, since four fails by
+\cite[Theorem 3.1]{CW}. We do not optimize $N$.
+
+\section{The ordered argument}
+Fix a linear order of $V(T)$. For disjoint sets, write $U<W$ if
+every member of $U$ precedes every member of $W$. Let $G$ be the
+undirected graph on $V(T)$ in which $xy$ is an edge exactly when
+the tournament arc points from the later to the earlier vertex.
+Write $D(v)=N_G(v)$ and $D(P)=\bigcup_{v\in P}D(v)$.
+Assume for an integer $d\ge 1$ that
+\begin{equation}\label{loc}
+\ch(D(v))\le d\quad\text{for every }v\in V(T).
+\end{equation}
+All uses of $\ch$ are in the tournament, even for sets defined
+using $G$. For two possibly overlapping sets, color the first and
+then the part of the second outside it with a fresh palette.
+This gives subadditivity. In particular $\ch(D(P))\le d|P|$.
+We also use monotonicity, and that removing a set of dichromatic
+number at most $s$ reduces the dichromatic number by at most $s$.
+By taking a shortest initial segment of a given ordered set reaching
+a prescribed positive dichromatic number, we attain it exactly
+(adding one vertex costs at most one). Thus a set of dichromatic
+number at least $\sum_i a_i$ can be divided, in its order, into
+successive sets of dichromatic numbers at least $a_i$, for positive
+integers $a_i$.
+
+Call an edge $xy\in E(G)$, $x<y$, \emph{protected in $W$} if
+$x,y\in W$ and some directed triangle $F\subseteq W$ between
+$x$ and $y$ satisfies $\{x\}\pair F\pair\{y\}$.
+In any coloring of $W$ into two transitive sets, both colors occur
+on $F$. If $x,y$ have the same color, a vertex of that color on $F$
+makes a monochromatic directed triangle with $x,y$, impossible.
+Consequently, an odd cycle of edges protected in $W$ forces
+$\ch(W)\ge 3$. This uses neither inducedness of the cycle nor
+disjointness of its protecting triangles.
+
+\begin{lemma}\label{order}
+Under \eqref{loc}, if $\ch(V(T))\ge 150d+103$, then $T$ has
+the pair in Theorem~\ref{main}.
+\end{lemma}
+\begin{proof}
+Suppose there is no such pair. Set
+\[
+m=3d+3,\qquad h=2(2m+2)=12d+16,\qquad w=h+6d+3=18d+19.
+\]
+As $5(w+12d)+8=150d+103$, split the order into five
+body intervals separated by four gaps. Take body intervals
+of dichromatic number at least $w+12d$ and gaps of dichromatic
+number at least two. From each gap select a directed triangle,
+and denote by $F_0$ the union of the four triangles.
+Delete $D(F_0)$ from the five bodies, losing at most $12d$
+in each. In order, call the remaining sets
+\[
+L<X_1<X_2<X_3<R.
+\]
+They each have dichromatic number at least $w$. Every backedge
+between distinct bodies now has a protecting triangle in an
+intervening gap. Indeed, no retained body vertex is adjacent in $G$ to any vertex
+of $F_0$; the cleaning does not remove the gap triangles themselves.
+
+On $X_1\cup X_2\cup X_3$ form the graph consisting of just
+the edges of $G$ between different $X_i$. It cannot be bipartite:
+in a bipartition, for each $i$ one part meets $X_i$ in a set
+of dichromatic number at least three, since $w>4$. Two such
+sets belong to the same part, so all arcs between them are
+forward, contrary to our supposition. The graph therefore contains
+a simple odd cycle $v_1,\ldots,v_s,v_1$. (An undirected graph
+with no odd cycle is bipartite by assigning distance parities
+from one root in each component.)
+
+For $0\le t\le s$ put $P_t=\{v_1,\ldots,v_t\}$ in \emph{cycle}
+order, and for either wing $U\in\{L,R\}$ let
+\[
+b_U(t)=\ch(U\cap D(P_t)).
+\]
+These quantities start at zero and increase at each step by at
+most $d$. If neither ever reaches $h$, then $P_s\cup F_0$ has
+dichromatic number at least three by protection, and sends all
+its arcs to $R\setminus D(P_s)$, of dichromatic number at least
+$w-(h-1)>2$. This is a contradiction.
+
+Take the first $t$ at which either value reaches $h$. Call one
+triggering wing $U$ and the other $V$. Even if both trigger,
+\begin{equation}\label{unused}
+ b_V(t)\le h-1+d .
+\end{equation}
+Separate $P_t$ into its two index parities. Since $b_U(t)\ge h$,
+subadditivity (even if the two neighbor sets overlap) shows that
+one parity has a set of neighbors in $U$ of dichromatic number
+at least $h/2=2m+2$. Split this neighbor set in the tournament
+order into $Y<J<Z$ of dichromatic numbers at least $m,2,m$,
+respectively. Select a directed triangle $F\subseteq J$.
+The sets $Y\setminus D(F)$ and $Z\setminus D(F)$ each have
+dichromatic number at least $m-3d=3$. They cannot form a forward
+complete pair. Thus there exist $y\in Y\setminus D(F)$ and
+$z\in Z\setminus D(F)$ with $z\to y$. This backedge is protected
+by $F$.
+
+Choose $i,j\le t$ in the selected parity such that $y v_i$ and
+$z v_j$ are edges of $G$. The segment from $v_i$ to $v_j$
+along the list $v_1,\ldots,v_t$, traversed backwards if $i>j$
+without wrapping around the cycle, has even length $|i-j|$.
+Together with $v_j z$, $zy$ and $yv_i$ it forms an odd cycle,
+also when $i=j$ (a triangle). All its edges other than $zy$ run
+between distinct bodies. Hence
+\[
+ W=P_t\cup F_0\cup\{y,z\}\cup F
+\]
+has dichromatic number at least three by protection.
+By \eqref{unused} and the local bound, the untouched set
+\[
+ V'=V\setminus (D(P_t)\cup D(\{y,z\}\cup F))
+\]
+has dichromatic number at least $w-(h-1+d)-5d=4$.
+It has no backedge to $W$, including none to $F_0$ by the
+initial cleaning. Since $V$ is the opposite outside wing, all of
+$W$ is on one side of $V'$ in the order. We have $V'\pair W$
+if $V=L$, and $W\pair V'$ if $V=R$. This final contradiction
+proves the lemma.
+\end{proof}
+
+\section{Reduction to a bounded-local order}
+We use two published tournament results, specifying their roles.
+Write $C$ for a directed triangle and $S=\Delta(C,C,1)$
+for two disjoint directed triangles $C_1\pair C_2$ and a
+vertex $v$ with $C_2\pair\{v\}\pair C_1$. This is the tournament
+$S_3$ in \cite[Lemma 2.2 and the paragraph following it]{CW}, where
+its dichromatic number and the local bound used below are recorded.
+
+\begin{itemize}
+\item Chudnovsky, Scott and Seymour \cite[Theorem 3.2]{CSS}
+give a bounded partition for tournaments avoiding the directed
+join $H_1\pair H_2$ of two fixed nonempty tournaments: each
+part is a singleton or avoids some $H_i$. Applying this with
+two disjoint copies of $S$ gives an integer $b\ge1$ such that
+every $(S\pair S)$-free tournament partitions into at most
+$b$ induced $S$-free tournaments. Indeed, a singleton is $S$-free,
+and any overlap in a cover can be removed by assigning each vertex to
+one part containing it.
+\item Nguyen, Scott and Seymour \cite[Theorem 12.2]{NSS}
+give a uniform bound on the local chromatic number of a suitable
+ordering for tournaments excluding $\Delta(H_1,H_2,1)$
+in a hereditary class relative to which both $H_i$ are heroes.
+Here the class is all tournaments and $H_1=H_2=C$ are heroes
+because $C$-free tournaments are transitive.
+Thus every $S$-free tournament admits an order satisfying
+\eqref{loc} for a fixed integer $d\ge1$. Their definition in
+\cite[Section 3]{NSS} counts earlier out-neighbors and later
+in-neighbors together, coloring the induced tournament, exactly
+as in~\eqref{loc}.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $N=b(150d+102)+1$. Each copy of $S$ needs at least three
+colors: both triangles must use both colors in a two-coloring,
+so $v$ lies on a monochromatic directed triangle with a vertex
+from each. Hence an induced $S\pair S$ gives the desired pair.
+Otherwise, by the bounded partition and subadditivity, some
+$S$-free part has dichromatic number at least $150d+103$.
+Apply the local-order result and Lemma~\ref{order} to that part.
+The resulting complete pair persists in $T$.
+\end{proof}
+
+\paragraph{Earlier complete-pair results.}
+Under large ordinary dichromatic number, Nguyen, Scott and Seymour
+\cite[Theorems 1.3 and 2.13]{NSS} obtain a directed triangle (dichromatic
+number two) complete to a set of large dichromatic number; 2.13 places
+such a triangle between two large sets in the sense of $\pair$.
+Their 1.4 and 2.3 give both sides of large dichromatic number under
+a large \emph{domination number} hypothesis.
+
+Their \href{https://people.maths.ox.ac.uk/scott/Papers/tstructure.pdf\#page=7}{Theorem 2.14 (p.~5)},
+proved in \href{https://people.maths.ox.ac.uk/scott/Papers/tstructure.pdf\#page=27}{11.1--11.4 (pp.~25--27)},
+already gives the threshold-three pair when $\ch_H(T)$ is sufficiently
+large for $H=S_3$ and $c=3$. Here $\ch_H(T)$ is the least number of parts
+inducing $H$-free tournaments. With the notation of 2.14, $P\pair A\pair Q$,
+$T[A]\cong H$ and $\ch(P),\ch(Q)\ge3$, so $P\pair A$ suffices since
+$\ch(H)=3$. No relation between $P$ and $Q$ is required. Large $\ch(T)$
+does not force large $\ch_H(T)$ for this $H$: \cite[Theorem 3.1]{CW}
+gives $S_3$-free tournaments of arbitrarily large $\ch(T)$, with
+$\ch_H(T)=1$. The protected-cycle argument handles large ordinary
+dichromatic number without assuming either large $\ch_H(T)$ or large
+domination number.
+
+Klingelhoefer and Newman \cite[\S4, Lemma 4.2, pp.~9--10]{KN}
+give another partial result: at $c=3$ their sufficient condition is
+large ordinary dichromatic number \emph{and} a bounded-order
+$6$-cluster. For a witness $C$ with $\ch(C)\ge6$ and $|C|\le s$,
+there are at most $2^s$ outside orientation types. At
+$\ch(T)\ge 3\cdot 2^s+s+1$, one type has dichromatic number at
+least three, and one of its two uniformly oriented parts of $C$ does
+as well. This does not cover tournaments without the bounded witness.
+They trace their cluster argument to
+\href{https://arxiv.org/pdf/2202.13306v2\#page=7}{Aboulker, Aubian and Charbit, Lemma 3.4},
+and to the related bounded-witness argument of
+\href{https://people.maths.ox.ac.uk/scott/Papers/tourncol.pdf\#page=9}{Berger et al., 3.7};
+those proofs concern different forbidden configurations.
+
+For the method, the heavy arcs of \cite[Definition 4.1 and Claim 1
+in \S4]{KN} and the proof of \cite[5.4]{NSS} use the same
+coloring implication: a sufficiently chromatic common directed-triangle
+neighborhood forces different endpoint colors. These arguments use
+cliques of heavy pairs with bounded witnesses.
+The proofs of \cite[3.2 and 5.3]{NSS} also use separated intervals
+in bounded-local orders to find or exclude heavy backedges. Here
+gap triangles protect a potentially unbounded odd cycle, and the
+first contact threshold in two outside intervals allows a parity
+closure on one side while retaining dichromatic number on the other.
+
+\paragraph{Checks and credit.}
+The proof is independent of computation. The accompanying
+\emph{verify.py} tests small tournaments, shared protecting triangles,
+parity closures and the numerical estimates on a finite range.
+The ordered argument and the checks were developed with AI assistance
+(GPT-6.3 Astra High).
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{CW} G. Chen and S. Wang,
+\emph{Coloring, complete pairs, and domination in tournaments},
+\href{https://arxiv.org/pdf/2612.23355v1\#page=25}{arXiv:2612.23355v1},
+Question 10.1, p.~25 (definitions on p.~1).
+\bibitem{CHW} G. Chen, H. van der Holst and S. Wang,
+\emph{High-chromatic tournament parts without a complete pair of cyclic
+triangles}, \href{https://arxiv.org/abs/2610.37920}{arXiv:2610.37920}.
+\bibitem{CSS} M. Chudnovsky, A. Scott and P. Seymour,
+\emph{Excluding pairs of graphs},
+J. Combin. Theory Ser. B 106 (2014), 15--29,
+\href{https://doi.org/10.1016/j.jctb.2014.01.001}{doi:10.1016/j.jctb.2014.01.001};
+\href{https://web.math.princeton.edu/~mchudnov/cographs.pdf\#page=7}{author manuscript},
+revised September 11, 2013, Theorem 3.2, p.~5.
+\bibitem{KN} F. Klingelhoefer and A. Newman,
+\emph{Bounding the chromatic number of dense digraphs by arc neighborhoods},
+Combinatorica 44 (2024), 881--895,
+\href{https://doi.org/10.1007/s00493-024-00098-z}{doi:10.1007/s00493-024-00098-z};
+\href{https://arxiv.org/pdf/2307.04446v3\#page=9}{arXiv:2307.04446v3}, \S4.
+\bibitem{NSS} T. Nguyen, A. Scott and P. Seymour,
+\emph{Some results and problems on tournament structure},
+J. Combin. Theory Ser. B 173 (2025), 146--183,
+\href{https://doi.org/10.1016/j.jctb.2025.02.002}{doi:10.1016/j.jctb.2025.02.002};
+\href{https://people.maths.ox.ac.uk/scott/Papers/tstructure.pdf\#page=30}{author manuscript},
+revised January 23, 2025, Theorem 12.2, p.~28;
+definition in Section 3, p.~6.
+\end{thebibliography}
+\end{document}
