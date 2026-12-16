@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem*{theorem}{Theorem}
+\title{A tree not arrowed by its Cartesian product with a clique}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 20 of Attwa \cite{Attwa} negatively. The counterexample
+has 46 vertices. In the blue graph a small vertex cover obstructs the
+non-leaf part of the tree. In the red graph the highest-degree vertices of
+a putative copy must lie in five designated cliques; distance and capacity
+constraints rule out every placement.
+\end{abstract}
+
+For graphs $G,H$, write $G\to (H)_2$ if every red/blue coloring of
+$E(G)$ contains a monochromatic subgraph isomorphic to $H$, without any
+inducedness requirement. The Cartesian product $G\square H$ has vertex
+set $V(G)\times V(H)$; adjacency requires equality in one coordinate and
+adjacency in the other.
+
+Attwa's Question 20 asks if $T\square K_{t-1}\to(T)_2$ holds for
+every tree $T$ on $t\ge4$ vertices. The following example disproves it.
+
+\begin{theorem}
+There is a tree $T$ of order $t=46$ such that
+$T\square K_{t-1}\not\to (T)_2$.
+\end{theorem}
+\begin{proof}
+Take a tree $S$ comprising five paths of length four meeting only at
+their common initial vertex $o$. Denote the five other endpoints by
+$h_1,\ldots,h_5$. Form $T$ by adding five new leaves at each $h_i$.
+Thus $|S|=21$, $|T|=46$, and $S$ is precisely the subtree induced by
+the non-leaves of $T$. Call the $h_i$ hubs; each has degree six in $T$.
+
+Index the columns by $J=\{1,\ldots,45\}$ and partition $J$ into five
+sets $D_1,\dots,D_5$ of size nine. In $T\square K_{45}$ the row $R_x$
+consists of $(x,j)$ for $j\in J$. Color as follows:
+\begin{itemize}
+\item Within a column, the edges of $S$ are red, and the edges to the
+new leaves are blue.
+\item Within a leaf row, all edges are red. Within a row indexed by a
+non-hub of $S$, all edges are blue.
+\item In $R_{h_i}$, the set
+$Q_i=\{(h_i,j):j\in J\setminus D_i\}$ spans a red clique of order 36.
+All other edges in that row are blue.
+\end{itemize}
+
+\paragraph{Blue.}
+Each non-hub row of $S$ is an isolated blue clique of order 45,
+too small for $T$. Every other blue component lies within one hub row
+and its attached leaf rows. The vertices of the latter have blue degree
+one. Thus a blue copy of $T$ in such a component would map all of $S$
+to the hub row. But $S$ contains a matching of size ten (take the second
+and fourth edges on each path from $o$), whereas every blue edge within
+that row meets its set of nine vertices outside $Q_i$. This is impossible.
+
+\paragraph{Red.}
+The leaf rows are isolated red cliques of order 45 and can be ignored.
+The remaining red graph consists of 45 column copies of $S$ together
+with the clique edges of $Q_1,\ldots,Q_5$. Outside their union all
+degrees are at most five, so the five hubs of any red copy must land in
+these cliques.
+
+Any red path from $Q_i$ to $Q_j$ with $i\ne j$ has length at least
+eight: projecting to the tree coordinate and suppressing stationary
+steps yields a walk from $h_i$ to $h_j$, whose distance is eight.
+Equality forces every edge to stay in a single column, traversing the
+unique tree path.
+
+Suppose two hubs of the copy land in different cliques. Their connecting
+path in $T$ has length eight, so its midpoint $o$ must map to $(o,a)$
+for some column $a$. Each of the five hubs is four steps from this
+midpoint in the copy, and every hub row is at tree distance four from
+$o$. By the same projection argument, all five images must therefore
+be in column $a$. Injectivity requires that column to meet all five
+cliques, contrary to $a\in D_i$ for some $i$.
+
+It remains that all five hubs land in one clique $Q_i$. A simple red
+path of length eight between two of its vertices cannot meet another
+clique, since just reaching it costs at least eight steps and the path
+must return. Nor can the path leave $Q_i$ and return without visiting
+another clique: during such an excursion only tree edges within one
+column are available, and that column has only one vertex in $Q_i$.
+This would repeat a vertex. The paths between the hubs cover $S$, so
+all 21 vertices of $S$ must land in $Q_i$. Each vertex of $Q_i$ has only
+one red neighbor outside $Q_i$, the preceding vertex along its arm in
+its own column. Hence each hub needs at least four of its five new
+leaves inside $Q_i$ as well. This requires $21+5\cdot4=41$ distinct
+vertices in a clique of order 36, a contradiction.
+\end{proof}
+
+\paragraph{Verification and credit.}
+The proof above does not depend on a computer search. The accompanying
+\texttt{verify.py} checks the coloring and finite obstructions and tests a
+mutation that admits a red copy. Attwa proposed the host and question;
+the counterexample, proof and verification were prepared with AI assistance
+(GPT-6.3 Astra High).
+
+\begin{thebibliography}{1}
+\bibitem{Attwa}
+Y.~Attwa, \emph{Ramsey Non-equivalence of Trees},
+\href{https://arxiv.org/pdf/2612.20314v1\#page=7}{arXiv:2612.20314v1},
+Section 4, Question 20, p.~7 (2026).
+\end{thebibliography}
+\end{document}
