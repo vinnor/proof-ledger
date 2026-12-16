@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{A linear threshold for even paths\\ forbidden by a longer even path}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed \(r\ge3\) the threshold for both the exact count of \(P_{2r}\)
+in \(P_{2\ell}\)-free graphs and uniqueness of the extremal graph is
+linear in \(\ell\). This answers Question 5.1 of Han and Chen.
+We first use missing transitions between oriented edges to locate
+almost universal vertices. We then charge paths outside the resulting
+split graph to the actual deficit in its core size.
+\end{abstract}
+
+\section{The threshold and the model}
+All graphs are finite, simple and undirected. A copy means a subgraph,
+not necessarily induced. The path \(P_i\) has \(i\) vertices; a path
+and its reverse count as one copy. Write \(\operatorname{ex}(n,H,F)\)
+for the largest number of copies of \(H\) in an \(n\)-vertex graph
+containing no \(F\). The join \(S_{n,k}=K_k\vee I_{n-k}\) consists
+of a clique of size \(k\), an independent set of size \(n-k\), and
+all edges between the two. Write \((a)_b\) for the falling factorial,
+with \((a)_0=1\) and value zero for integers \(0\le a<b\).
+
+\begin{theorem}
+For every fixed integer \(r\ge3\) there is a positive integer \(b_r\)
+such that for every integer \(\ell>r\), setting \(t=\ell-1\), and
+every integer \(n\ge b_r\ell\),
+\[
+ \operatorname{ex}(n,P_{2r},P_{2\ell})
+  =\frac12\sum_{h=r}^{\min(t,2r)}
+     \binom{h+1}{2r-h}(t)_h(n-t)_{2r-h}.
+\]
+The unique extremal graph up to isomorphism is \(S_{n,t}\).
+\end{theorem}
+
+Thus the least threshold \(n_0(r,\ell)\) for both assertions for all
+larger orders (including the threshold itself) satisfies
+\(n_0(r,\ell)\le b_r\ell\). Han and Chen \cite[Theorem 1.1 and
+Question 5.1]{HC} prove the formula and uniqueness above a cubic
+threshold, and note \(n_0(r,\ell)\ge2\ell\): at order \(2\ell-1\)
+the complete graph is admissible and strictly better than the split
+graph, since any missing edge extends to a copy in the complete graph.
+
+We use their matching blocks, block order restriction and path
+extension ideas \cite[Sections 2--3]{HC}; see also the matching
+counts of Gy\H ori et al.\ \cite{GSTZ} and the related common-neighbor
+method of Zhao and Wang \cite{ZW}. Our split into high and low vertices
+is global. The error terms in the first count suffice to find the core,
+but not to show it has size exactly \(t\). For that we repeat the count
+with a new cut and compare on the scale of one or more missing hubs.
+
+The split-graph count, the forbidden-path check and the use of every
+split edge are Han and Chen's \cite[Proposition 2.1, p.~3]{HC}.
+We recall these facts with a variable clique size for the count.
+
+Let \(p(G)\) count ordered simple paths on \(2r\) vertices, twice
+the number of copies. Choosing the clique vertices in order and putting
+at most one independent vertex per gap, including the two outer gaps,
+gives
+\[
+ F(n,k)=p(S_{n,k})=\sum_{j=0}^r \binom{2r-j+1}{j}(k)_{2r-j}(n-k)_j.
+\]
+Putting $h=2r-j$ shows that $F(n,t)/2$ is the claimed formula.
+In particular $S_{n,t}$ is $P_{2t+2}$-free: there can be at most $t+1$
+independent vertices in any path. For $n\ge t+r$, every edge of $S_{n,t}$
+is used by such a $2r$-vertex path. Alternate for a cross edge; for a clique
+edge, order $r$ clique vertices starting with its two ends, then fill all
+gaps except the one between those ends. Thus any proper spanning subgraph
+has strictly fewer paths.
+
+We use the classical Erd\H os--Gallai path bound \cite{EG}: a graph avoiding $P_{2s+2}$
+has at most $s$ times its order in edges. For completeness, induction on the order
+proves this for integers $s\ge1$. Treat disconnected graphs componentwise,
+use the complete graph bound through order $2s+1$, and delete any vertex
+of degree at most $s$. In the remaining connected case a longest path has
+$q\le2s+1$ vertices, and both endpoints have at least $s+1$ neighbors, all
+on the path. Among indices $1,\ldots,q-1$ those whose successor is adjacent
+to the first vertex intersect those adjacent to the last. This gives a
+cycle through all path vertices (here $q\ge3$), extendible to a longer path
+by connectedness, a contradiction.
+
+For an ordered path use its $r$ consecutive disjoint pairs as matching
+blocks. Choosing these ordered edges arbitrarily bounds $p(G)$ by
+$(2e(G))^r$. Edges between consecutive blocks are called transitions.
+
+\section{Reduction to one connected sequence}
+
+If no integer $b_r$ works, take, for each sufficiently large integer $i$,
+a failure with $n\ge i\ell$. Since $S_{n,t}$ is admissible, this yields
+counterexamples $G\not\cong S_{n,t}$ with
+$n/t\to\infty$ and $p(G)\ge F(n,t)$. Pass to $t\to\infty$ by Han--Chen
+\cite[Theorem 1.1]{HC} (for any fixed upper bound on $t$, their threshold $c_rt^3$
+eventually holds). All subsequent asymptotics are along this sequence,
+with $r$ fixed. In particular
+\[
+ F(n,t)=(r+1+o(1))(tn)^r
+\]
+by the $j=r$ term, all others being $O_r((tn)^r t/n)$.
+
+Han and Chen compare component densities in \cite[Section 4.1,
+Lemma 4.1 and the proof of Theorem 1.1, pp.~9--10]{HC}. We use the
+same monotonicity calculation below: group $j=0,1$, factor the other
+terms, and use the positive $j=r$ term for strictness. Choosing a
+component of maximal path density also appears in their stability
+proof \cite[Section 4.2, p.~10]{HC}.
+
+Choose a component $J$ of order $m$ maximizing $p(J)/m$. By the edge
+and matching bounds on $J$, and averaging by component order,
+\[
+ (2t)^r m^{r-1}\ge p(J)/m\ge F(n,t)/n,
+\]
+so $m=\Omega_r(n)$. For fixed $t\ge r$, $F(x,t)/x$ is strictly increasing
+on the integers $x\ge t+r$: the terms $j=0,1$ together give
+$(t)_{2r-1}[2r-(2r-1)(t+1)/x]$; for $j\ge2$ the factor $(x-t)_j/x$
+is $(1-t/x)\prod_{i=1}^{j-1}(x-t-i)$, strictly increasing there, and
+the $j=r$ coefficient is positive. Hence $p(J)\ge F(m,t)$, strictly if
+$m<n$. We may therefore replace $G,n$ by $J,m$, keeping $n/t\to\infty$,
+$t\to\infty$, the path lower bound and nonisomorphism, and assuming
+\emph{connectedness}. Put $M=tn$; we have $e(G)\le M$.
+
+\section{Weighted endpoint stability}
+
+Set $\delta=(t/n)^{1/4}$, $H=\{v\mid \deg(v)\ge\delta n\}$ and
+$L=V(G)\setminus H$. Thus $|H|\le 2t/\delta=o(n)$ and $|H|^2=o(M)$.
+Write $a=e(H,L)$ and $b=e(G[L])$.
+
+Only $o(M^r)$ paths have a matching block inside $H$, by choosing that
+block in at most $|H|^2$ ways and the others in at most $2M$ ways each.
+Also only $o(M^r)$ paths have a transition inside $L$. Indeed orient
+$G[L]$ with outdegree at most $2t$ by repeatedly deleting a vertex of
+degree at most $2t$ (the path bound holds in every subgraph) and pointing
+toward the remaining vertices. The notation $\deg_W(v)$ counts neighbors in a set $W$, and $N_W(v)$
+denotes that set of neighbors. With unsubscripted degrees measured in $G$,
+\[
+ \sum_{u\to v}\deg(u)\deg(v)\le
+ \delta n\,(2t)\sum_{u\in L}\deg(u)\le4\delta M^2.
+\]
+For each transition position, twice this sum bounds the choices for its
+two incident matching blocks; the other blocks have at most $(2M)^{r-2}$
+choices. This proves the assertion.
+
+For the remaining paths, if every block is cross, the letters $LH$ must
+precede the letters $HL$ (a switch back creates a forbidden transition).
+There are $r+1$ words, with at most $a$ choices per oriented cross
+block once its type is fixed. A block $LL$ forces every earlier block to be $LH$
+and every later block to be $HL$, so there is at most one $LL$ block.
+Consequently
+\[
+ p(G)\le (r+1)a^r+2rb a^{r-1}+o(M^r).
+\]
+Since $a+b\le M$, writing $x=a/M$ bounds the normalized main term by
+$g(x)=2rx^{r-1}-(r-1)x^r$. This is strictly increasing on $[0,1]$
+(derivative $r(r-1)x^{r-2}(2-x)$), with $g(1)=r+1$. The lower bound on
+$p(G)$ forces $a=(1-o(1))M$.
+
+Let $w(z)=\deg_H(z)$ for $z\in L$, and for $h\in H$ put
+$D(h)=\sum_{z\in L\setminus N(h)}w(z)$. For the all-$HL$ word, among
+the $a^r$ unrestricted choices at least
+\[
+ a^{r-2}\sum_{h\in H}\deg_L(h)D(h)
+\]
+are invalid: the first low endpoint is not adjacent to the second high
+endpoint. Indeed, fixing such a missing pair $(z,h)$ gives $w(z)$ choices
+for the first block and $\deg_L(h)$ for the second; the sets of choices
+are disjoint for different missing pairs at this one transition. This subtraction is valid even with repeated vertices since
+we started from all choices with replacement. The upper bound above
+already coincides with the lower bound up to $o(M^r)$, whence the sum
+$S=\sum_{h\in H}\deg_L(h)D(h)$ is $o(M^2)$, since $a\sim M$. Put
+\[
+ \eta=\delta+\sqrt{S}/M,\qquad
+ A=\{h\in H:D(h)\le\eta M\}.
+\]
+Then $\eta\to0$ and the mass $\sum_{h\in H\setminus A}\deg_L(h)$
+is at most $S/(\eta M)=o(M)$. Thus $A$ carries $(1-o(1))M$ cross
+incidences on the high side. In particular
+$|A|\ge(1-o(1))t$.
+
+For every $h\in A$, the graph induced on $H\cup N_L(h)$ contains
+$a-D(h)$ cross edges. Erd\H os--Gallai therefore gives
+\[
+ t(|H|+|N_L(h)|)\ge a-\eta M=(1-o(1))tn.
+\]
+Hence all vertices in $A$ have degree at least $(1-\epsilon)n$, where
+$\epsilon=1-a/M+\eta+|H|/n\to0$ is uniform.
+
+\section{A core with a low-degree exterior}
+
+Choose $\lambda=\sqrt{\epsilon+t/n}$ and put
+$C=\{v\mid \deg(v)\ge\lambda n\}$. Eventually $A\subseteq C$. Every
+$a_0\in A$ and distinct $c\in C$ have at least $(\lambda-\epsilon)n$
+common neighbors, which is $\omega(t)$, i.e. its ratio to $t$ tends
+to infinity. Indeed $\epsilon\le\lambda^2$ and $\lambda n/t\ge\sqrt{n/t}$.
+Every vertex of $C$ itself has $\omega(t)$ neighbors.
+
+We have $k=|C|\le t$. Otherwise select $t+1$ members, taking as many
+from $A$ as possible. Only $o(t)$ are outside $A$, so order them with
+no two non-$A$ vertices consecutive. Put a fresh common neighbor in
+each internal gap, and a fresh neighbor after the last. This gives
+$P_{2t+2}$, since only the selected vertices and earlier fillers,
+$O(t)$ in all, need be avoided at each step.
+Thus $k=t-d$ with $0\le d=o(t)$. All $k$ members of $C$ can likewise
+be ordered starting at \emph{any prescribed member} with no consecutive
+non-$A$ vertices: after the prescribed first member, use one different
+remaining member of $A$ before each remaining non-$A$ member, then
+append the rest of $A$. There are enough as $|A|=(1-o(1))t$.
+
+Let $U=V(G)\setminus C$, $X=\{u\in U:N(u)\cap C\ne\emptyset\}$.
+Every path in $G[U]$ starting in $X$ has at most $2d+1$ vertices.
+Otherwise reverse its initial $2d+2$ vertices, follow with a neighbor
+in $C$ of its original first vertex, and traverse the core in the order
+just described, inserting fresh common neighbors in its internal gaps
+and one fresh neighbor after the last. The new $2k$ vertices avoid the
+old $2d+2$ and give a forbidden path.
+
+Each component of $G[U]$ meets $X$ by connectedness. Root a depth-first
+search tree of each component there. Every edge links ancestor and
+descendant: while exploring the earlier discovered endpoint, any still
+undiscovered neighbor must be discovered before that exploration ends.
+Thus each vertex has at most $2d$ earlier neighbors in discovery order by the rooted path
+bound. Also $G[X]$ avoids $P_{2d+2}$. We conclude
+\[
+ e=e(G[U])\le2dn,\qquad e_X=e(G[X])\le dn,\qquad
+ \Delta(G[U])\le\lambda n=o(n).
+\]
+The second inequality uses Erd\H os--Gallai when $d>0$ and is immediate
+when $d=0$. For $d=0$, $G\subseteq S_{n,t}$, already impossible by
+Section 1. Hence assume $1\le d=o(t)$.
+
+\section{Comparing at the scale of the deficit}
+
+Han and Chen already use a local deficit $d=t-s$ attached to a
+representative sequence, bound the choices for the exceptional matching
+block, and telescope a falling-factorial difference
+\cite[Section 3.3, Lemma 3.4 and the proof of Lemma 2.1, pp.~7--8]{HC}.
+In their count, the refinement from $2d$ to $2d-1$ for representatives
+outside their exceptional set supplies strictness when $r=3$ and
+$s=t-1$. Here $d=t-|C|$ instead measures one global core found through
+the weighted loss at a single transition. The two exterior edge budgets
+from Section~4 give the new coefficient $2r+2$ below.
+
+The difference between the two complete split models satisfies
+\[
+ F(n,t)-F(n,k)=(r(r+1)+o(1))\,dn M^{r-1}.
+\]
+Indeed, telescope in increments $u\mapsto u+1$ for $k\le u<t$.
+For $m=2r-j$ the increment of $(u)_m(n-u)_j$ is
+\[
+ m(u)_{m-1}(n-u-1)_j - j(u)_m(n-u-1)_{j-1}
+\]
+with the second term absent for $j=0$. Uniformly $u\sim t=o(n)$,
+so only the first term for $j=r$ contributes at scale $nM^{r-1}$:
+it is $(r+o(1))nM^{r-1}$ before multiplication by $r+1$.
+In fact, after division by $nM^{r-1}$, the two terms are respectively
+$O_r((t/n)^{r-j})$ and $O_r((t/n)^{r-j+1})$. Thus the leading term
+is uniform even if $d=1$.
+
+Paths not using a $UU$ edge are counted in $F(n,k)$ by completing
+the core and all cross edges. We bound the
+others, throughout allowing repetitions in upper bounds. Set
+$B=dn M^{r-1}$. The following classes together have size $o(B)$;
+constants absorb the bounded number of choices of positions and orientations.
+
+\begin{itemize}
+\item At least two $UU$ matching blocks: $O_r(e^2 M^{r-2})=o(B)$,
+  since $e/M\le2d/t=o(1)$.
+\item No $UU$ block, but a $UU$ transition: $O_r(e k^2 M^{r-2})=o(B)$,
+  since the two matching partners must be core vertices and $k^2/M=o(1)$.
+\item Exactly one $UU$ block, denoted $D$, and a $CC$ block:
+  $O_r(e k^2 M^{r-2})=o(B)$.
+\item Exactly one $D$, all other blocks cross, and a $UU$ transition:
+  if incident to $D$ there are $O_r(e\,\Delta(G[U]) k M^{r-2})=o(B)$
+  choices by selecting $D$, an exterior neighbor and its core partner.
+  If not incident to $D$, the bound is $O_r(e^2 k^2 M^{r-3})=o(B)$,
+  using the transition edge and its two core partners separately from $D$.
+  Here $r\ge3$.
+
+\end{itemize}
+More explicitly, after dividing by $B$, the five bounds in order are
+$O_r(d/t)$, $O_r(t/n)$, $O_r(t/n)$, $O_r(\Delta(G[U])/n)$ and
+$O_r(d/n)$. All tend to zero.
+
+For the surviving paths the unique $D$ forces all preceding blocks to
+be $UC$ and all following ones $CU$, since no $UU$ transition is allowed.
+Any endpoint of $D$ incident to a transition must therefore
+have a core neighbor.
+An edge within $X$ can be $D$ in at most $2r$ oriented positions.
+An edge from $X$ to $U\setminus X$ has only two possibilities: $D$ is
+first or last with its non-$X$ vertex the path endpoint. No edge disjoint
+from $X$ can occur in this role. Each other block has at most $kn$ choices.
+Hence the surviving count is at most
+\[
+ (2r e_X+2(e-e_X))(kn)^{r-1}
+ \le (2r+2)dn M^{r-1}.
+\]
+Combining the classes gives
+\[
+ p(G)\le F(n,k)+(2r+2+o(1))B < F(n,t),
+\]
+as $r(r+1)>2r+2$ for $r\ge3$. This contradiction proves the claim,
+including uniqueness. No explicit value of the constant is asserted.\hfill\textit{QED}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{EG}
+P. Erd\H os and T. Gallai, On maximal paths and circuits of graphs,
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{10} (1959), 337--356.
+\bibitem{GSTZ}
+E. Gy\H ori, N. Salia, C. Tompkins and O. Zamora,
+The maximum number of \(P_\ell\) copies in \(P_k\)-free graphs,
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{21} (2019), no.~1,
+article 14.
+\bibitem{HC}
+Z. Han and Y. Chen, The maximum number of \(P_{2r}\) copies in
+\(P_{2\ell}\)-free graphs,
+\href{https://arxiv.org/abs/2612.24292v1}{arXiv:2612.24292v1} (2026).
+\bibitem{ZW}
+X. Zhao and Y. Wang, Counting cycles in graphs with bounded circumference,
+\href{https://arxiv.org/abs/2607.10779v2}{arXiv:2607.10779v2} (2026).
+\end{thebibliography}
+\end{document}
