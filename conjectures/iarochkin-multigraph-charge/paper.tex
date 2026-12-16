@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bad}{B}
+\title{Weakly external charge intervals for loopless multigraphs of maximum degree five}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\noindent
+This note answers the unnumbered question in
+\emph{Further questions}, p.~39 of \cite{IMSSY}, about the extension of
+Theorem~1.1 (p.~2) there to loopless multigraphs. The answer is yes.
+The earlier preprint \cite[Question~8.9, p.~67]{companion} already posed
+this extension with both degrees and like-degrees counted with edge
+multiplicity, as we do here.
+The proof adapts the least-level argument of \cite[Section~3]{IMSSY}.
+For parallel edges, flipping two bad vertices need not give a signing
+below the starting level: flipping both ends of an isolated triple edge
+with like signs restores its energy. We treat precisely this obstruction by bounding the
+charges reachable after either descent. At the other kind of obstruction,
+a single flip with different reachable sides, we need control only of
+neighbours joined by a single edge.
+
+\begin{theorem}
+Let $G$ be a finite loopless multigraph on $n$ vertices, of maximum degree
+at most five. Count degrees and edges with multiplicity throughout.
+A signing $\sigma:V(G)\to\{+1,-1\}$ is weakly external if each vertex $v$
+is incident to at most $\lceil d(v)/2\rceil$ edges joining it to vertices of
+its own sign. The set $A$ of charges $\sum_v\sigma(v)$ of such signings
+is nonempty, and
+\[
+ A=\{q\in\mathbb Z:q\equiv n\pmod2,\ \min A\le q\le\max A\}.
+\]
+\end{theorem}
+
+\section*{Descents and counts}
+Write $P(\sigma)$ for the number of positive vertices, so that the charge
+is $2P(\sigma)-n$. Thus it suffices to prove that the positive counts
+of weakly external signings form a nonempty interval of integers. Write $\sigma^v$ for flipping $v$, and $\sigma^{uv}$
+for flipping distinct $u,v$. The energy $E(\sigma)$ is the number of
+monochromatic edges. Let $L_\sigma(v)$ be the number of those incident
+to $v$ and put $k(v)=\lceil d(v)/2\rceil$. Thus
+\[
+ E(\sigma^v)-E(\sigma)=d(v)-2L_\sigma(v).
+ \tag{1}
+\]
+Call $v$ bad in $\sigma$ when $L_\sigma(v)>k(v)$, and call a flip
+at such a vertex a descent. A descent drops energy by at least two.
+It is not necessary to call every energy-decreasing flip a descent.
+Sinks, i.e. signings without bad vertices, are exactly the desired signings.
+Every signing reaches a sink by descents, allowing the empty sequence.
+In particular $A$ is nonempty.
+
+Let $\bad_+(\sigma),\bad_-(\sigma)$ count the bad vertices of each sign.
+If $v$ is bad, then $d(v)\ge2$ and
+\[
+ d(v)-L_\sigma(v)\le \lfloor d(v)/2\rfloor-1\le1.
+\]
+Thus after flipping, $v$ is good: it has at most one like incidence and
+$k(v)\ge1$. No remaining vertex of its old sign gets worse, and at most
+one vertex of its new sign gets worse. For a flip from positive to
+negative, $P$ falls by one, $\bad_+$ falls by at least one and $\bad_-$
+rises by at most one; the opposite flip gives the sign-reversed bounds.
+Consequently, along descents
+$P-\bad_+$ is nondecreasing and $P+\bad_-$ is nonincreasing. For every
+sink $\omega$ reached by descents from $\sigma$,
+\[
+ P(\sigma)-\bad_+(\sigma)\le P(\omega)
+ \le P(\sigma)+\bad_-(\sigma).
+ \tag{2}
+\]
+
+\section*{A hypothetical gap}
+Suppose an integer $h$ strictly between the extreme sink counts is
+missing. Label sinks by their side of $h$, and write $R(\sigma)$ for the
+nonempty set of labels of sinks reachable from $\sigma$ by descents.
+A descent from $\sigma$ to $\eta$ gives $R(\eta)\subseteq R(\sigma)$.
+At a non-sink $R(\sigma)$ is the union of these sets over its descents.
+Sink counts on different sides differ by at least two.
+
+Consider single-flip pairs $\sigma,\tau$ with
+$|R(\sigma)\cup R(\tau)|=2$. There is such a pair, by walking on the
+signing cube between sinks on opposite sides. Let $m$ be the least
+$\max(E(\sigma),E(\tau))$ among these pairs. Adjacent signings strictly
+below $m$ have the same singleton label set; this holds along any
+single-flip walk strictly below $m$. Every signing of energy below $m$
+has a singleton label set: a non-sink can be paired with a descent, and
+a sink already has one label.
+
+\begin{lemma}
+Every signing at energy $m$ has a singleton label set.
+\end{lemma}
+\begin{proof}
+Otherwise some such signing $\sigma$ has descents at $u,v$ to different
+singleton labels. For any such two descents, necessarily
+$E(\sigma^{uv})\ge m$, since otherwise the two successors are linked by
+a walk below $m$. Hence flipping $v$ at $\sigma^u$ costs at least two,
+and likewise flipping $u$ at $\sigma^v$. By (1),
+\[
+ L_{\sigma^u}(v)\le \lfloor (d(v)-2)/2\rfloor\le1,
+ \qquad
+ L_{\sigma^v}(u)\le1.
+ \tag{3}
+\]
+Since $L_\sigma(v)\ge k(v)+1$, the decrease of the like count at $v$
+is at least $k(v)+1-\lfloor(d(v)-2)/2\rfloor\ge2$.
+So $u,v$ have the same sign and are joined by at least two edges.
+Moreover, each has at most one like incidence \emph{outside} this bundle
+in $\sigma$, by (3).
+
+There is no third bad vertex $w$ in $\sigma$: its successor would have
+a label different from at least one of the two successors. Applying the
+same argument to that pair would require another bundle of at least
+two like incidences at $u$ or $v$ outside the first one.
+
+Reversing all signs preserves energies and descents and reflects the
+missing count $h$ to $n-h$, interchanging the sides. Thus we can take
+$u,v$ positive. In $\sigma^u$ the vertex $v$ is good
+by (3), no other positives can be bad, and at most one negative is bad
+by the descent observation. The same holds for $\sigma^v$. By (2), sinks
+reached from either successor have positive count in
+$\{P(\sigma)-1,P(\sigma)\}$. These counts cannot lie on different sides,
+a contradiction.
+\end{proof}
+
+\section*{A pair differing at one vertex}
+Take a pair $\sigma,\tau=\sigma^p$ realizing $m$. Throughout this pair
+$R$ is singleton-valued, with distinct values. The pivot $p$ is good at
+both ends, for a descent between them would force the same value.
+No vertex is bad at both ends: its two flips would be adjacent below
+$m$ and retain their respective labels. Thus each bad vertex at either
+end is a like neighbour of $p$ at that end, since otherwise moving to the
+opposite end could not decrease its like count.
+
+\begin{lemma}
+If $a$ is bad at $\sigma$ and is joined to $p$ by exactly one edge, then
+$E(\tau)=m$ and $\tau$ is a sink. The same holds with the ends exchanged.
+\end{lemma}
+\begin{proof}
+The like count of $a$ at $\tau$ is exactly $k(a)$, since $a$ is now
+good and lost just one like incidence, so
+$E(\tau^a)\le E(\tau)$ by (1). We have $E(\sigma^a)<m$.
+If $E(\tau)<m$, the walk $\sigma^a,\tau^a,\tau$ is below $m$, impossible.
+Hence $E(\tau)=m$. Since $E(\tau)\ge E(\sigma)$, at $\tau$ the pivot
+has at least $k(p)$ like incidences by (1). It gains one in $\tau^a$,
+so $\tau^a\to\sigma^a$ is a descent.
+
+Suppose $c$ is bad at $\tau$. Then $c$ is distinct from $p,a$ and has
+the opposite sign to $a$ in $\tau$. Thus flipping $a$ cannot decrease
+$c$'s like count, and $\tau^a\to\tau^{ac}$ is also a descent. The
+signings $\tau^{ac}$ and $\tau^c$ are adjacent below $m$ and have the
+label of $\tau$. But $\sigma^a$ has the label of $\sigma$, so $\tau^a$
+would have both labels at energy at most $m$, a contradiction.
+\end{proof}
+
+If neither end is a sink, each bad vertex must therefore be joined to
+$p$ by at least two edges. There can be at most one bad vertex per end,
+since $L(p)\le k(p)\le3$ there. Naming $\sigma$ the end with $p$
+positive and writing $s=P(\sigma)$, the only bad vertices at $\sigma$
+are positive and those at $\tau$ negative. By (2) both sets of
+descendants at sinks have counts in $\{s-1,s\}$, impossible.
+
+Finally let $\tau$ be a sink. Normalize signs so that $p$ is positive
+in $\sigma$. As above $P(\tau)=s-1$. All bad vertices at $\sigma$
+are positive. If there are at most two of them, (2) puts every reachable
+sink count within one of $s-1$, impossible. So there are at least three.
+They are distinct like neighbours of $p$, whence $L_\sigma(p)\ge3$.
+As $k(p)\le3$, all three have single edges to $p$. By (1),
+$E(\tau)-E(\sigma)\le5-6<0$, contradicting the preceding lemma.
+This proves the theorem. \hfill$\square$
+
+\paragraph{Credits and verification.}
+The simple-graph result, least-level method and pivot analysis are due
+to \cite{IMSSY}; see also their Section~3.2 for antecedents in work of
+Liu and of Hao, Luo and M\'a\v{c}ajov\'a. The proof here replaces
+simple-edge commutation by a bundle argument and uses counts of bad
+vertices. Both \cite[Appendix~B, item~3, p.~41]{IMSSY} and
+\cite[Appendix~A, item~6, p.~69]{companion} report a census with no charge gaps
+for connected $4$-regular loopless multigraphs on $3\le n\le10$ vertices.
+The census is evidence for that restricted class, not a step of this proof.
+The accompanying Python checks include the maximum-degree-six example
+$K_{2,6}$ from \cite[Proposition~7.4, $s=3$, p.~26]{IMSSY}.
+It is a control outside the theorem's range, not a proof premise.
+The proof and checks were developed with AI assistance
+(GPT-6.3 Astra High).
+
+\begin{thebibliography}{9}
+\bibitem{IMSSY}
+D. Iarochkin, A. Mamleev, D. Shapko, A. Solganik, E. Yurov,
+\emph{Bollob\'as--Scott bisections for maximum degree five},
+\href{https://arxiv.org/pdf/2612.19394v1}{arXiv:2612.19394v1},
+Theorem~1.1 (p.~2), Section~3, and Further questions (p.~39).
+\bibitem{companion}
+\emph{The Bollob\'as--Scott bisection conjecture for graphs of maximum degree five},
+version~3 (2026), \href{https://doi.org/10.5281/zenodo.25016724}{Zenodo 25016724}.
+\end{thebibliography}
+\end{document}
