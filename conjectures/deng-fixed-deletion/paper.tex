@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Arbitrary fixed deletion patterns in weighted subcube partitions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+To leading relative order the deletion ratio in Deng's question
+depends only on the number of deleted vertices. We show this even for
+a bounded number of vertices at arbitrary, possibly growing, mutual
+distances. A normalized reflection kernel makes the square root of a
+deletion deficit subadditive under cuts.
+\end{abstract}
+
+\section{Question and conclusion}
+Let $Q_d=\{0,1\}^d$. A face fixes some coordinates and leaves the others
+free, its dimension being the number of free coordinates. Denote by
+$Z_w(A)$ the sum over partitions of $Q_d\setminus A$ into faces of the
+product of the weights $w_{\dim C}$ of the blocks $C$. The empty
+partition contributes one. Write $Z_w=Z_w(\varnothing)$ and
+$R(A)=Z_w(A)/Z_w$. Fix $W\ge1$ and suppose
+\[
+ w_0=w_1=w_2=1,\qquad 0\le w_j\le W\quad(3\le j\le d).
+\]
+The weights may vary with $d$, with $W$ fixed. We take $d\ge2$
+throughout. All partition functions are positive by
+the partition into singletons. Put $y=\sqrt3-1$ and $b=\sqrt{y/d}$.
+
+\begin{theorem}\label{thm}
+For each fixed positive integer $M$, uniformly in these weights and
+all $A\subseteq Q_d$ of cardinality $m\le M$,
+\[
+ R(A)=\left(\frac{\sqrt3-1}{d}\right)^{m/2}
+       \left(1+O_{M,W}(d^{-1/6})\right).
+\]
+\end{theorem}
+
+In particular, for any fixed $\ell$ and $A\subseteq Q_\ell$ embedded
+by fixing the remaining coordinates, use $M=2^\ell$. This answers the
+\href{https://arxiv.org/pdf/2612.24354v1\#page=21}{general fixed-pattern question} in
+\cite[Section~6, p.~21]{deng}:
+the leading equivalent depends on cardinality alone. For two such
+patterns with the same cardinality the quotient of their ratios tends
+to one. The empty pattern has ratio exactly one. No claim is made
+that exact counts or lower-order terms are position-independent.
+
+\paragraph{Background.}
+Alon, Balogh and Potapov \cite{ABP} study global subcube partition
+counts. Guo, Kuang and Wang \cite[Theorem 1.4]{GKW} identify typical
+edge and square proportions in uniform random partitions. These
+global results do not specify local deletion masses uniformly over
+weights and placements.
+
+The repository checkpoint cited in the December 10, 2026 issue
+\cite{SNissue} contains several relevant earlier estimates.
+A70's weighted slice argument \cite[Theorem 1]{SN70upper} gives an
+occupancy and pressure upper bound for general activities by
+conditional replication and merging monomers. Its companion
+\cite[Section~8]{SN70exact} gives the leading singleton constant
+and face-level saturation in the binary edge-and-square model with
+unit activities and no higher blocks. A100's weighted free-energy
+note \cite[Sections~1--2 and~5]{SN100weight} gives a finite pressure
+bound, slice replication and upper bounds for the probability of a
+specified tile. The refined estimate \cite[Sections~1--3
+and~4.4--6]{SN100refined} gives the leading monomer pressure and
+concentration for unit allowed positive-dimensional activities,
+including varying allowed dimension families; its bound (J) for
+bounded-span patterns in the dominant model is an upper bound,
+not an exact joint equivalent. The pressure error in that work
+is not a relative error for a local probability.
+
+These precedents cover the leading constant in restricted models,
+reflection methods, and ingredients for qualitative weighted
+estimates. We do not claim priority for the singleton constant,
+the qualitative scale, or reflection. The conclusion below is
+instead a quantitative relative joint estimate for the bounded
+dimension-weight model and arbitrary bounded-cardinality patterns.
+Deng's reflection and face estimates supply the analytic inputs;
+the normalized Gram deficit extends the estimates to joint
+patterns.
+
+For a $k$-face $C$ write $q_k=R(C)$, independent of the face by
+symmetry. The sole external theorem used is Deng's face estimate
+\cite[Theorem~2.1, (2.2), p.~4]{deng}, under the weights just specified:
+for each fixed $k\ge1$,
+\begin{equation}\label{face}
+ q_k=b^{2^k}(1+O_{k,W}(d^{-1/6})).
+\end{equation}
+We will also state a consequence of its growing-$k$ version.
+The one-vertex estimate uses the same reflected corner and
+neighbor-count second moment as the direct two-hole argument,
+recalled below. In that argument a covariance estimate for two
+large sets at constant cross-distance gives the pair result.
+Here a different step, subadditivity of the square root of the
+Gram deficit, handles larger patterns and arbitrary placements.
+
+\section{Reflection and one vertex}
+For a cut in coordinate $i$, write $A=(B,C)$ for the two sections
+of $A$, viewed as subsets of $Q_{d-1}$ by suppressing that coordinate.
+For this cut there are real vectors $v_B$ with
+\begin{equation}\label{gram}
+ R((B,C))=\ip{v_B}{v_C},\qquad \|v_\varnothing\|=1 .
+\end{equation}
+Indeed, as in the reflection proof in \cite[Lemma~2.2]{deng}, an application of
+reflection positivity \cite{B}, index
+coordinates of the vectors by families $P$ of disjoint faces of
+$Q_{d-1}$, including the empty family. These represent exactly the
+blocks crossing the cut: each such block has the form $\{0,1\}\times F$
+in cut-first order. Write $V(P)=\bigcup_{F\in P}F$ and let $L(D)$ be the
+within-half partition sum after deleting $D$, with the given weights.
+For $B\cap V(P)=\varnothing$ take
+\[
+ v_B(P)=
+ \left(\frac{\prod_{F\in P}w_{1+\dim F}}{Z_w}\right)^{1/2}
+ L(B\cup V(P)),
+\]
+and otherwise take $v_B(P)=0$. These are indexed by families, not
+just by their supports: different families with the same support
+keep their own contributions. Once the crossing blocks are specified,
+the halves can be chosen independently. Noncrossing block dimensions
+are unchanged by projection, and weight-zero families contribute zero.
+This proves \eqref{gram}, with the unit norm following by taking
+$B=C=\varnothing$. In particular
+\begin{equation}\label{reflect}
+ R((B,C))^2\le R((B,B))R((C,C)).
+\end{equation}
+
+\begin{lemma}\label{singleton}
+For $p=q_0$ one has $p=b(1+O_W(d^{-1/6}))$.
+\end{lemma}
+\begin{proof}
+Put $q=q_1$ and $s=q_2$. Applying \eqref{reflect} to one vertex gives
+$p^2\le q$. Sample a partition of the whole cube proportionally to its
+weight. If $I_x$ indicates that $x$ is a singleton block, then
+$R(A)=\E\prod_{x\in A} I_x$, by deletion of those singleton blocks
+and $w_0=1$. Fix $x$ and write $x^i$ for a flip in coordinate $i$.
+For $i\ne j$ the set $\{x,x^i,x^j\}$ reflects in coordinate $i$ to a
+square on one side and an edge on the other, hence its ratio is at most
+$\sqrt{qs}$. With $S=\sum_i I_{x^i}$ we obtain
+\[
+ (dq)^2=(\E I_xS)^2\le p\,\E(I_x S^2)
+ \le p\bigl(dq+d(d-1)\sqrt{qs}\bigr).
+\]
+Therefore
+\[
+ \left(\frac1{d\sqrt q}+\left(1-\frac1d\right)
+ \frac{\sqrt s}{q}\right)^{-1}\le\frac p{\sqrt q}\le1.
+\]
+By \eqref{face} for $k=1,2$, the first term inside the parentheses is
+$O_W(d^{-1/2})$ and the second is $1+O_W(d^{-1/6})$. This proves the lemma.
+\end{proof}
+
+\section{A deficit estimate}
+Say a set $K$ of coordinates distinguishes $A$ if restriction to $K$
+is injective on $A$. All subsets of $A$ share this property.
+
+\begin{lemma}\label{deficit}
+Let $K$ distinguish $A$, with $k=|K|\ge1$, and set $u=q_k^{1/2^k}$.
+Then, without taking any limit,
+\begin{equation}\label{both}
+ 0\le 1-\frac{R(A)}{u^{|A|}}
+ \le |A|^2\left(1-\frac p u\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, for every $H$ distinguished by $K$,
+\begin{equation}\label{upper}
+ R(H)\le u^{|H|}.
+\end{equation}
+Apply \eqref{reflect} successively in all coordinates of $K$,
+taking both children at each step. Each child amounts to restricting
+membership to the chosen value of that coordinate and then freeing it.
+Nonnegativity allows the current inequality to be squared at every
+step before applying reflection to each factor separately.
+After $k$ steps the resulting $2^k$ factors bounding $R(H)^{2^k}$
+are indexed by assignments to $K$. For an assignment not attained
+in $H$ the factor is $R(\varnothing)=1$. Each attained assignment
+selects exactly one vertex by injectivity, and after freeing $K$
+its factor is $q_k$. There are $|H|$ such assignments, giving
+\eqref{upper}.
+
+For every such $H$ set $D(H)=1-R(H)/u^{|H|}\ge0$. When $|H|\ge2$,
+some $i\in K$ separates $H$ into two nonempty parts $H_0,H_1$,
+retaining their actual positions. Let their projections off $i$ be
+$B_0,B_1$ and set
+\[
+ x_t=v_{B_t}/u^{|H_t|}\quad(t=0,1),\qquad e=v_\varnothing
+\]
+for the cut in $i$. The duplicate $(B_t,B_t)$ is still distinguished
+by $K$: each section is distinguished by $K\setminus\{i\}$ and the
+sections differ on $i$. Thus \eqref{upper} and \eqref{gram} give
+\[
+ \|x_t\|^2=\frac{R((B_t,B_t))}{u^{2|H_t|}}\le1,\qquad
+ \ip{x_t}{e}=1-D(H_t),\qquad \ip{x_0}{x_1}=1-D(H).
+\]
+Consequently $\|x_t-e\|^2\le2D(H_t)$. Expanding about the unit
+vector $e$ now yields
+\begin{align*}
+ D(H)&=D(H_0)+D(H_1)-\ip{x_0-e}{x_1-e}\\
+ &\le\left(\sqrt{D(H_0)}+\sqrt{D(H_1)}\right)^2.
+\end{align*}
+Induction on cardinality, with the \emph{same} $K$ and $u$ throughout,
+gives $\sqrt{D(H)}\le |H|\sqrt{1-p/u}$, since the deficit of a singleton
+is $1-p/u$ and that of the empty set is zero. This proves \eqref{both}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+At most $m-1$ coordinates suffice to distinguish a nonempty set of $m$
+points: starting with no coordinates, whenever two points agree on
+the current coordinates, add a coordinate where they differ. The
+number of distinct projections strictly increases at each step.
+The empty set is distinguished by every projection. For $d$ sufficiently
+large we can thus take $k=\max(1,M-1)$, adding
+unused coordinates if necessary. By \eqref{face},
+$u=b(1+O_{M,W}(d^{-1/6}))$. By Lemma~\ref{singleton},
+$1-p/u=O_{M,W}(d^{-1/6})$, and Lemma~\ref{deficit} gives
+$R(A)=u^m(1+O_{M,W}(d^{-1/6}))$. As $m$ is bounded the same estimate
+holds with $b$ in place of $u$.
+\end{proof}
+
+\paragraph{The two-vertex specialization.}
+For any distinct $u,v$ choose one differing coordinate. It distinguishes
+the pair, so Lemma~\ref{deficit} gives
+\[
+ 0\le 1-\frac{R(\{u,v\})}{q_1}
+ \le 4\left(1-\frac{p}{\sqrt{q_1}}\right)=O_W(d^{-1/6}).
+\]
+This is the $M=2$ specialization for the
+\href{https://arxiv.org/pdf/2612.24354v1\#page=21}{fixed-Hamming-distance two-hole question}
+in \cite[Section~6, p.~21]{deng}. It answers that question affirmatively
+with the same relative error as the direct two-hole argument. It is
+simultaneous over all distances from $1$ to $d$, including the range
+$2\le a\le\lfloor d/2\rfloor$ treated by that argument. Thus the
+constant-cross-distance covariance proof is a separate derivation,
+not an additional pair theorem outside the scope proved here.
+
+\paragraph{A restricted growing-pattern consequence.}
+If $k=k(d)\ge1$ with $n=2^k=o(\log d)$, the growing-face estimate
+in \cite[Theorem~2.1]{deng} gives $q_k=b^n(1+o(1))$, hence
+$\log(u/b)=o(1/n)$, uniformly in the weights. In particular
+$u/b=1+o(1/n)$, and $nd^{-1/6}=o(1)$. Thus
+$1-p/u=o(1/n)$ by Lemma~\ref{singleton}. For all $A$ distinguished
+by $k$ coordinates with $m^2\le Cn$ for fixed $C$, \eqref{both} implies
+$R(A)=b^m(1+o(1))$ uniformly, since $(u/b)^m=1+o(1)$.
+This includes arbitrary locations for cardinalities
+$m\ge 2$ with $2^m=o(\log d)$ by taking $k=m-1$, since
+$m^2/2^{m-1}$ is bounded.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{deng} J. Deng, \emph{Counting subcube partitions with a bound
+on the dimension}, arXiv:2612.24354v1, 2026.
+\href{https://arxiv.org/abs/2612.24354v1}{arXiv record}.
+\bibitem{ABP} N. Alon, J. Balogh and V. N. Potapov,
+\emph{Partitioning the hypercube into smaller hypercubes},
+Illinois J. Math. 69 (2025), 109--122.
+\bibitem{GKW} M. Guo, P. Kuang and Y. Wang,
+\emph{On some problems of subcube partitions},
+\href{https://arxiv.org/abs/2612.06977v1}{arXiv:2612.06977v1} (2026).
+\bibitem{B} M. Biskup, \emph{Reflection positivity and phase transitions
+in lattice spin models}, in Methods of Contemporary Mathematical
+Statistical Physics, Lecture Notes in Mathematics 1970 (2009), 1--86.
+\bibitem{SNissue} FlareZ123/sniper, \href{https://github.com/FlareZ123/sniper/issues/4480}{issue 4480},
+created December 10, 2026 (UTC). Links to the repository checkpoint
+cited in the following four items.
+\bibitem{SN70upper} A70, \emph{Mixed monomer bounds},
+\href{https://github.com/FlareZ123/sniper/blob/4058ee4d3dfd490094259c98f34a3cf3944a592b/problems/subcube-tiling-second-order/im-results/mixed-monomer-bounds-agent70.md\#L5-L25}{Theorem 1}.
+\bibitem{SN70exact} A70, \emph{Exact monomer pressure},
+\href{https://github.com/FlareZ123/sniper/blob/4058ee4d3dfd490094259c98f34a3cf3944a592b/problems/subcube-tiling-second-order/im-results/exact-monomer-pressure-agent70.md\#L224-L240}{Section 8}.
+\bibitem{SN100weight} A100, \emph{Reflection and free energy},
+\href{https://github.com/FlareZ123/sniper/blob/4058ee4d3dfd490094259c98f34a3cf3944a592b/problems/subcube-tiling-second-order/im-results/reflection-free-energy-agent100.md\#L7-L98}{Sections 1--2} and
+\href{https://github.com/FlareZ123/sniper/blob/4058ee4d3dfd490094259c98f34a3cf3944a592b/problems/subcube-tiling-second-order/im-results/reflection-free-energy-agent100.md\#L178-L197}{Section 5}.
+\bibitem{SN100refined} A100, \emph{Refined monomer constant},
+\href{https://github.com/FlareZ123/sniper/blob/4058ee4d3dfd490094259c98f34a3cf3944a592b/problems/subcube-tiling-second-order/im-results/refined-monomer-constant-agent100.md\#L7-L64}{Sections 1--3} and
+\href{https://github.com/FlareZ123/sniper/blob/4058ee4d3dfd490094259c98f34a3cf3944a592b/problems/subcube-tiling-second-order/im-results/refined-monomer-constant-agent100.md\#L151-L193}{Sections 4.4--6}.
+\end{thebibliography}
+\end{document}
