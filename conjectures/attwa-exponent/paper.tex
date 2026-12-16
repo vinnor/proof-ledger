@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\title{A strict gap for the diagonal Ramsey\\co-criticality exponent}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit a 2-edge-connected graph whose diagonal Ramsey co-criticality
+exponent exceeds the reciprocal of its maximum edge-replacement distance.
+Our target has seven short branches and one long branch. The key step
+bounds the number of possible terminal pairs for the long branch by
+finding a four-cycle with suitably distinct labels in an auxiliary graph.
+\end{abstract}
+
+\section{The question and the target}
+
+All graphs are finite and simple. A copy means a subgraph, not necessarily
+induced. A graph $G$ is \emph{$(H,H)$-co-critical} if it is noncomplete,
+has a red-blue edge-coloring without a monochromatic $H$, and has no such
+coloring after the addition of any one missing edge. Following Attwa,
+Bishnoi, Fabian and Spiegel \cite[pp.~2--3, 23]{abfs}, put
+\[
+  \alpha(H,H)=\inf\{s\in\mathbb R:
+  \Delta(G)\le v(G)^s \text{ for infinitely many $(H,H)$-co-critical } G\},
+\]
+where $v(G)$ is the number of vertices and graphs are counted up to
+isomorphism. For a 2-edge-connected graph $H$, put
+\[
+  \rho(H)=\max_{uv\in E(H)}\operatorname{dist}_{H-uv}(u,v).
+\]
+The diameter argument of \cite{abfs} gives the exponent lower bound
+$1/\rho(H)$. They obtain matching exponents for cliques and, in two
+colors, the four-cycle. We answer their Question~1 affirmatively.
+
+\begin{theorem}
+Let $H$ consist of two terminals joined by seven paths of length two and
+one of length six, all internally vertex-disjoint. Then $H$ is
+2-edge-connected and
+\[
+  \alpha(H,H)\ \ge\ \frac{20}{139}\ >\ \frac17=\frac1{\rho(H)}.
+\]
+\end{theorem}
+
+Every cycle of $H$ consists of exactly two branches, since each internal
+vertex has degree two. The graph is connected and every edge lies on a
+cycle. The shortest cycle through a short-branch edge has length four;
+through a long-branch edge it has length eight. Removing the edge gives
+replacement distance three or seven, respectively. Moreover, the terminals
+and the second and fourth internal vertices of the long path form one side
+of a bipartition with part sizes four and ten. Thus $H\subseteq K_{4,10}$.
+In any $H$-free graph, four distinct vertices have at most nine common
+neighbors: ten would give this complete bipartite subgraph.
+
+\section{Counting pairs of high codegree}
+
+\begin{lemma}
+Let $R$ be an $H$-free graph on $n$ vertices with maximum degree at most
+the integer $D\ge1$. Let $M$ count unordered pairs of distinct vertices
+with at least seven common neighbors, adjacent or not. Then
+\[
+   M\le CnD^{39/20},\qquad C=512(9\cdot 7^4+2).
+\]
+\end{lemma}
+
+\begin{proof}
+For each counted pair $uv$, fix seven common neighbors $S_{uv}$. Split
+the vertices into sets $U$ and $W$ so that at least $M/512$ pairs have
+both ends in $U$ and all their selected neighbors in $W$. This is possible
+by linearity of expectation: under independent fair assignments each
+pair prescribes the sides of nine distinct vertices.
+
+Assign each retained pair to one arbitrary $w\in S_{uv}$. For fixed $w$
+the pairs assigned to it are the edges of a simple auxiliary graph $F$ on
+$U\cap N_R(w)$, a set of at most $D$ vertices. An edge $uv$ of $F$ need not
+be an edge of $R$; its labels are the seven vertices of $S_{uv}\subseteq W$.
+
+\medskip\noindent
+\textbf{Controlling local repetitions.}
+Set $T=D^{4/5}$. A label $z$ is heavy at a vertex $u$ of $F$ if at least
+$T$ edges incident with $u$ have $z$ among their labels. There are at most
+$7D/T=7D^{1/5}$ heavy labels at $u$, by counting label incidences.
+Delete an edge if at least four of its labels are heavy at one of its
+ends, using the original counts in $F$. For fixed $u$ and a fixed four
+of its heavy labels, every other endpoint $v$ with these four labels
+on $uv$ is a common neighbor of the four in $R$. There are at most nine
+such $v$. Summing over vertices and four-sets, we delete at most
+\[
+    9D(7D^{1/5})^4=9\cdot 7^4 D^{9/5}
+\]
+edges. On each surviving edge choose a representative label not heavy
+at either end: at most $3+3<7$ labels are excluded. In the remaining
+graph $J$ any given representative appears on fewer than $T$ incident
+edges at any given vertex.
+
+\medskip\noindent
+\textbf{Forcing a labeled cycle.}
+Write $m=e(J)$ and pad $J$ by isolated vertices to exactly $D$ vertices.
+Let $p_{ac}=|N_J(a)\cap N_J(c)|$, allowing $a=c$. The number of ordered
+closed walks $a,b,c,d,a$ is, by Cauchy--Schwarz twice,
+\[
+ \sum_{a,c}p_{ac}^2
+ \ \ge\ \frac{\bigl(\sum_b \deg_J(b)^2\bigr)^2}{D^2}
+ \ \ge\ \frac{(2m)^4}{D^4}.
+\]
+There are at most $2D^3$ walks with a repeated vertex among $a,b,c,d$:
+in a loopless graph a repeat requires $a=c$ or $b=d$.
+
+For the remaining walks let $x,y,z$ be the representatives on $bc,cd,da$
+respectively. We bound two kinds of defects.
+\begin{itemize}
+\item For each of $x,y,z$, at most $7D^3T$ walks have that representative
+in $S_{ab}$. Choose $a,b$ and one of the seven labels. For $bc$, at most
+$T$ choices of $c$ realize it and $d$ is free; for $da$ interchange
+$c,d$. For $cd$, choose $c$ freely and then $d$ in at most $T$ ways.
+\item For each pair among $x,y,z$, at most $D^3T$ walks have those
+representatives equal. Choose the ordered endpoints of the first edge,
+fixing its representative. If the two edges are adjacent, the new
+endpoint has at most $T$ choices and one vertex is free. If disjoint,
+one endpoint of the second edge is free and the other has at most
+$T$ choices.
+\end{itemize}
+A walk without any defect would give seven two-edge paths between $a$
+and $b$ via $S_{ab}$, together with the path
+\[
+     b,\ x,\ c,\ y,\ d,\ z,\ a
+\]
+in $R$. Indeed each representative is a common neighbor of the
+corresponding endpoints, the four vertices in $U$ are distinct, and the
+ten labels in $W$ are distinct. This gives a copy of $H$, a contradiction.
+Consequently
+\[
+  (2m)^4/D^4\le 2D^3+24D^3T\le 26D^{19/5},
+  \qquad m\le (26^{1/4}/2)D^{39/20}<2D^{39/20}.
+\]
+Restore the deleted edges, noting $9/5<39/20$, and sum over at most $n$
+choices of $w$. This bounds the retained pairs and proves the lemma after
+multiplying by $512$.
+\end{proof}
+
+\section{Covering the nonedges}
+
+\begin{proof}[Proof of the theorem]
+Fix an $(H,H)$-co-critical graph $G$ of order $n$ and maximum degree $D$.
+We have $D\ge1$, since adding a single edge to an edgeless graph cannot
+form $H$. Fix one avoiding coloring and let $R$ be its red graph on all
+$n$ vertices. Extend the coloring to each missing edge separately by making
+it red. The resulting monochromatic $H$ must be red and must use this
+new edge, since the blue graph has not changed and $R$ is $H$-free.
+
+If the new edge is on a short branch, another short branch gives a
+three-edge detour in $R$. At most $nD^3$ missing pairs can arise this
+way, by counting walks. If the edge is on the long branch, the two
+terminals already have seven common red neighbors. Choose their unordered
+pair in at most $M$ ways, with $M$ as in the lemma, and order it by a
+fixed vertex order. Removing the new edge leaves two arms from the
+terminals of lengths $j$ and $5-j$ for some $0\le j\le5$, where a
+zero-length arm ends at its terminal. For a given $j$ there are at most
+$D^jD^{5-j}=D^5$ choices of walks, even ignoring disjointness. Their
+tips determine the missing pair; no choice of short branches is needed
+in this count.
+
+The degree bound and the lemma therefore give
+\[
+   \frac{n(n-1-D)}2\ \le\ \binom n2-e(G)
+       \ \le\ nD^3+6MD^5
+       \ \le\ nD^3+6CnD^{139/20}.
+\]
+It follows that $n\le 1+D+2D^3+12CD^{139/20}\le(4+12C)D^{139/20}$.
+For each fixed $s<20/139$, imposing $D\le n^s$ would give
+$n^{1-139s/20}\le4+12C$, bounding $n$ and thus the number of isomorphism
+types.
+
+The defining set of exponents is nonempty: for all sufficiently large
+$n$, the complete graph arrows $(H,H)$ by the finite clique Ramsey
+theorem. A graph with the most edges among the non-arrowing graphs of
+order $n$ exists (the empty graph is eligible), is noncomplete, and is
+co-critical. Thus $s=1$ is admissible. Taking the infimum now gives
+the stated separation.
+\end{proof}
+
+We make no claim about the exact value of this exponent or about the
+cycle family in Question~2 of \cite{abfs}.
+
+\begin{thebibliography}{1}
+\bibitem{abfs}
+Y.~Attwa, A.~Bishnoi, D.~Fabian and C.~Spiegel,
+\emph{Maximum degree of Ramsey co-critical graphs},
+\href{https://arxiv.org/abs/2612.23273v1}{arXiv:2612.23273v1} (2026),
+especially Section~6, Question~1.
+\end{thebibliography}
+\end{document}
