@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amssymb}
+\usepackage[cmex10]{amsmath}
+\usepackage{amsthm}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\chit}{\vec{\chi}}
+\newcommand{\toall}{\Rightarrow}
+\title{An eleven-vertex exclusion does not force\\bounded local tournament partitions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+For tournaments $A,B,D$, let $\Delta(A,B,D)$ be their disjoint union
+with all arcs $A\toall B\toall D\toall A$ between the indicated sets.
+Write $C_3$ for the directed triangle, $1$ for the singleton,
+$S_3=\Delta(C_3,C_3,1)$ and $H=\Delta(S_3,C_3,1)$.
+In an order $\sigma$ of a tournament $T$, the undirected backedge graph
+$B_\sigma(T)$ joins two vertices exactly when the arc between them
+points backwards. For a vertex, its neighbors in this graph include
+both earlier outneighbors and later inneighbors. Use $\chit(X)$ for the
+minimum number of transitive classes partitioning the subtournament
+on $X$, with $\chit(\varnothing)=0$. The local chromatic number of $T$
+is the minimum over $\sigma$ of the maximum of $\chit$ on those open
+neighborhoods \cite[\S1.1]{CW}; see also \cite[\S12]{NSS}.
+
+\begin{theorem}\label{thm:main}
+For every pair of integers $K\ge1$, $k\ge0$, there is a nonempty finite
+tournament $T$ with no induced copy of $H$ such that every partition of $V(T)$
+into at most $K$ nonempty parts has a part with local chromatic number
+greater than $k$.
+\end{theorem}
+
+This answers the concrete membership question following
+Question 10.2 in \cite[\S10, p.~25]{CW} negatively. We do not
+classify the members of $\mathcal P$, the class of patterns that
+force bounded local partitions. The proof uses an exact finite
+exclusion check on $H$ and a separate uniform construction.
+
+\section{Two coloring observations}
+
+An ordered simple graph $G$ gives a tournament by orienting just
+the graph edges backwards. If $G$ is triangle-free, then
+$\chi(G[X])\le2\chit(X)$ for every $X$: in a transitive class,
+two graph edges from a vertex to an earlier and a later vertex
+would force a third by tournament transitivity. The class splits
+into independent sets according to whether a vertex has an earlier
+graph neighbor in the class. This is the triangle-free case of the
+usual backedge comparison \cite[Theorem 4.1]{NSS}; see also
+\cite[Lemma 2.3]{CW} and \cite[Proposition 3.2]{CHW}.
+The earlier-neighbor split appears explicitly in the proof of
+Gir\~ao et al.~\cite[p.~4, proof of Corollary 3]{GHI}: each transitive class
+induces a bipartite subgraph of the triangle-free backedge graph.
+Their corollary concerns outneighborhoods defined by a second tournament.
+
+Suppose a part contains a vertex $y$ and two disjoint sets $P,Q$
+with $y\toall P\toall Q\toall y$ and $\chit(P),\chit(Q)>2k$.
+In any proposed order of local bound $k$, the earlier vertices of
+$P$ and later vertices of $Q$ each have chromatic number at most
+$k$, since they are backedge neighbors of $y$. By subadditivity,
+some vertex of $P$ is later than $y$, and the set of earlier
+vertices of $Q$ has chromatic number greater than $k$.
+They are all backedge neighbors of that vertex of $P$.
+Thus no such order exists. Compare the three-set cyclic obstruction
+in \cite[Lemma 7.5]{CW}; here the third set is a singleton.
+More precisely, the singleton observation is a corollary of
+Chen and Wang \cite[\S9.2, Lemma 9.4]{CW}. To cover possibly unequal dichromatic
+numbers, delete vertices separately in $P$ and $Q$ until
+each has number $2k+1$: deleting one vertex lowers it by at most
+one. The lemma gives local number at least $k+1$ on the resulting
+cyclic triple; restricting any order of the whole part preserves
+a local upper bound.
+
+\section{Excluding the forbidden pattern}\label{sec:exclude}
+
+Use consecutive ordered layers. Let $J$ be a skeleton graph with
+girth greater than $22$, where each vertex has at most one neighbor
+per strictly later layer. For $y$ in layer $j$ let $U(y,i)$ be
+its $J$-neighbors in layer $i<j$. Inside each $U(y,i)$ add
+the edges of a graph of girth greater than $11$. Call those
+edges leaf edges with center $y$ and retain all of $J$.
+Require every such edge $xp$, with $x$ earlier than $p$, to obey
+\begin{equation}\label{eq:prefix}
+ i<u,v<j,\quad x\text{ has a }J\text{-neighbor in layer }u,\quad
+ p\text{ has a }J\text{-neighbor in layer }v
+ \quad\Longrightarrow\quad u<v .
+\end{equation}
+Denote the resulting ordered graph by $G$.
+
+\begin{lemma}\label{lem:fan}
+Every simple cycle of length at most $11$ in $G$ has a last vertex
+adjacent to all its other vertices. Those others lie in a single
+strictly earlier layer. A triangle's earliest pair is a leaf edge
+with the last vertex as its center.
+\end{lemma}
+\begin{proof}
+No leaf edge is a skeleton edge, since that would give a triangle
+in $J$. Nor can a leaf edge have two centers, since that would
+give a quadrilateral in $J$. Lift each leaf edge of a short cycle
+to its two skeleton spokes. The resulting closed walk has length
+at most $22$, so its connected simple support in $J$ is a tree.
+Partition the tree edges into groups: for a cross-layer edge use
+the group indexed by its later vertex and its earlier layer;
+give each within-layer edge a separate group. Each group is a
+nonempty subtree, either a star or a single edge.
+
+Make an incidence graph on tree vertices and groups, with adjacency
+by membership. It is connected, and with $r$ tree vertices and $h$
+groups has $(r-1)+h$ incidences, since a group has one more vertex
+than edge. Hence this incidence graph is a tree. Every edge of the
+original cycle joins vertices belonging to one group. If the group
+changed at a cycle vertex, the other portion of the simple cycle
+would connect the two group nodes in the incidence tree without
+passing through that vertex: replace its edges by the corresponding
+two-step membership walks. This contradicts the unique path
+between the two group nodes. Thus the cycle stays in one group.
+It cannot use a single edge group, and a cycle using only leaves
+of one star is excluded by the leaf girth. It therefore contains
+the center of a star and the other vertices are all its leaves
+in one earlier layer. This proves the claims, including the
+description of the base of a triangle.
+\end{proof}
+
+\begin{lemma}\label{lem:exclusion}
+The tournament of $G$ contains no induced $H$.
+\end{lemma}
+\begin{proof}
+An induced copy of $H$ would inherit the host order and all of its
+backedge pairs. Label the three triangles $\mathrm{abc}$,
+$\mathrm{DEF}$ and $\mathrm{123}$ in cyclic order, with the inner
+and outer singletons $\mathrm{w}$ and $\mathrm{z}$. Enumerate
+orders modulo the three independent cyclic rotations: the earliest
+member in each triple may be taken to be $\mathrm{a}$, $\mathrm{D}$
+and $\mathrm{1}$, respectively.
+
+At each extension of an order prefix by $y$, consider a component
+$B$ of the previous backedge graph and its subset $S$ of neighbors of
+$y$. If $|S|\ge2$, every simple path in $B$ between distinct elements
+of $S$ closes a cycle via $y$, of length at most $11$. By
+Lemma~\ref{lem:fan} it lies wholly in $S$ and those vertices are in
+a single earlier layer. Hence $S$ induces a connected acyclic graph:
+it is connected by the path property and has no cycles by
+Lemma~\ref{lem:fan}. Each component of $B-S$ touches at most one
+vertex of $S$, or it gives a path violating that property.
+These tests let the enumeration reject a prefix only when a
+necessary condition fails.
+
+For each remaining order, enumerate all $2^{10}$ sets of cuts
+between adjacent vertices to represent nonempty layers of the
+copy. For every backedge triangle $x<p<y$, its first two positions
+must be in the same layer and its third in a later layer. Check
+uniqueness of later-layer neighbors. For each triangle also apply
+\eqref{eq:prefix} to all the visible cross-layer links from its
+first two vertices to layers below its third vertex. These links
+must be skeleton edges. Missing vertices or layers in the copy
+cannot cure a violation of their relative layer order.
+
+The complete integer enumeration in \emph{verify.py} gives
+$185$ admissible normalized prefixes of full length, of which
+$33$ have a layering obeying the triangle test. They give $320$
+order/layering pairs. From these, $92$ pairs pass uniqueness
+alone, $160$ pass the strict prefix rule alone, and $26$ pass
+both if equality of intermediate layers is allowed in the prefix
+rule. No pair passes both uniqueness and the strict prefix rule.
+This exhausts the possibilities for a copy.
+\end{proof}
+
+\section{Constructing the skeleton}
+
+Fix $K,k\ge1$; a counterexample for $k=1$ also works for $k=0$.
+Throughout, write $N$ for a positive integer taken sufficiently large
+after all the other parameters have been fixed.
+
+Put $m=4K(4k+1)$. By finite hypergraph Ramsey, choose $R$ so
+that for every $t=1,\ldots,K$ each $K$-coloring of the
+$(t+1)$-subsets of an $R$-set has a monochromatic set of size
+$1+tm$. Take $L=(R+2)K2^K$ layers. A layer $i$ has a blank type
+and one type for each increasing $(t+1)$-tuple of later layers,
+for $1\le t\le K$. Its first $t$ entries are \emph{targets};
+the last is a dummy entry. Within a layer order the types
+lexicographically, with blank first, and break ties arbitrarily.
+Let $T_i$ count the types in layer $i$, and let $T_*=\max_i T_i$.
+
+Define the palette thresholds and two further constants by
+\[
+ \delta_0=\frac1{2K},\quad
+ \delta_{r+1}=\frac{\delta_r^K}{16T_*K}\ (0\le r<K),\quad
+ \eta=\delta_K,\qquad
+ \varepsilon=\frac{\eta^K}{16K},\quad b=\frac{\varepsilon}{4k}.
+\]
+Each type in layer $i$ has size $n_i=A_iN$, so its layer has
+original size $M_i=T_in_i$. Choose $A_L=1$ and then choose $A_i$
+backwards, each a sufficiently large multiple of every $T_j A_j$
+for $j>i$. Thus the ratios $d_{ij}=n_i/M_j$ are integers and
+can exceed any fixed threshold independent of $N$.
+
+For each type of layer $i$ and target $j$, take an independently
+uniform balanced map $f_j$ from the type to the original layer
+$j$, with fibers of size $d_{ij}$. Its pairs $\{x,f_j(x)\}$
+are the only cross-layer edges of $J$. Independently, within
+layer $i$ add random edges of probability $C_0/M_i$ for a
+sufficiently large constant $C_0$. For $N$ large we can achieve
+all of the following simultaneously:
+\begin{enumerate}
+\item For every type with targets and arbitrary choices of subsets
+$Y_j$ of its target layers, the number $F$ of type vertices meeting
+all designated sets differs from
+$n_i\prod_j (|Y_j|/M_j)$ by at most $\varepsilon n_i$.
+\item The graph within each original layer has independence number
+less than $\eta M_i/(16k)$.
+\item The number of vertices on skeleton cycles of length at most
+$22$ is $o(N)$.
+\end{enumerate}
+
+For the first property, the displayed expression is the expectation
+of $F$ by independence of the maps. A map is a uniform ordering of
+a list containing $d_{ij}$ copies of every target vertex, with
+copies distinguished for the exposure. Couple two possible next
+entries by transposing them in the remaining list; the count
+changes at at most two source positions. Hence the
+conditional-expectation martingale has differences at most $2$
+with at most $Kn_i$ exposures. Azuma's inequality \cite{Az}
+bounds the failure probability for fixed subsets by
+$2\exp(-\varepsilon^2 n_i/(8K))$.
+There are at most $2^{\sum_j M_j}$ choices. Taking
+$\min d_{ij}>16K^2\log(2)/\varepsilon^2$ makes the union bound
+exponentially small, also after summing over the fixed types.
+
+For the second property, putting $a=\eta/(16k)$, a union bound over
+subsets of size $\lceil aM_i\rceil$ gives probability at most
+\[
+ 2^{M_i}\exp\!\left(-\frac{C_0}{M_i}
+                         \binom{\lceil aM_i\rceil}{2}\right)
+\]
+of an independent set that large. Choose $C_0>2\log(2)/a^2$.
+
+For the third property, any prescribed set of $\ell\le22$ distinct
+edges has probability $O(N^{-\ell})$. Within each balanced map an
+additional consistent assignment, after at most $22$ constraints,
+has probability at most $d_{ij}/(n_i-22)$; inconsistent constraints
+are impossible. The rest follows from independence of the
+different maps and within-layer edges. Counting the $O(N^\ell)$
+candidate cycles gives bounded expected number of short cycles.
+With probability tending to one there are at most $\sqrt N$ of
+them. Delete all their vertices, retaining the original denominators
+and allowing explicitly for deletions when applying the discrepancy
+estimate. The remaining skeleton has girth greater than $22$ and
+the required uniqueness of later-layer neighbors.
+
+\section{Adding leaf edges}
+
+For a surviving $y$ of layer $j$ and an earlier layer $i$, the
+set $U(y,i)$ has size at most $T_*d_{ij}$. First put a graph on
+this set of girth greater than $11$ such that any two disjoint
+subsets of size at least $bd_{ij}$ have an edge between them.
+To see existence, pad the set to $T_*d$ vertices for $d=d_{ij}$
+and choose each edge independently with probability $C_1/d$,
+taking $d$ large. The chance of any anticomplete pair of disjoint sets both of size
+at least $bd/2$ is at most
+\[
+ 3^{T_*d}\exp(-C_1 b^2 d/4).
+\]
+Choose $C_1>4T_*\log(3)/b^2$. The expected total number of
+vertices on cycles of lengths $3$ through $11$ is bounded as
+$d$ grows. We can therefore have fewer than $bd/2$ vertices on
+such cycles, while retaining the edge guarantee. Isolating those
+vertices and restricting to the unpadded set yields the desired
+graph: each of the tested sets still has at least $bd/2$ unaffected
+members. All these bounds on $d$ depend only on parameters fixed
+before the ratios were chosen, and graphs on different leaf sets
+can be selected separately by existence.
+
+Now keep a leaf edge $xp$ with $x<p$ only if every original target
+of $x$ below $j$ is strictly earlier than every original target
+of $p$ below $j$. This is vacuous if either list is empty. The
+actual cross-layer neighbors of a vertex in later layers lie
+in its original targets, so \eqref{eq:prefix} holds. Between any
+two types all of whose ordered pairs satisfy this filter, the
+edge guarantee remains intact. Lemma~\ref{lem:exclusion} makes
+the resulting tournament $H$-free.
+
+\section{Forcing a monochromatic obstruction}
+
+Color the surviving vertices using $K$ labels, allowing unused
+labels, and measure layer color frequencies against the original
+$M_i$. With $N$ sufficiently large, each layer has a color of
+frequency at least $\delta_0$. Among the $K$ disjoint gaps
+$[\delta_{r+1},\delta_r)$ for $0\le r<K$, at least one contains
+no frequency, since the frequency at least $\delta_0$ is in none.
+Select such an index $r$ for each layer. Its nonempty palette
+consists of colors of frequency at least $\delta_r$, and each
+other frequency is less than $\delta_{r+1}$.
+
+Pigeonholing over the at most $K2^K$ pairs of palettes and gap
+indices gives $R+2$ or more layers with one common pair $(S,r)$.
+Name the first two $i,h$ and take $R$ of the later ones.
+Write $S=\{c_1,\ldots,c_t\}$ in a fixed order and $\delta=\delta_r$.
+For each $(t+1)$-subset of the $R$ layers, use its tuple type in
+$i$. In target position $s$, designate the set $Y_j$ of surviving
+vertices of color $c_s$ in that target layer $j$. Put
+\[
+ q=\prod_j (|Y_j|/M_j)\ \ge\ \delta^t\ \ge\ \delta^K\ \ge\ \eta^K.
+\]
+The discrepancy bound gives at least $(q-\varepsilon)n_i$
+vertices of the type meeting every designated set, of which at most
+$\varepsilon n_i$ have been deleted for $N$ large. The entire layer
+$i$ has at most $K\delta_{r+1}M_i\le qn_i/16$ surviving vertices
+of colors outside $S$. Thus at least $qn_i/2$ surviving vertices
+of this type meet all the designated sets and use colors in $S$.
+Color the tuple by a palette color $c_s$ attained by at least
+$qn_i/(2K)$ of these vertices, its \emph{witnesses}. In particular
+the witnesses and their images at the target in position $s$
+have the same color.
+
+At that target layer $j$, call a vertex in $Y_j$ active for the
+tuple if at least $\varepsilon d_{ij}$ witnesses map to it.
+More than $|Y_j|/(4K)$ vertices of $Y_j$ are active. Otherwise
+apply discrepancy with its target subset replaced by the active
+subset, and count the inactive fibers separately. The number of
+witnesses would be at most
+\[
+  (q/(4K)+\varepsilon)n_i + |Y_j|\varepsilon d_{ij}
+  \ \le\ (q/(4K)+2\varepsilon)n_i\ <\ qn_i/(2K),
+\]
+a contradiction.
+
+Ramsey gives $1+tm$ layers homogeneous for the tuple color,
+say $c_s$. Use the layer in position $1+(s-1)m$ as the common
+target $j$. Split the preceding layers into $m$ consecutive groups
+of size $s-1$, and the following layers into $m$ consecutive groups
+of size $t+1-s$. Each tuple uses the same-index group on each
+side and $j$ between them. When $s=1$ the preceding groups are
+empty. These are distinct lexicographically increasing types,
+since there is at least one entry after $j$ (the last can be
+the dummy). The target lists strictly before $j$ are ordered
+and disjoint in increasing type order, or are all empty. Hence
+every cross-type leaf pair in $U(y,i)$ for these types meets the
+filter, for each $y\in Y_j$.
+
+Since $m=4K(4k+1)$, some $y\in Y_j$ is active for at least
+$4k+1$ types by averaging their active sets. Select $4k+1$ such
+types and let $P$ be the union of their witnesses mapped to $y$,
+at least $\varepsilon d_{ij}$ from each type. Then $y\toall P$,
+and $|P|\le T_*d_{ij}$. A $4k$-coloring of $G[P]$ would repeat a
+color on at least $\varepsilon d_{ij}/(4k)=bd_{ij}$ vertices
+in each of two different types. The leaf edge guarantee forbids
+that. Thus $\chi(G[P])>4k$.
+
+In the intermediate layer $h$, take the surviving vertices of
+color $c_s$ and omit all skeleton neighbors of $P$ or $y$, calling
+the remainder $Q$. At most $|P|+T_*d_{hj}$ vertices were omitted,
+by uniqueness of later neighbors and by balance, a bound fixed
+as $N$ grows. Thus $|Q|\ge\eta M_h/2$ for $N$ large. The
+independence bound makes $\chi(G[Q])>4k$. Both graphs lie in
+individual layers, hence are triangle-free by Lemma~\ref{lem:fan}.
+The coloring comparison gives $\chit(P),\chit(Q)>2k$.
+All pairs from $P$ to $Q$ and from $Q$ to $y$ are forward, since
+$i<h<j$ and no such skeleton edge remains. So $y,P,Q$ give the
+obstruction of Section~1 in their common color class. This holds
+for each assignment of the $K$ labels, proving
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\paragraph{Relation to earlier results.}
+Nguyen, Scott and Seymour \cite[Theorem 12.2]{NSS} give a uniform
+local bound for $S_3$-free tournaments. Chen and Wang's
+\cite[Theorem 7.2]{CW} counterexamples concern $S_4$-free
+tournaments, a larger class than $H$-free tournaments, since
+$H$ is an induced subtournament of $S_4=\Delta(S_3,S_3,1)$.
+Neither result determines this intermediate exclusion. Chen,
+van der Holst and Wang \cite[Theorem 2.1]{CHW} address complete
+pairs across prescribed parts, rather than local neighborhoods
+in every partition. Sparse layers and deletion of short cycles
+are used in \cite[\S3, Lemma 3.2]{CW}; the alteration method
+for sparse high-girth graphs goes back to Erd\H{o}s \cite{Erd}.
+Here balanced maps and the ordered leaf additions work together:
+only a finite obstruction is enumerated, not any random graph.
+The proof of \cite[\S13, Theorem 13.1]{NSS} already splits orders
+in the recursive singleton construction. The two-apex diamond
+example that follows rules out a low-local order of an entire
+$S_5$-free tournament, not a bounded partition into individually
+ordered parts. Here the known singleton obstruction must occur
+within one part of every such partition, while the finite
+exclusion check keeps the host $H$-free.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{Az}
+K.~Azuma, Weighted sums of certain dependent random variables,
+\emph{Tohoku Math. J.} 19 (1967), 357--367.
+\href{https://doi.org/10.2748/tmj/1178243286}{DOI}.
+
+\bibitem{CHW}
+G.~Chen, H.~van der Holst and S.~Wang,
+High-chromatic tournament parts without a complete pair of cyclic triangles,
+\href{https://arxiv.org/abs/2610.37920v1}{arXiv:2610.37920v1} (2026).
+
+\bibitem{CW}
+G.~Chen and S.~Wang, Coloring, complete pairs, and domination in tournaments,
+\href{https://arxiv.org/abs/2612.23355v1}{arXiv:2612.23355v1} (2026).
+
+\bibitem{Erd}
+P.~Erd\H{o}s, Graph theory and probability,
+\emph{Canad. J. Math.} 11 (1959), 34--38.
+\href{https://doi.org/10.4153/CJM-1959-003-9}{DOI}.
+
+\bibitem{GHI}
+A.~Gir\~ao, K.~Hendrey, F.~Illingworth, F.~Lehner, L.~Michel,
+M.~Savery and R.~Steiner, Chromatic number is not tournament-local,
+\href{https://doi.org/10.1016/j.jctb.2024.04.005}{DOI};
+\href{https://arxiv.org/abs/2305.15585}{arXiv:2305.15585}.
+
+\bibitem{NSS}
+T.~Nguyen, A.~Scott and P.~Seymour, Some results and problems on tournament
+structure, \emph{J. Combin. Theory Ser. B} 173 (2025), 146--183.
+\href{https://doi.org/10.1016/j.jctb.2025.02.002}{DOI}.
+\end{thebibliography}
+\endgroup
+\end{document}
