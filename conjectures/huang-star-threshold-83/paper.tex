@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\begin{center}
+{\Large\bfseries The two-star threshold for star-complemented families}\\[5pt]
+An effective limit for Huang's Question 8.3
+\end{center}
+Let \(N(k)=n_0(k,1)\) be the threshold in \href{https://arxiv.org/pdf/2612.24373v1\#page=23}{Huang, Question 8.3, p.~23}. Here \(k\ge 3\) is an integer, and \(N(k)\) is the least \(N\) such that the following holds for every \(n\ge N\): any \(k\)-uniform family on \([n]\) whose disjoint neighborhood at each member is empty or has a common point has size at most \(\binom nk-\binom{n-2}k\), with equality exactly for unions of two full stars with distinct centers. A full star consists of all \(k\)-sets containing its center. The threshold includes uniqueness; it is not the first ground-set size with only the size bound.
+
+\textbf{Result.} The limit \(\lim_{k\to\infty}N(k)/k\) exists and equals the computable real \(V\) defined below. Each approximant uses only finite rational tests, with a prescribed error. We make no claim of an elementary closed form. In particular, \[
+             120/59<V\le1+\sqrt2.
+\]
+
+\section{Exact value by rational approximants}\label{exact-value-by-rational-approximants}
+
+Put \(a=2/5,\ b=59/120,\ g=1-2b,\ c=g/4,\ u=c^{\lceil 1/c\rceil}/2\), \(\tau_*=(1000\cdot16^{200})^{-2},\ \eta=\tau_* u/10000\).
+
+For integer \(j\ge1\) let \[
+m=2^{j+2},\quad \Delta=(b-a)/m,\quad
+\epsilon=\eta\Delta/8,\quad h=\epsilon/16,\quad
+\lambda=\epsilon h/32,\quad \delta=g\lambda/4,
+\] \[
+L=4/\Delta,\quad v=\delta\epsilon/8,\quad
+d=\lceil 2L/v\rceil,\quad
+\tau=\left(v/(2L16^d)\right)^2,\qquad M=\lceil L/\tau\rceil.
+\] For each \(q=a+i\Delta,\ 1\le i\le m\), perform this finite test:
+
+\begin{itemize}
+\tightlist
+\item
+  Enumerate all upsets \(\mathcal A\) of the power set of \([M]\) (closed under supersets). For each \(A\in\mathcal A\), check that the subfamily of sets disjoint from \(A\) is empty or has a common point. Retain \(\mathcal A\) if all these checks pass. Call this property SC. In particular \(\emptyset\) cannot be a member.
+\item
+  Test if some retained family has \[
+  \sum_{A\in\mathcal A} q^{|A|}(1-q)^{M-|A|}>2q-q^2.
+  \]
+\end{itemize}
+
+Let \(z_j\) be the least successful grid point, or \(b\) if none. Our formula is \[
+ V=\frac1{z_1}+\sum_{j=1}^{\infty}\left(\frac1{z_{j+1}}-\frac1{z_j}\right),
+\qquad
+ 0\le V-\frac1{z_j}\le \frac{2\Delta}{a^2}=\frac{55}{192}\,2^{-j}<2^{-j}.
+\] This is an exact, absolutely convergent series with a prescribed error bound, independent of \(N(k)\), and with no infinite search in any term. The sizes are enormous; this is not a practical numerical algorithm. Below we also give a simpler variational expression.
+
+\section{Cubes and the critical bias}\label{cubes-and-the-critical-bias}
+
+Write \(\mu_t\) for independent inclusion with probability \(t\), \(S(t)=2t-t^2\). Define \[
+ P=\inf\{0<t<1/2:\ \mu_t(\mathcal A)>S(t)\text{ for some finite SC upset }\mathcal A\}.
+\] SC is preserved by upward closure: for any superset of a member, disjoint supersets arise only from disjoint members, and retain the common point of the original disjoint neighborhood. This also works for adding dummy coordinates, and SC passes to subfamilies.
+
+Any strict witness at bias \(t\) gives failure for all sufficiently large \(k\) at \(n=\lfloor k/t\rfloor\): take the \(k\)-sets whose traces on the fixed coordinates are in \(\mathcal A\). The density tends to \(\mu_t(\mathcal A)\) by sampling without replacement (the probability of a specified trace of size \(r\) on \(\ell\) points is \((k)_r(n-k)_{\ell-r}/(n)_\ell\), falling factorials). The two-star density tends to \(S(t)\). \href{https://arxiv.org/pdf/2612.24373v1\#page=2}{Huang's Theorem 1.2} gives the bound and equality characterization whenever \((n-k)(n-k-1)\ge2k^2\). Hence for \(t<1/(1+\sqrt2)\) the above transfer cannot give a strict win, and \(P\ge1/(1+\sqrt2)>a\).
+
+At \(b\), use the block rule of \href{https://arxiv.org/pdf/2612.24373v1\#page=22}{Huang's Construction 8.2}, with \(72,000,000\) disjoint blocks of 29 points. Require meeting every block and missing at most one point of at least one block. This is an SC upset: a disjoint member must meet the fixed almost-full block in its sole unoccupied position, and if that block is full there are no disjoint members. With \(A=(1-b)^{29}\) and \(B=b^{29}+29b^{28}(1-b)\) its probability is \((1-A)^{72000000}-(1-A-B)^{72000000}\). It beats \(S(b)\) by more than \(9/10000\) (lower bound using Taylor truncations of orders 5 and 20, respectively; see verify.py). Continuity gives \(P<b\). Thus \[
+\liminf_k N(k)/k\ \ge\ 1/P.
+\] Two issues remain: uniform families could fail by a vanishing amount or even by non-unique equality; also the infimum alone gives no two-sided effective evaluation.
+
+\section{Cube estimates}\label{cube-estimates}
+
+The nonnegative deficit below is the weak biased edge-isoperimetric inequality; see \href{https://arxiv.org/pdf/1702.01675v2}{Ellis, Keller and Lifshitz, arXiv:1702.01675v2}. We need a quantitative remainder for a coordinate split and give the short proof. We also give an explicit variance bound by the influential-coordinate argument of \href{https://doi.org/10.1007/PL00009809}{Friedgut's junta theorem}.
+
+For an increasing Boolean function \(f\), write \(w=\mu_r(f)\) for its mean and \(I=\sum I_i=w'(r)\), with \(I_i\) the probability the two restrictions on coordinate \(i\) differ. The derivative identity follows by differentiating the multilinear mean in each variable. Put \[
+ \phi_r(w)=w\log_r(w)/r,\quad D=I-\phi_r(w)
+\] with zero at \(w=0\) for \(\phi\). Then \(D\ge0\) for \(0<r<1\). Indeed, splitting any coordinate into sections of means \(A\le B\), we have \[
+ D=(1-r)D_0+rD_1+R,\quad
+ R=B-A+(1-r)\phi_r(A)+r\phi_r(B)-\phi_r((1-r)A+rB).
+\] For fixed \(B>0\), \(R\) vanishes at \(A=0,B\) and has second derivative \(-(1-r)B/(A((1-r)A+rB)|\ln r|)\) in \(A\). This proves the claim inductively from constants; for \(1/3\le r\le2/3\) it gives \(R\ge A(B-A)/6\) since \((1-r)/|\ln r|\ge1/3\). Consequently \(\log_r w\) is nonincreasing in \(r\) when \(w>0\), by differentiation. In particular \[
+ \mu_y(f)\ge\mu_x(f)^{\ln y/\ln x}\quad(0<x<y<1).
+\] Applied to the increasing function \(H(X)=1-f(X^c)\) this shows that a strict win over \(S(x)\) persists at all \(y>x\): at \(1-x\) the mean of \(H\) is below \((1-x)^2\), hence at \(1-y\) below \((1-y)^2\). Constant cases are immediate.
+
+We need one quantitative approximation estimate. For \(r\in[1/3,2/3]\), \(I\le L\), retain coordinates \(J=\{i:I_i>\tau\}\). Then \(|J|\le L/\tau\) and \[
+ \mathbf{E}\operatorname{Var}(f\mid X_J)\le L(1/d+16^d\sqrt\tau) \qquad (d\ge1 \text{ integer}). \tag{1}
+\] Here are details. Use the orthonormal basis of products of \(Z_i=(X_i-r)/\sqrt{r(1-r)}\) with Fourier coefficients \(\widehat f(T)\). Multiplying each coefficient by \(4^{-|T|}\) defines an operator \(T_0\) with \(\|T_0 g\|_4\le\|g\|_2\). In one variable \(\mathbf{E}(A+ZB/4)^4\le(A^2+B^2)^2\) by expansion using \(\mathbf{E}Z=0,\mathbf{E}Z^2=1, |Z|\le\sqrt2\) and \(2|AB^3|\le A^2 B^2+B^4\). For \(g=g_0+Z_i g_1\), apply this pointwise to the transformed sections, then use the triangle inequality in \(L^2\) on the sum of their squares and induct. By self-adjointness and duality \(\|T_0 g\|_2\le\|g\|_{4/3}\).
+
+The difference of the two sections of \(f\) is a Boolean function of mean \(I_i\), and its coefficients times \(\sqrt{r(1-r)}\) are the coefficients of \(f\) containing \(i\) with \(i\) appended to the index. Hence \(\sum_T|T|\widehat f(T)^2=r(1-r)I\). Degrees above \(d\) contribute at most \(L/d\). For each \(i\notin J\), the mass of coefficients containing \(i\) through degree \(d\) is at most \(16^d I_i^{3/2}\) by the dual estimate on the difference. Sum these bounds to obtain (1), since conditional expectation keeps exactly the terms supported in \(J\).
+
+In particular if \(I\le4\) and \(1/10\le w\le9/10\), some coordinate has \(I_i>\tau_*\): otherwise (1) with \(d=200\) would bound \(w(1-w)\) by \(4(1/200+1/1000)<9/100\).
+
+\section{A uniform growth gap}\label{a-uniform-growth-gap}
+
+Suppose an increasing Boolean \(f\) satisfies, at some \(a\le t\le b\), \[
+ \mu_t(f\mid X_i=X_j=0)\ge u \qquad\text{for every distinct pair }i,j. \tag{2}
+\] Pad by dummy coordinates beforehand if needed to have at least two coordinates. Put \(e(t)=\mu_t(f)-S(t)\). Then \[
+               |e(t)|\le\eta\quad\Longrightarrow\quad e'(t)\ge\eta. \tag{3}
+\] To prove this set \(r=1-t\), use \(H\) above with mean \(w=r^2-e(t)\) at \(r\). Its total influence is \(e'(t)+2r\). Suppose its deficit \(D\le100\eta\). Its mean lies in \([1/10,9/10]\) and influence is below 4 (on \([1/2,3/5]\), \(\phi_r(w)\le 1/(e_{\rm Euler}r|\ln r|)<2\)). Split on a coordinate of influence above \(\tau_*\). The section means satisfy \[
+ A_0\le6D/\tau_*,\qquad
+ r-2\eta-A_0\le B_0\le r+2\eta,\qquad D_1\le2D.
+\] The 1-section therefore again has mean in \([1/10,9/10]\) and influence below 4. Splitting it on a second influential coordinate gives \(A_1\le12D/\tau_*\) and \[
+ B_1\ge1-4\eta-2A_0-A_1\ge1-4\eta-24D/\tau_*>1-u.
+\] But \(B_1\) is the mean of \(H\) with these two bits present, contradicting (2). Thus \(D>100\eta\). Since \(\phi_r(r^2)=2r\) and \(|\partial_w\phi_r|\le10\) on \([1/10,9/10]\) for the stated \(r\), we get \(e'(t)\ge D-10\eta>\eta\).
+
+If (2) holds it persists at larger biases by monotonicity. On any such interval within \([a,b]\), a value in \([-\eta,\eta]\) increases at speed at least \(\eta\) until reaching \(\eta\), and a value above that barrier cannot cross it downwards.
+
+\section{Why every genuine competitor stays away from every two-star}\label{why-every-genuine-competitor-stays-away-from-every-two-star}
+
+\textbf{Biased form.} Let an SC upset \(f\) win strictly at \(x\in[a,b]\). Fix any pair of points. Its outside section (neither point present) has mean \(U>0\) at \(x\), since otherwise the family is contained in the two-star. Choose a random half-biased set \(X\) on the remaining points; the outside section holds with probability at least \(U^\beta\) for \(\beta=1-c\), by the bias comparison above and \[
+ 1-\ln(1/2)/\ln x=\ln(1/(2x))/\ln(1/x)\ge g/2.
+\] On this event choose a point witnessing SC for \(X\) (if there are no disjoint members, any point off \(X\) suffices). Sample \(Y\) on the remaining points disjoint from \(X\), by including each available point with probability \(2x\). Marginally \(Y\) is \(x\)-biased. Consider the two sets formed from \(Y\) by adjoining exactly one point of the pair. If the witness is in the pair at least one is missing, and otherwise both are missing when \(Y\) avoids the witness, of conditional probability at least \(g\). Thus the sum of the two single-point section missing probabilities is at least \(gU^\beta\). Comparison to the two-star gives \[
+ (1-x)^2U\ge x(1-x)gU^\beta,\qquad U\ge c U^\beta .
+\] This implies \(U\ge c^{1/c}\ge2u\) for \textbf{each} pair, even after dummy padding.
+
+\textbf{Uniform form.} Consider \(k\to\infty\), \(a\le k/n\le b\), and SC families of at least two-star size other than a two-star. Fix a pair and put \(m'=n-2\). The density \(U\) of outside \(k\)-sets in that section is positive, as otherwise equality would force precisely that two-star. The fraction of \(l=\lfloor m'/2\rfloor\)-sets containing an outside member is at least \[
+ U^{(m'-l)/(m'-k)}\ \ge\ U^\beta
+\] for all sufficiently large \(k\) uniformly in the range. Indeed the exponent has upper limit at most \(1/(2(1-b))<\beta\).
+
+This is a lower-shadow estimate of Kruskal--Katona type. Here is a direct entropy proof, applied to complements. If a family of \(R\)-sets on \(m'\) points has density \(U\), its lower shadow at \(s\le R\) has density at least \(U^{s/R}\). Order a uniform family member randomly as \(Z_1,\ldots,Z_R\). Write \(H_i\) for the conditional entropy of \(Z_i\) given the preceding entries (natural logs), and \(d_i=\ln(m'-i+1)-H_i\). Then \(d_i\) is nondecreasing: conditional on a prefix of length \(i-1\), the next two entries have equal marginal law \(\pi\) and are distinct. Their mutual information is at least \(-\ln(1-\sum\pi_z^2)\ge\ln((m'-i+1)/(m'-i))\), by the log-sum inequality against \(\pi\otimes\pi\) on distinct pairs. Averaging gives this bound for \(H_i-H_{i+1}\). The \(d_i\) sum to \(-\ln U\) by the chain rule and uniform ordering. The first \(s\) sum to at most \(-(s/R)\ln U\) and at least minus the log shadow density by the support bound for entropy. Apply this with \(R=m'-k,\ s=m'-l\).
+
+Now take a uniform \(l\)-set \(X\) on the remaining points, then a uniform \((k-1)\)-set \(Y\) disjoint from it there. If \(X\) contains an outside member, use a witness for that member. Exactly as above, the expected number of missing single-point extensions of \(Y\), conditional on such \(X\), is at least \(1-(k-1)/(m'-l)\ge g/2\) for large \(k\) (a witness in \(X\) causes no problem). Marginally \(Y\) is uniform. The size assumption therefore gives \[
+ U\binom{m'}k\ \ge\ (g/2)U^\beta\binom{m'}{k-1}.
+\] The binomial ratio on the right to the left is at least \(1/2\) for large \(k\), so again \(U\ge2u\).
+
+\section{Convergence including the threshold and uniqueness}\label{convergence-including-the-threshold-and-uniqueness}
+
+If \(\limsup_k N(k)/k>1/P\), take a subsequence with \(n=N(k)-1\) and \(k/n\to p<P\), with \(p\ge1/(1+\sqrt2)\) by Huang. At these \(n\) the theorem fails by minimality; the two-star itself is always SC with the asserted size here, so there is an exceptional competitor as in the uniform estimate of Section 5. Pass to its upset \(f\) on all \(n\) points and set \(t_0=k/n+n^{-1/3}\). At \(t_0\) a random set has at least \(k\) points with probability \(1-o(1)\) both on \(n\) and on \(n-2\) coordinates by Chebyshev. Conditional on enough points we may choose a uniform \(k\)-subset. Thus \[
+ e(t_0)\ge-o(1),\qquad \mu_{t_0}(f\mid X_i=X_j=0)\ge2u(1-o(1))\ge u
+\] uniformly over the pairs, since the exact two-star density is \(1-(n-k)(n-k-1)/(n(n-1))\). At any fixed \(p<t<P\), (3) and its barrier consequence give \(e(t)>0\) eventually, impossible by definition of \(P\). This proves \[
+                 \lim_k N(k)/k=1/P.
+\] In particular the argument did not assume monotonicity of extremality in \(n\) or use a strict-size violation in place of a non-unique equality.
+
+\section{Effective value: rounding witness distributions}\label{effective-value-rounding-witness-distributions}
+
+To turn the variational expression into the announced series we show:
+
+\begin{quote}
+For \(a\le x<y\le b\) with \(y-x=\Delta\), a strict win at \(x\) in \textbf{any} dimension implies a strict win at \(y\) in dimension at most \(M\) as given in the formula.
+\end{quote}
+
+Start with such an upset \(f\), padded if needed. By Sections 4--5, \(e(t)\ge\epsilon\) throughout \([x+\Delta/4,x+\Delta/2]\). Somewhere in this interval total influence is at most \(L\) by integration of the derivative of \(\mu_t(f)\). Fix this \(t\) and use (1) with the formula's \(d,\tau\) to get a coordinate set \(J\) of size at most \(M\) with residual conditional variance at most \(v\).
+
+Call a pattern \(A\subseteq J\) good if \(w_A=\mu_t(f\mid X_J=A)\ge1-\delta\). The \(t\)-biased mass of good patterns is at least \(\mu_t(f)-v/\delta=\mu_t(f)-\epsilon/8\), because on the bad ones \(w_A\le w_A(1-w_A)/\delta\). We cannot just assume the good patterns are SC.
+
+For each good \(A\) with at least one disjoint good pattern \(B\), draw a \(t\)-biased tail \(X\) on the coordinates outside \(J\). Conditional on \(A\cup X\) being in \(f\), let \(\nu_A\) be the distribution of a chosen SC witness for this member, outside \(A\cup X\). For an empty neighborhood use a dummy label \(\bot\) in no pattern and in no set.
+
+For every such disjoint good \(B\), \[
+                     \nu_A(B)\ge1-\lambda . \tag{4}
+\] Indeed starting with the \textbf{unconditioned} tail \(X\), draw \(Y\) disjoint from \(X\) on the tail by including each available point independently with probability \(t/(1-t)\). Marginally \(Y\) is \(t\)-biased. Whenever \(A\cup X\) belongs and its witness is not in \(B\), \(B\cup Y\) must be missing with conditional probability at least \(1-t/(1-t)\ge g\), since it misses the witness with at least this probability. So \(\delta\ge w_A(1-\nu_A(B))g\), proving (4). No union bound over \(B\) is taken.
+
+Set \(s=t+h<y\). Build a family on \(J\) of all patterns \(C\) containing a good \(A\) and satisfying at least one of these:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(C\) intersects every good pattern;
+\item
+  there is a point of \(J\) common to all good patterns disjoint from \(C\).
+\end{enumerate}
+
+It is an upset and SC: each member disjoint from \(C\) contains a disjoint good pattern. Its \(s\)-biased mass is nearly the \(t\)-biased mass of good patterns. To see this, couple a \(t\)-biased pattern to an \(s\)-biased one by adding each absent point independently with probability \(\theta=h/(1-t)\ge h\). Conditional on starting at good \(A\), a disjoint good pattern may not exist, in which case success is automatic. Otherwise if a point of \(J\) has \(\nu_A\)-mass \(>\lambda\), every disjoint good \(B\) contains it by (4), so again success is automatic. In the remaining case the total mass on \(J\setminus A\) is at least \(1-\lambda\) by (4). The added points' mass \(W\) has \[
+ \mathbf{E}W\ge\theta(1-\lambda),\qquad
+ \operatorname{Var}(W)\le\theta\lambda.
+\] Whenever \(W>\lambda\), every good \(B\) disjoint from \(A\) is hit by the new points by (4), giving success. Since \(\theta\ge h\) and \(\lambda/h=\epsilon/32\), the definition of the constants gives \(\theta(1-\lambda)-\lambda\ge\theta/2\). Chebyshev therefore gives failure probability at most \(4\lambda/\theta\le\epsilon/8\).
+
+Thus this SC upset has \(s\)-biased mass at least \(\mu_t(f)-\epsilon/4>S(s)\), since \(S(s)-S(t)\le2h\). By the bias comparison in Section 3 the strict win persists at \(y\), and dummy coordinates allow dimension exactly \(M\). This proves the implication.
+
+Finally \(P\) lies strictly between \(a\) and \(b\). Every grid success is above \(P\) by continuity, while a failed grid test at \(y\) forces \(P\ge y-\Delta\) by the implication and persistence of strict wins. If \(z_j\) is the first successful grid point after \(a\), the first-point case gives \(z_j-P\le\Delta\) because \(P>a\). Otherwise the predecessor is the failed point \(y=z_j-\Delta\), so \(P\ge y-\Delta=z_j-2\Delta\). If there is no success, \(z_j=b\) fails and \(P\ge b-\Delta\). In all cases \(0\le z_j-P\le2\Delta\). Dividing by \(Pz_j\ge a^2\) gives the displayed error bound, and the geometric error implies absolute convergence. This completes the value determination.
+
+\section{Sources and scope}\label{sources-and-scope}
+
+The local family condition and the original extremal question are due to \href{https://doi.org/10.1016/j.ejc.2020.103243}{Peter Frankl, \emph{On the size of shadow-added intersecting families}, European J. Combin. 92 (2021), 103243}. Yang Huang's \href{https://arxiv.org/pdf/2612.24373v1}{\emph{Star-complemented families: From local covers to unions of stars}, arXiv:2612.24373v1} proves that conjecture, gives the stronger finite cutoff in Theorem 1.2, and poses Question 8.3. The block rule here is Huang's Construction 8.2; the biased calculation uses the particular block size and count specified above. The hypercontractive low-degree argument and the entropy shadow bound are included so that their constants and directions are explicit.
+
+The normalized shadow estimate is classical. \href{https://www.cs.cmu.edu/~odonnell/papers/kkl-kk.pdf}{O'Donnell and Wimmer, \emph{KKL, Kruskal--Katona, and monotone nets}, \S1.2, PDF p.~4, footnote~5} state the one-step lower-shadow bound with exponent \((R-1)/R\), crediting the corollary to \href{https://doi.org/10.1007/BF02579198}{Bollob\'as and Thomason (1987)}. Iteration down to level \(s\) telescopes to \(s/R\). \href{https://arxiv.org/html/2307.15379v3}{Chao and Yu, \S4.1, Eq.~(4.1)} already give an entropy proof of the Lov\'asz form of Kruskal--Katona, using a different conditional entropy inequality. Neither the shadow bound nor the use of entropy for such bounds is claimed here.
+
+\href{https://arxiv.org/pdf/1702.01675v2}{Ellis, Keller and Lifshitz, Theorem~1.6} record the weak biased edge-isoperimetric inequality as folklore. Their Theorem~1.8 gives stability near a monotone subcube for increasing families, including biases above \(1/2\) bounded away from 1. We derive the constants used here directly. The additional work for Question~8.3 is to obtain a dimension cutoff preserving the local cover condition, to control ties in the uniform problem and to determine the limiting value.
+
+Yang Huang also proved a \href{https://github.com/sagittarius121323-stack/sagittarius121323-stack.github.io/blob/b1736e25db2843a2c89cd892ff36d601dde0c25a/papers/square-root-threshold.pdf}{square-root threshold for unions of intersecting families} (Theorem~1.1). That file was posted at 12:01:58 UTC on 15 December 2026, before the 12:26:05 UTC submission of the single-author star-complemented preprint. The square-root result starts with a union of \(s\) intersecting families, equivalently a supplied partition into intersecting classes after assigning overlaps. It does not derive such a partition from the local disjoint-neighborhood condition.
+
+We answer Question 8.3 only. The series supplies an error modulus, not a practical decimal computation, an exact formula for the finite \(N(k)\), a bound for \(s>1\), or an answer to Question 8.4. The companion checker verifies finite examples and controls and the explicit rational lower-bound computation, not the general analytic argument or the enormous grid tests.
+\end{document}
