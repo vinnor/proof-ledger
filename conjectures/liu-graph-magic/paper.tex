@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\mc}{\mathcal}
+\title{Magic positivity for weighted graph associahedra}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The edge summands of a graph associahedron span the directions of
+all its other summands. We use this fact to represent the residual
+choices in the Ehrhart formula by linear matroids. We express their
+independence $h$-vectors simultaneously in terms of multidegrees of
+incidence varieties. This makes it possible to group the signed
+factors of the magic transform into nonnegative polynomials, even
+when the graph has cycles and the weights are small.
+\end{abstract}
+
+\section{Statement and strategy}
+For a finite simple graph $G$ on $[n]$ put
+\[
+ \mc B(G)=\{I\subseteq[n]: I\ne\varnothing,\ G[I]\text{ connected}\},
+ \qquad \Delta_I=\operatorname{conv}\{e_i:i\in I\},
+\]
+where the $e_i$ are standard coordinate vectors. Take arbitrary
+$y\in\Z_{>0}^{\mc B(G)}$ and set
+\[
+ P=P_G(y)=\sum_{I\in\mc B(G)} y_I\Delta_I,\quad d=\dim P,\quad
+ L_P(t)=|tP\cap\Z^n|\quad (t\in\Z_{\ge0}).
+\]
+We also write $L_P$ for the Ehrhart polynomial given by these values.
+
+\begin{theorem}
+For every such $G$ and $y$, there exist $a_0,\ldots,a_d\in\Q_{\ge0}$
+such that
+\[
+ L_P(t)=\sum_{i=0}^d a_i\,t^i(t+1)^{d-i}.
+\]
+\end{theorem}
+
+This is Liu, Liu, Yan and Zhang's Conjecture~4.3
+\cite[pp.~1--2, 18--20]{LLYZ}. Their Propositions~4.1 and~4.2
+cover forests and the weight regime $y_I\ge\max(1,|I|-2)$,
+respectively. They also report checks through seven vertices.
+Here neither connectivity nor a weight bound beyond positivity is
+needed. We do not address their matroid Conjecture~4.4.
+
+We prove coefficientwise nonnegativity of
+$C_P(z)=(1-z)^dL_P(z/(1-z))$; the inverse substitution $z=t/(1+t)$
+gives the theorem. Following the independence-polynomial expansion
+in \cite[\S2.3, Theorem~2.4]{LLYZ}, we separate edge choices from
+larger sets. The difficulty is that the remaining one-variable
+factors can have negative coefficients. In the generalized preorder
+case, \cite[Lemma~3.5 and Theorem~3.6]{LLYZ} give a binomial
+regrouping using cotransversal matroids and Oh's formula
+\cite[Proposition~3.4]{LLYZ}. Here the binomial weights come from
+graphs of diagonal actions, with multiplicities supplied by a
+common incidence variety. A boundary calculation is essential
+for this interpretation.
+
+There are also earlier results for restricted weights or graphs.
+Li \cite[Theorem~6.6 and Corollary~6.11]{Li} covers
+$y_I\ge |I|-1$ on the support; see also \cite[Remark~2.8]{LLYZ}.
+For the large-parameter result of Avila, Ferroni and Morales
+\cite[Theorem~3.19]{AFM}, consider just connected $G$ with
+$[n]$ listed first, $y_{[n]}\ge n$ and all other weights at
+least $n-1$. This puts the full simplex in the shifted first
+position of \cite[\S2.3]{AFM}.
+
+Weighted stars already follow from Thawinrak
+\cite[Corollary~1.3 and its proof, pp.~3, 20]{T}. Discard
+singleton translations and delete the center coordinate,
+recoverable integrally from the fixed sum at each dilation.
+One copy of each edge gives the unit cube. Every nonsingleton
+connected set contains the center, so the remaining summands
+are nonnegative integer multiples of simplices spanned by the
+origin and subsets of the leaf coordinate vectors.
+
+\section{The edge representation}
+Singletons translate every integral dilation by a lattice vector,
+so omit them. Index the $y_e$ copies of each edge $e$ separately,
+writing $E$ for the set of all copies, $m=|E|$. Choose an orientation
+for each edge. Map the coordinate vectors of $\C^E$ to the
+corresponding differences $e_u-e_v$ and let $V$ be their span:
+\[
+ \phi:\C^E\longrightarrow V,\qquad L=\ker\phi,\qquad
+ r(D)=\dim\phi(\C^D)\quad(D\subseteq E).
+\]
+Here $\C^D$ denotes the coordinate subspace. Every connected set
+has its simplex directions spanned by its internal edges, by summing
+along paths. Conversely all graph edges occur. Thus $d=\dim V=n-c(G)$
+where $c(G)$ counts components including isolated vertices:
+on each component the differences span the zero-sum subspace.
+If $m=0$ then $L_P=1$. Assume henceforth $m>0$ and put $g=\dim L=m-d$.
+
+Index larger connected sets (size at least three) by $i$, writing
+$y_i$ for their weights and $A_i$ for the copies of internal edges.
+Fix a support $S$ of these indices. Write $s=|S|$,
+$m_i=|A_i|$, $A_J=\bigcup_{i\in J}A_i$ and $a(J)=\sum_{i\in J}a_i$
+for $J\subseteq S$. A profile $a\in\Z_{>0}^S$ is feasible if
+\[
+ a(J)\le r(A_J)\quad(J\subseteq S).
+\]
+In particular $|a|:=a(S)\le d$. For such $a$ take general
+$a_i$-planes $R_i\subseteq\C^{A_i}$ (vector dimensions) and form
+\[
+ U_a=L+\sum_{i\in S}R_i.
+\]
+This sum is direct. Indeed a list of linear subspaces admits
+independent representatives precisely when each sublist spans at
+least its length. Necessity is clear. For sufficiency, in the
+presence of a nonempty proper tight sublist apply induction to it
+and then to the remaining list modulo its span. The inequalities
+in the quotient follow by adjoining the tight sublist. Otherwise
+choose any nonzero vector in the last space and quotient by its
+line: every nonempty remaining sublist had at least one unit of
+slack. The empty and singleton cases are immediate. Existence gives
+genericity by minors. Apply this linear Hall argument to $a_i$
+copies of each $\phi(\C^{A_i})$; inequalities for full groups imply
+those for sublists by using their active indices. General lifts
+give the required planes.
+
+Let $M_a$ be the matroid of coordinate vectors modulo $U_a$, of
+rank $d-|a|$, allowing loops and parallel elements. The empty
+support has $U_0=L$. For a rank-$q$ matroid $N$ define
+\[
+ h_N(z)=\sum_{F\ \mathrm{independent}} z^{|F|}(1-z)^{q-|F|},
+ \qquad H_{a,y}(z)=\frac{1}{a!}\prod_{\nu=0}^{a-1}
+     \bigl(\nu+(y-\nu)z\bigr).
+\]
+We claim
+\begin{equation}\label{eq:expand}
+ C_P(z)=\sum_S\ \sum_{a\ \mathrm{feasible}} h_{M_a}(z)
+ \prod_{i\in S}H_{a_i,y_i}(z).
+\end{equation}
+
+Use \cite[pp.~5--6, Theorem~2.1 and (1)--(4)]{LLYZ}:
+the Snapper formula of Larson, Li, Payne and Proudfoot
+\cite[Corollary~7.5]{LLPP} with the Boolean identification
+and weights as in \cite[Lemma~2.8, Example~2.9]{Li}.
+For the Boolean precedent see \cite[Remark~7.6]{LLPP} and
+Postnikov's trimmed formula \cite[Theorem~11.3]{P}; we use the
+untrimmed Snapper specialization directly.
+The matroid here is the loopless Boolean matroid on the vertices,
+whose closure map is the identity. Thus $L_P(t)$ is the sum of
+$\prod_I\binom{ty_I+b_I-1}{b_I}$ over nonnegative multiplicities
+on the nonsingleton summands such that every nonempty subcollection
+of active sets has total multiplicity at most the size of its
+vertex union minus one. These dragon inequalities are precisely
+the linear Hall conditions for the simplex directions. Indeed
+split a subcollection into components of its intersection graph.
+Each component spans all differences on its union, and these
+unions are disjoint. Summing the inequalities for the components
+gives the dimension bound; the reverse follows because total
+dimension is at most union size minus one.
+
+Each edge has multiplicity at most one, with factor $ty_e$ when
+used. This is a choice of one of the $y_e$ labels with factor $t$;
+parallel labels cannot both be independent. After fixing $a$ for
+the larger sets, the permitted subsets $F$ of labels are exactly
+the independent sets of $M_a$: apply linear Hall with the chosen
+edge lines as additional spaces. Nonzero representatives of those
+lines differ only by scaling. All choices of $F$ can be tested
+with the same general planes by intersecting finitely many dense
+opens. Now the magic substitution leaves exponent
+$d-|a|-|F|$ on $1-z$ and gives \eqref{eq:expand}.
+
+\section{An incidence count for independence polynomials}
+We use complex varieties and projective spaces of lines. For a
+projective point $t$ write $tU$ for the image of $U$ by diagonal
+multiplication by a representative of $t$. The torus consists
+of points with no zero coordinates.
+
+\begin{lemma}\label{lem:best}
+Suppose $N$ is represented by the coordinate vectors of $\C^m$
+modulo a nonzero subspace $U$, with $q=m-\dim U$.
+Let $0\le k\le q$, $p=q-k$. Choose a general projective
+$k$-plane $B\subseteq\PP^{m-1}$ and a general $(p+1)$-dimensional
+vector space $W\subseteq\C^m$. Then $[z^k]h_N(z)$ counts the
+torus points $t$ of $B$ such that
+\begin{equation}\label{eq:count}
+ W\cap tU\ne 0.
+\end{equation}
+They are reduced and the indicated intersection is a line at each.
+\end{lemma}
+
+\begin{proof}
+By the subset expansion of the Tutte polynomial,
+$h_N(z)=z^q T_N(1/z,1)$. Apply Berget, Eur, Spink and Tseng
+\cite[Theorem~A]{BEST} at $(x,y,z,w)=(1,0,z,0)$:
+\[
+ [z^k]h_N(z)
+ =\int_{X_E}\alpha^{m-1-k}\,c_k(\mc S_{U^\perp}^{\vee}).
+\]
+Here $X_E$ is the smooth permutohedral resolution of Cremona on
+$\PP^{m-1}$, and $\alpha$ pulls back the hyperplane class of its
+\emph{domain} \cite[\S2.6]{BEST}. The row space of a quotient
+matrix is $U^\perp$ for the ordinary bilinear pairing.
+By \cite[Definition~1.2 and p.~14]{BEST} the tautological subbundle
+has fiber $t^{-1}U^\perp$ over the torus. Its dual is a quotient
+of the trivial bundle, with fiber $\C^m/tU$ there.
+
+The inverse image of $B$ is smooth of dimension $k$ by successive
+base-point-free Bertini cuts. Its boundary has dimension at most
+$k-1$: on the boundary of $X_E$, requiring the image of each
+fixed point to lie in $B$ costs $m-1-k$ conditions on $B$.
+Cross the inverse image with $\PP^p$. A general linear map
+$\C^{p+1}\to\C^m$ of image $W$ gives a section of
+$\mc S_{U^\perp}^{\vee}\otimes\mc O_{\PP^p}(1)$, with pullbacks
+understood. This map can be injective since $p+1\le m$.
+The section family generates every fiber, so a general section
+has reduced isolated zeros and avoids the boundary. Indeed the
+universal zero locus imposes $q=k+p$ independent linear conditions
+on the parameters at each point; use generic smoothness and the
+dimension bound on the boundary. Its zero count is the top Chern
+number, equal to the displayed integral by taking the coefficient
+of the $p$-th power of the second hyperplane class in the twisted
+top Chern class.
+
+The second factor marks a kernel line. Two independent kernel
+vectors would give infinitely many zeros. At a simple kernel the
+line is solved regularly by a nonvanishing minor, so forgetting it
+preserves local schemes. This proves the assertion, also for $q=0$
+when the count is one.
+\end{proof}
+
+If $U=0$ the matroid is free and $h_N=1$ directly. Thus the
+empty-support term of \eqref{eq:expand} has nonnegative coefficients.
+
+\section{Common multidegrees for a fixed support}
+Take a nonempty $S$ with some feasible profile. We will use
+simultaneously general choices of subspaces and matrices. For fixed
+input there are only finitely many profiles, coordinate patterns
+and tests. Generic conditions on jointly varying parameters below
+can be imposed together by taking dense opens in the products of
+parameter spaces and then taking general fibers.
+
+For each $0\le p\le d-s$ fix a general vector $(p+1)$-plane $W$
+in $\C^E$. Work in
+\[
+ X=\PP^{m-1}\times\prod_{i\in S}\PP(\C^{A_i})
+\]
+with hyperplane classes $u,v_i$, respectively. On the open set
+of points $(t,([w_i])_i)$ with $t$ in the torus and
+\[
+ D(t,w)=tL+\sum_{i\in S}\langle w_i\rangle
+ \quad\text{of dimension }g+s,
+\]
+impose $W\cap D(t,w)\ne 0$. Denote the reduced closure by $Z_p$.
+
+This cycle is empty or pure of codimension $d-s-p$. To see this,
+represent $W$ by a general matrix with $p+1$ columns and mark a
+kernel line for its map to the quotient by $D(t,w)$, of rank
+$r_0=d-s$. Over the open set times $\PP^p$, marking this line
+imposes $r_0$ independent linear conditions on the matrix. The
+universal marked incidence is therefore a vector bundle over this
+smooth base. By generic smoothness its general fiber over matrix
+space is empty or smooth of dimension $\dim X+p-r_0$.
+For $p>0$, having an extra kernel direction imposes another
+$r_0-p+1$ conditions on the remaining $p$ columns by the rank
+formula for matrices. Thus for general parameters no component
+is supported on that smaller locus. For $p=0$ it cannot occur.
+Forgetting the line is proper over the open set and an isomorphism
+on the simple-kernel locus. Closure adds no component. This also
+covers $p=r_0$, when intersection is automatic.
+
+For $1\le b_i\le m_i$ and $\ell=d-|b|-p\ge0$ set
+\begin{equation}\label{eq:multi}
+ C_{b,\ell}=\int_X [Z_p]\,u^{m-1-\ell}
+                         \prod_{i\in S}v_i^{m_i-b_i}.
+\end{equation}
+These are nonnegative integers: independent general linear sections
+cut the effective cycle to dimension zero. They miss the boundary
+of its defining open set, since for each fixed point the conditions
+on the section parameters have total codimension $\dim Z_p$.
+
+We use repeatedly the following dimension estimate. A
+$(p+1)$-plane meeting a specified $f$-space nontrivially must
+satisfy at least $m-f-p$ conditions: mark a line in that space
+and count planes containing it. A zero space cannot be met.
+If $b$ is infeasible the multidegree vanishes. In fact the sections
+put $t$ on a general $\ell$-plane and $w_i$ in general vector
+$b_i$-planes $B_i\subseteq\C^{A_i}$. A failed Hall inequality
+for $J$ bounds
+\[
+ \dim\Big(tL+\sum_i B_i\Big)
+ \le g+r(A_J)+b(S\setminus J)\le g+|b|-1,
+\]
+since torus scaling preserves coordinate supports. For fixed $t$
+meeting this span costs at least $\ell+1$ conditions on $W$,
+more than the available $\ell$ parameters.
+
+\begin{lemma}\label{lem:shared}
+For every feasible $a$ and $k=d-|a|-p\ge0$,
+\begin{equation}\label{eq:common}
+ [z^k]h_{M_a}(z)=
+ \sum_{\substack{a\le b,\ b_i\le m_i\\ |b|-|a|\le k}}
+ C_{b,k-|b|+|a|}\prod_{i\in S}\binom{b_i-1}{a_i-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma_i$ be the closure of $[w_i]\in\PP(tR_i)$ over torus
+$t$, pulled back from the corresponding pair of factors. Its
+Chow class is
+\[
+ [\Gamma_i]=\sum_{c=0}^{m_i-a_i}
+     \binom{a_i+c-1}{c}\,u^c v_i^{m_i-a_i-c}.
+\]
+Indeed test the coefficient at $c$ with a general projective
+$c$-plane in the first factor and $a_i-1+c$ general hyperplanes
+in the second. On this plane the parametrization
+$(t,[r])\mapsto(t,[tr])$ from $\PP^c\times\PP(R_i)$
+is base-point free: at most $c$ coordinates of $t$ vanish,
+while each nonzero vector of general $R_i$ has support at least
+$m_i-a_i+1>c$. The sections miss the smaller-dimensional boundary
+of the graph by the fixed-point count above. The parametrization
+is one-to-one on the torus with regular inverse, and the second
+hyperplane pulls back to the sum of hyperplane classes. The
+corresponding top power gives the binomial coefficient.
+
+It now suffices to compute the degree of
+\[
+ [Z_p]\,u^{m-1-k}\prod_{i\in S}[\Gamma_i].
+\]
+Indeed substituting $b_i=a_i+c_i$ in the class expansion gives
+exactly the right-hand side of \eqref{eq:common}, since terms
+with $\sum c_i>k$ vanish and $p=d-|b|-(k-\sum c_i)$ is unchanged.
+
+\paragraph{Intersection on the torus.}
+Cut the first factor with a general $k$-plane $B$.
+For torus $t$ the subspaces $tL$ and $tR_i$ are independent
+summands, so the graph conditions force $\dim D=g+s$. By
+Lemma~\ref{lem:best}, $W$ meets $tU_a$ at finitely many reduced
+points of $B$, along a unique line. The line has nonzero component
+in every $tR_i$: omitting one group costs at least $k+a_i$
+conditions on $W$ over only $k$ parameters. The components thus
+determine unique $[w_i]$, and conversely these choices put the
+line in $D(t,w)$.
+
+This identification respects local schemes. Mark the kernel line
+in each incidence; at simple kernels it is recovered regularly
+from a nonvanishing minor. Inside $tU_a$ the condition that a
+nonzero component lie on $\langle w_i\rangle$ is the graph of
+projectivization, so each additional projective variable eliminates
+regularly. Hence the local intersection is reduced. The graph
+conditions are smooth independent projective-bundle constraints
+on the torus, and $Z_p$ is smooth there at the simple kernels by
+the marked construction. With complementary total codimension
+the intersections are transverse and have multiplicity one.
+
+\paragraph{Excluding the boundary.}
+At a point common to the closed conditions, suppose the zero
+coordinates of $t$ form a nonempty set $T$ of size $j$. Generality
+of $B$ forces $j\le k$ and gives at most $k-j$ parameters for $t$.
+Put
+\[
+ \delta=\min_{J\subseteq S}\{r(T\cup A_J)-a(J)\}
+ \le r(T)\le j.
+\]
+We cannot simply substitute this $t$ in the incidence defining
+$Z_p$: the limiting span may have lost rank.
+
+For $C\supseteq T$ let $\pi$ be projection to the coordinates
+$D'=E\setminus C$. Then
+\[
+ \C^{D'}/\pi L\simeq V/\phi(\C^C),\qquad
+ \dim\pi L=|D'|-d+r(C).
+\]
+Indeed a vector on $D'$ maps to zero in that quotient precisely
+when it extends to a vector of $L$. In this quotient the groups
+indexed by $I\subseteq S$ contribute rank $r(C\cup A_I)-r(C)$
+from their full coordinate spaces. Diagonal multiplication by $t$
+on $D'$ is invertible.
+
+If $\delta<j$, choose a minimizing $J$ and put $C=T\cup A_J$.
+For each $I\subseteq S\setminus J$, minimality gives
+\[
+ r(C\cup A_I)-r(C)\ge a(I).
+\]
+Linear Hall in the displayed quotient shows that the $\pi R_i$
+for $i\notin J$ retain their full dimensions independently modulo
+$\pi L$. In particular the diagonal maps on those $R_i$ have
+no base point here. More explicitly, full column rank after
+projection is an open condition on the scaling coordinates, so the
+spaces $tR_i$ vary regularly near this $t$ and the graph closure
+still requires $0\ne\pi w_i\in t\,\pi R_i$.
+
+The projected span of $tL$ and the individual lines $w_i$ now
+has dimension $\dim\pi L+s-|J|$. This is its maximum possible
+rank even in the ambient product: the groups in $J$ always
+project to zero. The projected span therefore varies regularly
+near the proposed point. Before closure there is a line of $W$
+whose projection lies in this span. This remains necessary after
+closure, since the marked condition is closed there and
+$\PP(W)$ is proper. We allow even a line killed by projection.
+Consequently $W$ meets
+\[
+ \pi^{-1}\left(t\left(\pi L+\sum_{i\notin J}\pi R_i\right)\right)
+\]
+nontrivially. For fixed $t$ this costs at least
+\[
+ |D'|-\dim\pi L-a(S\setminus J)-p
+ =d-r(C)-a(S\setminus J)-p=k-\delta>k-j
+\]
+conditions on $W$, independently of any other variables. Such
+$t$ cannot occur for general parameters.
+
+If $\delta=j$, take $C=T$. Now $r(T)=j$, so $\dim\pi L=g$,
+and $r(T\cup A_I)-r(T)\ge a(I)$ for all $I$. The full spaces
+$tL,tR_i$ still form a direct sum of dimension $g+|a|$.
+Thus the graph constraints persist and $D(t,w)$ itself retains
+full rank. By closedness at constant rank, $W$ meets $tU_a$.
+This costs at least $k>k-j$ conditions, again impossible.
+There are finitely many zero patterns. This proves boundary
+exclusion and completes the degree computation.
+\end{proof}
+
+\section{Regrouping the transform}
+For nonempty support define
+$C_b(z)=\sum_{\ell=0}^{d-|b|}C_{b,\ell}z^\ell$ for feasible $b$.
+Lemma~\ref{lem:shared} and the vanishing for infeasible profiles give
+\[
+ h_{M_a}(z)=\sum_{b\ge a\ \mathrm{feasible}}
+ z^{|b|-|a|} C_b(z)\prod_{i\in S}\binom{b_i-1}{a_i-1}.
+\]
+Every positive $a\le b$ is feasible when $b$ is. Thus the whole
+contribution of this support to \eqref{eq:expand} is
+\[
+ \sum_{b\ \mathrm{feasible}}C_b(z)\prod_{i\in S}Q_{b_i,y_i}(z),
+ \qquad
+ Q_{b,y}(z)=\sum_{a=1}^b\binom{b-1}{a-1}z^{b-a}H_{a,y}(z).
+\]
+These $Q$ are precisely the factors in \cite[(23), Lemma~3.7]{LLYZ}.
+For clarity, in their generating-function argument one can sum
+directly for $Q$. The sum of the binomial factors times
+$z^{b-a}x^b$ over $b\ge a$ is $x^a/(1-zx)^a$ for $a\ge1$.
+The rising-binomial series therefore gives, formally in $x$,
+\begin{align*}
+ 1+\sum_{b\ge1}Q_{b,y}(z)x^b
+ &=\left(\frac{1-zx}{1-x}\right)^{yz/(1-z)}\\
+ &=\exp\left(\sum_{j\ge1}\frac{y}{j}
+                     (z+z^2+\cdots+z^j)x^j\right).
+\end{align*}
+All coefficients are nonnegative. Since the $C_b$ have
+nonnegative coefficients by construction and the empty support
+was already treated, this proves the theorem.\hfill$\square$
+
+Thawinrak \cite[Lemma~5.2, (48), pp.~19--20]{T} already gives
+exactly the final exponential series above: replace his $w,v,z$
+by $z,y,x$, respectively, to get $S_b(z;y)=Q_{b,y}(z)$ for
+$b\ge1$. His (44) and (47) use falling binomials, not the
+individual summands of \cite[(23)]{LLYZ}. The contribution here
+is the common effective cycle for the profiles at fixed support
+and $p$, including the exclusion of boundary intersections,
+not the positivity of these factors.
+
+\section*{Finite checks}
+The accompanying Python program checks \eqref{eq:expand} against
+lattice enumeration for every labelled simple graph on one to
+four vertices with two weight rules, at $t=0,\ldots,d$. It
+inverts \eqref{eq:common} by alternating binomial inversion and
+checks the signs, forward expansion and regrouping, also on the
+unit-weight cycles of lengths five and six. These tests are not
+used in the proof. They do not compute cycles in the Chow ring
+or certify the boundary argument.
+
+The program's negative control, a bare triangle simplex with
+the edge summands omitted, is the dimension-two case of
+\cite[Remark~6.2]{T} after deleting one coordinate. Its linear
+magic coefficient is $-1/2$; this lies outside the theorem.
+
+\begin{thebibliography}{LLYZ}
+\raggedright
+\bibitem[AFM]{AFM} N.~Avila, L.~Ferroni and A.~H.~Morales,
+\emph{Luck and magic for Pitman--Stanley polytopes and parking functions},
+\href{https://arxiv.org/abs/2603.19194v2}{arXiv:2603.19194v2}.
+\bibitem[BEST]{BEST} A.~Berget, C.~Eur, H.~Spink and D.~Tseng,
+\emph{Tautological classes of matroids},
+\href{https://arxiv.org/abs/2103.08021v4}{arXiv:2103.08021v4}.
+\bibitem[LLPP]{LLPP} M.~Larson, S.~Li, S.~Payne and N.~Proudfoot,
+\emph{$K$-rings of wonderful varieties and matroids},
+\href{https://arxiv.org/abs/2210.03169}{arXiv:2210.03169}.
+\bibitem[Li]{Li} S.~Li,
+\emph{Magic positivity of Snapper polynomials for matroids},
+\href{https://arxiv.org/abs/2609.24917v1}{arXiv:2609.24917v1}.
+\bibitem[LLYZ]{LLYZ} F.~Liu, X.-B.~Liu, X.~Yan and C.~Zhang,
+\emph{A matroid approach to the magic positivity of generalized
+permutohedra},
+\href{https://arxiv.org/abs/2612.20745v1}{arXiv:2612.20745v1}.
+\bibitem[P]{P} A.~Postnikov,
+\emph{Permutohedra, associahedra, and beyond},
+\href{https://arxiv.org/abs/math/0507163}{arXiv:math/0507163}.
+\bibitem[T]{T} W.~Thawinrak,
+\emph{Preorder-filter polytopes: lattice-point enumeration,
+magic positivity, and beyond},
+\href{https://arxiv.org/abs/2612.13314v1}{arXiv:2612.13314v1}.
+\end{thebibliography}
+\end{document}
