@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem*{mainthm}{Theorem}
+\title{Local spanning sets and the Snapper magic transform}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A multiset of flats can have a squarefree spanning witness inside each
+inclusion filter without a single choice working for all filters. We prove
+magic positivity for arbitrary positive integer weights under this local
+condition, answering Conjecture 4.4 of Liu, Liu, Yan and Zhang. Our main
+step is a nonnegative binomial inversion for constrained matroid
+independence polynomials. We first identify its entries with multidegrees
+over the complex numbers. A weighted count of flags then extends the
+identity, rather than merely a signed formula for the entries, to all matroids.
+\end{abstract}
+
+\section*{The statement}
+Let $M$ be a finite matroid and $F_1,\ldots,F_n$ a multiset of flats
+of rank at least two. Indices, not distinct flats, label the occurrences.
+Write $\Delta_F=\operatorname{conv}\{e_j:j\in F\}$ for the coordinate
+simplex, $P_M(y)=\sum_i y_i\Delta_{F_i}$ and
+$\Lambda_i=\{j:F_j\subseteq F_i\}$, including equality.
+For a vector $a$ put $a(I)=\sum_{i\in I}a_i$ and $|a|=a([n])$.
+Define the dragon Hall--Rado system
+\[
+ D=\left\{a\in\mathbb Z_{\ge0}^n:
+ a(I)\le \operatorname{rk}_M\left(\bigcup_{i\in I}F_i\right)-1
+ \quad(\varnothing\ne I\subseteq[n])\right\}.
+\]
+This is $\widehat D(M,P_M(y))$ of \cite[pp.~6--7]{LLYZ}.
+The Snapper polynomial in their notation is
+\[
+ \chi(q)=\chi_{M,P_M(y)}(q)=
+ \sum_{a\in D}\prod_i\binom{qy_i+a_i-1}{a_i}.
+\]
+\begin{mainthm}[Liu--Liu--Yan--Zhang, Conjecture 4.4]
+Suppose that for each $i$ there exists $J_i\subseteq\Lambda_i$
+such that $\mathbf1_{J_i}\in D$ and
+$|J_i|=\operatorname{rk}_M(F_i)-1$. Then for every
+$y\in\mathbb Z_{>0}^n$ the polynomial $\chi(q)$ is magic positive:
+with $D_0=\deg\chi$ it is a nonnegative linear combination of
+$q^j(1+q)^{D_0-j}$ for $0\le j\le D_0$.
+\end{mainthm}
+Equivalently, $(1-z)^{D_0}\chi(z/(1-z))$ has nonnegative
+coefficients, since this substitution takes the stated basis to monomials.
+The degree need not be the ambient rank minus one.
+For the geometric meaning of $\chi$ we use the loopless setting of
+\cite[Theorem~2.1]{LLYZ}; the displayed combinatorial assertion includes
+loops as well. Deleting all loops from the matroid and every flat preserves
+ranks, containment and the displayed polynomial: every flat contains all loops,
+and the reduced sets are flats in the deletion. No realizability is assumed.
+
+\paragraph{Background.}
+The formula for $\chi$ is \cite[(6)]{LLYZ}, the repeated-flat
+form of the nonaugmented formula of \cite[Corollary~7.5]{LLPP}.
+We use \cite[(7), Lemma~2.2 and Theorem~2.4]{LLYZ}
+and the discrete polymatroid property from \cite[Proposition~6.1]{Li}
+as extended to repetitions in \cite[p.~7]{LLYZ}.
+Li's Theorem~6.6 assumes aggregate weight at least rank minus one
+on each supported flat. Corollary~2.6 of \cite{LLYZ} uses a squarefree
+basis and lower bounds of rank minus two per occurrence. Neither weight
+restriction is imposed here. Theorem~3.6 of \cite{LLYZ} uses one common
+set $K$ in their (13), not separate local witnesses.
+
+\paragraph{Prior special cases.}
+Thawinrak \cite[Theorem~1]{Th} proves magic positivity of $Q_\tau(1,v)$:
+one reserve copy of every principal filter simplex and nonnegative integral
+weights on additional filter simplices. This includes the weighted preorder
+case noted in \cite[Remark~3.10]{LLYZ}. It also applies to the common-$K$
+system: by \cite[Lemma~3.1, (14)]{LLYZ}, its rank tests are the cardinalities
+of unions of the filters $\Lambda_i\cap K$ in the restricted preorder on $K$.
+The indices in $K$ give the principal reserves, leaving nonnegative excess
+weights and auxiliary filters. The common-$K$ requirement is stronger
+than the present local condition.
+
+Schubr \cite[Theorem~1.1 and Corollary~1.2]{Sch} proves, in particular, the
+fully supported binary laminar case with arbitrary positive integral
+weights. In the corresponding Boolean matroid, one index per internal
+support gives a common $K$: each subtree with $r$ leaves has $r-1$
+internal nodes, and one joining edge per internal node forms a forest
+when restricted to any subcollection of nodes. His separate coordinate-simplex criterion and its application to a
+family of downward polytopes \cite{Sch2} are distinct results. Avila, Ferroni and Morales \cite[Theorem~3.19]{AFM} cover
+bipartite $y$-generalized permutohedra in their large-weight regime
+($y_i\ge n-1$ and $y_1\ge n$ for right shore size $n$).
+The graphical results of \cite[Propositions~4.1--4.2]{LLYZ} cover
+every positive integral weight for forests, and require
+$y_I\ge\max\{1,|I|-2\}$ for their general graph result.
+These do not address arbitrary local witnesses in a matroid.
+
+For example take all six pairs and the full set of a free matroid
+on four elements, at unit weights. Each pair witnesses itself and the
+three edges of a star witness the full set: any nonempty collection
+of those edges covers one more vertex than its size. A common $K$
+would have to include all six pairs and yet have size three.
+Here the full flat has weight one. In particular the issue is not
+restricted to the graphical building sets of Conjecture~4.3.
+
+\paragraph{Method.}
+The complex multidegree construction is shared with
+the \href{https://github.com/vinnor/proof-ledger/blob/b10c646f1dbe6ba4a0bed1f47982c2dc8b3e89be/conjectures/liu-graph-magic/paper.tex}{graphical proof of Conjecture~4.3}
+(\href{https://github.com/vinnor/proof-ledger/pull/41}{publication record}). We give the argument in full below.
+One designated element per occurrence turns the local hypotheses into
+rank constraints on contractions. Sections~2--3 treat these constraints
+over $\mathbb C$, using \cite[Definition~1.2, Proposition~3.6 and Theorem~A]{BEST}.
+Sections~4--6 remove realizability; a signed decomposition alone would
+not preserve positivity. We use standard intersection theory on smooth
+varieties (Chow rings of products, general sections of generated bundles,
+top Chern classes and generic smoothness in characteristic zero), and
+the classical Newton--Puiseux and simple-root Hensel theorems.
+Section~7 finishes with the positive factor of \cite[(23), Lemma~3.7]{LLYZ}.
+
+\section{Peel off one occurrence, not a common basis}
+
+Replace every weight by that many unit-weight copies. The same $J_i$ lifted via one copy per member works for every copy of $i$; the polynomial is unchanged, by (6) of \cite{LLYZ}. Indeed the feasible vectors for the copies project by summation onto the old vectors: test whole fibers in one direction and use nonnegativity on partial fibers in the other. The generating series of the binomial factors on one fiber multiply to $(1-x)^{-qy_i}$. From now on index these copies by $[n]$ and use $D$ for the expanded system. Its maximum size $D_0$ is the degree, by positivity of the leading terms in the formula for $\chi$. The empty case gives 1. Set
+\[
+ H_j(z)=\frac1{j!}\prod_{v=0}^{j-1}(v+(1-v)z),\qquad
+ h_N(z)=\sum_{T\text{ independent in }N} z^{|T|}(1-z)^{r(N)-|T|}.
+\]
+Equation~(7) of \cite{LLYZ} sums $(1-z)^{D_0-|k|}\prod_i H_{k_i}$ over $k\in D$.
+
+Form an ordinary matroid $X$ by taking $D_0+1$ clones of each index, a subset being independent exactly when its count vector is in $D$. This follows at once from heredity and augmentation. Designate one clone per index and let $N^0$ be the restriction to them, identified with $[n]$. All clones of $i$ lie in the closure of the designated elements in $\Lambda_i$: that family has rank at least $|J_i|$, while even all clones from $\Lambda_i$ have rank at most $\mathrm{rk}_M(F_i)-1$ by the defining inequalities. Consequently $N^0$ has rank $D_0$.
+
+Following \cite[Lemma~2.2]{LLYZ}, group $k$ by $S=\{i:k_i\ge2\}$. Empty $S$ gives $h_{N^0}$, nonnegative by deletion--contraction (loops delete, coloops contract, otherwise $h=h_{\setminus e}+zh_{/e}$). For a nonempty $S$ we need only consider $S$ independent in $N^0$. Write
+\[
+ N=N^0/S,\quad E=[n]\setminus S,\quad m=|E|,\quad d=D_0-|S|,
+ \quad A_i=\Lambda_i\setminus S\quad(i\in S).
+\]
+Here $S$ is identified with its designated elements. Let $r$ denote the rank function of $N$, $A_J=\bigcup_{i\in J}A_i$, and $a_i=k_i-1\ge1$ for $i\in S$. For $T\subseteq E$, we have
+\[
+ \mathbf1_S+a+\mathbf1_T\in D
+ \quad\Longleftrightarrow\quad
+ r(T\cup A_J)\ge |T|+a(J)\quad(J\subseteq S). \tag{*}
+\]
+Indeed, the forward implication uses the clone closure after contracting $S$. For the reverse, the inequalities give independent representatives of the list consisting of singleton sets for $T$ and $a_i$ copies of $A_i$, by the independent Hall lemma below (deleting some singletons costs at most that many in rank). Adding back $S$, replace each representative $j$ from $A_i$ by a fresh clone of $i$. This preserves feasibility: each occurrence is replaced by a containing flat. Explicitly test any sublist of the new occurrences against the rank of its union; the corresponding old sublist already satisfies the bound and the union only grows. These sublist tests are equivalent to the defining inequalities since repetitions can be taken in full and indices of count zero omitted.
+
+The independent Hall lemma (Rado's theorem) for a finite list of subsets of a matroid says independent representatives exist iff the union over any sublist has rank at least its length. If a proper nonempty sublist is tight, choose there first by induction, contract those choices (they span that union), and use the inequalities for the combined sublists. Otherwise pick any nonloop from the last set and contract it: all remaining nonempty sublists had slack. The singleton and empty cases are immediate. This argument applies also to lists of spanning sets for vector subspaces; in that setting existence implies generic choices work by nonvanishing minors. More explicitly, choose a finite spanning list in each subspace and apply the matroid statement to their union. An independent choice witnesses a nonzero minor as a polynomial in arbitrary vectors of the prescribed subspaces. Finitely many such open conditions can be imposed at once.
+
+Call $a$ feasible when (*) holds for $T=\varnothing$. For such $a$, the allowed $T$ form a matroid $M_a$ by contracting the fixed clones of counts $\mathbf1_S+a$ in $X$ and restricting to the remaining designated elements; its rank is $d-|a|$ since designated elements span. Since $H_1=z$, the contribution for this $S$ is
+\[
+ \sum_{a\ge\mathbf1\ \mathrm{feasible}} h_{M_a}(z)\prod_{i\in S}H_{a_i+1}(z). \tag{1}
+\]
+Discard $S$ with no feasible $a$.
+
+\textbf{Inversion assertion.} For \emph{any} matroid $N$ of rank $d$ on $m$ elements and subsets $A_i$ indexed by nonempty $S$ of size $s\le d$, let $h_{a,k}$ be the $z^k$ coefficient of
+\[
+ h_a(z)=\sum_{T\text{ satisfying the RHS of }(*)}
+ z^{|T|}(1-z)^{d-|a|-|T|}.
+\]
+For positive $a$ with $|a|\le d$ this is zero when infeasible, and agrees with $h_{M_a}$ above. Put $m_i=|A_i|$. There exist nonnegative integers $C_{b,l}$, zero when $b$ infeasible, for $1\le b_i\le m_i,\ 0\le l\le d-|b|$, such that for $1\le a_i\le m_i$, $0\le k\le d-|a|$,
+\[
+ h_{a,k}=\sum_{\substack{b\ge a,\ b_i\le m_i\\|b|-|a|\le k}}
+ C_{b,k-|b|+|a|}\prod_i\binom{b_i-1}{a_i-1}. \tag{4}
+\]
+This triangular system defines the integers uniquely in descending order of $|a|$; zero for infeasible indices follows by heredity. Only positivity needs proof. We prove (4) first for representable matroids and then give a positive count that extends by linear identities to all matroids.
+
+\textbf{Set-up for Sections~2--3.} Suppose $N$ is represented over $\mathbb C$ by coordinate vectors modulo $L\subseteq\mathbb C^E$ of dimension $g=m-d$. Write $\phi$ for this quotient map. Take general vector subspaces $R_i\subseteq\mathbb C^{A_i}$ of dimensions $a_i$. For feasible $a$, $U_a=L+\sum_i R_i$ is a direct sum, and the coordinate matroid modulo $U_a$ realizes precisely the allowed sets $T$ by the independent Hall lemma applied to general vectors and the prescribed coordinate vectors for $T$. Denote this latter matroid by $M_a$ also.
+
+\section{An enumerative reading of the independence polynomial}
+
+Write $h_{N,k}=[z^k]h_N(z)$. Suppose $N$ is represented by coordinate vectors modulo $U\subseteq\mathbb C^m$, of rank $q=m-\dim U$. Take $0\le k\le q$, $p=q-k$; assume $\dim U>0$. Let $B\simeq\mathbb P^k$ be general in $\mathbb P^{m-1}$ and $W\subset\mathbb C^m$ a general $(p+1)$-plane (vector dimensions). Then $h_{N,k}$ counts, with multiplicity one, the torus points $t$ of $B$ satisfying
+\[
+ W\cap tU\ne 0,\qquad tU:=\operatorname{diag}(t)U. \tag{2}
+\]
+The intersection there is a line.
+
+Indeed $h_N(z)=z^q T_N(1/z,1)$ by the subset definition of Tutte. Setting $(x,y,z,w)=(1,0,z,0)$ in \cite[Theorem~A]{BEST} gives
+\[
+ h_{N,k}=\int_{X_E}\alpha^{m-1-k} c_k(\mathcal S_{U^\perp}^\vee),
+\]
+where $X_E$ is the smooth permutohedral resolution, $\alpha$ the hyperplane pullback from the original projective space, and $U^\perp$ realizes $N$ in row-space convention. Over the torus the subbundle has fiber $t^{-1}U^\perp$ by \cite[Section~3]{BEST}, so its dual is the quotient by $tU$. Take the general inverse image of $B$ and cross with $\mathbb P^p$. A general map $\mathbb C^{p+1}\to\mathbb C^m$ with image $W$ gives a section of the dual bundle tensored by $\mathcal O_{\mathbb P^p}(1)$. This family generates every fiber, so its zero set is transverse, avoids the lower-dimensional boundary (general hyperplane slices lower the dimension of each boundary stratum by one or miss it), and has degree as displayed by expanding the top Chern class and integrating over $\mathbb P^p$. A kernel of dimension two would contradict finiteness. The argument also covers $k=0$. If $U=0$, $N$ is free and $h_N=1$ directly.
+
+\section{The multidegrees}
+
+If any $m_i=0$, (4) is vacuous. Otherwise fix nonempty $S$ as above (even if no feasible $a$ exists), and put $m_i=|A_i|$. For each $0\le p\le d-s$, choose general $W$ of dimension $p+1$. In
+\[
+ X=\mathbb P^{m-1}\times\prod_{i\in S}\mathbb P(\mathbb C^{A_i})
+\]
+write $u,v_i$ for the hyperplane classes, $t,[w_i]$ for the points in these factors. On the open set where $t$ has no zeros and
+\[
+ D(t,w)=tL+\sum_i\langle w_i\rangle
+\]
+has dimension $g+s$, impose $W\cap D(t,w)\ne0$. Let $Z_p$ be the closure of this incidence in $X$, with reduced structure. It is empty or pure of codimension $d-s-p$. Indeed, use a general matrix with image $W$ and map to the quotient by $D$; in every fiber this is a general $(d-s)\times(p+1)$ matrix. The locus with nontrivial kernel (the whole space if $p=d-s$) has codimension $d-s-p$ and is smooth at kernel dimension one. The universal matrix map is a submersion in its parameter directions, and the lower-rank strata lie in the closure of this smooth stratum. Equivalently, marking a kernel line gives a globally generated section on the open set times $\mathbb P^p$, with generic zero locus smooth of expected dimension; the locus of kernel dimension $\ge2$ there has strictly smaller dimension: kernel dimension $j$ costs $j(d-s-p-1+j)$ conditions before marking, and marking restores only $j-1$ dimensions. Projection is proper over the open set and an isomorphism on the simple-kernel locus. These statements hold for general $W$ by generic smoothness. For the finitely many $p$ use fixed general choices throughout.
+
+For $b_i\in[1,m_i]$ integral, $l=d-|b|-p\ge0$, define
+\[
+ C_{b,l}=\int_X [Z_p]\,u^{m-1-l}\prod_i v_i^{m_i-b_i}. \tag{3}
+\]
+These are nonnegative integers by general linear sections (the exponents sum to $\dim Z_p$). They vanish for infeasible $b$: such general sections meet only the defining open set if they meet at all. They require $t$ on a general $l$-plane and $w_i$ in fixed general vector $b_i$-planes $B_i$ inside $\mathbb C^{A_i}$. But $tL+\sum B_i$ has dimension at most $g+|b|-1$ by a failed Hall inequality, since $t$ preserves the coordinate supports. For fixed $t$ meeting this span costs $W$ codimension at least $l+1$, impossible generically over an $l$-dimensional family. Here and below, for fixed vector space of dimension $f$, the condition that a $(p+1)$-plane meet it nontrivially has codimension at least $m-f-p$ by marking a line; a zero space cannot be met.
+
+We now prove (4) for every feasible $a$ and $k=d-|a|-p\ge0$. In other words, we must show
+\[
+ h_{M_a,k}=\sum_{\substack{b\ge a,\ b_i\le m_i\\|b|-|a|\le k}}
+ C_{b,k-|b|+|a|}\prod_i\binom{b_i-1}{a_i-1}. 
+\]
+
+For each $i$ take the graph incidence $\Gamma_i$ in factors $t,[w_i]$, pulled back to $X$: it is the closure for torus $t$ of $[w_i]\in\mathbb P(tR_i)$. Its class is
+\[
+ [\Gamma_i]=\sum_{c=0}^{m_i-a_i}
+ \binom{a_i+c-1}{c}u^c v_i^{m_i-a_i-c}.
+\]
+Indeed intersect the first factor by a general $c$-plane, the second by $a_i-1+c$ general hyperplanes. The parametrization $(t,[r])\mapsto(t,[tr])$ from $\mathbb P^c\times\mathbb P(R_i)$ is base-point free: at most $c$ coordinates of $t$ vanish, while every nonzero $r$ has support at least $m_i-a_i+1$ by genericity. Over that plane the map parametrizes the entire restricted graph: it is proper, and near every point of the plane no vector of $R_i$ is killed, so the family of image spaces is a subbundle. Thus the count is the top power of the sum of the two hyperplane classes; general sections avoid the lower-dimensional graph boundary.
+
+To get (4), it remains to show that
+\[
+ [Z_p]\,u^{m-1-k}\prod_i[\Gamma_i] \tag{5}
+\]
+has degree $h_{M_a,k}$, \textbf{including checking boundary intersections}. Over torus $t$ in a general $k$-plane $B$, the $tR_i$ and $tL$ are independent summands. Applying (2) with $U=U_a$, of positive dimension since $S\ne\varnothing$, the intersection of $W$ with $tU_a$ occurs at finitely many reduced points, with a unique line. That line has a nonzero component in every $tR_i$: omitting a group costs at least $k+a_i$ conditions on $W$ over a $k$-dimensional family. Thus all $[w_i]$ are uniquely determined and the points belong to the defining open set. This correspondence preserves the local schemes: on a chart with a nonzero maximal-rank minor one solves for the kernel line regularly, and projecting its components to $\mathbb P(tR_i)$ is regular where nonzero. Conversely the smaller incidence gives that same line. The graphs are smooth independent projective-bundle constraints there and the simple-kernel incidence is smooth of expected codimension for general $W$. Consequently the intersections are transverse, with multiplicity one.
+
+\subsection*{Boundary exclusion for (5)}
+
+Suppose a common point has exactly the zero coordinates $T\ne\varnothing$ in $t$, with $j=|T|$. Generality of $B$ gives $j\le k$, and the available $t$ have dimension $k-j$. Put
+\[
+ \delta=\min_{J\subseteq S}\bigl(r(T\cup A_J)-a(J)\bigr)\le r(T)\le j .
+\]
+For any coordinate complement $D'=E\setminus C$ with $T\subseteq C$, denote restriction there by $\pi$. Then
+\[
+ \dim\pi L=|D'|-d+r(C).
+\]
+Indeed $\mathbb C^{D'}/\pi L$ identifies with $V/\phi(\mathbb C^C)$. The rank contributed in this quotient by groups $I$ is $r(C\cup A_I)-r(C)$. All ranks for general $R_i$ used below hold simultaneously for every $T,J$ by linear Hall. Multiplication by $t$ is invertible on $D'$.
+
+If $\delta<j$, choose a minimizing $J$ and set $C=T\cup A_J$. Then for $I\subseteq S\setminus J$,
+\[
+ r(C\cup A_I)-r(C)\ge a(I).
+\]
+Consequently $\pi L$ and the $\pi R_i$ for $i\notin J$ are direct summands with no rank loss in the latter. For these $i$, the graph condition at the proposed boundary point gives $\pi w_i\ne0$ and $\pi w_i\in t\,\pi R_i$: the parametrization has no base point above this $t$ because $\pi R_i$ retains full rank. Thus the projected span of $tL$ and the lines $w_i$ for $i\notin J$ has constant dimension $\dim\pi L+s-|J|$ locally at the point. The other groups project to zero identically.
+
+Membership in $Z_p$ therefore forces some nonzero $w\in W$ with
+\[
+ \pi w\in t\left(\pi L+\sum_{i\notin J}\pi R_i\right).
+\]
+Indeed before closure a line of $W$ projects into the projected span of $tL$ and the individual lines; containment persists when that projected span has constant rank, by closedness and properness of $\mathbb P(W)$. This allows even $\pi w=0$. For fixed $t$ the displayed requirement has codimension at least
+\[
+ |D'|-\dim\pi L-a(S\setminus J)-p
+ =d-r(C)-a(S\setminus J)-p=k-\delta>k-j
+\]
+on $W$. There is no such $t$ generically.
+
+If $\delta=j$, take $C=T$. Then $r(T)=j$, so $\pi L$ has full dimension $g$, and all groups retain their dimensions independently modulo $\pi L$, since $r(T\cup A_I)-r(T)\ge a(I)$. Hence the full unprojected $tL$ and the $tR_i$ still form a direct sum of dimension $g+|a|$. No graph has a base point there and $D(t,w)$ retains full rank. By closure $W$ must meet $tU_a$ itself, of codimension cost $k>k-j$. Again impossible generically. There are only finitely many zero patterns. This proves boundary exclusion and hence (4) by expanding (5).
+
+\section{A positive count with only one matroid input}
+
+We now give another formula for (3). It uses \textbf{flags of a single matroid} $P=N^*$, i.e. the coordinate-function matroid on $L$. We will be able to evaluate it even for nonrepresentable $P$. Fix $b,l$ and put $p=d-|b|-l$. Let $H$ be the nonloops of $P$, so $L$ is supported precisely on $H$; $H=\varnothing$ is allowed. Put $D'=H\cup A_S$, $f=|D'|$ and $u=p+1-(m-f)$. Here $D'$ is nonempty because $b_i\ge1$. If $u\le0$ put the count equal to zero: a general $W$ misses the entire coordinate space on $D'$ projectively, and (3) is zero. Otherwise $W'=W\cap\mathbb C^{D'}$ is a general $u$-plane there.
+
+\textbf{Affine equation for the degree.} With general vector spaces $B_i$ of dimension $b_i$ on $A_i$ and $B$ of dimension $l+1$ on $E$, the degree (3) counts the solutions of
+\[
+ w=t x+\sum_{i\in S} v_i,\qquad
+ t\in B,\quad x\in L,\quad v_i\in B_i,\quad w\in W'. \tag{6}
+\]
+Multiplication is coordinatewise and vectors are extended by zeros. All entries on the indicated supports (for $x$, on $H$) are required nonzero. Normalize one fixed coordinate of $t$ and one of $w$ to 1, using the two scales (rescale $x$ inversely when scaling $t$). If $g=0$, omit $x$ and its term.
+
+Here is the justification. As in Section~3 general complementary sections miss the boundary of $Z_p$. For torus $t$ in $\mathbb P(B)$ the span $tL+\sum B_i$ has dimension at most $g+|b|$. Whenever smaller, meeting this span costs $W$ at least $l+1$ conditions, impossible generically over that family. This includes every $t$ if $b$ is infeasible. At full dimension, the quotient by the span has dimension
+$m-g-|b|=l+p$. A $(p+1)$-plane meeting the span in dimension at least
+two gives a quotient map of rank at most $p-1$. This rank locus is
+empty if the intersection dimension is infeasible; otherwise its
+codimension is $2(l+1)$ by the matrix rank formula, which is greater
+than $l$. Thus for general $W$ the kernel line is unique if it exists. A line lying in a prescribed proper hyperplane of the span costs at least $l+1$ conditions. Thus for general $W$ every component $x,v_i$ has all indicated coordinates nonzero, and likewise $w$: each of the finitely many coordinate restrictions is proper by the support definition, generality of $B_i$, and directness. The lines $[v_i]$ give exactly the required points of $Z_p$ and are recovered uniquely, by the same regular kernel-line calculation as in Section~3. General linear sections are reduced by generic smoothness. These arguments prove the count for general data including the case where $Z_p$ is empty.
+
+\textbf{Level rule.} For a constant complex vector space $V$ of dimension $r_0$ with full support $F$, let $Q$ be its coordinate-function matroid. Over the field of complex Puiseux series with parameter $\tau$, a vector of $V$ with no zero entry has valuations $\lambda_e$ on $F$ (order of lowest exponent). Group them in strictly decreasing levels $F_1,\ldots,F_j$. The unions of the first $i$ levels are flats of $Q$: any coordinate function in their span has valuation at least the smallest of those levels. Hence $j\le r_0$. When $j=r_0$, the successive unions form a full flag of flats of ranks $1,\ldots,r_0$. Conversely, for such a flag, choose one pivot coordinate per level, choosing the normalized coordinate in its own level if applicable. They form a basis of coordinate functions, and every coordinate in level $i$ is a constant linear combination of pivots up through $i$, with nonzero coefficient at pivot $i$. Thus arbitrary pivot values of the prescribed orders work, and each coordinate has leading term a nonzero constant times the pivot of its level. This also holds with one pivot fixed to 1, its level then having order zero.
+
+\textbf{Counting rule.} Keep $B,L$ constant. Write $B_i$ and $W'$ as constant general spaces followed by independent diagonal row scalings by $\gamma \tau^\eta$ at each supported entry. Here each $\gamma$ is a general nonzero complex number and the exponents $\eta$ are generic rational numbers, specified below. For $w$ normalize the chosen coordinate \textbf{before} scaling; this is an equivalent choice of its nonzero scalar. Such data still count (3): all general-position conditions are nonempty Zariski open conditions over the constants, and taking general constant spaces and row factors avoids their exceptions over Puiseux series. More explicitly, a finite list of nonzero polynomials on the data stays nonzero as polynomials in the space parameters after invertible row scalings over the field; constant general choices avoid the zero sets of their nonzero coefficients. The generic finite reduced count is unchanged under algebraically closed field extension.
+
+Partition the coordinates in each \textbf{unscaled} vector $t,x,v_i,w$ into ordered levels as above. For $t,v_i,w$ the corresponding matroids are uniform, and for $x$ it is $P|H$. The number of free level orders, after the two normalizations, is at most
+\[
+ (l+1)+g+|b|+u-2=f.
+\]
+At each of the $f$ rows of (6), the minimum order of the present terms must occur at least twice. Orders are sums of level variables for $t x$, and single level variables plus the corresponding row shift for all other terms. A tie among $j'$ minimal terms imposes $j'-1$ linear equalities. Their right-hand sides are independent as linear forms in the shifts: within the row at most one term lacks its own shift, and distinct rows have disjoint shifts. Consequently for generic rational shifts, all equality systems whose matrix on the level variables lacks full row rank are inconsistent. Indeed there are only finitely many ordered partitions and choices of ties; omit the finitely many resulting proper linear subspaces of shifts. This choice can be made simultaneously for every matroid with the given parameters.
+
+Thus a solution requires exactly the maximum number of levels in every vector, two minimal terms in each row, and an invertible $f\times f$ integer matrix $K$ of order differences on free levels. Enumerate all such ordered partitions and choices of pairs. Retain only full flags of flats in each matroid, and only systems where the unique level solution has the specified strict level orders and exactly those minima. Give each retained system weight $|\det K|$. This is a nonnegative count, denoted $C'_{b,l}(P)$, defined for arbitrary matroids. The empty $x$ contributes one empty flag and no levels.
+
+\textbf{Why these are exactly the multiplicities.} For each retained system use the pivot parametrizations from the level rule. Substitute each free pivot as $\tau$ to its solved order times a unit variable, and divide each row by its minimum power. Clearing fractional exponents by a common denominator, this is a polynomial system over a power series ring. At parameter zero each row is a binomial in the unit variables with nonzero coefficients, with exponent difference the corresponding row of $K$. On the complex torus the binomials have precisely $|\det K|$ solutions by integer Smith normal form, all simple by the logarithmic Jacobian. Each lifts uniquely by simple-root Hensel, also uniquely in any further fractional power extension. Every Puiseux solution has already been assigned to such a system, and every lift satisfies the indicated orders by the level rule. Newton--Puiseux gives algebraic closedness, so this proves
+\[
+ C'_{b,l}(P)=C_{b,l}\qquad\text{for complex-representable }P. \tag{7}
+\]
+
+\section{The two counts respect the same linear relations}
+
+Fix $H$ and $g$, and consider matroids $P$ of rank $g$ with nonloops exactly $H$ (the remaining elements of $E$ always loops). Write $\mathcal P$ for their base polytopes, convex hulls of basis indicators, embedded with zeros outside $H$. We show that both $C_{b,l}$ from triangular inversion and $C'_{b,l}$ respect all integer linear relations among the indicator functions $[\mathcal P]$. One elementary test respecting all such relations is the indicator of meeting a fixed closed polyhedron: multiply by its indicator and take Euler characteristic. Indeed a common triangulation of the resulting bounded polytopes gives a linear alternating sum over relatively open simplices, equal to 1 for any nonempty convex polytope and 0 for the empty set.
+
+First consider the RHS of (*). It holds exactly when $\mathcal P$ meets
+\[
+ x(T)=0,\qquad x(A_J\setminus T)\le |A_J\setminus T|-a(J)
+ \qquad(J\subseteq S),
+\]
+where $x(U)$ is the coordinate sum on $U$. In fact by independent Hall we can extend the independent representatives together with $T$ to a basis of $N$ and take its complementary basis of $P$. Conversely $\mathbf1-x$ belongs to the base polytope of $N$, so its sum on $T\cup A_J$ is at most the rank there and is at least $|T|+a(J)$ by the displayed conditions. Hence all $h_{a,k}$ respect the relations, and so do all $C_{b,l}$ by triangular inversion.
+
+For $C'_{b,l}$ only the full-flag tests on $P|H$ depend on the matroid. Assume $H$ nonempty and fix an ordered partition into $g$ nonempty levels. Assign strictly decreasing integer weights $c$ constant on each level. We use the Bergman flag criterion of \cite[Theorem~1]{AK}, reversing the weights to maximize rather than minimize. The flag test passes iff the maximizing face for $c$ on $\mathcal P$ collectively uses every element of $H$. Indeed greedy maximization amounts precisely to attaining each prefix rank (write the objective in positive differences of successive weights and extend bases along the chain). If a prefix is not flat in $H$, any outside element in its closure cannot occur. If each prefix is flat, the ranks increase by one each, and arbitrary choices of one element per level form a maximizing basis.
+
+To see the face test respects relations, for a small fixed $\epsilon>0$ sum over all integers $q$ between the lowest and highest possible basis weights the differences
+\[
+ \mathbf1\{\mathcal P\cap\{x_e\ge\epsilon\ (e\in H),\ c\cdot x\ge q\}\ne\varnothing\}
+ -
+ \mathbf1\{\mathcal P\cap\{c\cdot x\ge q+1\}\ne\varnothing\}.
+\]
+Below the maximum the terms cancel: mix a maximizing basis with a sufficiently small positive fraction of an average of bases covering $H$. At the maximum the first term is precisely the desired test, by averaging maximizing bases when they cover $H$. Above it both vanish. A single sufficiently small $\epsilon$ works by finiteness and the fixed nonloop support. Each test is a closed-polyhedron intersection. The other factors of the counting rule, including all strict inequalities on level orders and the determinant, are fixed for a given partition and tie pattern, with common generic shifts. This proves the claimed linearity.
+
+\section{Spanning by realizations with the same nonloop set}
+
+The spanning assertion also follows from \cite[Lemma~5.9]{BEST} by restricting to the nonloops, keeping the rank-$g$ terms (different ranks lie on disjoint hyperplanes), and restoring the loops. This is the Schubert-matroid spanning method of Derksen and Fink \cite[Theorems~4.2 and 5.4]{DF}. We include a direct argument. If $H$ is empty the matroid is already representable. Otherwise work on $H$ in the hypersimplex $0\le x_e\le1,\ x(H)=g$. The base polytope is cut out there by $x(U)\le r_P(U)$ for all subsets: every linear objective on this region is bounded by the value of the greedy basis, by the prefix argument above.
+
+At a fixed point let bad sets have $\delta(U)=x(U)-r_P(U)>0$. If there are any, their inclusion poset has order complex of Euler characteristic one. In fact choose $Y$ maximizing the positive deficiency. Supermodularity gives
+$\delta(U\cup Y)\ge\delta(U)+\delta(Y)-\delta(U\cap Y)\ge\delta(U)$.
+Thus union with $Y$ is a closure operator on bad sets with image having least element $Y$. Explicitly remove maximal nonfixed elements one at a time: the remaining strict upper interval has least element $U\cup Y$, so the link is a cone and removal preserves Euler characteristic. Finally the fixed poset is a cone.
+
+It follows pointwise that $[\mathcal P]$ on the hypersimplex equals the sum over strict chains of subsets (empty chain included) of $(-1)^{\text{chain size}}$ times the product of their bad-set indicators. Substitute each indicator as $1-\mathbf1\{x(U)\le r_P(U)\}$ and expand. Every term is now the indicator of a hypersimplex with a nested chain of upper bounds, taken as zero off the hypersimplex.
+
+Each such region is a realizable base polytope with exactly the required nonloops. Append $H$ of bound $g$ and order elements by first appearance. In prefix-sum coordinates the individual box bounds, sum equality and chain bounds are integer difference constraints, hence integral: a fractional prefix value at a vertex would allow simultaneous small positive and negative shifts of all prefixes having that fractional part without breaking any tight constraint. The zero-one points are exactly the bases obtained by taking for each element a general vector in the first $r_P(U)$ coordinate directions of $\mathbb C^g$, for $U$ the first chain member containing it. Indeed independence of any $g$ chosen vectors is exactly the chain capacity test by the independent Hall lemma for these nested spaces (in case of equal capacities use the largest corresponding prefix). The region contains the original bases, so rank and all nonloops are retained; restore zeros outside $H$.
+
+We have therefore written $[\mathcal P]$ as a signed combination of representable examples of the same rank and support. By Section~5 and (7) the \textbf{equality} of the two counts transfers to $P$. The flag count on $P$ itself, not the signed sum, proves nonnegativity. This completes the inversion assertion for arbitrary matroids.
+
+\section{Positive regrouping with the shifted multiplicity}
+
+Put $C_b(z)=\sum_l C_{b,l}z^l$. Substitute (4) in (1) and regroup, using that every positive $a\le b$ is feasible when $b$ is. The result is
+\[
+ \sum_{b\ \mathrm{feasible}} C_b(z)\prod_{i\in S} R_{b_i}(z),\qquad
+ R_b(z)=\sum_{a=1}^b\binom{b-1}{a-1}z^{b-a}H_{a+1}(z).
+\]
+This is precisely $B_{b+1,1}(z)$ of \cite[(23)]{LLYZ}, so its positivity is the specialization at $w=0$ of their Lemma~3.7. We recall the calculation to make the shift by one explicit. By the binomial series $\sum_{j\ge0} H_j(z)t^j=(1-(1-z)t)^{-z/(1-z)}$. Substitute $t=x/(1-zx)$ to get
+\[
+ 1+\sum_{b\ge1}R_b(z)x^{b+1}
+ =(1-zx)\left(\frac{1-zx}{1-x}\right)^{z/(1-z)}
+ =\exp\!\left(\sum_{j\ge2}\frac{x^j}{j}\sum_{h=1}^{j-1}z^h\right).
+\]
+The exponential series already appears in Chan \cite[(4)]{Chan},
+with $R_b(z)=\phi_{b+1}(z)$ in his notation. His Lemma~3.1(1) proves
+positivity of these factors and Corollary~1.2 applies them to finite
+preorders, not to arbitrary local matroid witnesses.
+Equivalently the displayed series is $1-zx$ times the series in \cite[Lemma~5.2, (48)]{Th} at $v=1$, with their variables $(w,z)=(z,x)$. Indeed the $j=0,1$ terms after multiplication combine to 1. Thus every $R_b$ is coefficientwise nonnegative. Adding the empty-support contribution proves the theorem.\hfill$\square$
+
+
+\begin{thebibliography}{LLYZ}
+\raggedright
+\bibitem[AFM]{AFM}
+N.~Avila, L.~Ferroni and A.~H.~Morales,
+\emph{Luck and magic for Pitman--Stanley polytopes and parking functions},
+\href{https://arxiv.org/abs/2603.19194v2}{arXiv:2603.19194v2}.
+\bibitem[AK]{AK}
+F.~Ardila and C.~J.~Klivans,
+\emph{The Bergman complex of a matroid and phylogenetic trees},
+\href{https://arxiv.org/abs/math/0311370v2}{arXiv:math/0311370v2}.
+\bibitem[BEST]{BEST}
+A.~Berget, C.~Eur, H.~Spink and D.~Tseng,
+\emph{Tautological classes of matroids},
+\href{https://arxiv.org/abs/2103.08021v4}{arXiv:2103.08021v4}.
+\bibitem[Chan]{Chan}
+E.~Chan, \emph{Magic positivity, double Ehrhart reciprocity, and the
+$h^*$-polynomial of preorder polytopes},
+\href{https://aixiv.online/abs/2611.03097}{aiXiv:2611.03097v1},
+26 November 2026.
+\bibitem[DF]{DF}
+H.~Derksen and A.~Fink,
+\emph{Valuative invariants for polymatroids},
+\href{https://arxiv.org/abs/0908.2988}{arXiv:0908.2988}.
+\bibitem[Li]{Li}
+S.~Li, \emph{Magic positivity of Snapper polynomials for matroids},
+\href{https://arxiv.org/abs/2609.24917v1}{arXiv:2609.24917v1}.
+\bibitem[LLPP]{LLPP}
+M.~Larson, S.~Li, S.~Payne and N.~Proudfoot,
+\emph{$K$-rings of wonderful varieties and matroids},
+Adv. Math. 441 (2024), 109554,
+\href{https://arxiv.org/abs/2210.03169}{arXiv:2210.03169}.
+\bibitem[LLYZ]{LLYZ}
+F.~Liu, X.-B.~Liu, X.~Yan and C.~Zhang,
+\emph{A matroid approach to the magic positivity of generalized permutohedra},
+\href{https://arxiv.org/abs/2612.20745v1}{arXiv:2612.20745v1},
+Conjecture~4.4, p.~20.
+\bibitem[Sch]{Sch}
+S.~Schubr, \emph{Magic positivity of fertilitopes and the upper coefficients
+of the harmonic polytope},
+\href{https://doi.org/10.5281/zenodo.24575637}{doi:10.5281/zenodo.24575637}.
+\bibitem[Sch2]{Sch2}
+S.~Schubr, \emph{Magic positivity of generalized parking-function polytopes:
+the first failing dimension and a coordinate-simplex criterion},
+\href{https://doi.org/10.5281/zenodo.25136128}{doi:10.5281/zenodo.25136128}.
+\bibitem[Th]{Th}
+W.~Thawinrak,
+\emph{Preorder-filter polytopes: lattice-point enumeration, magic positivity, and beyond},
+\href{https://arxiv.org/abs/2612.13314v1}{arXiv:2612.13314v1}.
+\end{thebibliography}
+\end{document}
