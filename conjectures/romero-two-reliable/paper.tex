@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newcommand{\degap}{\Delta(G)-\delta(G)}
+\begin{document}
+\begin{center}
+{\Large\bfseries Almost regularity under adjacent-edge shocks}\\[6pt]
+{\large A near-one criterion for uniform reliability}
+\end{center}
+
+\section{The model and the comparison}
+In a connected simple undirected graph, give each unordered pair of
+distinct adjacent edges its own independent shock. By time one a shock
+has occurred with probability $q=1-p$, where $0<p<1$ (equivalently,
+its lifetime is exponential of rate $-\log p$). Delete the union of the
+fired pairs; different pairs can share edges. Write $R_G(p)$ for the
+probability that all vertices remain connected. In particular $p$ is
+the survival parameter of a \emph{shock}, not of an edge.
+
+\paragraph{Theorem.}
+Fix positive order $n$ and size $m$ for which the class of connected
+simple graphs is nonempty. Suppose that for every graph $H$ in this
+class there is an $\epsilon_H>0$ such that $R_G(p)\ge R_H(p)$ for
+$1-\epsilon_H<p<1$ in the model above, where $G$ also belongs to the
+class. Then $\degap\le1$. In particular, every graph maximizing
+$R_G(p)$ throughout $0<p<1$ is almost regular.
+
+\paragraph{Context.}
+The last assertion answers Romero's unnumbered conjecture
+[1, p.~5, \S5]. The local and uniform quantifiers are those of
+[1, Definitions 2 and 1] with the pair model of \S4. Theorem 6 there
+gives local existence, and Theorems 8 and 11 treat uniform optimality
+through cyclomatic number two. The independent-edge precedent credited
+in [1, \S5] to Boesch [2] uses different failures. Here we prove a
+necessary condition, not sufficiency, existence of a uniform optimum
+or a characterization at a fixed interior parameter.
+
+\paragraph{First loss.}
+A set of shocks is bad if its union disconnects the graph upon deletion.
+Each shock has a unique center, the common vertex, so there are
+$N=\sum_v\binom{d_v}{2}$ shocks, where $d_v$ denotes degree. By the
+exact-outcome expansion of [1, Lemma 5], if the fewest shocks in a bad
+set is $j$ and there are $B$ bad sets of this size, then
+\[
+ 1-R_G(1-q)=\sum_{S\ {\rm bad}}q^{|S|}(1-q)^{N-|S|}
+            =Bq^j+O(q^{j+1}).
+\]
+Thus a graph loses strictly near one to any competitor with larger $j$
+or equal $j$ and smaller $B$, even if $N$ differs. We count sets, not
+the possibly multiple cuts they cover. No tie-breaking rule beyond
+these strict comparisons is needed.
+
+Orders one and two are immediate. For $n\ge3$ every edge belongs to a
+shock, so a bad set exists. For trees every shock breaks connectivity,
+so $j=1$ and $B=N$. Smoothing two degrees $a\ge b+2$ to $a-1,b+1$
+lowers $N$ by $a-b-1$. At fixed degree sum this process terminates at
+the balanced sequence, realized here by a path. Hence an unbalanced
+tree loses. We henceforth have $m\ge n$ and put
+\[
+ 2m=kn+r,\quad 0\le r<n,\qquad s=n-r,\qquad h=\lceil k/2\rceil.
+\]
+Then $k\ge2$. A balanced graph has $s$ degrees $k$ and $r$ degrees
+$k+1$. We shall construct one benchmark of this form for each case.
+
+\newpage
+\section{Cut and star counts}
+Suppose a benchmark of minimum degree $k$ remains connected after
+deleting at most $h$ vertices. Given at most $h$ shocks, remove their
+centers temporarily. The noncenters are nonempty ($h<n$) and connected
+by untouched edges. Thus a bad set must leave some component entirely
+within the centers. If it has $2\le i\le h$ vertices, at least
+\[
+ i(k+1-i)=2(k-1)+(i-2)(k-1-i)\ge2(k-1)
+\]
+crossing edges must have been deleted. For $k\ge4$ this exceeds $2h$.
+For $k=3$ it requires equality: two adjacent cubic centers, each
+deleting its two exterior edges. For $k=2$ only a singleton component
+can occur. Any singleton needs at least $h$ shocks.
+
+Conversely, in \emph{any} graph here with $h\ge2$ a vertex of degree
+at most $2h-2$ can be isolated with fewer than $h$ shocks. Pair its
+edges, reusing one as a partner if the degree is odd and at least
+three; at a leaf pair the edge at its other endpoint. Thus a benchmark
+as above rules out minimum degree below $2h-1$.
+
+\paragraph{Counting isolations.}
+Let $h\ge2$, minimum degree at least $2h-1$, and
+$M=(2h-1)!!$, the product of odd integers through $2h-1$. No set of
+$h$ shocks isolates two vertices, since their incident edges number at
+least $4h-3>2h$. At degree $2h$ exactly $M$ sets isolate the vertex:
+these are perfect pairings of the edges, obtained by successively
+pairing a fixed remaining edge. At higher degree there are none.
+For $d_v=d=2h-1$ the number is
+\begin{equation}
+ M\left(\frac{d-1}{2}+\frac1d\sum_{w\sim v}(d_w-1)\right). \tag{1}
+\end{equation}
+Indeed, if all $2h$ entries are incident to $v$, one edge is repeated.
+Choose it, its two distinct partners and a pairing of the rest. This
+gives $d\binom{d-1}{2}(d-4)!!=M(d-1)/2$, with $(-1)!!=1$.
+Otherwise exactly one entry is external. Choose the star edge $vw$
+paired with it, that external edge at $w$, and a pairing of the
+remaining $d-1$ star edges, giving the second term. We call these
+isolating shock sets stars.
+
+\paragraph{Building blocks.}
+We use the classical circular constructions of Harary [3], with
+additional edits to control mixed edges. Write $C_a^b$ for the graph
+on positions modulo $a\ge2b+1$ with edges at circular distances
+$1,\ldots,b$. It stays connected after fewer than $2b$ vertex
+deletions: disconnection requires two gaps each of at least $b$
+missing positions between consecutive survivors. For the farthest
+distance $\lfloor a/2\rfloor$ there is a matching of every size up to
+$\lfloor a/2\rfloor$: use opposite pairs for even $a$, and for odd
+$a$ take alternate edges along the cycle of step $(a-1)/2$, coprime
+to $a$. All connectivity properties used below are proved here.
+
+\newpage
+\section{Even floor}
+Here $k=2h$ and $r$ is even. Take $C_n^h$ and add a matching of
+$r/2$ farthest edges. When $r>0$, simplicity forces $n\ge k+2$,
+so these edges are new. The graph is balanced and survives $h$
+vertex deletions.
+
+\paragraph{Floor two.}
+Exactly the $s$ degree-two centers yield bad single shocks in this
+benchmark. For a rival, strip leaves one by one until the minimum
+degree is at least two. A cycle exists since $m\ge n$, so a nonempty
+connected core remains. Let $L$ vertices have been removed. Reversing
+the process adds trees, each by one edge to the core; denote the
+number of attachments by $a$. All edges outside the core are bridges.
+
+The degree sum within the core is $2m-2L=2(n-L)+r$, so at least
+$n-L-r$ core vertices have core degree two. At each, deleting the two
+core edges separates the vertex and any trees attached there from
+the remaining core. These bad shocks are distinct from at least $2a$
+others, each pairing an attachment with a core edge. Outside centers
+supply at least $\sum_{\rm outside}(d_v-1)=L-a$ further bad shocks:
+the outside degree sum is $2L-a$ and $\binom{d_v}{2}\ge d_v-1$.
+This gives at least $s+a$, strictly more than $s$ when $L>0$.
+If $L=0$, any degree above three consumes at least two units of excess
+over two, so there are strictly more than $s$ degree-two vertices
+unless balanced.
+
+\paragraph{Even floor at least four.}
+By the cut count only stars matter at size $h$ in our benchmark;
+there are $Ms$ and no smaller bad sets. A local optimum must have
+minimum degree at least $k-1$. If $x$ counts degrees $k-1$ and
+$e=\sum_v(d_v-k-1)_+$, where $z_+=\max(z,0)$, summing $k+1-d_v$
+shows that $s-2x+e$ vertices have degree $k$. By (1), each vertex of
+degree $k-1$ contributes at least $3M(k-2)/2\ge3M$. The star count
+is at least $M(s+x+e)$, ruling out every unbalanced rival.
+
+\section{Odd floor: a comparison formula}
+For $k=2h-1\ge3$, $s$ is even. Once we construct a balanced benchmark
+surviving $h$ vertex deletions, we need only consider rivals of minimum
+degree at least $k$. Write
+\[
+ t=\sum_v(d_v-k-1)_+,\qquad u=\#\{v:d_v\ge k+2\}\le t .
+\]
+By degree sum there are $s+t$ degrees $k$ and $r-t-u$ degrees $k+1$.
+In units of $M/k$, (1) and the even-degree pairing count give exactly
+\begin{equation}
+ \frac{3k(k-1)}{2}(s+t)+k(r-t-u)+
+ \sum_{v: d_v=k}\ \sum_{w\sim v}(d_w-k) \tag{2}
+\end{equation}
+stars. The last term is nonnegative; in a balanced graph it is the
+number $b$ of edges joining different degree classes.
+
+\newpage
+\section{Odd floor at least five}
+Here $h\ge3$. For $t>0$ the first two terms in (2) exceed their
+balanced values by at least $k(3k-7)t/2$. It suffices to construct a
+balanced benchmark containing $C_n^{h-1}$ and satisfying
+\[
+ b<k(3k-7)/2=(2h-1)(3h-5).
+\]
+Indeed, $2(h-1)>h$ ensures the deletion property. All bad $h$-sets in
+the benchmark are stars, and there are no smaller bad sets. The
+comparison then forces $t=0$, as required.
+
+\paragraph{Few high vertices: $r<h$.}
+If $n$ is odd, then $r$ is odd and $n\ge2h+1$. To $C_n^{h-1}$ add
+the cycle of step $(n-1)/2$ less a matching of size $s/2$. The matching
+endpoints each gain one incident edge; the others gain two.
+If $n$ is even, add the opposite perfect matching instead. For $r>0$
+we then have $n\ge2h+2$, so also add the disjoint new edges
+$\{i,i+h\}$ for $0\le i<r/2$. In each case $b\le2hr$ by summing
+the high degrees.
+
+\paragraph{Many high vertices: $r\ge h$.}
+Here $n\ge2h+1$. Start with $C_n^h$. Write $s=2ha+2\ell$, where
+$0\le\ell<h$. In each of the first $a$ consecutive blocks of $2h$
+positions, delete a matching joining corresponding positions in its
+two halves. Number the remaining $2\ell+r$ positions locally from
+zero and delete $\{i,i+h\}$ for $0\le i<\ell$. The pairs fit since
+$r\ge h$. Exactly $s$ positions lose one edge each; all removed edges
+have length $h$ and join two low vertices in the resulting graph.
+
+The low set consists of the full blocks, the next $\ell$ positions,
+and $\ell$ more positions after a gap of $h-\ell$. It becomes a
+circular interval by dropping the last piece or filling the gap, so
+at most $\min(\ell,h-\ell)$ positions need change. In $C_n^h$ an
+interval has at most $2i$ boundary edges at distance $i$, by counting
+at most $i$ exits in each direction. Changing one vertex changes its
+boundary size by at most $2h$. Since the removed matching has no
+mixed edges, this gives
+\[
+ b\le h(h+1)+2h\lfloor h/2\rfloor .
+\]
+Both bounds are at most $18<20$ when $h=3$. For $h\ge4$ they are at
+most $2h^2+h$, below the required threshold by a margin of at least
+$4h^2-14h+5>0$.
+
+\section{Floor three: the extra bad pairs}
+For $k=3$ and minimum degree at least three, each edge joining two
+cubic vertices gives a bad pair of shocks: delete both exterior edges
+at each endpoint. The centers identify the edge, and these pairs
+isolate no vertex. The endpoints keep their common edge; any other
+vertex loses at most two edges. By the cut argument, these pairs and
+stars exhaust the bad pairs in a 3-vertex-connected benchmark, with
+no bad single shocks.
+
+\newpage
+\subsection*{Balanced benchmarks at floor three}
+We need $b\le8$ when $r\ge5$; for $r\le4$ the bound $b\le4r$
+is automatic. In all cases we require 3-vertex-connectivity, that is,
+survival of any two vertex deletions as well as fewer deletions.
+
+\paragraph{At most four high vertices.}
+For even $n=2j$, add all opposite edges to the cycle. For odd $n=2j+1$,
+add the chords $\{i,i+j\}$ for $0\le i\le j$. This makes every
+vertex cubic except for one quartic vertex in the odd case.
+Deleting two nonadjacent vertices leaves a shorter open arc (either
+in a tie) with at most $j-1$ vertices. Each vertex on that arc has
+a chord of circular length $j$; its other endpoint cannot lie on the
+arc or at either deleted end. This connects the two arcs. In all
+other deletions of at most two vertices, the remaining cycle edges
+alone suffice.
+
+For even $n$ add $r/2$ disjoint nonedges. If any are needed, $n\ge6$;
+the $(n-4)$-regular complement has $n(n-4)/2>2(n-4)-1$ edges, so
+after choosing one there is another missing both endpoints. For odd
+$n$, only $r=3$ needs an addition. Two cubic vertices are nonadjacent
+since the $n-1$ cubic vertices cannot form a clique when $n\ge7$,
+and at $n=5$ each already neighbors the quartic vertex. Add one such
+missing edge. Additions preserve connectivity.
+
+\paragraph{At least five high vertices and $s=2$.}
+Delete one edge from $C_n^2$, giving $b\le6$. The square cycle stays
+connected after deleting any three or fewer vertices. Thus after at
+most two vertex deletions it is still 2-vertex-connected and has no
+bridge, as justified below. Removing the edge causes no problem.
+
+\paragraph{At least five high vertices and $s\ge4$.}
+Take disjoint blocks $A$, the even cubic construction on $s$ vertices,
+and $D=C_r^2$. In each remove two disjoint cycle edges. Join the four
+exposed endpoints on one side bijectively to the four on the other.
+This preserves all degrees and gives $b=4$.
+
+For clarity, a $c$-vertex-connected graph (order at least $c+1$,
+connected after fewer than $c$ vertex deletions) has minimum degree at
+least $c$, by deleting a vertex's neighbors if not. Every nontrivial
+edge cut has size at least $c$: for a smaller cut, if one shore has a
+vertex missing the cut, deleting the cut endpoints on that shore
+disconnects the graph. Otherwise the shore has size $i<c$ and at
+least $i(c+1-i)\ge c$ crossing edges.
+
+Delete $x$ vertices in $A$ and $y$ in $D$, with $x+y\le2$. Before
+removing the matchings the surviving blocks have vertex connectivity
+at least $3-x$ and $4-y$. For $y\le1$, the $D$ side therefore stays
+connected after matching removal. Each proper component on the $A$
+side had at least $3-x>y$ matching edges to the rest of that surviving
+block. Their endpoints in the component are distinct, so some new
+cross edge survives. If $y=2$, the $A$ side stays connected and the
+same reasoning on $D$ uses $4-y>x$. When both blocks stay connected,
+at least two cross edges survive. This proves the required connectivity.
+
+\newpage
+\subsection*{Strict comparison, including the possible tie}
+With the benchmarks in hand we can assume minimum degree at least
+three. Keep $t,u$ from (2) and write $b'$ for the number of edges from
+cubic to higher-degree vertices in a rival. Since $M/k=1$, (2)
+gives at least $9(s+t)+3(r-t-u)+b'$ stars. There are additionally
+$(3(s+t)-b')/2$ cubic-cubic edge pairs. Thus the number of bad
+pairs is at least
+\[
+ \frac{21}{2}s+3r+\frac92t+\frac12b',
+\]
+using $u\le t$. The benchmark has exactly $21s/2+3r+b/2$ such pairs.
+A rival with a bad single shock already loses; otherwise these counts
+can be compared directly.
+
+If $t\ge1$ and $b\le8$, the difference is strictly positive. If
+$b>8$, our constructions force $r\in\{3,4\}$ and $b\le16$, so
+$t\ge2$ also loses. It remains to check $t=1$ with $r=3,4$.
+There is then one degree-five vertex, and all other noncubic vertices
+have degree four. The $r-1$ noncubic vertices send at least
+\[
+ b'\ge 4(r-1)+1-(r-1)(r-2)=7
+\]
+edges to cubic vertices. This gives $9t+b'\ge16$, which alone might
+tie. But the degree-five vertex has at most $r-2$ noncubic neighbors.
+Each of its cubic neighbors contributes two rather than one for this
+edge in the last sum in (2). Hence the lower bound using $b'$ is
+strict. This rules out every $t>0$.
+
+In all cases any unbalanced graph is strictly worse than a competitor
+for all sufficiently small positive $q$. This proves the local
+statement and hence the uniform one. \hfill\fbox{\rule{0pt}{.4ex}\hspace{.4ex}}
+
+\section*{Finite checks}
+The accompanying integer checker compares the leading losses of all
+unbalanced connected labelled graphs on three through six vertices
+with the constructions at the same order and size. It also tests
+larger benchmarks and two pitfalls. In $K_6$, excluding shock overlaps
+drops the number of bad triples from 540 to 360. In two copies of
+$K_4$ minus an edge joined by matching their degree-two vertices,
+there are 120 bad pairs, not the 84 stars and cubic-edge pairs alone.
+These are diagnostic examples, not premises of the proof.
+
+\section*{References}
+\noindent [1] P. Romero, \emph{Uniform reliability under dependent failures},
+arXiv:2612.20479v1 (2026), \S\S2--5.
+
+\smallskip\noindent [2] F. T. Boesch, On unreliability polynomials and graph
+connectivity in reliable network synthesis, \emph{J. Graph Theory}
+\textbf{10} (1986), 339--352. DOI: 10.1002/jgt.3190100311.
+
+\smallskip\noindent [3] F. Harary, The maximum connectivity of a graph,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{48} (1962), 1142--1146.
+DOI: 10.1073/pnas.48.7.1142.
+\end{document}
