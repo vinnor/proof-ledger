@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\renewcommand{\ttdefault}{lmr}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cyc}[1]{\Z/#1\Z}
+\title{Four cyclic difference rows with an adder at multiples of nine}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} For each odd integer $v>9$ divisible by nine, the cyclic group $G=\cyc{v}$ admits a four-row difference matrix with an adder.
+
+Here the matrix has $v$ columns; for each pair of different rows, the differences in its columns list $G$ exactly once. The adder is itself a listing of $G$; adding its $j$th term to both bottom entries of column $j$ must leave a difference matrix. This answers Problem 4.6 of Lu~\cite{Lu}, not the even-order orthogonal-array question (Problem 4.7). The subgroup reduction on p.~12 of that paper singles out $81$, $243$, and $9p$ for primes $p\ge7$. We construct the first two directly and prove a uniform family containing the third.
+
+\section*{A cyclic word construction}
+We use Lu's signed-form criterion (Lemma 3.3) and cyclic coordinate symmetry (Sec.~3.2). Given $v$ quadruples $(x,y,u;z)$, take
+\[
+(R_1,R_2,R_3,R_4;w)=(x,-x,z-u-y,z-u+y;2u).
+\]
+It suffices that each of $x,y,u$ and the eight forms $z\pm x\pm y\pm u$ separately list $G$. Indeed doubling is bijective; up to negation the two within-pair differences are $2x,2y$. The cross differences before adding $w$ have coefficient $-1$ on $u$, and after adding $w$ have coefficient $+1$.
+
+Fix $p\ge5$ with $\gcd(p,6)=1$. Use $G=(\cyc9)\times(\cyc p)$, cyclic by the Chinese remainder theorem. The following tiles have lengths $4,5,7$. Each parenthesis is one letter of three integers. Decode each integer as $a+9b+81c+729d$, with four digits from 0 to 8.
+{\small\begin{verbatim}
+4: (2184,4096,1541) (5871,1546,6212) (2096,213,5529) (3900,4027,6407)
+5: (807,6008,261) (5901,6043,1718) (2506,5641,6252)
+(3770,6219,3664) (4264,3950,6177)
+7: (807,6008,261) (1516,3875,1718) (314,770,6049)
+(4013,4267,6143) (1558,653,5570) (2418,1408,3987) (3951,3997,6458)
+\end{verbatim}}
+If $p\equiv1\bmod4$ use one tile of length 5, then $(p-5)/4$ tiles of length 4; otherwise start with length 7 and append $(p-7)/4$ tiles of length 4. Read the word cyclically. This includes single-tile words at 5 and 7. For each integer of letter $t\in\cyc p$ put $X_0=(a,t),X_1=(b,t),X_2=(c,t+1)$. Output the three quadruples
+\[
+ (X_i,X_{i+1},X_{i+2};(d+3i,0)),\qquad 0\le i<3
+\]
+with cyclic subscripts. There are $9p$ outputs counted with multiplicity.
+
+We give the local calculation proving admissibility at any length. For one decoded integer, let $(s_0,s_1,s_2)=(a,b,c)$, $S=a+b+c$. Form records over $\cyc9$ with fields named $X,Y,Z$:
+\[
+ (s_i,\ d+S-2s_i+3i,\ d-S+2s_i+3i).
+\]
+For each field $F$ let $A_F(t)$ collect the entries from $i=0,1$ in all three integers of letter $t$, and $B_F(t)$ those from $i=2$. The following are finite identities on the displayed table (all unions count multiplicities):
+\begin{enumerate}
+\item In each letter, each of $d+S$ and $d-S$ gives all three classes modulo 3.
+\item On each individual tile read cyclically, $A_X(t)\uplus B_X(t-1)$, $A_Y(t)\uplus B_Y(t+2)$ and $A_Z(t)\uplus B_Z(t+2)$ each have sorted list $0,\ldots,8$ at every $t$.
+\item The last $B_X$ is $\{3,4,7\}$ in each tile. In each of the first two letters $B_Y=\{0,3,5\}$ and $B_Z=\{1,2,7\}$.
+\end{enumerate}
+These identities can be reproduced by dividing each displayed integer successively by 9, taking remainders, then sorting the three indicated pairs of lists at each of the sixteen positions. For example, for the first letter of the 5-tile the decoded digits are $(6,8,0,1)$, $(5,1,2,8)$, $(0,2,3,0)$. The third identity makes the second valid across every seam: only the preceding last or the following first two positions can be queried across a cut.
+
+Above second residue $t$, the first coordinate uses rotations 0,1 from $t$ and rotation 2 from $t-1$. Its first residues therefore give the first union. For $z-x+y+u$ above second residue $t+1$ the same two rotations come from $t$, but rotation 2 comes from $t+2$ because the displaced coordinate is now subtracted. Its first residues give the second union. For $z+x-y-u$ above $-t-1$ the analogous second residues are $-t-1$ in rotations 0,1 and $-t+1$ in rotation 2; the third union applies. Rotating all three coordinates and adding $(3,0)$ to $z$ permutes our multiset (three rotations add $(0,0)$). Thus cyclic rotations of each tested form are also bijections, since translation by a fixed element preserves bijectivity. The remaining two forms have equal signs. Their second residues are $\pm(3t+1)$, bijective in $t$. At given $t$ their first residues cover each class modulo 3 by the first identity, and the three rotations add $0,3,6$ to each representative. This proves all eleven conditions.
+
+\section*{Finite powers of three}
+For $v=81,243$ use the seed lists below. For each $(a,b,c,d)$ put into the list of quadruples
+\[
+ (a,b,c;d),\quad(b,c,a;d+v/3),\quad(c,a,b;d+2v/3)
+\]
+in $\cyc v$. The displayed rotations act within a single order: each turn shifts the fourth entry by $v/3$. A separate comparison relates the tables at successive orders. Expand Lu's order-27 Table 3 by the reflection and rotations of Example 4.5, and expand the order-81 seeds by the rotations above. Reduce each listed order-81 seed modulo 27: 18 match expanded quadruples in order, and the other nine match after interchanging only the second and third entries. For the order-243 seeds modulo 81 the counts are 54 and 27. In both comparisons the fourth entry retains its label and reduced value, and each expanded lower quadruple is matched once. This correspondence describes the tables, not a search procedure or an ordered lifting theorem. Here is a reproducible cardinality calculation on the listed integers: for each output compute $(R_1,\ldots,R_4;w)$ as above, and, for $i<j$ and $h=0,1$, mark the residue
+\[
+ R_j-R_i+h(\mathbf 1_{j\ge3}-\mathbf 1_{i\ge3})w \pmod v.
+\]
+Mark $w\bmod v$ in a separate list. In the order (adder, six unshifted pairs, six shifted pairs) the numbers of distinct marks are respectively $81$ in all thirteen lists and $243$ in all thirteen lists. This is finite integer substitution on 27 and 81 seeds; the accompanying checker implements the displayed calculation. Since exactly $v$ entries are marked in each list counting multiplicity, none repeats.
+
+\section*{Combining the orders}
+Lu's Example 4.5 and Table 3 give cyclic orders 27 and 45. For any $m>1$ relatively prime to 6, use columns $(0,t,2t,3t)$ in $\cyc m$ with adder $t$. The shifted slopes are $0,1,3,4$; all nonzero pair differences of slopes in either list have absolute value at most 4 and hence are units. Existence for these orders is already part of Lu's Corollary 4.4.
+
+If orders $a,b$ are available, Lu's Lemma 2.3 gives cyclic order $ab$ without a coprimality condition. Explicitly lift each five-entry column (including its adder) modulo $a$ arbitrarily to $\cyc{ab}$, and add $a$ times each column modulo $b$ to it. For any tested integral linear form the latter values traverse the kernel of reduction modulo $a$ once. The former values select all quotient classes once, so the lifted form covers the full group once.
+
+Write $v=3^e m$, $\gcd(m,6)=1$. If $e=2$, then $m\ge5$ since $v>9$, so the word construction suffices. If $e\ge3$, write $e=3k+r$ with $k=\lfloor(e-3)/3\rfloor$ and $3\le r\le5$. Use order $3^r$, take $k$ additional factors of 27, and append $m$ only if $m>1$. This includes $m=1$ and $k=0$. Conversely 81, 243 and each required prime case lie in the asserted domain, verifying the reduction's necessary direction as well.
+
+\section*{Seed data}
+{\small\begin{verbatim}
+order 81
+(54, 53, 28, 27)  (55, 80, 0, 36)  (26, 27, 1, 45)
+(56, 37, 30, 62)  (57, 64, 29, 44)  (10, 2, 3, 26)
+(52, 24, 44, 19)  (17, 51, 79, 28)  (78, 25, 71, 37)
+(58, 74, 35, 60)  (62, 20, 31, 15)  (47, 4, 8, 51)
+(23, 19, 61, 21)  (7, 46, 77, 57)  (73, 50, 34, 12)
+(60, 12, 22, 35)  (76, 39, 6, 44)  (66, 33, 49, 53)
+(21, 59, 15, 46)  (42, 5, 48, 55)  (32, 75, 69, 64)
+(9, 41, 38, 55)  (11, 14, 63, 37)  (68, 36, 65, 19)
+(45, 13, 43, 80)  (40, 70, 18, 62)  (16, 67, 72, 17)
+
+order 243
+
+(54, 134, 109, 27)  (215, 190, 135, 216)  (28, 53, 216, 0)
+(217, 242, 81, 198)  (80, 0, 136, 225)  (162, 161, 55, 90)
+(26, 189, 82, 126)  (27, 1, 107, 153)  (163, 108, 188, 18)
+(56, 111, 118, 62)  (199, 30, 137, 89)  (192, 218, 37, 35)
+(219, 29, 64, 125)  (226, 110, 138, 71)  (191, 57, 145, 179)
+(91, 83, 3, 26)  (164, 165, 10, 215)  (84, 2, 172, 242)
+(133, 105, 125, 181)  (186, 52, 206, 208)  (44, 214, 24, 235)
+(179, 79, 51, 28)  (213, 160, 17, 217)  (241, 98, 132, 82)
+(240, 233, 106, 37)  (187, 71, 78, 145)  (152, 159, 25, 172)
+(139, 155, 35, 60)  (74, 197, 220, 6)  (116, 236, 58, 33)
+(143, 182, 31, 96)  (20, 224, 112, 123)  (193, 62, 101, 150)
+(47, 166, 89, 51)  (4, 170, 128, 78)  (8, 85, 209, 186)
+(104, 100, 223, 102)  (181, 185, 142, 48)  (61, 23, 19, 237)
+(169, 158, 127, 57)  (208, 239, 88, 165)  (77, 7, 46, 192)
+(235, 115, 131, 12)  (50, 34, 154, 201)  (196, 73, 212, 66)
+(141, 174, 103, 197)  (93, 184, 222, 224)  (22, 12, 60, 89)
+(76, 201, 6, 125)  (39, 157, 168, 71)  (87, 238, 120, 17)
+(228, 114, 211, 215)  (195, 49, 147, 242)  (130, 33, 66, 107)
+(183, 140, 15, 208)  (59, 102, 177, 235)  (96, 21, 221, 19)
+(204, 5, 210, 136)  (167, 48, 123, 1)  (129, 86, 42, 190)
+(194, 69, 237, 226)  (75, 150, 32, 10)  (231, 113, 156, 199)
+(90, 203, 119, 55)  (122, 200, 9, 163)  (38, 41, 171, 109)
+(173, 63, 14, 199)  (95, 225, 11, 64)  (144, 92, 176, 91)
+(230, 65, 36, 19)  (117, 146, 149, 46)  (227, 68, 198, 235)
+(207, 124, 13, 80)  (175, 205, 126, 26)  (43, 45, 94, 134)
+(40, 99, 232, 62)  (70, 180, 202, 89)  (18, 121, 151, 35)
+(97, 234, 148, 17)  (229, 153, 178, 206)  (72, 16, 67, 71)
+\end{verbatim}}
+\begin{thebibliography}{1}
+\bibitem{Lu} X.-N. Lu, Orthogonal arrays $\mathrm{OA}(3,6,v)$ exist for all odd $v\ge5$, arXiv:2612.20554v1 (2026), especially Secs.~2--3 and Problem 4.6.
+\end{thebibliography}
+\end{document}
