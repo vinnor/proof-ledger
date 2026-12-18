@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An exact recurrence and a cube-root diameter deficit for Fibonacci-run graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every dimension we determine the intrinsic diameter\\
+by a polynomial-size integer recurrence. Moreover its deficit from the dimension has sharp order $n^{1/3}$. The recurrence does not enumerate vertices or pairs. It gives an algorithmic exact value, not a closed form, a leading constant, or a classification of extremizers.
+\end{abstract}
+Write $N=n+2$. A word $u$ of length $n$ is a vertex if in $u00$ every maximal one-run is followed by strictly more zeros than its length. Adjacency means changing one bit; write $D(n)$ for the diameter, including $D(0)=0$. Our target is Question~4.8 of Wei--Yang~\cite[p.~19]{WeiYangPreprint}, not the earlier proposed formula of E\u{g}ecio\u{g}lu--Ir\v{s}i\'{c}~\cite[Section~5, Eq.~(7)]{EI} which Wei--Yang refuted~\cite{WeiYangJournal}. Wei--Yang introduced distance barriers, stated a sum-minus-largest thickness correction to Hamming distance, and used barriers in examples and diameter lower bounds~\cite[Example~3.1, Lemmas~3.3--3.4 and 3.6, Corollary~3.5, and Section~4]{WeiYangPreprint}. We derive the matching formula directly using endpoint deletion~\cite[proof of Proposition~7.1]{EI}, without claiming priority for pairwise distance formulas. Our contribution is the polynomial-size maximization over all pairs by a synchronized prefix recurrence and the separate two-sided order of the deficit. The cyclic Mersenne diameter formula does not determine this linear graph~\cite[Sections~1--2 and Theorem~4.5]{Mersenne}. For an upper bound on the deficit (a lower bound on $D(n)$), we use earlier alternating complementary growing blocks and terminal fill~\cite[Lemma~5.1 and Theorem~5.3]{EI} and adapt repeated-barrier constructions~\cite[Lemmas~3.8 and 3.10 and Examples~4.6--4.7]{WeiYangPreprint}, tuning $t,h,L$ and using trains at both ends, with overlap only at the first. The opposite deficit inequality is proved separately.
+
+\section{Saved bits}
+Regard runs of ones as intervals of positions. For two words form a bipartite graph on their runs, with an edge for each nonempty intersection, weighted by its length. Let $M$ be the maximum weight of a matching (the empty matching is allowed). Padding with zeros changes neither weights nor intersections.
+\begin{lemma}
+For vertices $u,v$ the distance is $|u|_1+|v|_1-2M$.
+\end{lemma}
+\begin{proof}
+No interior bit of a one-run can be deleted: the new singleton zero separating two nonempty runs would have to exceed the length of the left run. On any path, positions continuously equal to one in the same initial run must end in the same final run. Indeed, between any two of these positions, the first deletion, if any, would be interior. Reversing the path gives the converse run constraint. Hence continuously retained ones lie on edges forming a matching and number at most $M$. Each initially or finally one position contributes one change per such endpoint unless continuously retained: in particular a nonretained common one must change at least twice. This gives the lower bound.
+
+For a maximizing matching, retain the entire interval of each selected overlap. From either word we can delete to exactly these intervals by trimming one-run endpoints (or deleting the whole unselected run). Either endpoint deletion shortens a positive run and lengthens adjacent zero space, or removes a singleton joining zero spaces, so validity persists. Each run contains at most one interval to preserve. Concatenate the two deletion paths, reversing the second. This achieves the bound.
+\end{proof}
+
+\section{Exact diameter recurrence}
+For prefixes (not required to be complete vertices) let $F_j$ be the maximum matching weight for the first $j$ positions. Prefixes are truncated at the right edge when computing this quantity, and $F_0=0$. The recurrence below never needs to store a string or an absolute $F_j$.
+
+For each of two rows carry a pair $(r,a)$, initially $(0,0)$. Positive $r$ is the current suffix length in ones; negative $r$ means $-r$ further mandatory zeros; $r=0$ means ready. The second field vanishes when $r\le0$. A one-row preliminary transition, with output bit $x$, new length/debt $p$, and provisional register $c$, is
+\[
+\begin{array}{c|c|c|c}
+x&\text{allowed}&p&c\\\hline
+0&\text{always}&-r\ (r>0),\quad\min(0,r+1)\ (r\le0)&0\\
+1&r\ge0&r+1&a\ (r>0),\quad0\ (r=0).
+\end{array}
+\]
+For the other row use output $y$ and provisional fields $(q,e)$. Set
+\[
+g=\begin{cases}
+\max(0,\min(p,q)-\max(c,e)),&x=y=1,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+The new joint state is $((p,c+g),(q,e+g))$, and the transition adds $x+y-2g$ to the score. Start with only the all-zero state of score zero. For $n$ rounds take the maximum incoming score per state, treating missing entries as $-\infty$. Finally return the largest score with both first fields in $\{-2,-1,0,1\}$.
+\begin{theorem}
+The returned integer is exactly $D(n)$ for every $n\ge0$. The recurrence uses $O((n+1)^5)$ integer operations and $O((n+1)^4)$ words of $O(\log(n+2))$ bits.
+\end{theorem}
+\begin{proof}
+The first field checks legality: when $r>0$ ones end, the first zero still leaves $r$ zeros due. After the $n$ free bits the specified terminal condition is exactly that two forced zeros complete all obligations. The matching score cannot decrease as the two prefixes grow.
+
+If a live one-run began at position $i$, its register after round $j$ will equal $F_j-F_{i-1}$. At a provisional step to $j+1$, the registers for the new live runs therefore record differences from $F_j$, including zero at a new run. Without a common one no matching changes. With a common one the only growing or new edge is the overlap of the two current runs, of new weight $w=\min(p,q)$. Let $i_*$ be the earlier of their starting positions. The best matching using this edge has weight $w+F_{i_*-1}$. Indeed every compatible edge has its entire intersection before $i_*$, since from $i_*$ onward at least the earlier current run is continuously present. Conversely, a matching on that earlier prefix uses neither current run, and every edge weight in it is already final: at least its run on the earlier-starting row ended before $i_*$. Thus the best weight at the new step is $\max(F_j,w+F_{i_*-1})$: ignoring the changed edge cannot improve upon $F_j$, and the old optimum remains attainable or improvable. Since $F_j-F_{i_*-1}=\max(c,e)$, the increment is exactly $g$. Updating the registers proves the invariant by induction. The accumulated score is consequently the sum of the prefix weights minus twice the prefix matching optimum. Future transitions depend only on the four fields, so retaining the maximum is lossless. The lemma identifies the maximum terminal score with the diameter. Each field has $O(n+1)$ choices, with at most four successors per joint state, proving the bounds (e.g. with indexed arrays).
+\end{proof}
+
+\section{Sharp order of the extremal deficit}
+\begin{theorem} $n-D(n)=\Theta(n^{1/3})$ as $n\to\infty$. More explicitly, for $N=n+2\ge64$,
+\[
+ (N/12)^{1/3}\le N-D(n)\le 6\lfloor N^{1/3}\rfloor+2 .
+\]
+\end{theorem}
+\begin{proof}
+For any pair of padded words $X,Y$, of distance $d$ between their unpadded labels, write $B_X=N-2|X|_1$, similarly $B_Y$, and $K=N-d$. In a row the initial zeros and all excesses of zero-run lengths over preceding one-run lengths sum to $B_X$. Hence its number of one-runs $r_X\le B_X$. By the distance lemma,
+\[
+B_X+B_Y+4M=2K.
+\]
+In particular $K\ge1$ for $N\ge2$: each nonempty row has positive excess, including the all-zero row.
+Let $H$ count all common ones. Every nonempty overlap begins at a distinct run start (possibly simultaneous in the two rows), so there are at most $r_X+r_Y$ overlaps. Each has weight at most $M$. Therefore
+\[
+ H\le (2K-4M)M\le K^2/4.
+\]
+At every prefix, the signed imbalance (ones minus zeros) in row $X$ is at least $-B_X$: initial zeros and successive complete blocks incur only the excesses just counted, and within a block the minimum is at an endpoint. At the end of a one-run of length $L$ the imbalance is at least $L-B_X$. But the sum of both prefix imbalances is twice the difference between the counts of common ones and common zeros, at most $2H$. Thus $L\le B_X+B_Y+2H\le 2K+K^2/2$. Counting the ones in row $X$ now gives
+\[
+N=2|X|_1+B_X\le 4K(2K+K^2/2)+2K\le12K^3.
+\]
+The same bound holds for a diametral pair.
+
+For the reverse inequality take $t=\lfloor N^{1/3}\rfloor\ge4$ and choose integers $h,s$ by
+\[
+N=(t+2)h+(t+1)(t+2)/2+s,\qquad 0\le s<t+2 .
+\]
+Here $h\ge1$ since $N\ge t^3$ and $t\ge4$. Put $L=h+t+1+s$. For $m=(2t+1)a+b$, $0\le b\le2t$, define the length-$m$ train $T_m=(1^t0^{t+1})^a0^b$. Form two rows in the following simultaneous blocks:
+\begin{itemize}
+\item Initial block of length $h$: row A has all ones, row B has $T_h$.
+\item For $i=1,\dots,t$ use complementary constant blocks of length $h+i$, row B having the ones for odd $i$ and row A for even $i$.
+\item Terminal block of length $L$: the row with ones in the preceding block takes all zeros; the other takes $T_L$.
+\end{itemize}
+Their total length is $h+\sum_{i=1}^t(h+i)+L=N$. Every long run is followed by a zero block at least one longer (including the last). Both trains have a trailing zero block if they contain any ones, and are otherwise all zero. The trains abut no other ones without intervening zeros: the initial train ends in zeros, and the final train follows a zero block. Both rows end in at least two zeros, since $L\ge2$ and $t+1\ge2$. They therefore represent vertices. The only overlaps occur in the initial block, all incident with the same run in A; hence $M\le t$.
+Set $E(m)=m-2|T_m|_1=a+b$. Counting the constant complementary blocks with the distance lemma gives
+\[
+N-d=(L-h)/2+(E(h)+E(L))/2+2M.
+\]
+Now $L-h\le2(t+1)$ and $h<(t+1)^2$ by $N<(t+1)^3$. Hence $L\le(t+1)(t+3)\le(t+1)(2t+1)$, so $E(h),E(L)\le3t+1$. Substitution gives $N-d\le6t+2$. Removing the fixed shift $N-n=2$ proves the stated order of the deficit.
+\end{proof}
+
+\paragraph{Scope and checks.}
+This is an exact algorithmic answer to Question 4.8 and a two-sided asymptotic order result. No closed expression, optimal leading coefficient, or structural description of all diameter pairs is asserted. The accompanying integer verifier compares the recurrence with the finite diameters through 30 in E\u{g}ecio\u{g}lu--Ir\v{s}i\'c, \emph{Fibonacci-run graphs I}, Fig.~4, checks pair distances by induced-graph breadth-first searches, and tests the construction. None of these tests substitutes for an all-dimension argument.
+\begin{thebibliography}{9}
+\bibitem{EI}
+\"O.~E\u{g}ecio\u{g}lu and V.~Ir\v{s}i\'{c},
+\emph{Fibonacci-run graphs I: Basic properties},
+Discrete Applied Mathematics 295 (2021), 70--84.
+\href{https://doi.org/10.1016/j.dam.2021.02.025}{DOI: 10.1016/j.dam.2021.02.025}.
+
+\bibitem{WeiYangPreprint}
+J.~Wei and Y.~Yang,
+\emph{On a conjecture of E\u{g}ecio\u{g}lu and Ir\v{s}i\'{c}},
+\href{https://arxiv.org/pdf/2401.14610v1}{arXiv:2401.14610v1} (2024).
+An author manuscript is also available at
+\href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4868476}{SSRN 4868476}.
+
+\bibitem{WeiYangJournal}
+J.~Wei and Y.~Yang,
+\emph{On a conjecture of E\u{g}ecio\u{g}lu and Ir\v{s}i\'{c}},
+Discrete Applied Mathematics 366 (2025), 92--105.
+\href{https://doi.org/10.1016/j.dam.2025.01.020}{DOI: 10.1016/j.dam.2025.01.020}.
+
+\bibitem{Mersenne}
+J.~Wei and Y.~Yang, \emph{Associated Mersenne graphs},
+\href{https://arxiv.org/pdf/2407.08237v1}{arXiv:2407.08237v1} (2024);
+Graphs and Combinatorics 41 (2025), Article 73,
+\href{https://doi.org/10.1007/s00373-025-02936-3}{DOI: 10.1007/s00373-025-02936-3}.
+\end{thebibliography}
+\end{document}
