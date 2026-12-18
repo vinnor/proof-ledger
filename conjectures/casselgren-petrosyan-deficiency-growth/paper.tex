@@ -1,0 +1,168 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Linear growth of both degree-extremal local deficiencies}
+\author{}
+\date{}
+\begin{document}\maketitle
+For a proper edge coloring by positive integers, define the ordinary
+local cost at a vertex as the number of absent integers between its
+least and greatest incident colors. Its weak cost is the longest run
+of such absent integers, zero if none. The costs of isolated vertices
+are zero. Each graph invariant is the minimum, independently for each
+cost, of the maximum vertex cost over proper colorings. Unused
+colors can always be compressed away without increasing either cost.
+Let $L(D)$ and $W(D)$ denote respectively the largest ordinary and weak
+invariants of finite simple graphs of maximum degree exactly $D$.
+
+\paragraph{Scope and earlier bounds.}
+We use the ordinary, noncyclic color order. The local conventions are
+those of Casselgren--Petrosyan~\cite[\S1]{CP}: filling all internal
+holes by distinct pendant colors is equivalent to the ordinary local
+cost. If the same number of pendants is required at every vertex,
+any excess can be filled by consecutive colors beyond the palette,
+or by a consecutive block at an isolate. The paper already notes
+the comparison of weak and ordinary cost and the bound
+$\Delta-\delta+1$ for the latter; isolates may be removed for this bound.
+No claim is made about sharp constants, smallest examples, the analogous
+question parametrized by graph order, or the triples in Problem~6.2.
+
+\paragraph{Theorem.}
+For every integer $D\ge512$,
+\[
+ D/512\ \le W(D)\ \le L(D)\ \le D .
+\]
+In particular both orders asked for in Casselgren--Petrosyan,
+\emph{Local measures of interval edge-uncolorability}, Problem~6.1
+(arXiv:2609.15873v1), are $\Theta(D)$.
+
+\paragraph{Relation to earlier lower bounds.}
+Casselgren--Petrosyan~\cite[Theorem~5.4 and Corollary~5.5]{CP}
+already obtain ordinary linear growth. Fixing $p>2$ in the Hertz
+graph of degree $pq$ and adjoining a disjoint $D$-star for
+$q=\lfloor D/p\rfloor$ gives the result at every sufficiently large
+exact degree $D$: restricting any coloring to the Hertz component
+preserves its vertex palettes. The displayed weak subscript in their
+Proposition~5.1 is inconsistent with its ordinary-cost proof and with
+Proposition~5.2 on the symmetric rosettes. Their Theorem~5.6 and
+Corollary~5.7 already give weak lower bounds by comparing extreme
+apex colors along tree paths. Applying Theorem~5.6 to balanced binary
+trees with $D$ leaves gives $\Omega(D/\log D)$: split the leaf budget
+as evenly as possible at each fork; the incident-edge count along
+any path is $O(\log D)$ and the resulting apex has degree $D$.
+This is a consequence of their criterion, not an asymptotic
+stated there or an upper bound for the actual weak cost.
+
+The extreme-spoke comparison along a path goes back to
+Giaro--Kubale--Ma{\l}afiejski~\cite[\S4, Theorem~4.1;
+\S5, Theorem~5.1 and Figure~6]{GKM} for ordinary missing colors
+and total deficiency. Petrosyan--Khachatrian~\cite[\S\S2.3--2.4,
+Theorems~11 and~14]{PK} use leaf and subdivision apexes with tree
+or shortest paths to obstruct interval colorability. The proof here
+uses the crossing edge between extreme rank blocks of a bounded-degree
+base instead of following a path between the two global extremes.
+
+\paragraph{A bounded-degree base.}
+The extreme-block crossing is the bandwidth device of
+B\"ottcher--Pruessmann--Taraz--W\"urfl~\cite[Introduction;
+Proposition~7 and \S3.3]{BPTW}; their application is to the base's
+vertex bandwidth, not to its cone's weak deficiency. The independent
+permutation model appears in Hoory--Linial--Wigderson's
+account~\cite[\S7.2.1]{HLW} of Broder--Shamir's theorem. The
+all-size bound with the constants below is shown directly.
+
+For every integer $n\ge20$ there exists a simple graph $H$ on $n$
+vertices of maximum degree at most $64$ such that any two disjoint
+sets of exactly $s=\lfloor n/4\rfloor$ vertices have an edge between
+them. To see this, independently sample $32$ uniform permutations on
+the vertex set. Join each vertex $v$ to each of its images; forget
+orientation, discard loops and merge repeated edges. Each permutation
+contributes at most two incidences per vertex. For fixed disjoint
+$s$-sets $A,B$, one permutation maps no vertex of $A$ to $B$ with
+probability
+\[
+ \frac{\binom{n-s}{s}}{\binom ns}
+ =\prod_{i=0}^{s-1}\left(1-\frac{s}{n-i}\right)
+ \le e^{-s^2/n}.
+\]
+An edge is present whenever any of the permutations maps some vertex
+of $A$ into $B$; since $A,B$ are disjoint this cannot be a loop.
+There are at most $3^n$ choices of an ordered disjoint pair, by
+three-way membership. Since $s\ge n/5$, the probability some pair
+has no edge is at most $(3e^{-32/25})^n<1$. This proves existence
+for every indicated $n$ without restrictions on parity.
+
+\paragraph{Spoke colors.}
+Set $n=D\ge512$. Add one new vertex $z$ adjacent to every vertex
+of such a base $H$, retaining the edges of $H$. The resulting simple
+graph has maximum degree exactly $D$, since $d(z)=D$ and all other
+degrees are at most $65$. Given any proper coloring $f$ of this graph,
+let $k$ be its maximum weak cost. Consecutive entries of any sorted
+incident palette differ by at most $k+1$. Thus the span (greatest
+minus least) of the palette at a base vertex is at most $64(k+1)$.
+Write $a_v=f(zv)$. These $n$ labels are distinct by properness at
+$z$. For every base edge $uv$, its color belongs to both endpoint
+palettes, so
+\[
+ |a_u-a_v|\le |a_u-f(uv)|+|f(uv)-a_v|\le128(k+1).
+\]
+In increasing order of spoke labels take the first $s$ and last $s$
+base vertices. They have an edge $uv$ between them. The labels are
+distinct integers, so the difference between those on this edge is
+at least the rank difference $n-2s+1\ge n/2$. Consequently
+$k\ge D/256-1\ge D/512$. The coloring was arbitrary, proving the
+bound for the weak minimum itself.
+
+\paragraph{Upper bounds and comparison.}
+For each fixed coloring the longest run cannot exceed the total
+missing count. Applying this to a coloring minimizing the ordinary
+maximum proves $W(D)\le L(D)$ after taking maxima over graphs;
+the two minimizing colorings are not assumed the same. By Vizing's
+theorem~\cite{Vizing} a finite simple graph of maximum degree $D$ has a proper
+edge coloring in $\{1,\ldots,D+1\}$. At a nonisolated vertex at least
+one color is present, so at most $D$ colors are missing within its
+palette span. This proves $L(D)\le D$ and completes the proof.
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{CP}
+C.~J. Casselgren and P.~A. Petrosyan,
+\emph{Local measures of interval edge-uncolorability},
+arXiv:2609.15873v1, 2026.
+
+\bibitem{GKM}
+K.~Giaro, M.~Kubale, and M.~Ma{\l}afiejski,
+\emph{On the deficiency of bipartite graphs},
+Discrete Applied Mathematics \textbf{94} (1999), 193--203.
+DOI: 10.1016/S0166-218X(99)00021-9.
+
+\bibitem{PK}
+P.~A. Petrosyan and H.~H. Khachatrian,
+\emph{Interval non-edge-colorable bipartite graphs and multigraphs},
+Journal of Graph Theory \textbf{76} (2014), 200--216.
+DOI: 10.1002/jgt.21759; arXiv:1301.3811v2.
+
+\bibitem{BPTW}
+J.~B\"ottcher, K.~P. Pruessmann, A.~Taraz, and A.~W\"urfl,
+\emph{Bandwidth, expansion, treewidth, separators and universality
+for bounded-degree graphs},
+European Journal of Combinatorics \textbf{31} (2010), 1217--1227.
+DOI: 10.1016/j.ejc.2009.10.010; arXiv:0910.3014.
+
+\bibitem{HLW}
+S.~Hoory, N.~Linial, and A.~Wigderson,
+\emph{Expander graphs and their applications},
+Bulletin of the American Mathematical Society \textbf{43} (2006),
+439--561. DOI: 10.1090/S0273-0979-06-01126-8.
+
+\bibitem{Vizing}
+V.~G. Vizing,
+\emph{On an estimate of the chromatic class of a $p$-graph},
+Diskret. Analiz \textbf{3} (1964), 25--30 (Russian).
+English translation: Appendix A.1 in M.~Stiebitz, D.~Scheide,
+B.~Toft, and L.~M. Favrholdt, \emph{Graph Edge Coloring}, Wiley, 2012.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
