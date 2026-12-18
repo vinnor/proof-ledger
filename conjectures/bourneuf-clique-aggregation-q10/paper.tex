@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Width-uniform clique aggregation from a contraction sequence}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+We answer \href{https://arxiv.org/abs/2612.27179v1}{Open Question 10}
+in Bourneuf, Crane, McKellips, Sullivan and Thomass\'e,
+\emph{Clique Aggregation in Hereditary Graph Classes} (v1, p.~9).
+The output is an actual family in the sense of their Definition~1 (p.~1),
+not an oracle for a single clique or a result about strong aggregation.
+The clique aggregation problem was introduced by Alon et al.,
+\href{https://arxiv.org/abs/2512.03960v1}{\emph{Aggregating maximal cliques
+in real-world graphs}} (VLDB 2026), whose general construction gives
+quasi-polynomial bounds, not the width-uniform bound here.
+
+For context, the neighbourhood-complexity bound of Bonnet, Foucaud,
+Lehtil\"a and Parreau (\href{https://doi.org/10.1016/j.ejc.2023.103772}{Theorem~1})
+gives bounded VC-dimension for each fixed twin-width bound: a shattered set
+has exponentially many distinct traces, whereas their bound is linear in
+the size of the set for fixed width. Thus Bourneuf et al.,
+Theorem~6 and Corollary~13, already give polynomial-size aggregators,
+even uniformly strong ones, for each fixed width class. Bourneuf et al.\ also give a polynomial-time algorithm for cographs in Section~7.
+A separate fixed-class route is the strong Erd\H{o}s--Hajnal property of
+graphs of bounded twin-width (Bonnet et al.,
+\href{https://arxiv.org/abs/2007.14161v2}{\emph{Twin-width III}},
+Theorem~20). It implies the dense Erd\H{o}s--Hajnal hypothesis of
+Bourneuf et al., Theorem~8, which also gives polynomial-size aggregators
+for each fixed width class. Their proof in Section~5.2 (pp.~28--29)
+already branches on an anticomplete pair or uses a dense set to pad
+small sets. Here the two cases are organized by balanced partitions of
+the supplied sequence, leading to a width-independent time exponent.
+The issue here is not whether a fixed class has polynomial-size
+aggregators. We give an explicit ordinary aggregator from a supplied
+sequence in time $f(k)n^{g(1/\varepsilon)}$, with no width dependence
+in the exponent.
+\begin{theorem}
+For every $0<\varepsilon<1$, given an $n$-vertex simple graph and a contraction sequence of width at most $k$, one can explicitly output a family of vertex sets containing every clique as a subset of some member, each member $X$ spanning at least $(1-\varepsilon)\binom{|X|}{2}$ edges. The time is $f(k)n^{g(1/\varepsilon)}$ for computable functions $f,g$ (with the trivial empty graph treated separately).
+\end{theorem}
+For $\varepsilon\ge1$ the family $\{V(G)\}$ suffices.
+\begin{proof}
+In a partition, call a pair of distinct parts black if the bipartite graph is complete, white if empty, and red otherwise. A contraction sequence starts with singletons, merges two parts per step, and has width bounded by the maximum red degree of any part at any step. Restricting the original sequence to an induced subgraph and suppressing vacuous steps gives a sequence of width at most $k$: a new red pair must have been red before restriction.
+
+We use the constructive balanced-sequence theorem of Berg\'e, Bonnet, D\'epr\'es and Watrigant, \emph{Approximating Highly Inapproximable Problems on Graphs of Bounded Twin-Width}, STACS 2023, Sect.~1, p.~10:4 (\href{https://doi.org/10.4230/LIPIcs.STACS.2023.10}{DOI}; see also Bonnet, Geniet, Kim, Thomass\'e and Watrigant, \href{https://arxiv.org/abs/2006.09877v1}{\emph{Twin-width II: Small classes}}, Section~3, Lemma~20, for the underlying versatile-tree construction). Precisely the consequence used is: there is a computable integer $d=d(k)\ge1$ so that, given an $m$-vertex graph with its width-$k$ sequence, for any integer $1\le j\le m$ one can obtain in time bounded by a computable function of the width times a polynomial of absolute degree a partition into $j$ parts with maximum red degree at most $d$ and every part of size at most $dm/j$. There is no lower bound on part sizes. We always rebalance a restriction of the original witness, not a restriction of the width-$d$ output followed by a new width increase.
+
+Set $q=\lceil8/\varepsilon\rceil$, $L=(d+1)(q-1)$, $M=(d+1)^{L+1}$, and $C=q2^{qM}$. Take an integer $b\ge\max(4,C,(dL+1)^2,q)$ and define $B=4qd(d+1)b^2$. All these constants are independent of $n$. At a recursive node let the current graph have $m$ vertices. For $m\le B$ output all its cliques as sets, including the empty clique if needed; this is parameter-only work apart from manipulating original vertex labels. Otherwise construct the balanced partition into $b$ parts, declaring a part heavy iff its size is at least $h=\lceil m/b^2\rceil$. The union of all nonheavy parts has size at most $m/b$: each such part has size strictly less than $m/b^2$.
+
+\medskip\noindent\textbf{Case I: $q$ pairwise black heavy parts exist.}
+Find them by enumeration on the $b$ parts. Choose exactly $h$ vertices of each and let $D$ be their union. Its cardinality $t=qh$ is at least $qm/b^2$. Missing edges in $D$ occur only within its $q$ equal blocks. Their fraction is at most $(h-1)/(qh-1)\le 1/q$.
+
+Now form a second balanced partition into $B$ parts of the same current graph. Enumerate every subset of the parts having no white pair. For each, let $U$ be its union. The parts occupied by any clique are among the enumerated supports, so it suffices to cover each $U$ with a dense output. If $|U|>m/b^2$, output $U$. Indeed a vertex of $U$ lacks neighbors only in its own part and its at most $d$ red neighbors' parts (within $U$). Its missing degree within $U$ is thus at most $d(d+1)m/B$. Since $m>B$ and $|U|>m/b^2>2$, the fraction missing is at most
+\[
+  \frac{d(d+1)m}{B(|U|-1)}
+    \le \frac{2d(d+1)b^2}{B}\le \frac1q.
+\]
+If $|U|\le m/b^2$, output $W=D\cup U$. For $w=|W|\ge t\ge2$, the old missing pairs in $D$ account for at most $1/q$ of the pairs in $W$. At most $w-t$ new vertices occur, so the number of further missing pairs is at most $(w-t)(w-1)$. Their fraction is at most $2(w-t)/w\le 2|U|/t\le2/q$. Hence the missing fraction is at most $3/q<\varepsilon$. This argument covers overlap and does not assume any edges between $D$ and $U$. No recursive call is made in Case I.
+
+\medskip\noindent\textbf{Case II: there are no $q$ pairwise black heavy parts.}
+Enumerate the subsets $S$ of the heavy parts having no white pair. For each, recurse on the union of the parts in $S$ and all nonheavy parts. Every clique survives in a child, by its heavy support. To bound the number of children, consider the red graph on $S$. An independent subset consists of pairwise black heavy parts, so its independence number is at most $q-1$. Its maximum degree is at most $d$. Greedy coloring with $d+1$ colors shows $|S|\le L$. Choosing one vertex per connected component shows that there are at most $q-1$ components. Fix an ordering of the parts and designate one root per component, for example its least part. Each component lies in a radius-$L$ red ball of the full quotient about its root; that ball has at most $M$ parts by the degree bound. Thus with $j$ components there are at most $b^j2^{jM}$ possible supports: list the roots in order and encode each component by a subset of its ball. Including the empty support,
+\[
+  \#\{\text{children}\}\le \sum_{j=0}^{q-1} b^j2^{jM}
+           \le Cb^{q-1}\le b^q .
+\]
+There is no requirement to enumerate supports via this encoding: we can scan all $2^b$ subsets at a parameter-only per-node cost. Each child has at most
+\[
+   Ldm/b + m/b \le m/\sqrt b
+\]
+vertices. Thus recursion terminates and by induction yields the required cover. Every set produced by a child is induced on a subset and retains its density in the original graph.
+
+\medskip\noindent\textbf{Time, including the output.}
+A root-to-node path has at most $1+\log_{\sqrt b} n$ edges (zero-size leaves included). With at most $b^q$ children, the total node count is at most $2b^{2q}\max(1,n^{2q})$. Input restrictions, balancing, retrieving vertex labels, pair testing and writing out sets cost $H(k,q)n^a$ per node for a computable $H$ and an absolute constant $a$: the $2^b,2^B$ enumerations and all work on $m\le B$ can enter this coefficient. If a family without repetitions is desired, concatenate the output bitstrings and remove duplicates in a binary trie, taking time linear in their total length. Thus we have $F(k,q)n^{2q+a}$, with no width dependence in this exponent. To put the coefficient in exactly the requested form rather than leaving joint dependence on both parameters, let $J(s)=\max(2,\max_{0\le i,j\le s}F(i,j))$, using a computable upper bound on $F$ extended to small $q$. Then $F(k,q)\le J(k)J(q)$. For $n\ge2$, $J(q)\le n^{\lceil\log_2J(q)\rceil}$, as desired. One-vertex and empty graphs need no parameter calculations. As usual $\varepsilon$ may equivalently be specified by the integer accuracy $q$; only this accuracy is used.
+\end{proof}
+\end{document}
