@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+
+\title{A global obstruction for prescribed interval edge-coloring deficiencies}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every finite simple graph, the weak local interval edge-coloring
+deficiency is at most the ceiling of half its total deficiency.
+In particular no graph has total, local, and weak local deficiencies
+$(6,5,4)$, respectively. This answers Problem~6.2 of
+Casselgren and Petrosyan in the negative.
+\end{abstract}
+
+\paragraph{Definitions.}
+Use proper edge colorings by integers, with no cyclic identification.
+At a vertex $x$, write the incident colors as $s_1<\cdots<s_r$.
+The holes are the missing integers strictly between the smallest and
+largest incident colors. A gap between successive colors $s_i,s_{i+1}$
+has length $s_{i+1}-s_i-1$. Write $h_f(x)$ for the number of holes
+in coloring $f$, and $w_f(x)$ for the largest gap length. Both costs
+are zero if there are no holes; in particular both are zero at isolated
+vertices and at vertices of degree one. A maximum over no vertices
+is also taken to be zero. Put
+\[
+ D=\min_f\sum_x h_f(x),\qquad
+ L=\min_f\max_x h_f(x),\qquad
+ W=\min_f\max_x w_f(x).
+\]
+Each minimum is taken separately over all proper colorings of the
+graph; there is no common optimizer assumed. A proper coloring exists
+by assigning distinct colors to all edges, and the integer minima are
+attained by well-ordering.
+
+Giaro, Kubale, and Ma{\l}afiejski~\cite{gkm99,gkm01} use the
+sum-of-holes formulation of total deficiency and its pendant-edge
+interpretation. For a fixed coloring each missing color can be filled
+at its original vertex with one new pendant edge, and any interval
+coloring of a pendant extension must fill each internal hole at that
+vertex. This proves the total-deficiency equivalence. For a uniform
+number of added edges at every vertex, spare edges can extend the
+interval beyond an endpoint; at an isolated vertex use any interval
+of the required size. Thus $L$ also agrees with the uniform
+pendant-edge definition of Casselgren and Petrosyan~\cite{cp}, who
+define $W$ and record $W\le L\le D$ in their introduction.
+If a globally contiguous palette is required, replacing the used
+colors by their ranks preserves properness and increases no hole
+count or gap length.
+
+\begin{theorem}
+Every finite simple graph satisfies $W\le \lceil D/2\rceil$.
+\end{theorem}
+\begin{proof}
+Choose a proper coloring $f$ with total hole count $D$ and set
+$t=\lceil D/2\rceil$. If all gaps have length at most $t$, then
+$f$ already proves the bound. Otherwise take a gap of length $g>t$ at
+a vertex $v$, between incident colors $a$ and $a+g+1$. All holes
+outside this gap, at $v$ and elsewhere together, number $D-g$.
+Let $d=g-t$ and $b=a+d$. Then $1\le d\le g$, so $b$ is missing at
+$v$, whereas $a$ occurs there.
+
+Use the bichromatic path exchange described by
+Bouchard, Hertz, and Desaulniers~\cite[\S3.2 and Fig.~2 of the author
+report]{bhd} for the minimum-deficiency problem; see also
+Casselgren and Toft~\cite[\S2]{ct} for the standard interchange.
+The union of the two matchings of colors $a,b$ has maximum degree two,
+and $v$ has degree one in it. Its component through $v$ is therefore
+a path with a distinct other endpoint $u$, even if $b$ is unused
+globally. Interchange $a$ and $b$ on the whole path. Properness is
+preserved. Internal path vertices still have both colors and outside
+vertices are unchanged, so only the two endpoint spectra can change.
+
+At $v$, the color $a$ is replaced by $b$. The right gap now has
+length $g-d=t$. The preceding gap, if there was one, increases by
+$d$ from a length at most $D-g$, so its new length is at most
+$D-g+d=D-t\le t$. All other gaps there are unchanged and bounded
+by $D-g$.
+
+At $u$ exactly one incident color changes by distance $d$. The span,
+the difference between the largest and smallest incident colors,
+increases by at most $d$: every pairwise distance increases by at
+most $d$, and a singleton palette has span zero. The degree $r$ is
+unchanged, and $h_f(u)=s_r-s_1+1-r$ since $u$ has an incident edge.
+The new hole count is at most $h_f(u)+d\le D-g+d=D-t\le t$.
+This bounds every new gap at $u$. All vertices other than the two
+endpoints still have at most $D-g$ holes. The resulting coloring
+therefore has maximum gap length at most $t$, regardless of whether
+it still minimizes the total number of holes.
+\end{proof}
+
+\paragraph{Problem 6.2 and previous results.}
+Problem~6.2~\cite[\S6]{cp} asks whether every positive integer triple
+$k>l>m$ occurs as $(D,L,W)$. If $D=6$ the theorem forces $W\le3$,
+so $(6,5,4)$ cannot occur. This single exclusion answers the yes/no
+question; we do not classify the realizable triples, address cyclic
+coloring, or settle the separate degree-extremal Problem~6.1 or
+Conjecture~6.5.
+
+The rosette lower-bound argument in \cite[Prop.~5.1]{cp} and its
+stated linear consequence concern ordinary local deficiency $L$:
+the display says weak local deficiency, but the proof assumes a bound
+on the ordinary local deficiency and the next proposition gives
+$W=1$ on the two balanced rosette families, incompatible with the
+display's weak reading there. The generalized Hertz examples in
+\cite[Thm.~5.6 and Cor.~5.7]{cp} do give earlier weak local
+lower bounds. Those family results are distinct from the present
+upper comparison between $W$ and the total deficiency of the same
+arbitrary graph. The alternating exchange is not new; the proof
+uses the hole budget outside the long gap to select and bound a
+particular exchange.
+
+There are also earlier upper bounds on restricted classes.
+Casselgren and Petrosyan~\cite[\S1]{cp} point out that the proof of
+Khachatrian~\cite[Thm.~1]{kh} yields $W\le1$ for outerplanar graphs.
+Khachatrian's term \emph{gap number} means $L$, not $W$, and the theorem
+does not state that all outerplanar graphs have $L\le1$.
+Casselgren, Ma{\l}afiejski, Pastuszak, and
+Petrosyan~\cite[Prop.~3.3 and Thm.~3.4]{cmpp} prove near-interval
+colorability for graphs of maximum degree at most four and for
+Class~1 graphs ($\chi'=\Delta$) of maximum degree at most five with
+no vertex of degree three, respectively. Their near-interval
+colorings give $L\le1$ and hence $W\le1$ on these classes.
+These results give the comparison in the theorem on their
+respective classes: $D=0$ forces $W=0$, while for $D\ge1$ we have
+$\lceil D/2\rceil\ge1$.
+
+\paragraph{Computational checks.}
+The accompanying Python verifier tests the local exchange on all
+proper partial five-colorings of the labeled complete graph $K_4$
+(uncolored pairs are absent edges). It tests that a two-edge exchange
+works on a specified example and rejects its attempted single-edge
+recoloring as improper. It checks the numerical inequality excluding
+$(6,5,4)$ separately. These finite checks do not enumerate possible
+triples, compute the graph minima for arbitrary graphs, or replace
+the proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cp}
+C.~J. Casselgren and P.~A. Petrosyan,
+\emph{Local measures of interval edge-uncolorability},
+arXiv:2609.15873v1 (2026), \S\S1--2,~5--6.
+
+\bibitem{gkm99}
+K.~Giaro, M.~Kubale, and M.~Ma{\l}afiejski,
+\emph{On the deficiency of bipartite graphs},
+Discrete Applied Mathematics \textbf{94} (1999), 193--203,
+Definitions~2.1--2.2.
+
+\bibitem{gkm01}
+K.~Giaro, M.~Kubale, and M.~Ma{\l}afiejski,
+\emph{Consecutive colorings of the edges of general graphs},
+Discrete Mathematics \textbf{236} (2001), 131--143.
+
+\bibitem{bhd}
+M.~Bouchard, A.~Hertz, and G.~Desaulniers,
+\emph{Lower bounds and a tabu search algorithm for the minimum
+deficiency problem}, Journal of Combinatorial Optimization
+\textbf{17} (2009), 168--191.
+DOI: \texttt{10.1007/s10878-007-9106-0}.
+Author report G--2007--14, \S3.2 and Fig.~2.
+
+\bibitem{ct}
+C.~J. Casselgren and B.~Toft,
+\emph{One-sided interval edge-colorings of bipartite graphs},
+Discrete Mathematics \textbf{339} (2016), 2628--2639, \S2.
+
+\bibitem{kh}
+H.~H. Khachatrian, \emph{Deficiency of outerplanar graphs},
+Proceedings of the Yerevan State University, Physical and
+Mathematical Sciences \textbf{51} (2017), no.~1, 22--28.
+DOI: \texttt{10.46991/PYSU:A/2017.51.1.022}.
+
+\bibitem{cmpp}
+C.~J. Casselgren, M.~Ma{\l}afiejski, K.~Pastuszak, and
+P.~A. Petrosyan, \emph{Near-interval edge colorings of graphs},
+Discrete Applied Mathematics \textbf{372} (2025), 23--36.
+DOI: \texttt{10.1016/j.dam.2025.03.011}.
+\end{thebibliography}
+\end{document}
