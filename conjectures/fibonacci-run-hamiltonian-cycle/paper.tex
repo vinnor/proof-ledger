@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\fi
+\usepackage{amsmath,amssymb,geometry,hyperref}
+\geometry{margin=1in}
+\newcommand\Z{\mathcal Z}
+\newcommand\ham{\operatorname{Ham}}
+\title{Cyclic one-bit listings for Fibonacci-run words\\by pumping a finite set of splices}
+\author{}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+The construction uses a known path for each of several disjoint sets of words, but does not join the two ends of the known path for the entire graph. Instead we give twenty explicit finite routing tables, four of which extend to arbitrary lengths. Each extension repeats a width-twelve strip; its effect on the pairing of the cut edges is idempotent after at most one initial transition. The finite tables are embedded as the numerical appendix in the standalone certificate reader \emph{verify.py}. No existence inference from a sample of dimensions, optimization oracle, or unbounded search is required.
+\end{abstract}
+\paragraph{Claim.} For every integer $k\ge1$ put $n=3k+1$. The words $w\in\{0,1\}^n$ such that each maximal run of ones in $w00$ is followed by a strictly longer run of zeros have a cyclic listing without repetition, with exactly one change of bit at each step, including the last.
+\paragraph{Notation and input theorem.} Write $m=n+2$. Let $\Z_s$ consist of all words of length $s$ whose every maximal ones-run is \emph{preceded} by a strictly longer zero-run (including $\epsilon$ for $s=0$). Since all words in $\Z_m$ start with $00$ for $m\ge2$, reversal of $w00$ is a distance-preserving bijection onto $\Z_m$. Let $T_0(s)$ and $T_1(s)$ be the respective length-$s$ prefixes of $0(001)^\infty$ and $(001)^\infty$. We use Theorem 3 of Baril, Kirgizov and Vajnovszki, \emph{Gray codes for Fibonacci $q$-decreasing words}, \href{https://arxiv.org/abs/2010.09505v2}{arXiv:2010.09505v2}: there is a one-bit Hamilton path through $\Z_s$ with ends $T_0(s),T_1(s)$. For $s=0,1,2$ this means the one-vertex path. We do not assume that any such path is cyclic.
+\section*{Paths to splice}
+The first maximal pair of runs in a nonzero word in $\Z_m$ is uniquely $0^a1^b$, $a>b\ge1$, followed by an arbitrary element of $\Z_{m-a-b}$. Use this partition, then refine the two parts with first pair $001$ and $0001$ by precisely the same rule. Thus there are three possible stems $p=\epsilon,001,0001$ of lengths $j=0,3,4$. In stem $p$ we have the singleton $p0^{m-j}$ and, for $d=j+3,\ldots,m$, the cells
+\[
+        p\,0^{d-j-b}1^b\,\Z_{m-d},
+        \quad 1\le b\le h=\lfloor(d-j-1)/2\rfloor .
+\]
+At the empty stem omit rows $d=3,4$, already refined. The threshold $a>b$ and the first maximal runs give disjointness and exhaustion. In each row $d$, if $h\le5$ keep each $b$ as its own group. Otherwise take groups
+\[
+   [1,1],\ [2,2],\ [3,h-2],\ [h-1,h-1],\ [h,h].
+\]
+Assign the singleton to row $m$, before the groups of that row. Number the resulting blocks in a row by $r=0,1,\ldots$ from left to right, separately for each stem. Thus $r=0$ means the singleton in the final row, even when no ordinary group exists there.
+
+For a group $[a,b]$ in a row, put $s=m-d$, $W(t,i)=p0^{d-j-t}1^t T_i(s)$. If $a=b$ use the pair $(W(a,0),W(a,1))$. If $a<b$ offer two choices, in order $i=0,1$:
+\[
+       (W(a,i),\ W(b,(i+b-a+1)\bmod 2)).
+\]
+Indeed traverse the input path alternately forward and backward as $t$ goes from $a$ to $b$. Between copies the suffix is identical, and one zero of the initial pair becomes a one. This snake supplies the claimed path for either choice. For the special singleton use the pair consisting of its word twice. A port number $u$ indexes the flattened list of offered pairs after deleting repeated words, retaining their first occurrence and numbering from zero. Choices of pairs are unordered when tested, but the numbering is as just defined.
+
+A splice is an edge between ports of two different blocks. If a set of splices gives every block a multiset of two port words equal to an offered pair, and the undirected multigraph on blocks is connected, expanding the chosen paths gives the desired cycle. This follows by traversing a connected graph of degree two, and the singleton convention does not repeat any word. Our graphs have more than two vertices.
+
+\section*{Finite array and its repetition rule}
+The numerical appendix contains one table $E_m$ for each $m=6,9,\ldots,63$. Its header is \emph{@ m c size} followed by pairs of integers $x:y$. Decode a port $(j,d,r,u)$ from the integer
+\[
+      4\bigl(6(3d+\iota(j))+r\bigr)+u,\qquad
+      (\iota(0),\iota(3),\iota(4))=(0,1,2).
+\]
+There are at most six blocks per stem per row and four distinct ports per block. Tables with $c=0$ apply as written. The four other tables, with $(m,c)=(54,20),(57,20),(60,20),(63,21)$, specify cycles for $M=m+12t$, for \emph{every} $t\ge0$. For each edge in the table, let $z$ be the smaller of its two row numbers; add $12i$ to both row numbers, leaving all other labels unchanged. Include the following copies:
+\[
+\begin{array}{c|c}
+z\le c&i=0\\
+c<z\le c+12&i=0,1,\ldots,t\\
+c+12<z&i=t .
+\end{array}
+\]
+All ports are now read as ports in dimension $M$. This covers all $m\ge6$ divisible by three.
+\section*{Why bounded checks suffice}
+Cut each large table immediately after rows $c$ and $c+12$. The three portions are called left, middle, right. A cut edge has label its pair of ports ordered by increasing row, with that cut's row number subtracted from both row numbers. The two cut-label sets are identical and no edge crosses both cuts (finite table tests below). Hence the rule really glues left, $t+1$ copies of middle, and right along corresponding wires. In particular every block has the same local incidence as its prototype. There are no omitted rows or extra blocks: above row $c$ all stems have $h\ge8$, hence exactly five ordinary groups, and only the final row also has a singleton. Shifting a row by twelve increases $h$ by six, so the parity of the snake length does not change. Left rows have the same available blocks without any shift. No endpoint which acquires extra suffix bits starts with $s<3$ (a finite test below); thus in such rows $T_0,T_1$ are distinct before and after lifting. If only the row shifts, suffix length stays unchanged. The existence of the same port alternatives and their numbering follows: the outer $b$ indices either stay fixed or grow by six per shift, and endpoints belonging to two different $b$ indices remain distinct. The final-row singleton always stays in the final row.
+
+\paragraph{Distance lemma.}
+For a table edge in a copy shifted by $12i$ write $k=t-i$. For left edges only $i=0$ occurs; for right edges only $k=0$ occurs; for middle edges both variables are unrestricted nonnegative integers. To certify Hamming distance one it suffices to test $0\le i\le12$, $0\le k\le1$, with those same restrictions.
+
+Indeed for a growing suffix the base $s\ge3$. Increasing $k$ appends a fixed twelve-symbol period repeatedly. Its phase depends on $s$ and the chosen $T$-index, not on $i$. Therefore tests at $k=0,1$ require the two appended chunks to agree; once equal they add no discrepancies for any $k$. For $k=0$ regard the two words as strings of intervals of constant symbols. Split each fixed stem and tail into single symbols, leaving the two runs of the group prefix intact. If $i$ can grow the group is in a five-group row. Its selected $b$ either stays fixed or increases by $6i$; its zero-run grows by $12i$ or $6i$, respectively. Thus every interval boundary has position $a+bi$, with $0\le a\le m\le63$ and $b\in\{0,6,12\}$. A singleton has just its stem and the remaining zeros and obeys the same boundary condition. The order of all boundaries is constant for $i\ge11$ (two different slopes differ by at least six). The distance is the sum of the overlap lengths of pairs of oppositely labelled intervals. Each such length is affine for $i\ge11$, hence so is the distance. Checking values $i=11,12$ proves the tail identically one, and the earlier values were checked separately. This proves the lemma, without postulating stabilization of the solutions of a search problem.
+
+\paragraph{Connectivity lemma.}
+Cut the wires in each of the three portions. Trace paths between cut ends, rejecting any internal cycle. Number the $N$ cut-edge labels in lexicographic order, comparing the tuples $(j,d-\mathrm{cut},r,u)$ on the earlier side first. The left and right give matchings $A,C$ on $0,\dots,N-1$; the middle gives a matching $B$ on $0,\dots,2N-1$, with the second interface numbered from $N$. To append a middle portion, join $A$ to the first interface of $B$, trace paths, reject cycles, and subtract $N$ from the remaining interface labels: this gives $F(A)$. Closing with the right is permitted exactly when the union of the current matching and $C$ is one alternating cycle. These assertions follow by suppressing degree-two vertices in each chain; a suppressed cycle with no terminals would instead be a separate component.
+
+Here are the actual matchings for the four large tables. Commas separate pairs. In the first and third columns, and in $A'$ below, consecutive digits denote a pair. For the middle column the symbols $\mathrm{a},\ldots,\mathrm{j}$ stand for $10,\ldots,19$.
+\begin{center}\small\begin{tabular}{c|lll}
+$m$&$A$&$B$&$C$\\\hline
+54&05,12,34&01,28,37,45,6b,9a&01,23,45\\
+57&07,14,28,39,56&02,15,3i,4e,67,89,ah,bj,cd,fg&05,17,26,34,89\\
+60&07,16,25,34&05,14,28,3f,67,9e,ad,bc&05,14,23,67\\
+63&01,23,45,68,79&0e,17,2g,36,4i,58,9f,ab,cd,hj&06,17,24,39,58
+\end{tabular}\end{center}
+Applying $F$ fixes $A$ immediately in rows 54,60,63. In row 57 it sends $A$ to $A'=07,19,23,48,56$, fixed thereafter. Each transition is cycle-free internally, and after every positive number of transitions closing with $C$ gives one cycle. This can be checked by tracing these short pair lists. Thus connectivity holds for every repetition, not just for finitely tested graphs.
+
+\paragraph{Finite certificate details.}
+For reproducibility, here are the complete tests on the numerical appendix, also implemented in the independent-of-search reader \emph{verify.py}. For each table scan all pairs and make buckets indexed by block, inserting the port of each occurrence. Check that the two entries in each bucket are an offered pair and every block is represented, that endpoints of each listed splice are in different blocks at word distance one, and that traversing these block edges reaches all buckets. The sizes in order are
+\[
+\begin{split}
+ &8,27,59,101,146,191,236,281,326,371,\\
+ &416,461,506,551,596,641,686,731,776,821.
+\end{split}
+\]
+For each pumped table compare its two lists of ordered cut labels after subtraction, and test that no edge spans both cuts. Trace the three finite subgraphs as in the connectivity lemma; their matchings are those displayed above, with no leftover cycles. For each edge with $z\le c+12$ check $m-\max(d_1,d_2)\ge3$. Finally for each pumped edge and each allowed $i=0,\ldots,12$, $k=0,1$, decode the two ports at size $m+12(i+k)$ and check distance one. The appendix satisfies all these finite identities. These checks are on explicit integers and strings, not checks for the existence of an unknown path. The distance and connectivity lemmas now imply that the expanded paths in every dimension form one Hamiltonian cycle consisting entirely of one-bit edges. Reversing the padding bijection proves the claim.\hfill$\square$
+
+\paragraph{Source of the question.}
+\"O. E\u{g}ecio\u{g}lu and V. Ir\v{s}i\v{c}, \emph{Fibonacci-run graphs I: Basic properties}, \href{https://arxiv.org/abs/2010.05518v3}{Section 9 after Lemma 9.1}, \emph{Discrete Applied Mathematics} 295 (2021), 70--84. Table 1 records the known exception $n=1$ and the first positive cases $n=4,7,10$. Lemma 9.1 excludes the other residue classes; Theorem 9.2 concerns paths, not the cyclic closure proved here.
+\end{document}
