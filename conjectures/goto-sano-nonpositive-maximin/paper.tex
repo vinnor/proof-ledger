@@ -1,0 +1,294 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cA}{\mathcal A}
+\begin{document}
+\title{A bounded-palette Hall characterization of the three nonpositive fashion-game values}
+\author{}\date{}\maketitle
+Let $m\ge3$, $n_a=c_a+r_a\ge1$, $N=\sum n_a$ and $d_a=N-n_a$.
+Take the complete multipartite graph with these part sizes; $c_a$ players in
+part $a$ are conformists and the other $r_a$ are rebels. There are $k\ge2$
+actions. A conformist with $b$ same-action neighbors has utility $2b-d_a$;
+a rebel with $b$ such neighbors has utility $d_a-2b$. Write $u$ for the
+maximum of the minimum individual utility, over the profiles. These are
+the definitions of Goto--Sano, arXiv:2612.25267v1, Sections 1--2.
+We treat their first outstanding case in Section 4, under the promise $u\le0$.
+
+The graph is finite, simple and undirected. We exclude cocktail-party
+graphs, in which every part has size two, and impose no restriction on
+the type function. This is a maximum over all action profiles, not a Nash
+equilibrium objective. The two-action maximin formulation is due to
+Shen and Lin~\cite{SL}; the payoffs, parity and two-action
+constructions used as background appear in
+Goto and Sano~\cite[Lemmas~2.2--2.5]{GS}. All-rebel instances
+satisfying the promise have value zero, by the finite unfriendly
+partition argument~\cite{AMP}; for all conformists a common action
+gives positive minimum utility. Neither observation restricts the
+type function to hybrid instances.
+
+The structural objects in the criterion are tables of cut capacities on
+at most eight labels. They record the maximum mass a part can put on a
+\emph{subset} of labels in a given local regime. They do not record the
+numbers actually put on the labels. A convenient single-coefficient formula
+removes even the choice of a regime for each part. While large, the dimension
+of the formula and the number of terms supplied by any one part are bounded
+by absolute constants, independent of $k$, $m$, and all part sizes.
+
+\paragraph{The test.}
+Put $q=\min(k,8)$ and $I=\{1,\ldots,q\}$.
+For $p=0,1$, use every weakly decreasing $q$-tuple $Q$ of nonnegative
+integers summing to $N$. For each such $Q$ the following is a recipe using
+only the input counts. Write $v(S)=\sum_{i\in S}v_i$.
+For each part $a$ temporarily abbreviate $n=n_a$, $c=c_a$, $r=r_a$, $d=d_a$.
+For each label $i$ form the cutoffs
+\[
+ A_i=Q_i-\lceil(d-p)/2\rceil,\qquad
+ B_i=Q_i-\lfloor(d+p)/2\rfloor .
+\]
+Choose one of three interval types per label, ignoring empty intervals:
+\[
+\begin{array}{c|c|c}
+\text{group}&l_i&v_i\\\hline
+ C&0&\max(0,\min(n,A_i))\\
+ R&\max(0,B_i)&n\\
+ F&\max(0,B_i)&\min(n,A_i)
+\end{array}
+\]
+Let $G_C,G_R,G_F$ be their label sets, $w=v-l$, $h=n-l(I)$, and
+\[
+ K_C=c-l(G_C),\quad K_R=r-l(G_R),\quad K_F=h.
+\]
+Discard the choice if any $K_j<0$. Compute the function on subsets of $I$
+\[
+ f(S)=l(S)+\min\!\left(h,\sum_{j=C,R,F}\min(K_j,w(S\cap G_j))\right).
+ \tag{1}
+\]
+Discard it if $f(I)\ne n$. Collect the remaining distinct functions in
+$\cA_a$. Each part supplies at most $3^q$ such tables.
+
+Use a formal variable $X_S$ for each nonempty proper $S\subset I$; all
+products indexed by $S$ below are over those subsets. For a vector $v$ on
+this index set write $X^v=\prod_S X_S^{v(S)}$. Put
+\[
+ D_p=\sum_Q [\prod_S X_S^N]\;
+  \left(\prod_S(1+X_S+\cdots+X_S^{N-Q(S)})\right)
+  \prod_{a=1}^{m}\left(\sum_{f\in\cA_a} X^f\right).
+ \tag{2}
+\]
+The tables are formed anew for each $Q,p$. Square brackets extract one
+ordinary polynomial coefficient, not a feasibility oracle. Equivalently one
+can multiply the part factors and test whether any term has exponents
+at least $Q(S)$ simultaneously. Those exponents cannot exceed $N$.
+This is a Hall obstruction on subsets of a bounded label set, not an
+enumeration of action profiles or a recursion on the numbers of players
+of each action. In particular no list of local count vectors or assignments
+is needed when $n_a$ grows. Equal pairs $(c_a,r_a)$ contribute powers of a
+single factor. If desired, the coefficient in (2) is a single integer digit:
+index the subsets by $j=0,\ldots,2^q-3$, substitute
+$X_{S_j}=b^{(2N+1)^j}$ and read the base-$b$ digit at position
+$N\sum_j(2N+1)^j$, with $b=1+(N+1)^{2^q}3^{qm}$. All exponents in
+each variable are at most $2N$ and the sum of coefficients is less than $b$.
+
+\begin{theorem}
+Under the promise $u\le0$, the value equals $0$ if $D_0>0$;
+it equals $-1$ if $D_0=0$ and $D_1>0$; it equals $-2$ if $D_1=0$.
+\end{theorem}
+
+\begin{lemma}[Palette reduction]
+For $p=0,1$ the threshold $-p$ is reachable with $k$ labels if and only if
+it is reachable with $q$ labels.
+\end{lemma}
+\begin{proof}
+Only $k>8$ requires proof. Fix a profile reaching the threshold and mark one
+largest part $a_*$. Every other part has size at most $N/2$.
+A label taken by a conformist outside $a_*$ occurs globally at least
+$1+\lceil(d_a-p)/2\rceil>d_a/2\ge N/4$ times. Thus there are at most
+three such labels. Inside $a_*$ each label taken by a conformist is taken by
+at least $\lceil(d_{a_*}-1)/2\rceil$ distinct neighbors of the part. These
+neighbor sets are disjoint. Since $d_{a_*}\ge2$, the ratio of $d_{a_*}$ to
+this lower bound is at most three (for even $d=2s$ the bound is $s$,
+for odd $d=2s+1$ it is $s\ge1$). Thus at most six labels contain any
+conformist. Keep every player of these labels in place. The other players
+are rebels only; give them two separate labels disjoint from the retained
+ones according to a maximum cut of their induced graph. Each has at least
+as many opposite-side as same-side neighbors there, since flipping just
+that vertex cannot increase the cut. Every neighbor outside that graph
+disagrees as well. Their new utilities are nonnegative, while each retained
+player's set of agreeing neighbors is unchanged.
+\end{proof}
+
+The positive-threshold conformist-label bound in
+Goto and Sano~\cite[Theorem~2.6(i)--(ii)]{GS} already counts
+outside-part loads of distinct labels. It bounds conformist labels
+only and assumes strictly positive utility. The present lemma bounds
+all used labels in a witness for either of the two decision thresholds.
+Its last step is the standard finite unfriendly bipartition from
+a maximum cut~\cite{AMP}.
+
+\paragraph{Single-part geometry.}
+For fixed global loads $Q$, suppose the occupancy of a label in the part is
+$x_i$. Its same-label neighborhood size is $Q_i-x_i$, so conformists can
+use it precisely if $x_i\le A_i$, rebels precisely if $x_i\ge B_i$.
+A used label containing only conformists can therefore be given group $C$,
+one containing only rebels group $R$, and a mixed one group $F$; an unused
+label can always receive group $C$. Conversely, in a chosen regime the
+permitted vectors are exactly the integer vectors of total $n$ satisfying
+\[
+ l\le x\le v,\qquad x(G_C)\le c,\qquad x(G_R)\le r. \tag{3}
+\]
+Indeed the first two groups receive only their specified type, and the
+remaining amounts of both types are nonnegative, sum to $x(G_F)$, and
+can fill the flexible group arbitrarily. A zero upper end substituted
+for negative $A_i$ in group $C$ never allows a player there.
+Writing $x=l+y$, (3) is an allocation of $h$ units with capacities $w_i$
+and group ceilings $K_j$. Such an allocation exists precisely when the
+stated discard tests pass: fill the groups up to the lesser of their
+available spaces and their ceilings until $h$ units have been placed.
+Moreover, the maximum amount of $x$ that can be directed to $S$ is
+exactly (1): fill inside $S$ first and then use the leftover group
+and label capacities outside it. The latter always suffice: filling inside
+a group first attains its maximal possible contribution to $S$ without
+decreasing the maximal total fill of that group.
+
+The flow ingredient is the classical capacitated demand-cut condition,
+including its integral case, of Gale~\cite[\S2, inequality~(5)]{Gale}.
+Gale's Section~3 gives a related subset test as a sum of minima.
+We use ordinary max-flow/min-cut~\cite[\S1]{FF} after removing the
+lower ends; the part and group capacities below are specific to this game.
+
+\begin{lemma}[Cut composition]
+For fixed $Q$ and one retained regime in each part, all the requirements
+can be met with the global totals $Q$ if and only if
+\[
+ Q(S)\le\sum_a f_a(S)\qquad(S\subseteq I). \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows from (3) and (1). For sufficiency, take off all mandatory
+lower ends and let $z_i=Q_i-\sum_a l_{ai}$, $H=\sum_a h_a$. We have
+$z(I)=H$; all $z_i\ge0$ since (4) on $I\setminus\{i\}$ and
+$f_a(I\setminus\{i\})\le n_a-l_{ai}$ imply this. Create a network
+from a source to each part with capacity $h_a$, then to three private
+group nodes with capacities $K_{aj}$, then from the group containing label
+$i$ to the shared node $i$ with capacity $w_{ai}$, and finally from
+$i$ to the sink with capacity $z_i$. For a cut with the label nodes in
+$S$ on the sink side, its least possible capacity is
+\[
+ z(I\setminus S)+\sum_a\min\!\left(h_a,\sum_j\min(K_{aj},w_a(S\cap G_{aj}))\right).
+\]
+Indeed independently for each part one cuts its source edge or keeps the
+part on the source side and pays the cheaper cut for each group.
+Inequality (4), after subtracting all lower ends on $S$, makes this
+quantity at least $H$. Integral max flow/min cut gives an integer flow of
+value $H$, saturating all part supplies and global label demands. Restoring
+lower ends gives (3) throughout, so the type assignment described above
+realizes the threshold.
+\end{proof}
+
+Fixing global loads and composing partwise feasibility sets by
+Minkowski sums already appears in Goto and Sano~\cite[Proposition~3.9]{GS}.
+The support of a product of nonnegative monomials encodes exactly that
+old reachability calculation on occupancy vectors. Here the factors in
+(2) are tables of subset cut capacities instead, and the slack coefficient
+tests one common choice of feasible tables for all subsets. We do not
+claim new fixed-$k$ solvability. Once the action cap holds, the earlier
+algorithm also solves this promised case in time polynomial in the
+number of explicitly represented vertices; no complexity bound in
+the bit length of the part counts is asserted.
+
+\begin{proof}[Proof of the theorem]
+By palette reduction and label symmetry, searching the global totals needs
+only the displayed integer partitions $Q$. For a fixed partition the two
+preceding arguments show that the necessary and sufficient obstruction
+test is (4) for one table from each part. Identical tables need not be
+distinguished in that test. The empty and full inequalities are identities.
+Expanding the product of the table factors, its exponents are the sums of
+the cut capacities, each at most $N$. The slack factors in (2) complete a
+term to the target exactly when (4) holds, without any cancellation. Hence
+$D_p>0$ if and only if $u\ge-p$. The result now follows from the promised
+upper bound, integrality, and the unconditional $u\ge-2$ of Goto--Sano,
+Theorem 3.10. No classification of positive values is asserted.
+\end{proof}
+
+\paragraph{Boundary and related results.}
+Theorem~3.10 of Goto and Sano~\cite{GS} also gives zero under the
+promise if all parts are even, and rules out $-2$ if the number of odd
+parts is even or exactly one. Their Proposition~3.12 supplies the
+tight all-$k$ example $K_{3,1,1}$, with rebels in the large part and
+conformists in both singleton parts. Their Theorem~3.1 and
+Proposition~3.5 treat positive values. Their Theorems~3.16 and~3.17
+already cover the bipartite and cocktail-party classes, respectively.
+
+For complete graphs, the two-action case is known from
+Shen and Lin~\cite{SL}. Wang and Lin~\cite[Theorem~2.6 and
+Appendix Lemma~5.1]{WL} give the $k\ge3$ formula when every part is
+a singleton. For hybrid inputs, with $c$ conformists, it is
+\[
+ \max\{\,2c-N-1,\;((-1)^{N+1}-1)/2\,\}.
+\]
+Their nonpositive attaining assignments use only two actions; at
+$2c-N-1=0$, assigning the two types separate labels also attains
+zero. Thus the nonpositive singleton-part case is already known
+at $k=2$ as well.
+
+The action-saturation theorem in the cactus paper of Goto and
+Sano~\cite[Corollary~2.10]{GSC} depends on treewidth or circuit rank
+and applies beyond cacti. In particular, the bags consisting of the
+two singleton vertices and one other vertex give treewidth two for
+$K_{s,1,1}$, so three actions suffice there, even for varying
+thresholds. Their cactus solver~\cite[Theorem~3.2 and
+Corollary~3.3]{GSC} intersects this multipartite class only at $K_3$.
+Neither supplies the uniform bound here. The Omega
+Institute~\cite{Omega} determines the three-action all-rebel value
+on four equal parts of size $s\ge1$: $3s-2\lceil3s/4\rceil\ge s$.
+Those values are outside the promise because they are positive,
+not because the type function is all-rebel.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{GS}
+Y. Goto and Y. Sano,
+\emph{The fashion game on complete multipartite graphs},
+arXiv:2612.25267v1 (2026).
+
+\bibitem{SL}
+C. Shen and W. Lin, \emph{Fashion game on graphs},
+Discrete Optimization \textbf{38} (2020), 100606.
+DOI: 10.1016/j.disopt.2020.100606.
+
+\bibitem{WL}
+Q. Wang and W. Lin, \emph{Fashion game on graphs with more than two actions},
+Journal of Combinatorial Optimization \textbf{48} (2024), article 36.
+DOI: 10.1007/s10878-024-01225-8.
+
+\bibitem{AMP}
+R. Aharoni, E. C. Milner and K. Prikry,
+\emph{Unfriendly partitions of a graph},
+Journal of Combinatorial Theory, Series B \textbf{50} (1990), 1--10.
+DOI: 10.1016/0095-8956(90)90092-E.
+
+\bibitem{Gale}
+D. Gale, \emph{A theorem on flows in networks},
+Pacific Journal of Mathematics \textbf{7} (1957), 1073--1082.
+DOI: 10.2140/pjm.1957.7.1073.
+
+\bibitem{FF}
+L. R. Ford, Jr. and D. R. Fulkerson, \emph{Maximal flow through a network},
+Canadian Journal of Mathematics \textbf{8} (1956), 399--404.
+DOI: 10.4153/CJM-1956-045-5.
+
+\bibitem{GSC}
+Y. Goto and Y. Sano,
+\emph{A linear time algorithm for the fashion game with many actions
+on cactus graphs}, Hexagon 2612.02898v1 (2026).
+
+\bibitem{Omega}
+The Omega Institute, \emph{Prove the exact three-action all-rebel
+utility on four equal parts}, TruReTuring public pull request 45134 (2026).
+
+\end{thebibliography}
+\endgroup
+\end{document}
