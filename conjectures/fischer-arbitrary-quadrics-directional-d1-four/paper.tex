@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Gram}{Gram}
+\title{A counterexample to the four-block directional inequality for arbitrary quadrics}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+We use the Fischer product of Prabha--Pattekar,
+\href{https://arxiv.org/html/2612.27459v1#S2.SS1}{Section~2.1},
+in which monomials are orthogonal and $\|z^\alpha\|^2=\alpha!$. The question is whether
+\[
+\|\ell_e abc\|^2+\per\Gram(a,b,c)\ \geq\
+\per\Gram(\ell_e^2,a,b,c)
+\]
+for every unit $e$ and all homogeneous complex quadrics $a,b,c$. This is $\mathrm{D1}^{\rm gen}(4)$ in Adithya Prabha and Yash
+Pattekar, \href{https://arxiv.org/html/2612.27459v1#S5}{arXiv:2612.27459v1,
+Section~5}, the arbitrary-quadric variant immediately after Conjecture~5.1.
+Corollary~6.2 proves the inequality when at least one quadric has rank at
+most two, leaving the case in which all three have rank at least three.
+
+\paragraph{Counterexample.} Put $r=131072$. Use $d=r+3=131075$ orthogonal coordinate variables $x,y,u_1,\dots,u_r,z$ and take $e$ to be the unit coordinate vector for $z$. Define
+\[
+ T=64^{-1}\sum_{j=1}^r u_j^2,\quad A=x^2+xy,\quad B=y^2+xy,\quad C=-xy,\qquad
+ (a,b,c)=(T+A,T+B,T+C).
+\]
+All three quadrics have rank at least $r$ by restriction to the $u$ variables.
+We use the fresh-coordinate specialization in Proposition~5.3(b) of
+Prabha--Pattekar. Since $a,b,c$ do not involve $z$, multiplication by $z$
+preserves the norm of $abc$. Also $z^2$ has squared norm $2$ and is orthogonal to each quadric. Thus the right side is $2\per\Gram(a,b,c)$, and the claimed inequality reduces to $\|abc\|^2\geq\per\Gram(a,b,c)$.
+
+The squared norm of $T$ is $2r/64^2=64$. Taking the indicated monomial inner products gives
+\[
+ \Gram(a,b,c)=\begin{pmatrix}67&65&63\\65&67&63\\63&63&65\end{pmatrix}.
+\]
+Its permanent is $67^2\cdot65+65^3+2\cdot67\cdot63^2+2\cdot65\cdot63^2=1614226$.
+
+The key exact cancellation is $AB+BC+CA=0$, since $AB=xy(x+y)^2$ and $A+B=(x+y)^2$. Hence
+\[
+ abc=ABC+(x^2+xy+y^2)T^2+T^3.
+\]
+These three summands are orthogonal by total $u$-degree. Polynomials in disjoint variables multiply with multiplicative Fischer norm, by the factorial formula. The squared norm of $x^2+xy+y^2$ is $5$, and $ABC=-x^2y^2(x+y)^2$ has squared norm $4!2!+4(3!)^2+2!4!=240$.
+
+To compute the tail moments put $S=\sum_j u_j^2$. The adjoint to multiplication by $S$ is $\sum_j\partial_{u_j}^2$, by the
+monomial formula (Prabha--Pattekar, Lemma~2.1(a)). Differentiation yields $\sum_j\partial_{u_j}^2 S^k=2k(r+2k-2)S^{k-1}$ for $k\ge1$. With $N_0=1$, this gives
+\[
+ N_k=\|T^k\|^2=\frac{2k(r+2k-2)}{64^2}N_{k-1}.
+\]
+Consequently
+\[
+ \|abc\|^2=240+5N_2+N_3=\frac{6611503619}{4096},
+ \qquad \|abc\|^2-\per\Gram(a,b,c)=-\frac{366077}{4096}<0 .
+\]
+Thus the full directional difference is $-366077/4096$. The real rational
+example lies in the complex formulation and violates the inequality without
+dropping any term. It does not contradict the product-restricted
+$\mathrm{D1}(4)$, the low-rank result of Corollary~6.2, or a Marcus
+block-permanent inequality. Remark~5.5 concerns a different, dropped-term
+inequality. Prabha--Pattekar's Remark~6.5 likewise gives $\Phi_e=-1216$
+for its rank-three test quadric, but adding $T_2=47360$ gives a positive
+full difference $\mathrm{D1}_e=46144$. We make no claim about five
+blocks or minimal dimension or rank.
+\end{document}
