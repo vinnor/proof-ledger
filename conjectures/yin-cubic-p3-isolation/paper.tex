@@ -1,0 +1,503 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\Large\bfseries The three-vertex-path isolation bound for cubic graphs}\\[5pt]
+{\large A two-sided compression proof}
+\end{center}
+
+Let all graphs be finite, simple and undirected. For a vertex set
+\(S\), let \(N[S]\) denote \(S\) together with all its neighbors.
+Call \(S\) feasible if no vertex of \(G-N[S]\) has two neighbors
+in that graph. Thus \(G-N[S]\) is a disjoint union of edges and
+isolated vertices: the forbidden \(K_{1,2}=P_3\) is a subgraph, not
+necessarily induced. In particular, a surviving triangle is forbidden.
+Write \(\iota_1(G)\) for the minimum size of a feasible set.
+
+\paragraph{Theorem.}
+Every cubic graph \(G\) of order \(n\) satisfies
+\(\iota_1(G)\le\lfloor n/4\rfloor\).
+
+This proves the conjecture of Yin, An and Wu [1] in the form stated by
+B\"uy\"uk\c{c}olak and Yetgin [2, Conjecture 3, p.~3]. Yin, An and
+Wu proved the claw-free case; B\"uy\"uk\c{c}olak and Yetgin proved
+the triangle-free case [2, Theorem 4]. For bipartite cubic graphs,
+Boyer and Goddard [3, \S4.3] bound the stronger independent
+ordinary isolation number: the chosen set is independent and the
+remaining graph has no edges. Bartolo, Borg and Scicluna [4,5]
+give the quarter bound for cubic graphs with no induced six-cycle.
+Huang, Zhang and Jin [8, Theorems 1.6--1.7] give it for connected
+graphs outside \(\{P_3,C_3,C_7,C_{11}\}\) under either of two
+hypotheses: there is no six-cycle at all, or neither a five-cycle
+nor a six-cycle occurs as an induced subgraph. Wei, Zhang and Zhao
+[9, Theorem 1.4] assume a connected triangle-free graph with no
+induced six-cycle and exclude \(P_3,C_7,C_{11}\). These exceptions
+are not cubic. Our theorem imposes no cycle restriction.
+
+The written solution of Problem 19 [10] treats deletion of a vertex
+from a connected triangle-free cubic graph attaining equality; its
+conclusion is not an upper bound for unrestricted cubic graphs.
+There is a common reduction: the no-leaf quotient lemma in [10,
+\S2] removes a low crossing triple and identifies its two distinct
+same-side exterior neighbors. It lifts the two color classes of a
+total dominating set separately, including for disjoint blocks.
+In its endport analysis [10, \S6], two of three terminals can be
+identified and the lift recovers coverage at the original ports.
+Here triangle defects can be linked, or different ports can share
+contacts. The proof below treats these configurations together and
+lifts both sides at the actual original contacts within one combined
+budget.
+
+The proof extends the maximum-cut and side-splitting argument of
+[2, Lemma 5 and proof of Theorem 4]. We use the following published
+theorem [6], stated also in [2, Proposition 6] and included in the
+bound of [7]: a connected graph \(H\) of minimum degree at least
+two, in which every component induced by its degree-two vertices
+has order at most two, has a total dominating set of size at most
+\(|V(H)|/2\). Total domination means every vertex, including each
+selected vertex, has a neighbor in the set. There is no maximum
+degree hypothesis. We will apply the theorem componentwise to a
+compressed cut graph.
+
+\section{Local reductions}
+Take a least-order counterexample \(G\). The empty graph and \(K_4\)
+satisfy the claim, and \(G\) is connected because we could take the
+union of solutions on smaller components. In a reduction deleting
+\(4h\) vertices, it suffices to lift any feasible set in the smaller
+cubic graph with at most \(h\) extra choices. Call vertices of \(N[S]\)
+covered. A diamond is a \(K_4\) minus an edge; its nonadjacent
+vertices are its tips and the others its centers. Intersecting
+triangles share an edge by cubicity and make a diamond. Their
+centers have no free edges and neither tip can be in a third
+triangle. Otherwise the graph would be \(K_4\) or a tip would have
+too many neighbors. A triangle not in a diamond is called ordinary;
+its three outside neighbors are distinct, since two triangle
+vertices sharing an outside neighbor would belong to a diamond.
+
+\paragraph{Diamonds.}
+If the tips have distinct nonadjacent outside neighbors, replace
+the diamond by an edge joining these neighbors. When neither
+neighbor is selected in a solution after reduction, add a center;
+no outside coverage used the new edge. If an outside neighbor is
+selected, add the opposite tip, namely the one attached to the
+other outside neighbor. The selected outsider covers its own tip.
+In either case all four diamond vertices are covered and no
+outside coverage is lost. The new graph is simple and cubic. The
+cost of one for four vertices excludes this case.
+
+The two remaining shapes are a five-vertex block when the tips
+have a common neighbor, and a six-vertex unit when their outside
+neighbors are adjacent. A unit has terminals \(X,Y\) and respective
+tips \(a,d\), with one outgoing edge at each terminal. We next
+justify that these blocks and units are pairwise disjoint.
+A common neighbor has two neighbors in its own diamond, and a
+terminal has at most one available triangle: its tip belongs to
+no other triangle. Thus neither a common neighbor nor a terminal
+can be a center of a second diamond. Nor can either be a tip of a
+second diamond, which would require two neighbors as centers
+other than the original tips; for a terminal one of these would
+be the other terminal. A common neighbor has only one edge free
+and cannot be a common neighbor or a terminal of another diamond:
+the other neighbor paired with it would be an original tip,
+which cannot have a further diamond tip as a neighbor. For a
+terminal to act as a terminal of another diamond, its free edge
+would lead to a new tip. Its other terminal must then also serve
+as the new unit's other terminal, since its original tip cannot
+do so. Two diamonds sharing both terminals exhaust a connected
+graph. One tip from each diamond, attached to opposite terminals,
+covers both terminals and both pairs of centers, leaving only
+isolated vertices. This is feasible within the bound, so does
+not occur.
+
+\paragraph{Paired units.}
+If two disjoint units are joined by both free edges, they exhaust
+\(G\). Name the edges \(Y_1X_2,Y_2X_1\), and choose \(X_1\), a
+center of unit 1, and \(d_2\). The only possible uncovered vertices
+are \(X_2,a_2\). This uses three choices for twelve vertices.
+If there is just one joining edge \(Y_1X_2\), replace the pair
+by one diamond attached at its two tips to the former outside
+neighbors of \(X_1,Y_2\). These ends may coincide; even then the
+replacement is simple and cubic. Lift its solution as follows.
+\begin{itemize}
+\item No diamond vertex selected: both outside ends are selected,
+  since otherwise two centers and a tip would survive. Choose
+  \(d_1,a_2\). The selected ends cover \(X_1,Y_2\), and the new
+  choices cover \(Y_1,X_2\). Only \(a_1,d_2\) can survive.
+\item One diamond vertex selected: at most one outside end needs
+  coverage supplied by the selected vertex. For the left end
+  choose \(X_1\), one center of unit 1, and \(d_2\); only \(X_2,a_2\)
+  can survive. Reverse the roles of the two units for the right
+  end. Use either choice if neither end needs coverage.
+\item At least two diamond vertices selected: choose \(X_1,Y_2\)
+  and one center in each unit. Both ends and the whole pair are
+  covered.
+\end{itemize}
+In all cases the outer terminals are covered and no outside
+coverage is lost. The additional cost is at most two for the eight
+vertices lost. Thus no two units are adjacent.
+
+\paragraph{The seven-vertex block.}
+Suppose the three outside neighbors \(p_i\) of an ordinary
+triangle \(t_1t_2t_3\), with edges \(t_ip_i\), are pairwise
+nonadjacent and have another common neighbor \(w\) outside
+these six vertices. Replace the seven vertices by a triangle
+\(r_1r_2r_3\), attaching each \(r_i\) to the remaining outside
+end of \(p_i\). This is simple and cubic, even when ends coincide.
+If at least one \(r_i\) is selected, take \(w\) and the \(p_i\)
+of the selected indices. All \(p_i\) are covered, as are the
+previously covered outside ends; at most two \(t_i\) survive.
+
+If no \(r_i\) is selected, at least one outside end must be
+selected to break the replacement triangle. With one hit
+(one index having a selected end), the other two replacement
+vertices survive as an edge. Their outside ends must therefore
+be covered without help from the replacement vertices. Choose
+one of those two triangle vertices \(t_i\); only \(w\) and the
+other unhit port can survive inside, and that port's outside
+neighbor is covered. With two or three hits, choose a \(t_i\)
+to cover the remaining port, or any \(t_i\) if none remains.
+This uses at most one extra choice for four lost vertices,
+excluding the block.
+
+\section{Normalizing a maximum cut}
+In a maximum cut each vertex has at least two cut edges by the
+single-vertex flip test. Call cut-degree two vertices low and
+cut-degree three vertices high. Non-cut edges form a matching.
+A three-vertex path in the cut graph with all vertices low
+must have its ends joined by a non-cut edge. If not, switching
+all three vertices would gain the three non-cut edges incident
+with them and lose only the two cut edges leaving that triple.
+
+Every bridge is cut, since otherwise flipping one shore of the
+bridge improves the cut. In a five-block the internal cut maximum
+is six: four diamond edges and the two edges to the common
+neighbor. It is attained by giving the tips one color and the
+other three vertices the other color, and the block can be flipped
+as a whole to keep the bridge cut. Attaining six therefore forces
+both tips to be high.
+
+For a unit, with colors of \(X,Y\) fixed, the internal maximum is
+six for either relation of those colors. If they agree, put the
+tips opposite them and both centers opposite the tips. If they
+differ, put each tip opposite its terminal and split the centers
+to give a cut path \(X,a,b,c,d,Y\) through the two centers \(b,c\);
+the terminal edge \(XY\) is also cut. Seven cut edges would require
+four cut edges in the diamond, hence same-colored tips, and also
+both tip-terminal edges and \(XY\) cut. This is impossible. With
+colors fixed outside all units, choose terminal colors to cut
+both outgoing edges and then color as above. This reaches the
+upper bound independently in each unit, since no two units are
+adjacent. Hence every maximum cut cuts the outgoing edges, and we
+can normalize the unit interiors as above. Call a unit \emph{bad}
+if its two terminal colors differ. In a bad unit the terminals
+are high; in a nonbad unit they are low and the tips are high.
+No all-low ordinary triangle meets a unit or five-block. The only
+possible additional triangle meeting a unit is formed by its two
+terminals and their common exterior neighbor. That neighbor's
+remaining edge is a bridge and both unit outgoing edges are cut,
+making the neighbor high.
+
+Among normalized maximum cuts minimize first the number of bad
+units, then the number of ordinary triangles whose vertices are
+all low. Call the latter triangles \emph{defects}. Every exterior
+neighbor of a bad unit is high. Otherwise that neighbor has a
+non-cut edge outside the units. If incident with at least two
+unit outgoing edges, it can flip and the incident units can be
+re-normalized: all outgoing edges stay cut, but the cut outside
+the units improves. If incident to just one outgoing edge,
+flipping and re-normalizing keeps the cut size but makes that
+bad unit nonbad. Both contradict the respective minima. This
+high-neighbor property holds for any normalized maximum cut
+satisfying the first minimum.
+
+\paragraph{Rotations.}
+In a defect, two vertices have one color and the third, its
+\emph{apex}, has the other. All three outside neighbors \(p_i\)
+(\emph{ports}) are on the apex side, because every triangle vertex
+is low. The apex-port edge is non-cut and the other two port
+edges are cut. Each cut port must be high: a low cut port would
+extend an internal three-low path along the defect, forcing a
+triangle sharing an edge. A rotation chooses a different apex
+and leaves all port colors unchanged; the internal and external
+cut counts remain the same, and the old apex port becomes high
+while the new one becomes low. No defect can have an edge into a
+unit, since a rotation could make it non-cut, whereas all unit
+outgoing edges are cut in every maximum cut. Thus all rotations
+preserve the first minimum.
+
+No two defects have adjacent apices. If they did, rotate one
+triangle toward either other port. Its partner ceases to be a
+defect. To preserve the second minimum, the newly low port must
+be the unique high vertex of another ordinary triangle with two
+low vertices, which now becomes a defect paired with the rotated
+triangle. It is the only possible new defect, since no other
+vertex has become low. Iterate by rotating the newest triangle
+away from the preceding triangle. Each earlier triangle left
+behind has its only high vertex pointing by its unique outside
+edge to its successor, and so cannot be the new triangle.
+The immediately preceding triangle is excluded too: before the
+rotation it is all low, and afterward its old apex becomes high.
+This produces infinitely many distinct triangles, a contradiction.
+
+Thus no port belongs to another defect, because a cut edge
+between defects would also contradict the high cut-port property.
+No defects share a port. If a shared port were low, rotating a
+defect whose edge to it is cut would introduce a second non-cut
+edge at that port. If it were high, rotate one incident defect
+to make the port low while the other defect's edge to it stays
+cut, contrary to the high cut-port property. The rotations of the original
+defects are therefore simultaneous maximum-cut moves, and no
+port can be an exterior neighbor of a bad unit, since a
+rotation can make the port low.
+
+\section{Port geometry}
+For a defect's three ports \(p_i\), let \(C_i\) be the pair of
+neighbors of \(p_i\) other than its triangle vertex. All edges
+to \(C_i\) are cut, even for a low port. The ports of a defect
+are pairwise nonadjacent: they have the same color and every
+port can be made low with its sole non-cut edge going into its
+triangle. No vertex lies in all three \(C_i\), by the
+seven-vertex reduction.
+
+\paragraph{Links.}
+Edges joining ports (\emph{links}) form a matching. To prove this,
+let \(p,q\) be adjacent ports from distinct defects. Let \(s\)
+be the neighbor of \(p\) other than its triangle vertex and
+\(q\), with \(s'\) defined at \(q\). We show that \(s,s'\) are
+high, are not ports, and have no second port neighbor.
+
+Rotate the two triangles to make \(p,q\) low. Neither becomes
+part of a new ordinary all-low triangle: its non-cut partner
+belongs to an original defect, and the two cut neighbors
+cannot be a non-cut pair since the adjacent port has its own
+partner in its defect. No other vertex becomes low. Flip \(p,q\)
+together. Their mutual edge stays cut, two non-cut edges
+become cut, and two cut edges become non-cut. This is still
+maximum. Neither port is in a unit (an edge from a defect into
+a unit was excluded), and neither can lose a unit outgoing edge
+in a maximum cut. Thus the normalization and first minimum
+persist. The two old defects cease to be defects: their former
+apices are now high. Neither \(p\) nor \(q\) can lie in a new
+defect. Each now has a high former apex as one cut neighbor
+and the opposite port as its other cut neighbor. An all-low triangle with a former port as
+apex would need both cut neighbors low. If the former port is
+an endpoint of the low cut path, the other former port would
+be its midpoint and would need both its cut neighbors low.
+In either case there is a high neighbor.
+Therefore the second minimum forces \(s,s'\) each to change
+from high to low and create a new ordinary defect.
+
+In each such new triangle, its apex is the further neighbor,
+say \(s\), whose newly non-cut edge goes to \(p\). Its other
+two vertices remained low with their non-cut edge joining
+each other. Neither is a port: in the rotated cut all non-cut
+edges at low ports go into their original defects, which are
+disjoint from this new ordinary triangle. The apex \(s\) is
+not a port either: it has no neighbor in an original defect,
+since its neighbors are these two new triangle vertices and
+\(p\). The same reasoning applies to \(s'\). The rotations
+changed the low or high status only at ports, so \(s,s'\)
+were high originally. This proves the asserted link properties.
+
+\section{The auxiliary cut graph}
+Begin with the cut edges only. In each bad unit remove all four
+diamond vertices but keep the terminal edge \(XY\). Its terminals
+now have degree two and high exterior neighbors. For each
+original defect delete the triangle and replace its three ports
+by two auxiliary vertices on the ports' side of the cut. Neighbors
+in other groups mean the corresponding auxiliary vertices there.
+The rules are as follows.
+\begin{itemize}
+\item If \(C_i\cap C_j\ne\emptyset\), choose such a pair and
+  let \(k\) be the remaining index. Use the lists
+  \(C_i\cup C_j\) and \(C_k\cup(C_i\cap C_j)\) of outside neighbors.
+  The first vertex represents \(i,j\) and the second represents
+  \(k\). The common contacts are not in \(C_k\) and are not
+  ports. Neither \(i\) nor \(j\) has a port contact: their shared
+  contact would contradict the link property just proved.
+\item If the three lists are pairwise disjoint, merge two by
+  union and retain the third unchanged. Retain as singleton
+  the original low port unless two or three links go to a single
+  other group. In that event use a port on one of those links as
+  singleton. When there are three links, make the singleton
+  choices at the two ends on different links. These choices
+  can be made simultaneously: groups that have multiple links
+  to one another form disjoint pairs (there are only three
+  ports in each group), and every such group has disjoint lists,
+  because only an unlinked pair could share a contact.
+\end{itemize}
+There are no loops by bipartition. A duplicate among links would
+require both ends of two links to have been merged. For two
+links at least one is separated by a singleton; for three,
+each end separates one of two different links, also precluding
+a duplicate. Among nonport contacts the first rule preserves
+each contact multiplicity, with a duplicated contact adjacent
+to both auxiliary vertices. In particular every untouched
+vertex retains its cut degree except the specified terminals.
+Every auxiliary degree is at least two: in the overlap case the
+singleton side has at least three contacts, and the merged side
+has at least three unless \(C_i=C_j\). In the disjoint case the
+merged side has four contacts, the singleton side two. Let \(H\)
+denote this simple bipartite auxiliary graph.
+
+\paragraph{Degree-two paths.}
+No three-vertex path in \(H\) with all degrees two can use a
+bad-unit terminal. Its own exterior neighbor and its partner's
+exterior neighbor are high and remain high (they are not ports
+and cannot be terminals of other units). Among untouched low
+vertices such a path would already force an all-low triangle in
+the normalized cut. All those triangles were removed.
+
+Every degree-two auxiliary vertex has an original port
+representative with the same contact pair: the singleton
+in the disjoint case, or either of the identical-list ports
+in the overlap case. Rotate all defects having such an
+auxiliary vertex simultaneously to make these representatives
+low. A degree-two three-vertex path in \(H\) away from the
+bad terminals then lifts to a low cut path: any surviving link
+between two low auxiliary vertices uses their actual singleton
+representatives. Other edges incident to degree-two auxiliaries
+are their literal original contacts. Low untouched vertices
+are unchanged under the rotations. The ends of the lifted path
+must be non-cut partners. Neither end is a representative port,
+since its non-cut partner lies in a deleted triangle. If there
+is an auxiliary vertex on the path, it is therefore the middle,
+and its representative has two untouched low neighbors matched
+to each other.
+
+If this representative was the original low singleton, the
+three vertices were already an all-low triangle whose apex
+was paired with the apex of the original defect, a contradiction
+(or it was a nonordinary triangle, ruled out by the normalized
+five-block and nonbad-unit shapes and the removal of the bad
+diamonds). A singleton forced by multiple links has a port
+contact and so cannot have two untouched neighbors. Finally,
+if the representative comes from identical lists, the two
+ports and the two matched contacts form a diamond whose outside
+neighbors are adjacent vertices of the original defect. These
+neighbors would be its unit terminals, which a defect cannot
+meet. This excludes every three-vertex path on degree-two
+vertices. Hence total domination applies to every component
+of \(H\), giving a single set \(D\) of size at most \(|V(H)|/2\).
+
+\section{Lifting both sides}
+For either side \(P\) of \(H\) start \(S_P\) with the nonauxiliary
+vertices of \(D\cap P\). We will cover every retained original
+vertex on the other side, including the bad-unit terminals there.
+An edge not involving the auxiliary vertices represents a
+literal old edge. For a group on side \(P\), translate selected
+auxiliary vertices by the following rules.
+\begin{itemize}
+\item If both are selected, take all three ports.
+\item If only the merged vertex is selected, take its two ports.
+\item If only the singleton-side vertex is selected in the
+  overlap case, take its port and either one of the merged pair
+  (both supply every copied contact).
+\item If only the singleton vertex is selected in the disjoint
+  case, take its port and any vertex of the triangle.
+\item If neither is selected, take any vertex of the triangle.
+\end{itemize}
+The cost is at most one additional choice per group. All
+contacts of selected auxiliary vertices are supplied by actual
+selected ports; for links, the actual incident original port
+is selected. This statement refers to selections, not to
+coverage, and applies simultaneously across groups.
+
+In a group on the side opposite \(P\), each auxiliary vertex
+has a selected neighbor on \(P\) by total domination.
+At least two original ports are covered from outside that
+group. With disjoint lists, the singleton and one of the
+merged pair are hit. With overlapping lists, any selected
+common contact hits both of the merged pair; otherwise the
+singleton and one of the merged pair are hit separately.
+These statements also hold when a hit comes from a link,
+by the actual-endpoint property. Take the triangle vertex
+incident to the remaining port, or any triangle vertex if
+no port remains uncovered. This covers the entire triangle
+and all its ports at cost one. The coverage of all retained
+opposite-side vertices now follows: each has a neighbor in
+\(D\cap P\), translated to a literal old neighbor if auxiliary.
+
+In each solution add one center of each removed bad diamond.
+The entire diamond is covered, so the same-side terminal
+cannot cause a new uncovered crossing edge. For a same-side
+defect, choosing a triangle vertex covers the entire triangle.
+Otherwise we chose at least two ports. At most one triangle
+vertex is then uncovered, and its only possible uncovered
+neighbor is its own port. That port has both other neighbors
+covered, since its outside edges were cut, so these residual
+vertices cannot extend to a path on three vertices. All other
+uncovered vertices lie on \(P\) and induce at most a matching
+by the original maximum cut. Thus \(S_P\) is feasible for each
+side \(P\).
+
+There are \(n-4b-4t\) vertices in \(H\), where \(b\) counts bad
+units and \(t\) counts original defects. Each lift uses at most
+\(b+t\) choices beyond its side of \(D\). Their combined cost
+is at most
+\[
+       \frac{n-4b-4t}{2}+2b+2t=\frac n2 .
+\]
+The smaller integer size is at most \(\lfloor n/4\rfloor\),
+contradicting minimality. \hfill \fbox{\rule{0pt}{.4ex}\hspace{.4ex}}
+
+\section*{Finite checks}
+The supplementary integer checker tests small labelled cubic graphs
+and the local compression and lift patterns. Its purpose is to
+illustrate and stress the argument, not to supply a premise for the
+universal bound. We make no claim about all equality cases, behavior
+under vertex deletion, or ordinary edge-free isolation.
+
+\section*{References}
+\noindent [1] Y. Yin, X. An, and B. Wu,
+\(K_{1,2}\)-Isolation Number of Claw-Free Cubic Graphs.
+\emph{Bull. Malays. Math. Sci. Soc.} 47 (2024), article 75.
+DOI: 10.1007/s40840-024-01672-w.
+
+\smallskip\noindent [2] Y. B\"uy\"uk\c{c}olak and F. Yetgin,
+\(K_{1,2}\)-Isolation in Triangle-Free Cubic Graphs.
+arXiv:2611.39474v1 (2026).
+
+\smallskip\noindent [3] G. Boyer and W. Goddard,
+Bounds on independent isolation in graphs.
+\emph{Discrete Appl. Math.} 372 (2025), 143--149.
+DOI: 10.1016/j.dam.2025.04.016.
+
+\smallskip\noindent [4] K. Bartolo, P. Borg, and D. Scicluna,
+Solution to a 3-path isolation problem for subcubic graphs.
+\emph{Discrete Math.} 349 (2026), 114970.
+DOI: 10.1016/j.disc.2025.114970.
+
+\smallskip\noindent [5] K. Bartolo, P. Borg, and D. Scicluna,
+Solution to a problem on isolation of 3-vertex paths.
+\emph{Discrete Math.} 349 (2026), 115312.
+DOI: 10.1016/j.disc.2026.115312.
+
+\smallskip\noindent [6] P. C. B. Lam and B. Wei,
+On the total domination number of graphs.
+\emph{Utilitas Math.} 72 (2007), 223--240.
+
+\smallskip\noindent [7] M. A. Henning and A. Yeo,
+A New Upper Bound on the Total Domination Number of a Graph.
+\emph{Electron. J. Combin.} 14 (2007), R65.
+DOI: 10.37236/983.
+
+\smallskip\noindent [8] Y. Huang, G. Zhang, and X. Jin,
+New results on the 1-isolation number of graphs without short cycles.
+arXiv:2308.00581v1 (2023).
+
+\smallskip\noindent [9] X. Wei, G. Zhang, and B. Zhao,
+A note on the \(P_3\)-isolation number of a graph.
+\emph{RAIRO Oper. Res.} 58 (2024), 4607--4619.
+DOI: 10.1051/ro/2024178.
+
+\smallskip\noindent [10] vinnor,
+Vertex-Criticality of Extremal Triangle-Free Cubic Graphs for
+\(K_{1,2}\)-Isolation. Written solution of Problem 19.
+Repository: \texttt{vinnor/proof-ledger}.\\
+Revision: \texttt{add5b35146e60f4039ffac6043394c9c96216c7b}.\\
+File: \texttt{conjectures/cubic-isolation-critical-19/paper.tex}.
+\end{document}
