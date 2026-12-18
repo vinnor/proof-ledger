@@ -1,0 +1,324 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{The least order of a second claw-free subcubic packing obstruction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+We consider vertex packing colourings in the sense of
+Mortada--El Zein--Al Hajjar~\cite[\S\S1--2]{MEA} and
+Romaniello~\cite[\S1]{Rom}: vertices sharing a label must have distance
+strictly larger than its radius, measured in the full graph.
+The radii $(1,1,3,3,4)$ describe five distinct labels and empty
+classes are allowed. We use Romaniello's notation $T(G)$ for the
+triangle expansion of a cubic graph.
+
+A long marking consists of three disjoint sets $A,B,C$, with distinct
+members in the same set at distance greater than $3,3,4$, respectively.
+A graph has the required packing colouring if its unmarked vertices induce
+a bipartite graph. Here and below this statement means that there exists a
+long marking with that property. We use the stronger sufficient condition
+that the unmarked graph is a forest, counting a parallel pair as a cycle.
+
+\paragraph{Claim.} Among finite connected simple claw-free graphs of
+maximum degree at most three, excluding the triangle expansion of $K_4$,
+the minimum order of an obstruction to a $(1,1,3,3,4)$ packing colouring
+is 36. The lower bound below uses a reproducible finite certificate
+calculation (not a probabilistic search).
+
+
+This answers the first question in Romaniello~\cite[\S6, p.~12]{Rom}.
+The original decision question of Mortada--El Zein--Al
+Hajjar~\cite[\S6, Problem~1]{MEA} already has a negative answer
+by the same order-36 witness in Zhang~\cite[Theorem~2.3 and
+Corollary~2.4]{Zhang} and Romaniello~\cite[Theorem~1.2]{Rom}.
+The graph $H$ excluded in the earlier question is $T(K_4)$;
+we exclude it up to isomorphism. The new lower bound concerns
+all smaller graphs of maximum degree at most three in the stated
+class, not just cubic graphs or diamond rings. No claim is made
+about uniqueness or other packing sequences.
+
+\paragraph{Order-preserving completion.}
+Delete leaves successively. Any colouring of what remains extends in
+reverse order: give the leaf a short colour different from its neighbour;
+restoring a leaf does not shorten distances among old vertices. An empty
+core, isolated vertex, path or cycle causes no difficulty: use two short
+colours on a path or even cycle, and one singleton long colour to break
+an odd cycle. We can therefore suppose the core is connected with
+minimum degree two and has a triangle, since any degree-three vertex is
+in a triangle (some two of its neighbours are adjacent). A $K_4$ core,
+if present, is a whole component and uses four singleton colours.
+
+Suppressing paths outside the triangle vertices and partitioning the
+skeleton into triangle and diamond blocks is the framework of
+Mortada--El Zein--Al Hajjar~\cite[\S2]{MEA}. See also Romaniello's
+cubic structural lemma~\cite[Lemma~2.2 in the PDF]{Rom}, due to
+Gutierrez--Ugarte~\cite[Proposition~3]{GU}, extending Oum's
+bridgeless case~\cite[Proposition~1]{Oum}. We keep the links and
+their multiplicities for the counting argument below.
+
+For the cubic structural lineage, Palmer, Read and Robinson
+contract diamond strings and triangles and describe the inverse
+expansion~\cite[\S\S2--4]{PRR}. The partition into triangles and
+diamonds is the formulation of Henning and L\"owenstein
+(Claim~A)~\cite{HL}; $K_4$ is treated separately.
+Peng and Solnon contract diamonds first and then the remaining
+triangles to get a typed cubic quotient~\cite[\S8, Defs.~8--9]{PS}.
+These cubic precedents do not supply the completion needed for
+subcubic inputs. Romaniello also suppresses degree-two vertices
+outside triangles and uses an order-increasing cubic completion
+for a different palette~\cite[\S3, proof of Theorem~1.1]{Rom}.
+Here completion does not increase order, and the exceptional
+packing graph is $T(K_4)$, not $K_4$.
+
+Triangles meeting at a vertex must share an edge, by the degree bound.
+Two triangles sharing an edge induce a diamond unless they give $K_4$.
+Both centres of a diamond have exhausted their degree. Each of its two
+tips has at most one remaining neighbour; no further triangle containing
+that tip can use this neighbour, since neither of the two centres has a
+spare edge. Hence the triangle vertices split into disjoint atoms: single
+triangles, with three one-edge ports, and diamonds, with one port at each
+of the two tips. All other vertices have degree two. Their components are
+paths (including singleton vertices); a cycle component would be the
+whole core. Each path, together with its two attachments, links two
+distinct ports, possibly in the same atom. Include also the direct links
+between ports. Thus the graph is described by disjoint atoms, with a
+partial matching of ports whose matched pairs are connected by
+internally disjoint paths of arbitrary positive lengths.
+
+Pair the remaining ports arbitrarily except for at most one. Use direct
+edges for these additional links and shorten each old link to one edge.
+Keep edges as individually distinguished, allowing parallel edges in this
+auxiliary object. The graph on atoms is a connected pseudograph; a loop
+uses two distinct ports. There is no increase in vertex count: its weight
+is $3t+4d$ for $t$ triangle and $d$ diamond atoms. Permuting the ports
+of an atom induces an automorphism of its internal graph, so only the
+typed pseudograph on atoms matters. We call it a template.
+
+\paragraph{Extension.}
+Suppose the expanded template has a long marking with unmarked forest.
+Any set of its links may be deleted or replaced by paths of arbitrary
+positive lengths; put no long mark on new vertices. Distances between
+marked vertices cannot decrease. Among unmarked vertices, subdividing
+a link with two unmarked endpoints subdivides a forest edge; subdividing
+one with at least one marked endpoint just attaches a path at at most
+one old unmarked vertex. Thus the remaining unmarked multigraph is
+still a forest. Bipartition gives the two short colours. This proves
+coverage of missing ports, arbitrarily subdivided links, and bridges,
+without any assumption on the graph on atoms.
+
+\paragraph{Finite lemma.}
+For $3t+4d\le35$, every template of positive weight has a long marking
+with unmarked forest except the four triangles linked according to $K_4$.
+For this one template, subdividing any one of its six links once suffices.
+Here is the finite check. The complete witness stream is embedded,
+unchanged, as encoded compressed data in \texttt{verify.py}.
+Run \texttt{python3 -B verify.py} without arguments for the
+cutoff~35 replay. The standard-library checker verifies both the
+compressed and decoded SHA-256 digests and checks every certificate.
+The generation algorithm is described next for reproducibility;
+its implementation is not needed for replay, and completeness is
+checked independently of the search.
+
+An earlier computational census of connected claw-free cubic
+graphs was reported by Peng and Solnon~\cite[\S8, Def.~13 and
+Table~3]{PS}. They further contract the triangle--diamond quotient
+and generate canonical BFS codes with constraint programming.
+Our replay uses neither their reduction nor their codes, program,
+or counts. It checks raw typed templates and their packing markings,
+with separate coverage of subcubic inputs.
+
+Start with one atom of either type and process atoms in discovery order.
+For the current atom use its spare sockets to join any discovered
+atom not preceding the current one, including itself if it has two
+available sockets. Alternatively discover a fresh atom of either type
+and join it, within the weight bound. Process partners of each row
+in nondecreasing index order. Pass to the next row when full, or leave
+its last socket permanently unmatched if this has not been done before.
+Every connected template admits such a discovery order: expose neighbours
+of each row, numbering new neighbours after the old. Identical typed
+adjacency matrices up to simultaneous permutations need only one check.
+For each template expand ports in row order and search for disjoint
+long sets leaving a forest. The search need not be complete: every
+successful line records the actual three vertex masks. Unsuccessful lines
+are accepted only for the explicitly tested exceptional matrix.
+
+The checker rebuilds all graph edges with multiplicities. For every
+marked vertex it grows its closed neighbourhood three or four times,
+rejecting a second vertex of its colour. For every component of the
+unmarked graph it counts vertices and edge ends, requiring exactly
+$2(|V|-1)$ ends. It rejects duplicate unmodified template codes:
+refine vertex types by neighbour-colour multisets and loop count,
+individualise each possible vertex in a canonically chosen unresolved
+cell and minimize the full ordered typed adjacency code. No fingerprint
+or hash equality substitutes for equality of codes.
+
+For the established individualization and refinement method, see
+McKay and Piperno~\cite{MP}, Sections 2.3--2.4 (including Lemma~4)
+and 3.1. Here atom types set the initial colours, and refinement
+uses loop counts and neighbour-colour multiplicities. Every member
+of an invariantly chosen nonsingleton cell is tried. The least
+complete ordered adjacency code with its types is the canonical
+representative. Neither nauty nor Traces is called.
+
+Here is a second completeness criterion used by the checker. Label the
+atoms within each type, and give their ports distinct labels. Add a
+distinguished one-port dummy if $t$ is odd, so that a perfect pairing of
+the sockets represents exactly one possibly deficient template. For
+$t,d,b$ atoms of arities $3,2,1$, let $F(t,d,b)$ count all pairings,
+equal to $(p-1)!!$ for even $p=3t+2d+b$ (including $F(0,0,0)=1$),
+zero otherwise. Compute the connected portion $L(s)$ for type vector
+$s=(t,d,b)$ by fixing one root atom of any nonempty type $r$:
+\[
+ L(s)=F(s)-\sum_{0<u<s,\,u_r>0}L(u)F(s-u)
+ \prod_j \binom{s_j-[j=r]}{u_j-[j=r]} .
+\]
+Here the proper nonempty subvectors are in coordinatewise order (allow
+equalities in individual coordinates). This partitions disconnected
+pairings by the root component, without any reference to the template
+generation procedure. For a checked template with adjacency
+multiplicities $m_{ij}$ and loop counts $l_i$, its share of labelled
+pairings is
+\[
+ \frac{t!d!6^t2^d}{|\operatorname{Aut}_{\rm typed}|\,
+ \prod_{i<j}m_{ij}!\prod_i 2^{l_i}l_i!}.
+\]
+Indeed the numerator relabels all atoms and ports. A stabiliser permutes
+atoms by a typed automorphism, independently permutes parallel links,
+and permutes and reverses loops. A dummy, when needed, is fixed; its
+unique link adds no factor. Automorphisms are counted by explicit
+bijection backtracking preserving types and adjacency multiplicities.
+
+The fixed-vertex-label factor is the stub-pairing count of
+Fosdick--Larremore--Nishimura--Ugander~\cite[\S4, Eq.~(4), p.~341]{FLNU},
+with socket arities $3,2,1$. The usual relabelling factor
+$n!/|\operatorname{Aut}|$ becomes $t!d!/|\operatorname{Aut}_{\rm typed}|$
+because labels are permuted only within a type and the dummy is fixed.
+This count is used here with the independent connected-pairing
+recurrence to certify the coverage of the packing census.
+For every $(t,d)$ of admissible weight, the sum of shares of the
+distinct verified templates equals $L(t,d,t\bmod 2)$.
+Thus even a generator omitting cases would not certify the lemma.
+
+The pairing and rooted-component counts have a direct cubic
+precedent in McKay, Palmer, Read and
+Robinson~\cite[\S\S3--4]{MPRR}. They pair the same free triangle and
+diamond ports and exclude inadmissible internal joins by
+inclusion--exclusion. Their connected count distinguishes the
+component of a fixed vertex label in a simple labelled cubic
+graph. Here the connected-component count is over type subvectors
+of raw socket pairings, with loops, parallel links and the
+fixed parity dummy when required.
+The sole exceptional template is recognized by its literal matrix
+and accepted only together with six successful singly subdivided
+certificates. The stream contains 69,981 distinct unmodified
+templates (one exception and 69,980 positives) and six further positive
+single-link stretches. The replay reports each weight total and checks
+all 62 nonempty $(t,d)$ bins.
+
+If the completed template is exceptional and a link is missing, first
+subdivide that link once and then discard its new internal vertex and
+incident edges; restriction preserves both packing and forest
+properties. If a link is stretched, use its singly subdivided certificate
+and subdivide further as needed. If there is neither change, the core is
+$T(K_4)$ itself, and it is cubic, so connectivity and the degree bound
+preclude any deleted leaves attached to it. This proves the lower bound.
+
+\paragraph{Sharpness.}
+Form a cyclic ring $R$ of three vertex-disjoint diamonds, joining the
+right tip of each to the left tip of its successor. Replace each of its
+12 vertices by a triangle, assigning its incident edges bijectively to
+the three ports; the resulting graph $T(R)$ has order 36, is connected,
+simple, cubic, and claw-free. This is the already known witness in
+Zhang~\cite[Theorem~2.3 and Corollary~2.4]{Zhang} and
+Romaniello~\cite[Theorem~1.2 and \S4.2, Theorem~4.3 in the PDF]{Rom}
+(the ring theorem is numbered 4.5 in the HTML rendition).
+Zhang~\cite[\S6.1]{Zhang} also describes a Lean verification of the
+fixed 36-vertex obstruction, not of the minimum-order claim. The
+short-walk and private-neighbour argument below recaps the known
+upper bound~\cite[\S\S3--5]{Zhang}\cite[\S4]{Rom}.
+Suppose the witness had a packing colouring.
+Each triangle has a long vertex; choose one representative from each.
+In $R$ the three groups of representatives by long colour are each
+independent, since any vertices in triangles of adjacent base vertices
+are within three steps. In particular deleting the group $C$ of
+4-representatives leaves a bipartite graph. For $c\in C$ let $x$ be
+the neighbour of $c$ specified by its chosen triangle port. If $x$ had
+another neighbour $c'\in C$, a walk through the triangle at $x$ from the
+chosen port of $c$ to that of $c'$ would have length at most four, a
+contradiction. So $x$ is private to $c$ in $C$.
+
+In every diamond $C$ must hit both triangles. Independence implies it
+picks either one centre or both tips. In the latter case a tip has no
+private neighbour: both centres see both tips, and the external
+neighbour sees a selected centre in the adjacent diamond (which cannot
+select both tips by independence). Hence all three diamonds select
+one centre each. Their complement is a 9-cycle, not bipartite. This
+contradiction completes the upper bound.\hfill$\square$
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{MEA}
+M. Mortada, A. El Zein and S. Al Hajjar,
+\emph{On $(1,1,2,3)$- and $(1,1,3,3,3)$-packing colorings of claw-free
+subcubic graphs}, arXiv:2608.02566v1 (2026).
+
+\bibitem{Rom}
+F. Romaniello, \emph{Packing colourings of claw-free subcubic graphs},
+arXiv:2610.33803v1 (2026).
+
+\bibitem{Zhang}
+R. Zhang, \emph{A structural obstruction to $(1,1,3,3,4)$-packing
+colorings}, version 0.3 (2026), Zenodo. DOI: 10.5281/zenodo.23384102.
+
+\bibitem{GU}
+J. Gutierrez and G. Ugarte,
+\emph{Dynamic coloring and graph squares of regular graphs},
+arXiv:2610.09565v2 (2026).
+
+\bibitem{Oum}
+S. Oum, \emph{Perfect matchings in claw-free cubic graphs},
+Electronic Journal of Combinatorics \textbf{18}(1) (2011), P62.
+
+\bibitem{MP}
+B. D. McKay and A. Piperno, \emph{Practical graph isomorphism, II},
+Journal of Symbolic Computation \textbf{60} (2014), 94--112.
+DOI: 10.1016/j.jsc.2013.09.003; arXiv:1301.1493v1.
+
+\bibitem{FLNU}
+B. K. Fosdick, D. B. Larremore, J. Nishimura and J. Ugander,
+\emph{Configuring Random Graph Models with Fixed Degree Sequences},
+SIAM Review \textbf{60}(2) (2018), 315--355.
+DOI: 10.1137/16M1087175; arXiv:1608.00607v3.
+
+\bibitem{PRR}
+E. M. Palmer, R. C. Read and R. W. Robinson,
+\emph{Counting Claw-Free Cubic Graphs},
+SIAM Journal on Discrete Mathematics \textbf{16}(1) (2002), 65--73.
+DOI: 10.1137/S0895480194274777.
+
+\bibitem{HL}
+M. A. Henning and C. L\"owenstein,
+\emph{Locating-total domination in claw-free cubic graphs},
+Discrete Mathematics \textbf{312}(21) (2012), 3107--3116.
+DOI: 10.1016/j.disc.2012.06.024.
+
+\bibitem{MPRR}
+B. D. McKay, E. M. Palmer, R. C. Read and R. W. Robinson,
+\emph{The asymptotic number of claw-free cubic graphs},
+Discrete Mathematics \textbf{272} (2003), 107--118.
+DOI: 10.1016/S0012-365X(03)00188-2.
+
+\bibitem{PS}
+X. Peng and C. Solnon,
+\emph{BFS-Based Canonical Codes for Generating Graphs with
+Constraint Programming},
+CP 2025, LIPIcs \textbf{340}, 32:1--32:16.
+DOI: 10.4230/LIPIcs.CP.2025.32.
+
+\end{thebibliography}
+\endgroup
+\end{document}
