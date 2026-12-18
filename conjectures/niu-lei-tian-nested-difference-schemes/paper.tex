@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{Literal nesting of four-column difference schemes by short lifts}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Niu, Lei and Tian's Conjecture~2.9: for every $r\ge2$, there
+is a strength-three four-column difference scheme of order $2r+1$
+containing one of order $r$ on the same integer symbols, before
+development. The same construction works separately for any pair of
+orders $s\ge r\ge2$, using row-dependent translations and no subgroup
+of order $r$.
+\end{abstract}
+
+Write $[m]_0=\{0,\dots,m-1\}$ and identify these labels with the
+residues modulo $m$. An $m^2$-row, four-column array on this alphabet
+is a $\mathrm D_3(m^2,4,m)$ if, on each triple of columns $i<j<k$,
+the differences $(z_j-z_i,z_k-z_i)$ as $z$ runs over its rows cover
+$(\Z/m\Z)^2$ exactly once. This is equivalent to representing every
+coset of the diagonal subgroup in three coordinates exactly once.
+Adding an arbitrary common residue to all four coordinates of any
+individual row thus preserves the property.
+
+\paragraph{Prior constructions.}
+Niu, Lei and Tian~\cite{NLT}, Theorem~2.6(1), give the affine array
+$(0,a,b,a+b)$ and verify its four difference-pair bijections.
+Their Corollary~2.7 gives the divisible-order case using subgroup
+labels. Examples~1--2 give the order pairs $(2,5)$, $(2,7)$ and $(3,7)$
+by their Latin-square method; Theorem~2.8 and Corollary~2.10 give
+the corresponding common-multiple families. We use the affine base
+and its difference maps, but choose a simultaneous short integer
+lift of each marked row, then translate individual rows to realize
+the literal common labels.
+
+\begin{theorem}
+For any integers $s\ge r\ge2$ there is a $\mathrm D_3(s^2,4,s)$ with
+$r^2$ rows on the actual labels $[r]_0$ forming a $\mathrm D_3(r^2,4,r)$.
+\end{theorem}
+\begin{proof}
+In the affine array of Theorem~2.6(1) of~\cite{NLT}, adding the same
+constant $c$ to the fourth column shows that over the cyclic group
+of order $m$, the rows
+\[
+P(a,b)=(0,a,b,a+b+c),\qquad a,b\in\Z/m\Z
+\]
+constitute a difference scheme. In column order $123,124,134,234$ the
+difference pairs are respectively $(a,b),(a,a+b+c),(b,a+b+c)$ and
+$(b-a,b+c)$. From each pair one uniquely recovers $a,b$, by subtraction.
+
+To obtain simultaneously valid integer representatives for the small
+rows, set $h=\lfloor r/2\rfloor$, $k=r-1-h$, $I=[-h,k]\cap\Z$ and
+$c=h-k$. Thus $c=0$ for odd $r$ and $c=1$ for even $r$.
+For $a,b\in I$ take $P(a,b)$ first over the integers. Its largest and
+smallest entries differ by at most $r-1=h+k$. Indeed, up to sign the
+six pairwise differences are
+\[
+a,\ b,\ a+c,\ b+c,\ a-b,\ a+b+c.
+\]
+The first two are in $[-h,k]$, the next two in $[-k,h]$, and the
+last two in $[-h-k,h+k]$. Subtracting the minimum entry from all
+entries gives an integer row $Q(a,b)$ entirely in $[r]_0$. The
+$r^2$ such rows, reduced modulo $r$, comprise a difference scheme:
+$I$ is a complete residue system and each row differs from the
+corresponding $P$ only by a common translation.
+
+Now construct the order-$s$ array using $P$ over $\Z/s\Z$ with
+the very same $c$. The pairs in $I^2$ index distinct outer rows
+since the interval $I$ has length $r\le s$. Replace each such row
+by $Q(a,b)$, leaving the other rows in their ordinary residue labels.
+Modulo $s$, each replacement is a common translation, so all four
+outer difference-pair tests remain valid. Moreover $Q(a,b)$ is
+literally the same integer tuple in both alphabets; no relabelling,
+development, or operation on the completed array is needed for
+the row selection. This proves the theorem.
+\end{proof}
+
+In particular $s=2r+1$ is allowed. At $s=r$ the marked rows are
+the whole array. The construction is for a chosen pair of orders:
+it does not give a compatible tower. The marked rows need not have
+constant first column, which is not part of the definition. The
+common labels are not asserted to form a subgroup of the outer
+alphabet. We do not infer a nested orthogonal array after development;
+the subgroup hypothesis in Theorem~2.12 of~\cite{NLT} is a separate
+condition.
+
+\begin{thebibliography}{1}
+\bibitem{NLT} X. Niu, J. Lei and Z. Tian,
+\emph{New results on nested orthogonal arrays},
+\href{https://arxiv.org/abs/2612.25934v1}{arXiv:2612.25934v1},
+Sec.~2.1, Conjecture~2.9 (2026).
+\end{thebibliography}
+\end{document}
