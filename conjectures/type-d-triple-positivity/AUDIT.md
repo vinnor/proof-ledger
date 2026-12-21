@@ -1,0 +1,23 @@
+# Mathematical audit
+
+## Independent mathematical review of the underlying argument
+
+A separate reviewer worked from the manuscript and the primary conventions of Samuel and of Ikeda, Mihalcea and Naruse. The review covered the unrestricted stable theorem, not only its executable tests. Its main checks were:
+
+- The unsigned block exchange preserves the signs of the signed labels in the symmetric generating series and moves the coefficient alphabet only. Integral fixed-point restriction and opposite/ordinary Schubert duality then recover the mixed coefficient before any specialization.
+- The extra stabilizer consists of the tail adjacent minimal parabolics before translation. At every head fixed flag its translated directions leave only the displayed mixed differences and head pair sums to be supplied. All these directions commute. Rank drop is closed and torus-invariant: contraction in the moving factor and projectivity of the flags would force a rank failure at a head fixed point.
+- The smooth map is proved on smooth ambient spaces *before* base change to the possibly singular Richardson variety. The parabolic product makes the identity-section Gysin calculation valid scheme-theoretically. Projection is proper, and refined pullback commutes with this pushforward even when the identity incidence has excess dimension.
+- An invariant monomial degeneration supplies nonnegative integral multiplicities. The normal Euler classes are products of representation weights, not their negatives from coordinate functions. This proves membership in the specified semiring, rather than nonnegativity of a few real evaluations.
+
+The independent reviewer also performed a separate integer matrix-unit computation for all 192 and 1,920 fixed flags in head ranks 4 and 5, respectively, checking coverage of the tangent quotient, pairwise commutation of the 22 and 35 moving directions, and the two fork-divisor characters. These are finite checks on the argument. They are separate from the tests distributed in `verify.py`; this is a written result, not a computer proof for all ranks.
+
+## Prior art and attribution
+
+- [Samuel, arXiv:2612.17693v1](https://arxiv.org/html/2612.17693v1), (1.1), Conjecture 1.2 and §2.1: statement, conventions, coefficient extraction, independence of the two alphabets. Sections 8–9 already treat type-D row/Pieri factors including the forks. The claim here is for arbitrary factors. It is neither Conjecture 1.1 for B/C nor a diagonal specialization.
+- [Ikeda, Mihalcea and Naruse, *Double Schubert polynomials for the classical groups*](https://doi.org/10.1016/j.aim.2010.07.008), *Advances in Mathematics* 226 (2011), 840–886: stable integral basis and equivariant representatives, with fixed-point character conventions.
+- [Gao and Xiong, *Graham positivity of triple Schubert calculus*](https://arxiv.org/abs/2506.09421): Theorem 2.3 and Corollary 2.4 are Lie-type-general antecedents for refined positivity of effective cycles, and specialize to flag varieties. Section 2.3 uses block translation for type-A mixed coefficients. Here the type-D block translation, stabilizer and explicit tangent-weight analysis identify a particular effective pushforward giving the independent-alphabet coefficient with exactly the required integrally positive generators. General effective-cycle positivity, the type-A result and the principle of block translation are not claimed as new.
+- Schubert duality, smooth pullback and proper pushforward of cycles, compatibility of refined Gysin maps, and monomial degeneration with equivariant multidegrees are standard inputs. See also W. Fulton, *Intersection Theory*, 2nd ed., Chs. 1, 6, 8, 17; these intersection identities are applied on torus-equivariant approximations. No proper intersection at the identity translate is assumed.
+
+## Scope of the packaged checker
+
+The Python program uses signed-permutation action and explicit roots to test the tangent calculation at every head fixed flag in ranks 2–5. Removing the head Levi produces missing directions; separately the sums of moving characters are tested against the full root set. A reduced-word subword recursion and triangular extraction compute the finite rank-3 coefficients at three integer parameter choices in the allowed cone (13,824 triples each). Same-alphabet symmetry, identity, both forks, and an outside-cone negative control guard against sign and alphabet mistakes. These tests share basic signed-permutation routines and are not two independent full computations. Their success does not prove universal semiring membership or the geometric identifications.
