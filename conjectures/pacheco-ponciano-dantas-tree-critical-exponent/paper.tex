@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1.5em}
+\title{The critical exponent of the general Trinajsti\'c index on trees}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The exponent at which the star stops being the unique minimizer of the
+general Trinajsti\'c index among trees of order $n$ is asymptotic to the square root of the
+base-two logarithm of the order. The upper estimate is due to Pacheco, Ponciano and
+Dantas. We prove the matching lower estimate uniformly over non-stars:
+if the diameter is short, pairs at distance two make up the edge deficit;
+if it is long, a diameter path supplies enough unequal pairs of odd distance.
+\end{abstract}
+
+\section{The threshold}
+Let $T$ be a finite simple tree on $n\ge4$ vertices. For distinct $u,v$
+put $N(u,v)=|\{w:d(w,u)<d(w,v)\}|$ and
+$b(u,v)=|N(u,v)-N(v,u)|$. Vertices at equal distances count on neither
+side; $u$ and $v$ themselves count on opposite sides. In particular
+$0\le b(u,v)\le n-2$. For every real $a>0$, define
+\[
+ F_T(a)=\sum_{\{u,v\}\subseteq V(T),\,u\ne v}
+             \left(\frac{b(u,v)}{n-2}\right)^a .
+\]
+Every unordered pair occurs once, including edges. This is equation (2)
+of Pacheco, Ponciano and Dantas [1] divided by $(n-2)^a$, as in their
+equation (23). On the star $S_n$, the $n-1$ edges contribute one each and
+all remaining pairs contribute zero.
+
+For each $n\ge4$, Theorem 14 of [1] gives a unique $\alpha_n>0$ such
+that the star is the unique minimizer up to isomorphism for
+$0<a<\alpha_n$, shares the minimum with a non-star for $a=\alpha_n$,
+and does not minimize for $a>\alpha_n$. The second assertion is a tie,
+not a strict loss. Our result concerns the growth question on p.~19 of
+[1]:
+\[
+                    \lim_{n\to\infty}\frac{\alpha_n}{\sqrt{\log_2 n}}=1.
+\]
+Wang, Lin and Zhang [3] introduced the general index and gave an explicit
+formula on double brooms. Kramer and Rautenbach [2, Thm.~1 and Lem.~2] used pairs at distances
+one and two for a lower bound at the fixed exponent $a=1$, not for the
+growth of $\alpha_n$. The centroid decomposition in [1] also supplies a
+precedent for rooting the short-diameter argument below. Proposition 15 of [1] supplies the upper limit
+via balanced double brooms. It remains to show that for each fixed
+$0<\varepsilon<1$ and all sufficiently large $n$, every non-star satisfies
+$F_T(a)>n-1$ at $a=(1-\varepsilon)\sqrt{\log_2 n}$.
+
+We use the midpoint rule (Lemma 3 of [1]). Project a vertex $w$ to the
+point where its unique paths to $u$ and $v$ first meet the $u$--$v$ path.
+The distances from $w$ to $u,v$ have a common summand, the distance to
+that projection. For a path of odd length the two strict sides are
+therefore the components obtained by cutting the middle edge. For a path
+of even length they are the two branches towards the endpoints at the middle
+vertex; the middle vertex and all other branches are ties.
+
+\section{Paying for edge deficits}
+Let $D$ be the diameter in edges, $q=2^{-a}$, and suppose $a\ge1$ and
+$n\ge16a$. Root a non-star at a centroid $r$: such a vertex is reached
+by moving into a component larger than $n/2$ whenever one exists.
+The reverse component is then smaller than $n/2$, and any next
+oversized component is strictly smaller than the previous one.
+For $x\ne r$ let $s_x$ denote the size of its descendant subtree,
+including $x$, and let $d_x$ be its depth. We have $s_x\le n/2$.
+Write $m=|\{x:d_x\ge2\}|$; a non-star has $m>0$.
+
+The edge above $x$ has imbalance $n-2s_x$. Write $B$ for the sum,
+over all edges, of one minus the normalized weight. For $0\le z\le1$
+and $a\ge1$ the tangent inequality $(1-z)^a\ge1-az$ holds. Use
+$z=2(s_x-1)/(n-2)$ to obtain
+\[
+ B\le\frac{2a}{n-2}\sum_{x\ne r}(s_x-1)
+   =\frac{2a}{n-2}\sum_{d_y\ge2}(d_y-1)
+   \le \frac{4amD}{n}.
+\]
+The identity counts each proper descendant once for each of its nonroot
+proper ancestors.
+
+Suppose $D/n\le q/(64a)$. Each deep vertex ($d_x\ge2$) with
+$s_x>n/(8a)$ contributes at least $n/(16a)$ to the ancestor sum.
+There are at most $16amD/n\le qm/4\le m/4$ such vertices.
+For every other deep $x$, pair $x$ with its grandparent. At the parent
+$p\ne r$ the two relevant branches have sizes $n-s_p$ and $s_x$.
+Their difference is at least $n/2-n/(8a)$. The normalized weight of
+this pair is consequently at least
+\[
+  \left(\tfrac12-\tfrac1{8a}\right)^a
+     =q\left(1-\tfrac1{4a}\right)^a\ge 3q/4 .
+\]
+The deeper endpoint identifies $x$, so no pair is repeated and none is
+an edge. At least $3m/4$ such pairs contribute a total of $9qm/16$ or
+more, whereas the edges lose at most $qm/16$. Thus $F_T(a)>n-1$.
+
+\section{Unequal pairs on a long path}
+Suppose $D\ge16$. Along a diameter path $v_0,\ldots,v_D$, let $S_i$ be
+the size of the component of $v_0$ after removing $v_{i-1}v_i$.
+The integers $S_i$ strictly increase, since each new component contains
+at least one new path vertex. At most $D/8+1$ indices satisfy
+$|2S_i-n|<D/8$: the interval has length $D/4$ and the values are
+spaced by at least two. The interval $D/4\le i\le3D/4$ contains at least
+$D/2-1$ integer indices, leaving at least $3D/8-2\ge D/4$ good ones.
+
+For every good $i$ the pairs $\{v_{i-1-j},v_{i+j}\}$,
+$0\le j<\min(i,D-i+1)$, have the same middle edge and imbalance
+$|2S_i-n|\ge D/8$. There are at least $D/4$ of them for this $i$;
+distinct indices give distinct middle edges. We may therefore use the
+slightly weakened bound
+\[
+                  F_T(a)\ge\frac{D^2}{32}
+                         \left(\frac{D}{8n}\right)^a .
+\]
+
+Now fix $0<\varepsilon<1$, put $L=\log_2 n$, $a=(1-\varepsilon)\sqrt L$
+and $t=2^{-a}/(64a)$. Eventually $a\ge1$, $n\ge16a$ and $nt\to\infty$,
+the last because $\log_2(nt)=L-a-6-\log_2 a$. The preceding section covers
+$D/n\le t$. Otherwise $D>nt\ge16$ eventually, so
+\begin{align*}
+ \log_2(F_T(a)/n)
+ &\ge L-5-(a+2)(a+6+\log_2 a)-3a\\
+ &=L-a^2-O(a\log_2(a+1))\longrightarrow+\infty .
+\end{align*}
+Indeed $L-a^2=(2\varepsilon-\varepsilon^2)L$, and the error is $o(L)$.
+Both estimates are independent of the choice of tree. Thus for each
+fixed $\varepsilon$ all non-stars eventually exceed the star at this
+$a$. The crossing theorem gives $\liminf\alpha_n/\sqrt{\log_2 n}\ge1$.
+
+For the other direction, [1, Prop.~15] chooses a path on
+$k=n2^{-\sqrt L}+O(1)$ vertices, $k\equiv n\pmod 2$, and places
+$(n-k)/2$ leaves at each end. At $(1+\varepsilon)\sqrt L$ the authors
+bound the total weight of all pairs other than pendant
+edges by $o(k-1)$, less than the deficit $k-1$ relative to the star.
+This gives the matching limsup for all orders, not just a subsequence.
+We obtain the stated limit. It determines neither exact finite thresholds
+nor a next-order term nor the shapes of minimizers at or above the crossing.
+
+\section*{References}
+\noindent [1] D. Pacheco, V. S. Ponciano and S. Dantas,
+Trinajsti\'c indices of trees: counterexamples to Wang et al.'s theorem,
+a new proof of Furtula's conjecture, and critical exponents.
+arXiv:2612.29822v1 (2026).
+
+\smallskip\noindent [2] M. Kramer and D. Rautenbach,
+Minimum distance-unbalancedness of trees.
+Journal of Mathematical Chemistry 59 (2021), 942--950.
+DOI: 10.1007/s10910-021-01228-4.
+
+\smallskip\noindent [3] J. Wang, Z. Lin and S. Zhang, General Trinajsti\'c
+index. Croatica Chemica Acta 95 (2022), 93--99.
+DOI: 10.5562/cca3920.
+\end{document}
