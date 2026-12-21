@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\addtolength{\textwidth}{60pt}
+\addtolength{\oddsidemargin}{-30pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Z}{\mathcal Z}
+\title{A two-index reversal for the limiting variance of nodal volume}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the cube-frequency trigonometric ensemble of Angst, Mansanarez,
+Pham and Poly, the quadratic variance coefficient at stability
+index $10^{-120}$ is strictly smaller than at index $1/2$ in the same
+fixed dimension $10^{40}$. A single dominant frequency concentrates
+at the first index; at the second, a transverse second wave lifts the
+conditional phase mean on an event of explicit probability.
+\end{abstract}
+
+\section{Statement and inputs}
+Use the model and hypotheses of \cite[(1.1), Thm.~1.5]{AMPP}, not the
+ball-frequency variant. Put $Q_d=[0,2\pi)^d$. For independent identically
+distributed coefficients $a_k,b_k$ under the stable domain-of-attraction
+assumptions there (in particular $\Prob(a_k=0)=0$), the field is
+\[
+ f_n(t)=\beta_{n^d}^{-1}\sum_{k\in\{1,\ldots,n\}^d}
+    (a_k\cos(k\cdot t)+b_k\sin(k\cdot t)).
+\]
+The nonzero normalization leaves its zero set unchanged. Write
+$\Z(F)=\mathcal H^{d-1}(\{t\in Q_d:F(t)=0\})$. For $0<\alpha<2$ the
+limit $\V_d(\alpha)=\lim_{n\to\infty}n^{-2}\Var(\Z(f_n))$ exists,
+is positive, and is universal within the source hypotheses
+\cite[(1.3)]{AMPP}.
+\begin{theorem}
+For $D=10^{40}$, $a=10^{-120}$ and $b=1/2$,
+$\V_D(a)<\V_D(b)$.
+\end{theorem}
+The decrease conjecture was already posed by Mansanarez in Chapter~10
+of his thesis \cite{PM}, alongside a conjectured vanishing limit at
+$\alpha=2$. We disprove only the decrease. This contradicts even nonincreasingness in every fixed dimension in
+Remark~1.7 of \cite{AMPP}. Only its numerical evidence was restricted to
+$d=1$; that case is not decided here. We neither identify the least
+dimension nor obtain an opposite monotonicity law or the full profile.
+The mean, its conjectured concavity, and the Gaussian endpoint are
+different questions.
+
+For related conditional Rice computations of expected level crossings
+of one-dimensional stable processes, see Marcus \cite{M}, Adler,
+Samorodnitsky and Gadrich \cite{ASG}, and Adler and Samorodnitsky
+\cite{AS}. They do not address this global variance comparison. Adler,
+Samorodnitsky and Taylor \cite[\S5, Thm.~5.1]{AST} use Poisson
+conditioning and discuss a dominant first sinusoid for high excursions
+of harmonisable stable fields; their asymptotic result concerns the
+expected Euler characteristic, not zero-level variance across indices. We
+use the shared-environment representation of \cite[\S\S6.1--6.2]{AMPP},
+specifically \cite[(6.9),
+Prop.~6.8, Props.~6.11--6.14]{AMPP}. Let $\Gamma_j$ be the ordered
+rate-one Poisson arrivals on $(0,\infty)$ and $w_j$ independent uniform
+marks on $[0,1]^d$, independent of the times. Conditional on these data,
+each copy has fresh independent uniform circle phases $\theta_j$.
+A common sign can be absorbed into both independent phases without
+changing their joint uniform law. Up to a nonzero scalar the limiting
+field for one copy is
+\[
+ S(t)=\cos(\theta_1+w_1\cdot t)
+       +\sum_{j>1}r_j\cos(\theta_j+w_j\cdot t),\qquad
+ r_j=(\Gamma_1/\Gamma_j)^{1/\alpha}.
+\]
+Our two indices are less than one. Since $\Gamma_j/j\to1$ almost surely
+and all frequency coordinates are bounded, the field and its derivatives
+of each fixed order converge absolutely and uniformly. The limiting
+field is evaluated on the box, without periodic identification of its
+faces. Given the environment, the two copies are independent with the
+same conditional mean $Y_\alpha=\E_\theta\Z(S)$. Hence the covariance
+formula in the source is $\V_d(\alpha)=\Var Y_\alpha$ (Cor.~6.13). Put
+\[
+ X_\alpha=\frac{\pi Y_\alpha}{(2\pi)^d\sqrt d},\qquad
+ \Var X_\alpha=\frac{\pi^2}{(2\pi)^{2d}d}\V_d(\alpha).
+\]
+This is variance across environments, not that of a sample with its
+phases still random. Mansanarez's earlier thesis \cite[Ch.~10, Cor.~10.6.11 and
+Prop.~10.6.13, pp.~271--273]{PM} gives the conditional variance
+identity and uses a dominant Poisson wave and its pure-wave phase
+mean in (10.39)--(10.40) to prove positivity. The source paper likewise inserts a dominant wave in
+\S6.3, Prop.~6.16, (6.15)--(6.16), evaluates the phase mean of a pure
+wave as $(2\pi)^d\|w\|/\pi$, and proves positivity at each index. Here
+we need a quantitative error for one wave and a gain for a transverse
+second wave to compare two indices.
+
+\section{A cap and a conditional coarea identity}
+Universality lets us take symmetric nondegenerate stable coefficients,
+which have densities. Almost surely $0$ is a regular value of the
+finite field: its evaluation map on coefficient space times the torus
+is a submersion since at any frequency at least one of the sine and
+cosine coefficient derivatives is nonzero. Sard's theorem for
+projection of its zero set to coefficient space gives the assertion.
+For the regular zero hypersurface with unit normal $N$, integrate
+$1\le\sum_{i=1}^d|N_i|$. By the area formula, the $i$th integral
+counts intersections with coordinate lines. Almost every restriction
+is a nonzero trigonometric polynomial of degree at most $n$, with
+at most $2n$ roots per period (multiply by $z^n$). A positive-measure
+family of identically zero restrictions would give a positive-volume
+zero set for a nonzero analytic polynomial. Thus
+$\Z(f_n)\le 2nd(2\pi)^{d-1}$. By Prop.~6.14 of \cite{AMPP},
+$\Z(f_n)/n$ converges in law to $Y_\alpha$; its common closed
+support bound passes to the limit and yields
+\begin{equation}\label{cap}0\le X_\alpha\le\sqrt d.\end{equation}
+
+Write $u_j=w_j/\sqrt d$, $W=\|u_1\|$, and $R=\sum_{j>1}r_j$. If $R<1$,
+let $h(t)$ be the entire tail and fix its phases. At each point the two
+distinct roots for the first phase are
+$g_\pm(t)=-w_1\cdot t\pm\arccos(-h(t))$ modulo $2\pi$.
+The zero set is the disjoint union of these two fibers including
+all $2\pi$ translates of their real lifts. Applying scalar coarea to
+each lift and averaging the first phase integrates
+$(\|\nabla g_+\|+\|\nabla g_-\|)/(2\pi)$ over the box. Faces have
+zero expected contribution by integration over each face, since
+only two first phases can be roots at a given point. Translation by
+$w_j\cdot t$ preserves each remaining uniform phase, so the resulting
+integrand in expectation is constant. With
+$H=\sum_{j>1}r_j\cos\theta_j$ and
+$B=\sum_{j>1}r_ju_j\sin\theta_j$ this gives
+\begin{equation}\label{cond}
+ X_\alpha=\E_{\theta_{j>1}}\frac{\|u_1+k(H)B\|+\|u_1-k(H)B\|}{2},
+ \qquad k(x)=(1-x^2)^{-1/2}.
+\end{equation}
+Both $|H|$ and $\|B\|$ are bounded by $R$. Norms are 1-Lipschitz, hence
+\begin{equation}\label{one}
+ |X_\alpha-W|\le R/\sqrt{1-R^2}\le2R\qquad(R\le1/2).
+\end{equation}
+
+\section{Concentration at the lower index}
+Fix $d=D$ for both comparisons. Put $m=1/\sqrt3$. The random variable
+$W^2$ is the mean of $d$ independent squares of uniform $[0,1]$
+variables, with individual mean $1/3$ and variance $4/45$. Since
+$W+m\ge m$, $\Var W\le\E(W-m)^2\le3\E(W^2-1/3)^2<1/d$.
+Given $\Gamma_1=t$, the arrivals beyond $t$ are rate-one Poisson and
+Campbell's formula integrates $(t/s)^{1/\alpha}$ from $t$ to
+infinity, giving $t\alpha/(1-\alpha)$. Thus $\E R=\alpha/(1-\alpha)$.
+At $\alpha=a$ set $\eta=10^{-18}$. By Markov,
+$\Prob(R>\eta)\le 2a/\eta$. Use \eqref{one} off this exceptional
+event and $|X_a-W|\le\sqrt d$ on it by \eqref{cap}. Then
+\begin{equation}\label{upper}
+ \Var X_a\le2\Var W+2\E(X_a-W)^2
+ \le 2/d+8\eta^2+4da/\eta<10^{-34}.
+\end{equation}
+
+\section{Separation at index one half}
+Now $r_j=(\Gamma_1/\Gamma_j)^2$. Put $v=10^{-4}$, $I=v[1,1.001]$
+and $J=v[1.410,1.411]$, of length $\ell=10^{-7}$.
+Consider two disjoint arrival events in $[0,1]$: exactly one point in
+$I$ and no others; or one each in $I,J$ and no others. Their
+probabilities are $e^{-1}\ell$ and $e^{-1}\ell^2$ by independent
+Poisson counts. In each case require also
+$\sum_{\Gamma_j>1}\Gamma_j^{-2}\le25$, independently of the
+interior counts. The sum has mean $\int_1^\infty x^{-2}dx=1$, so
+at least $24/25$ of the probability remains. The total normalized
+weight beyond $1$ is then at most $25(1.001v)^2<\epsilon=10^{-6}$.
+
+Independently of all times require the three averages
+$W^2,U^2=\|u_2\|^2,u_1\cdot u_2$ to be within $\delta=10^{-7}$ of
+$1/3,1/3,1/4$, respectively. Each is an average across $d$ independent
+coordinates in $[0,1]$, with individual variance at most $1/4$.
+Chebyshev and a union bound give failure probability at most
+$3/(4d\delta^2)<1/2$. Thus $W,U\ge1/2$, $|W-m|\le\delta/m<\epsilon$
+and
+\[
+ 0\le\rho=(u_1\cdot u_2)/(WU)\le
+ (1/4+\delta)/(1/3-\delta)<4/5 .
+\]
+The resulting two events have probabilities $p_1>10^{-8}$ and
+$p_2>10^{-15}$: use $e<3$, following from the factorial series
+and $j!\ge 2^{j-1}$ for $j\ge2$, strict for $j\ge3$.
+For event one, $u_2$ may be a mark after time one; it is still
+independent of all arrival restrictions. Here \eqref{one} yields
+$X_b\le m+3\epsilon$.
+
+On event two $s=r_2$ lies in $[0.49,0.51]$ by the endpoints of $I,J$.
+Delete the waves after the second in \eqref{cond}. Both $H$ and $B$
+change by at most $\epsilon$ (Euclidean norm for $B$). Before and
+after deletion $|H|\le0.51+\epsilon<3/5$. In this interval $k\le5/4$
+and $|k'|\le(3/5)(5/4)^3<2$. The truncated $B$ has norm at most
+$0.51$. Adding and subtracting the truncated vector times the original
+$k$ bounds the change of $Bk(H)$ by $(5/4+2\cdot0.51)\epsilon<3\epsilon$;
+the same bound holds for the symmetrized norm.
+
+The remaining phase average is $\E[(f(q)+f(-q))/2]$, where
+\[
+ f(z)=\|u_1+zu_2\|,\qquad
+ q=\frac{s\sin\theta_2}{\sqrt{1-s^2\cos^2\theta_2}}.
+\]
+Here $|q|\le s<1$ and $\E q^2\ge s^2/2$.
+The transverse Gram determinant is positive; thus $f$ is smooth
+and direct differentiation gives, for $|z|\le1$,
+\[
+ f''(z)=\frac{W^2U^2(1-\rho^2)}{\|u_1+zu_2\|^3}
+ \ge \frac{(1/2)^4(1-(4/5)^2)}{2^3}=\frac9{3200}.
+\]
+Subtracting $(9/6400)z^2$ leaves a convex function; apply its midpoint
+inequality at $\pm q$. The expected gain over $W$ is at least
+$(9/3200)(0.49)^2/4>0.00016$. Restoring the tail and the
+deviation of $W$ from $m$ gives $X_b\ge m+0.00016-4\epsilon$.
+The event-two lower value exceeds the event-one upper value by more
+than $10^{-4}$. With an independent copy $X_b'$, both orders of these
+events contribute to $\E(X_b-X_b')^2=2\Var X_b$. Consequently
+\[
+ \Var X_b\ge p_1p_2(10^{-4})^2>10^{-31}.
+\]
+Comparison with \eqref{upper} and cancellation of the common
+positive variance normalization prove the theorem. No limiting
+argument in $d$ or in $\alpha$ is involved.
+
+\begin{thebibliography}{9}
+\bibitem{PM} P.~Mansanarez, doctoral thesis, Chapter~10,
+HAL tel-05889069v1 (1 December 2026).
+\bibitem{AMPP} J.~Angst, P.~Mansanarez, V.-H.~Pham and G.~Poly,
+\emph{Roots of random trigonometric polynomials with heavy-tailed
+coefficients}, arXiv:2612.30202v1 (2026).
+\bibitem{M} M.~B.~Marcus, Some bounds for the expected number of level
+crossings of symmetric harmonizable $p$-stable processes,
+\emph{Stochastic Processes Appl.} 33 (1989), 217--231.
+\bibitem{ASG} R.~J.~Adler, G.~Samorodnitsky and T.~Gadrich,
+The expected number of level crossings for stationary, harmonisable,
+symmetric, stable processes, \emph{Ann. Appl. Probab.} 3 (1993), 553--575.
+\bibitem{AS} R.~J.~Adler and G.~Samorodnitsky, Level crossings of
+absolutely continuous stationary symmetric $\alpha$-stable processes,
+\emph{Ann. Appl. Probab.} 7 (1997), 460--493.
+\bibitem{AST} R.~J.~Adler, G.~Samorodnitsky and J.~E.~Taylor,
+\emph{Excursion sets of stable random fields}, arXiv:0712.4276 (2007).
+\end{thebibliography}
+\end{document}
