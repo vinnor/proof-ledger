@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Two strict bicolorings of a recursively doubled Steiner triple system}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a Steiner triple system of order $2047$ by successive doublings
+from order three. The same blocks support strict bicolorings with ten and
+with eleven colors. A six-by-six integer matrix specifies the last doubling;
+a matching argument lifts its entries to a factorization of a complete graph.
+\end{abstract}
+
+A Steiner triple system (STS) consists of three-element blocks on a point
+set, with each unordered pair of distinct points in precisely one block.
+A strict $b$-color bicoloring uses all $b$ colors and assigns exactly two
+distinct colors to each block. To double a system of order $v$, take $v+1$
+new points and partition the edges of their complete graph into perfect
+matchings indexed by the old points. Keep the old blocks. For each edge
+in a matching, add its endpoints together with its old index as a block.
+The result is an STS: old pairs retain their blocks, new pairs occur once
+in the edge partition, and for each old point its matching covers the new
+points exactly once. Recursively doubled here means a chain of precisely
+these operations starting with the unique three-point system.
+
+The equality conjecture, dated 2002 in Gionfriddo's survey~\cite[Sec.~4]{survey},
+appears as Conjecture~1.2 of Bujt\'as et al.~\cite{bujtas} and as
+Problem~2 in Section~9 of Gionfriddo--Voloshin~\cite{gv}. It asks whether
+every recursively doubled system of order $2^h-1$ admits only $h$ colors.
+Buratti et al.~\cite[Thm.~8 and Sec.~5]{bgmv} established equality for
+every such chain with $h<10$ and for the projective family in all dimensions.
+Extensions retaining old colors were studied by
+Gionfriddo--Guardo--Milazzo~\cite{extend}; their order-127 examples do
+not satisfy the required recursive chain, by the small-order theorem.
+Bujt\'as et al.~\cite{bujtas} obtained necessary extension conditions and
+examples that admit no extension. The choice of the final factorization,
+not the order of the point set alone, matters here.
+
+\begin{theorem}
+The same recursively doubled STS of order $2^{11}-1$ admits strict
+ten- and eleven-color bicolorings.
+\end{theorem}
+
+\paragraph{The old system.}
+Start with classes of sizes $1,2$ on the initial triple. At each doubling
+through order 1023 use a fresh color for the whole added layer: the two
+new points in each new block agree and its old point differs. At these
+stages one can use binary vectors on the new layer: for each nonzero
+difference $d$, the pairs $\{x,x+d\}$ constitute a matching, and the
+different matchings partition all pairs. There are ten old classes of
+sizes $1,2,4,\ldots,512$. Divide the final layer of 1024 points into
+six groups of sizes
+\[
+ b=(18,36,74,130,256,510).
+\]
+Give group $i$ the color of the old class of size $a_i$, where
+$a=(16,32,64,128,256,512)$. We construct the final matchings to respect
+this assignment. First amalgamate each group into a single vertex of a
+multigraph. Each round is indexed by one old point.
+
+\paragraph{Compressed matchings.}
+In each round indexed by one of the $1+2+4+8=15$ old points whose color
+is absent from the new layer, put $b_j/2$ loops at each group $j$.
+For the remaining rounds, use this integer table:
+\[
+ Q=\begin{pmatrix}
+0&36&90&18&0&0\\288&0&252&36&0&0\\576&1080&0&712&0&0\\
+1152&2304&4098&0&766&0\\2304&4608&9472&15874&0&510\\
+4590&9180&18870&33150&64770&0
+\end{pmatrix}.
+\]
+Direct addition gives $Q_{ii}=0$, $\sum_j Q_{ij}=a_i b_i/2$,
+$0\le Q_{ij}\le a_i b_j/2$ and $2(Q_{ij}+Q_{ji})=b_i b_j$ for
+$i\ne j$. For row $i$ concatenate $Q_{ij}$ tokens of each column $j$
+in order. Deal the entire list cyclically among the $a_i$ rounds indexed
+by old points of class $i$, without restarting at a new column. Each
+round receives exactly $b_i/2$ tokens. Its number $t_j$ of tokens of
+column $j$ is at most $\lceil Q_{ij}/a_i\rceil\le b_j/2$, since that
+column occupies a consecutive segment. For every $j\ne i$ put $2t_j$
+edges from $i$ to $j$ and $(b_j-2t_j)/2$ loops at $j$; put no loops
+at $i$. Each round gives degree $b_j$ at every group $j$, counting
+loops twice. Across all rounds, the multiplicity between distinct groups
+$i,j$ is $2(Q_{ij}+Q_{ji})=b_i b_j$. At group $i$ the total degree
+is $1023 b_i$, of which $b_i(1024-b_i)$ is nonloop degree. The number
+of loops there is therefore $\binom{b_i}{2}$.
+
+\paragraph{Lifting the certificate.}
+The following special case of Bahmanian--Rodger's detachment theorem
+\cite[Thm.~3.1(A2),(A3),(A5)]{br} has an elementary matching proof,
+which we include. A round is an edge label, distinct from a point color.
+\begin{lemma}
+Suppose vertices $u$ of a multigraph have positive integral weights
+$m_u$, with $\binom{m_u}{2}$ loops at $u$, $m_u m_w$ edges between
+distinct $u,w$, and degree $m_u$ at $u$ in each round. Each vertex can
+be split into $m_u$ points, preserving round labels and original
+endpoint groups, so that the resulting graph is simple complete and
+each round is a perfect matching.
+\end{lemma}
+\begin{proof}
+Split off one point from a vertex $v$ of weight $m>1$. In a table with
+rows indexed by rounds and columns by current vertices $w$, enter the
+number of edges $vw$ of that round if $w\ne v$; for $w=v$, enter twice
+the number of loops at $v$ of that round. Divide the table by $m$.
+Each row sum is one. The column sums are $m_w$ for $w\ne v$ and $m-1$
+for $w=v$. Replace each column of sum $d$ by $d$ copies, dividing
+each entry equally among the copies. This is a doubly stochastic table.
+Any set of rows sends its total mass to neighboring columns of capacity
+one, so Hall's theorem gives a perfect matching on its positive support.
+It assigns one supported original column per round and selects each
+column its prescribed number of times.
+
+In each round assigned to $w\ne v$, move the $v$-end of one supported
+edge $vw$ to the fresh point; when assigned to $v$, convert one loop into
+an edge between $v$ and the fresh point. Exactly one incidence per round
+moves. The new point has degree one per round, $m_w$ edges to each
+$w\ne v$, and $m-1$ edges to $v$. The old vertex retains degree $m-1$
+per round, $(m-1)m_w$ edges to each $w\ne v$, and
+$\binom m2-(m-1)=\binom{m-1}2$ loops. All other data are unaffected.
+The hypotheses thus hold with weights $m-1,1$ replacing $m$. Iterating
+gives all weights one: every pair occurs once, every loop is gone, and
+every round has degree one at each point.
+\end{proof}
+
+\begin{proof}[Conclusion of the theorem]
+Apply the lemma with weights $b_j$. We obtain the required perfect
+matchings of the final layer without changing the endpoint groups or
+old index of any edge. For each original loop, the two new points have
+the same color and the old point another. For each original nonloop, the
+new points have distinct colors and the old point takes one of those two
+colors. Every final block is therefore bicolored, and all ten old colors
+remain present. Alternatively, keep all matchings and blocks unchanged
+and color the final layer with one fresh color, giving eleven colors on
+the very same STS.
+\end{proof}
+
+For the smaller exponent $h=10$, the ongoing computations in
+\cite{omega} report arithmetic and cut exclusions in the strict-largest-class
+case; the equal-half case is separate. Those partial exclusions are not
+a general nonexistence assertion at order 1023.
+The example does not establish its own minimality or its entire feasible
+set. The general gap conjecture is distinct. The consequence concerning
+arbitrarily long gap-free spectra in the recursive class is the original
+authors' dichotomy~\cite[Thm.~7]{gv}. The accompanying Python certificate
+checks the compressed rounds; their realization is proved by the lemma.
+
+\begin{thebibliography}{9}
+\bibitem{gv} M. Gionfriddo and V. Voloshin,
+\emph{On the Chromatic Spectrum and the Difference Between the Chromatic Numbers of Voloshin Triple Systems},
+\url{https://arxiv.org/abs/2612.30869v1}.
+\bibitem{survey} M. Gionfriddo, \emph{Some Problems and Conjectures About Voloshin Triple Systems},
+\url{https://doi.org/10.3390/math14010042}.
+\bibitem{bgmv} M. Buratti, M. Gionfriddo, L. Milazzo and V. Voloshin,
+Comput. Sci. J. Moldova \textbf{9} (2001), 259--272,
+\url{https://www.math.md/en/publications/csjm/issues/v9-n2/8294/}.
+\bibitem{extend} M. Gionfriddo, E. Guardo and L. Milazzo,
+\emph{Extending bicolorings for Steiner triple systems},
+\url{https://arxiv.org/abs/1106.1762}.
+\bibitem{bujtas} C. Bujt\'as et al., \emph{Extended Bicolorings of Steiner Triple Systems of Order $2^h-1$},
+\url{https://doi.org/10.11650/tjm/8042}.
+\bibitem{omega} The Omega Institute, issue 46273, computational work on
+the smaller exponent ten, \url{https://github.com/the-omega-institute/trureturing/issues/46273}.
+\bibitem{br} A. Bahmanian and C. Rodger, \emph{Multiply Balanced Edge Colorings of Multigraphs},
+\url{https://arxiv.org/abs/1710.03836}.
+\end{thebibliography}
+\end{document}
