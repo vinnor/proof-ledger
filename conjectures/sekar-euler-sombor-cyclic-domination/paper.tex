@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-0.4in}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ES}{\operatorname{ES}}
+\title{Euler--Sombor extremizers at prescribed domination number\\in unicyclic and bicyclic graphs}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each feasible order, ordinary domination number and cycle rank one or two, we give both attained Euler--Sombor extrema. A recursive grammar generates all equality cases, allowing repetitions. Deleting the one or two non-tree edges reduces the problem to rooted trees with at most four marked vertices. A bounded boundary table tracks the effect of restoring those edges on the minimum size of a dominating set. The two values and tight transitions take $O(n^{12})$ exact arithmetic and comparison gates, with no claim on bit complexity or enumeration time.
+\end{abstract}
+
+\section{Question and antecedents}
+Write $d_v$ for degree and $N[v]$ for a vertex together with all its neighbors. For a finite connected simple undirected graph $G$, set
+\[
+  \gamma(G)=\min\{|D|\mathrel{:}\textstyle\bigcup_{v\in D}N[v]=V(G)\}.
+\]
+The index is
+\[
+ \ES(G)=\sum_{uv\in E(G)}w(d_u,d_v),\qquad w(a,b)=\sqrt{a^2+ab+b^2}.
+\]
+Sekar et al.~\cite{sekar}, Problem 5.1 (p.~74), ask for the extremal graphs at prescribed domination number in the unicyclic and bicyclic classes. We use the order-by-order formulation, consistent with their Section 3; we do not optimize over unbounded orders. We characterize them by a finite grammar for each input, rather than by a short list of named families. The theorem is not about trees, total domination, the elliptic Sombor index, or all connected graphs without a cycle-rank restriction.
+
+Su and Tang~\cite{su} already obtained the unrestricted fixed-order minima and equality cases ($C_n$ and their families $B_2,B_3$, respectively; Theorems 2.3 and 2.4), the unrestricted unicyclic maximum for $n\ge4$ (Theorem 3.5), and the unrestricted bicyclic maximum for $n\ge28$ (Theorem 4.1). Each result already gives the corresponding extremum at every domination number attained by its equality family, with equality exactly on the intersection. In particular the cycle minimum below is inherited. Khanra and Das~\cite{khanra} obtained the unrestricted unicyclic maximum and the first three unicyclic minima, among other results. Ahmad and Das~\cite{ahmad} characterized the fixed-order maximum for \emph{chemical} unicyclic graphs, which have maximum degree at most four.
+
+Eliasi~\cite{eliasi}, Section 3, gives the same order-only minima for both ranks in a variable-index range including the ordinary weight at parameter one. Newton~\cite{newtonvar} also covers that ordinary bicyclic case. These results give no additional domination strata. Ali et al.~\cite{ali}, Corollary 4, give the unique ordinary Euler--Sombor maximizer $H_{n,c}$ for both $c=1,2$ and every $n\ge4$. In those ranks $H_{n,c}$ is the star with $c$ leaf edges incident with one common leaf, and its domination number is one. Thus the full $g=1$ maximum in both ranks is inherited (at $n=3$ only the triangle occurs).
+
+Tache, Tache and Stroe~\cite{tache}, Theorems 1--2 and the concluding remark, give the first three unicyclic value levels at each order $n\ge5$. The unique first maximum has domination number one; their unique second maximum $U_{0,1,n-4}$ has domination number two (take both vertices with leaves, and neither is universal). Thus the $g=2$ unicyclic maximum for $n\ge5$ and its equality case are inherited. For minima, the first ranked family meeting a stratum gives precisely its intersection as the equality family. In particular, for $n=3q+1$ with $q\ge2$, the first minimum $C_n$ has domination number $q+1$, while the tied second family contains the triangle with an appended path of $3q-2$ new vertices. Its attachment covers four vertices and the remaining $3q-3$ tail vertices split into triples; fewer than $q$ selections cover at most $3(q-1)+1<n$. Therefore the minimum for $g=q$ is the second global value, with all ties given by that family's $g=q$ members.
+
+At prescribed ordinary domination number, Yao, Liu, Belardo and Yang~\cite{yao}, Theorem 5.17, classify the good extremal graph for $n\ge3c+3$, $c\in\{0,1,2\}$. Their good escalating bond-incident degree criterion does not imply our two extrema: $w_{xy}=-3xy/(4w^3)<0$ gives the opposite rectangle inequality; negating $w$ fails the required coordinate increase and convexity. Goubko and Gutman~\cite{goubko}, Sections 2--3, previously optimized symmetric nonnegative edge-degree weights on trees with prescribed leaf count by rooted-tree dynamic programming. We do not claim this general method as new. Here both cyclic closure and keeping the \emph{minimum} dominating-set size exact are necessary.
+
+Newton~\cite{newton} treats the same ordinary weight and ordinary domination number over all connected graphs of fixed order. Lemma 2.1 shows that a domination-preserving spanning tree strictly improves the minimum of any cyclic graph. Section 4.4, equations (4.8)--(4.9), already gives a rooted recurrence for the remaining tree minima: its three domination states track the status of the root, its full degree includes its parent, and it retains all tied minimizing choices. Theorem 3.1 gives the unrestricted maxima with equality. The cyclic strata inheriting those maxima are exactly $(n,g,c)=(3,1,1),(4,2,1),(6,3,1)$, with equality graphs $K_3,C_4$ and the triangle with one leaf attached at each vertex, respectively; none has rank two. No cyclic minimum is an unrestricted minimum. Our extra marked slots and closure test track how the restored edges change domination, rather than applying a tree minimum unchanged.
+
+Alfuraidan, Hanif and Sauras Altuzarra~\cite{alf}, Theorem 34 and Remark 35, give the ordinary Euler--Sombor minimum for domination number two on trees and its extension to connected graphs, attained only by their tree $D_n$. Their Theorem 40 gives unicyclic maxima with prescribed domination for the \emph{elliptic} Euler--Sombor weight $(x+y)w(x,y)$, not the weight $w$ used here.
+
+\section{The construction}
+Put $\mathcal G(n,g,c)=\{G:|V(G)|=n,\, |E(G)|=n-1+c,\,\gamma(G)=g\}$, restricted throughout to finite connected simple graphs.
+\begin{theorem}
+For integers $n\ge1$, $g\ge0$ and $c\in\{1,2\}$, the terminal list below is nonempty if and only if $\mathcal G(n,g,c)$ is nonempty. In that event its lower and upper outputs are the attained minimum and maximum of $\ES$, respectively. For either output a graph belongs to its equality family if and only if it is isomorphic to a graph produced by the corresponding tight-transition grammar. Constructing both outputs and their tight transitions takes $O(n^{12})$ exact arithmetic/comparison gates.
+\end{theorem}
+
+For $c=1$ let the removed-edge template $H$ be $K_2$; for $c=2$ use both $P_3$ and $2K_2$. Its $h$ vertices have distinct labels $1,\dots,h$; these label the endpoints of removed edges, not an induced subgraph. For each template sweep over final degrees $p_1,\dots,p_h$ independently in $\{1,\dots,n-1\}$. A vertex with label $\ell>0$ has reserved degree $q_\ell=d_H(\ell)$; an unmarked vertex has label zero and charge $q_0=0$.
+
+A piece is a rooted tree with some marks. The boundary $B$ is the set of present marks together with the root, counted once if marked. Given subsets $S,T\subseteq B$, define $F(S,T)$ to be the minimum size of a subset of the piece that contains $S$ and dominates in the piece all vertices outside $B$ and all of $T$. Membership is required but never forbidden; additional domination is harmless. With $b=F(\varnothing,\varnothing)$ one has
+\[
+ 0\le\delta(S,T):=F(S,T)-b\le |B|\le5.
+\]
+Indeed adding the entire boundary to a set attaining $b$ satisfies both requirements. This is the three-flag Dominating Set table of Garnero, Paul, Sau and Thilikos~\cite{garnero}, Section 2.1 (pp.~315--316): flag the vertices of $S$ as selected, those of $T\setminus S$ as requiring domination and the others as unconstrained. Their bounded cost spread comes from adding boundary vertices, and Section 2.2 uses equivalence up to an additive shift. We use these antecedents to compare marked tree records at fixed cycle rank. Boundary tables below are computed by explicit rules, not by enumeration of vertex subsets.
+
+A record consists of size $s$, set of marks $I$, root label $\ell\in I\cup\{0\}$, guessed final root degree $d$, current root tree degree $t$, baseline $b$, and the entire offset vector $\delta$. Identifiers of boundary slots are marks and, only if needed, an unmarked-root slot. Require $1\le s\le n$, $1\le d<n$, $0\le t\le d-q_\ell$ and $d=p_\ell$ if the root is marked. Non-root degrees are sealed, including their charges. Two values $L,U$ in a realized record are the best lower and upper sums of \emph{tree} edge weights using final degrees; unrealized records have no value.
+
+\paragraph{Leaf.}
+A singleton has $t=0$, only its own mark, if any, and values $L=U=0$. Its one-slot table has $F(S,T)=1$ if $S\cup T\ne\varnothing$ and zero otherwise.
+
+\paragraph{Attach.}
+Take disjoint copies of records $A,C$ with disjoint mark sets and roots $x,y$; add the edge $xy$, retaining $x$ as root. In order of increasing total size, accept the combinatorial transition only if
+\[
+ s_A+s_C\le n,\qquad t_C+1+q_{\ell_C}=d_C,
+ t_A+1+q_{\ell_A}\le d_A,
+\]
+and the two labels are not an edge of $H$. This seals $y$ and increases $t_A$ by one. Let $Z=B_A\sqcup B_C$, keeping the two unmarked root slots distinct if both exist. The new boundary $B$ retains $Z$ except that $y$ is removed if unmarked. For $S,T\subseteq B$ put $R=T\cup(Z\setminus B)$. Write $i x$ for $\{x\}$ when $i=1$ and the empty set otherwise, and similarly for $j y$, $j x$ and $i y$. Compute
+\begin{align*}
+ F(S,T)=\min_{i,j\in\{0,1\}} \big\{&
+ F_A((S\cap B_A)\cup i x,\ (R\cap B_A)\setminus j x)\\
+ {}+{}&F_C((S\cap B_C)\cup j y,\ (R\cap B_C)\setminus i y)\big\}.
+\end{align*}
+Selection bits are promises, not exclusions. Local optimizing sets give a feasible union: an obligation removed on one side is met by the promised selection on the other. Previously internal vertices remain dominated, and a newly internal $y$ is included in $R$. Conversely restrict any optimizing set of the joined graph to both pieces and use the actual membership bits. The only crossing edge is $xy$, so all residual obligations hold locally. Costs add, proving equality.
+The output mark set is the union; recompute $b,\delta$ from this table. Enter the two scores
+\[
+ L_A+L_C+w(d_A,d_C),\qquad U_A+U_C+w(d_A,d_C).
+\]
+At a common output address take the minimum of the first scores and the maximum of the second.
+
+\paragraph{Close.}
+At $s=n$, $I=V(H)$ and $t+q_\ell=d$, insert the edges of $H$. For $X\subseteq I$ let $N_H(X)$ be the union of its \emph{open} template neighborhoods. The exact domination number after insertion is
+\[
+ g_*=\min_{X\subseteq I} F\bigl(X,B\setminus N_H(X)\bigr).
+\]
+Each local witness dominates the full graph: only vertices adjacent through a restored edge to a selected mark are exempted. Conversely use the selected marks of any minimum dominating set as $X$. Vertices outside $B$ have no restored edge; each nonexempt boundary vertex is dominated in the tree, possibly by itself. This covers an unmarked ultimate root too. Keep the record precisely if $g_*=g$. Write $W_H=\sum_{ij\in E(H)}w(p_i,p_j)$. The outputs are $\min(L+W_H)$ and $\max(U+W_H)$ over all retained records in all sweeps. An empty list means infeasibility, not a numerical extremum.
+
+\section{Correctness and characterization of equality}
+Delete the complement of any spanning tree of a member of $\mathcal G(n,g,c)$. There are exactly $c$ distinct deleted edges. For two edges their incidences either meet at one vertex or form a matching, establishing completeness of the templates. Root the spanning tree anywhere, order the children arbitrarily and construct each rooted subtree by successively attaching child pieces. Label only deleted-edge endpoints and use the actual final degrees as guesses. Every sealing test is satisfied and no tree edge duplicates a removed edge. This produces a closing derivation of the graph. Conversely, a derivation joins fresh disjoint trees by bridges. Disjoint mark sets ensure injective labels; no retained edge joins a forbidden pair. Restoring $H$ therefore makes a simple connected graph of rank $c$. Every non-root degree was checked at the unique attachment as a child, and the final root was checked at closing. Each edge contributes exactly once at its actual endpoint degrees. The closing test proves the resulting graph belongs to the specified stratum.
+
+Future transitions depend only on the record indices. Thus one may substitute a disjoint copy of any tree realizing the same record without affecting indices, final feasibility, or the bridge and closure weights. Induction on size proves that the two retained values bound all derivations and themselves are attained, first in every record and then at the terminal. In particular a nonempty terminal is necessary as well as sufficient for feasibility.
+
+For the lower grammar keep an attachment production exactly when its lower score equals the stored lower value of the parent. Keep a terminal exactly when it passes the closure test and realizes the overall lower output. From any such terminal expand by any kept productions, ending at singletons; insert the template and forget root, order and labels. The upper grammar uses upper scores instead. Its predicates are tests of precomputed numbers, not extremality tests on supplied graphs. Induction shows each expansion attains the designated score. For the converse, parse any extremizer as above. If any realized subparse failed to attain its record value, substituting an attaining realization would strictly improve the full score at unchanged feasibility. Every subparse must therefore attain its record value and every production used must be tight. All ties are generated; different parses may give the same isomorphism class.
+
+\paragraph{Gate count and exact comparison.}
+There are $O(n^h)$ sweeps. For one sweep, only $s,d,t,b$ have nonconstant ranges, each of order $n$. There are at most $4^5$ offset entries taking at most six values each. Thus there are $O(n^4)$ record addresses and $O(n^8)$ ordered address pairs. Each address pair routes to a known address determined by its input indices, not by numerical extremal scores; bucket it by total size. Table formation uses a bounded number of gates. Use a validity bit for an empty entry and share prior results, reducing each bucket by binary comparisons. Terminal tests, including all subsets of marks, take constant work per address. The sum over the bounded list of templates is $O(n^{8+h})=O(n^{12})$ as an upper bound since $h\le4$. This counts arithmetic, radical and exact comparisons with sharing, not bit operations, a formula expanded as a tree, or the number of graphs written out.
+
+For explicit comparisons, reduce each positive integer radicand to $a^2r$ with $r$ squarefree and combine coefficients of $\sqrt r$ (including $r=1$). Distinct squarefree radicals are rationally linearly independent: in the multiquadratic field generated by the primes appearing, independent prime square classes give all sign changes of the prime square roots, and averaging against the character of a squarefree product isolates its coefficient. Thus identical vectors are exactly equal. For a nonzero difference, refine rigorous rational lower and upper bounds for each radical until the interval for the difference excludes zero. This establishes effectivity without counting precision refinement as a single bit operation.
+
+\section{Two checks on the characterization}
+If $g=1$, delete a universal vertex. The residual graph has $n-1$ vertices and exactly $c$ edges. With $c=1$ there is just one graph up to isomorphism; both scores are
+\[
+ (n-3)w(n-1,1)+2w(n-1,2)+w(2,2) \qquad(n\ge3).
+\]
+With $c=2$ the adjacent-edge residual is the only case for $n=4$; for $n\ge5$ it gives the maximum and two disjoint residual edges give the minimum. Indeed their score difference (adjacent minus disjoint) is
+\[
+ w(n-1,3)-2w(n-1,2)+w(n-1,1)+2\bigl(w(3,2)-w(2,2)\bigr)>0
+\]
+by strict convexity in the second coordinate and strict increase. The residual descriptions are the equality cases even when the universal vertex is not unique.
+
+For $c=1$, $w(a,b)\ge\sqrt3(a+b)/2$ follows on squaring. Consequently $\ES(G)\ge(\sqrt3/2)\sum_v d_v^2\ge2\sqrt3\,n$, since the mean degree is two. Equality forces every vertex to have degree two, hence $G=C_n$. Its domination number is $\lceil n/3\rceil$: each selected vertex covers at most three and gaps of at most three between successive selected vertices suffice. This identifies the inherited cycle minimum at that domination number.
+
+\begin{thebibliography}{99}
+\bibitem{sekar} S. Sekar, S. Balachandran, H. Liu, S. Elumalai and Y. B. Venkatakrishnan, Open problem on the Euler Sombor index of trees with given domination number, \emph{Ars Combinatoria} 167 (2026), 57--77. DOI 10.61091/ars167-04.
+\bibitem{su} Z. Su and Z. Tang, Extremal unicyclic and bicyclic graphs of the Euler Sombor index, \emph{AIMS Mathematics} 10 (2025), 6338--6354. DOI 10.3934/math.2025289.
+\bibitem{khanra} B. Khanra and S. Das, Euler Sombor index of trees, unicyclic and chemical graphs, \emph{MATCH} 94 (2025), 525--548. DOI 10.46793/match.94-2.525K.
+\bibitem{ahmad} S. Ahmad and K. C. Das, Proof of an open problem on the maximization of the Euler--Sombor index in chemical unicyclic graphs, \emph{Chaos, Solitons \& Fractals} 203 (2026), 117720. DOI 10.1016/j.chaos.2025.117720.
+\bibitem{yao} Y. Yao, M. Liu, F. Belardo and C. Yang, Unified extremal results of topological indices and spectral invariants of graphs, \emph{Discrete Applied Mathematics} 271 (2019), 218--232. DOI 10.1016/j.dam.2019.06.005.
+\bibitem{goubko} M. Goubko and I. Gutman, Degree-based topological indices: Optimal trees with given number of pendents, \emph{Applied Mathematics and Computation} 240 (2014), 387--398. DOI 10.1016/j.amc.2014.04.081.
+\bibitem{newton} T. Newton, Extremal Euler--Sombor indices of connected graphs with prescribed domination and leaf count: Exact bounds, degree symmetry breaking and asymptotic concentration (2026), v1. DOI 10.5281/zenodo.24402919.
+\bibitem{alf} M. Alfuraidan, M. F. Hanif and L. Sauras Altuzarra, Degree-based minima for trees of domination number two and elliptic Euler--Sombor bounds for trees and unicyclic graphs (2026), v3. DOI 10.5281/zenodo.24734599.
+\bibitem{garnero} V. Garnero, C. Paul, I. Sau and D. M. Thilikos, Explicit linear kernels via dynamic programming, \emph{STACS} (2014), 312--324. DOI 10.4230/LIPIcs.STACS.2014.312.
+\bibitem{newtonvar} T. Newton, Sharp bicyclic minima of the variable Euler--Sombor index for negative parameters (2026). DOI 10.5281/zenodo.24429393.
+\bibitem{ali} A. Ali, D. Dimitrov, T. R\'eti, A. M. Alotaibi, A. M. Alanazi and T. S. Hassan, Degree-based graphical indices of $k$-cyclic graphs, \emph{AIMS Mathematics} 10 (2025), 13540--13554. DOI 10.3934/math.2025609.
+\bibitem{tache} A.-P. Tache, R.-M. Tache and I. Stroe, Extremal unicyclic graphs for the Euler Sombor index, \emph{MATCH} 94 (2025), 561--578. DOI 10.46793/match.94-2.561T.
+\bibitem{eliasi} M. Eliasi, On the minimum variable Euler--Sombor index, \emph{MATCH} 97 (2027), 785--815. DOI 10.46793/match.97-2.23926.
+\end{thebibliography}
+\end{document}
