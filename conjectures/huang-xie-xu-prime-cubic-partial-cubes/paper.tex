@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newcommand{\cube}{Q}
+\title{Prime cubic partial cubes of girth four:\\a two-shore construction}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a recursive characterization of the finite Cartesian-prime cubic partial cubes of girth four. Choose a set of binary socket words and color its maximal disjoint faces before choosing either shore. The colors determine two independent catalogs of open fragments. A linear forest of sockets, an exposed endpoint, and an exact boundary-slot condition specify the final join. The construction need not represent a graph uniquely.
+\end{abstract}
+
+\section{The question}
+All graphs are finite, simple, and undirected. A partial cube is a nonempty connected graph admitting a binary labeling in which graph distance equals Hamming distance. Such a labeling induces the graph: two labels at distance one must be adjacent. A cubic graph has degree three at every vertex. A Cartesian product has vertices in pairs, and two pairs are adjacent if they agree in one factor and are adjacent in the other. A connected graph is Cartesian-prime if it is not such a product with both factors of order at least two. Girth is the length of a shortest cycle.
+
+Our target is Problem 4.1 (printed page 15) of Huang, Xie and Xu~\cite{hxx}. Their reduction identifies the even prisms as the decomposable cubic partial cubes; their theorem about girth six is a separate statement. Cubic inflation, line-arrangement constructions, cubic expansions and the vertex-transitive classification already supply named families or examples~\cite{infl,epp,tribes,marc}. For example, the cubic permutahedron, truncated cuboctahedron and truncated icosidodecahedron occur in the vertex-transitive classification. The census of Bonnington, Klav\v zar and Lipovec~\cite{bkl} covers cubic partial cubes through order 30 and includes further examples of orders 36, 42 and 48; it is not an all-orders classification. We neither claim these examples as new nor assume transitivity. In particular Bre\v sar et al.~\cite[Cor.~7]{infl} obtain prime cubic partial cubes from each Platonic map; dual maps need not give different graphs. Our answer is a grammar up to isomorphism, not a list of families, a uniqueness result, or a complexity bound.
+
+\section{An interface chosen before its shores}
+For a finite set $D$ of axes let $\cube_D=\{0,1\}^D$ with Hamming adjacency. A face is determined by fixing any subset of coordinates; points and the full cube count. An interface consists of a nonempty socket set $S\subseteq \cube_D$, on which every axis in $D$ varies, and a coloring of all inclusion-maximal faces disjoint from $S$ with colors $0,1$. In particular, if $|S|=1$, then $D=\emptyset$. Let $W_i$ consist of words lying on no face colored $1-i$. A word on faces of both colors belongs to neither set.
+
+\begin{lemma}[Geodesic separation]
+For $x\in W_0$ and $y\in W_1$, the smallest face containing $x,y$ meets $S$. Conversely, if that face meets $S$ for every cross-pair from $X_0,X_1\subseteq\cube_D$, there is a coloring with $X_i\subseteq W_i$.
+\end{lemma}
+\begin{proof}
+An empty face containing both words extends to a maximal $S$-empty face, whose color excludes one of the words from its designated side. Conversely no $S$-empty face meets both $X_i$, since it would then contain the smallest face of a cross-pair. Color each maximal such face by the side it meets, arbitrarily if it meets neither. This has the required property. Also $W_0\cap W_1=S$, since every nonsocket singleton extends to a maximal empty face. A point on the smallest face agrees with the two endpoints wherever they agree; hence it is between them for Hamming distance.
+\end{proof}
+
+\section{Open fragments}
+The seed is one vertex in $\cube_{\emptyset}$ with three unfilled slots. Coordinate permutations and flips are allowed, and redundant constant bits may be removed. For a chosen interface, select an already constructed fragment on each side $i$ \emph{independently}, with labels $(d,p_i)$ on $D$ and a disjoint block of private axes. Require on that side:
+\begin{enumerate}
+\item Every common projection $d$ lies in $W_i$.
+\item For each $s\in S$, a designated vertex $(s,0)$ exists and has a free slot. The private bits are simultaneously zero there; other vertices over $s$ are permitted.
+\end{enumerate}
+Take disjoint copies, add one edge between the designated vertices for each $s$, and spend exactly one slot at each end. Append a shore bit. New labels are $(d,p_0,0,0)$ and $(d,0,p_1,1)$ respectively. The singleton may be used as either input. There is no metric test on a pair of inputs or on the assembled graph.
+
+\begin{lemma}[Fragment dictionary]
+The fragments are precisely the nonempty connected isometric subgraphs of cubes of maximum degree at most three, with $3-\deg(v)$ slots at each vertex $v$, up to signed coordinate permutations and deletion of constant coordinates.
+\end{lemma}
+\begin{proof}
+For soundness use induction on the production. Old geodesics within each shore still realize Hamming distance. For opposite-shore vertices choose a socket $s$ between their common projections by geodesic separation. Go to the designated socket by a shore geodesic, cross once, and follow a shore geodesic to the second vertex. The common bits contribute exactly the distance between the two projections; the private blocks contribute exactly the number of their nonzero bits, and the shore bit contributes one. No shorter path exists since every edge changes one bit. Labels are distinct and spending the slots preserves the stated counts.
+
+For completeness, split a nontrivial labeled target at any varying bit $h$. Both shores are nonempty, connected and isometric: a shortest path between vertices with the same $h$ never changes $h$. A crossing edge has identical remaining labels at its ends; let $T$ be the nonempty set of these labels. Let $D$ be precisely the remaining coordinates varying on $T$. Flip every other nonconstant axis, if necessary, to have value zero on $T$. A value one on such an axis cannot occur on both shores: a shortest path between two such vertices would cross at value zero on an axis whose endpoints agree. Thus each of these axes belongs to only one shore. Projection of $T$ onto $D$ is injective; denote its image by $S$. For every opposite-shore pair a geodesic crosses at a socket, and the socket's $D$-word is between the common projections. The converse separator lemma gives the coloring. Each smaller shore is produced inductively with the specified labels after discarding constant axes. Each socket lost one crossing neighbor and so has a slot. The join restores precisely the original edges, labels and slot counts. The one-vertex case is the seed.
+\end{proof}
+For an order bound $n$ the dictionary can be finite: join orders add, and a connected $m$-vertex fragment has at most $m-1$ varying axes, because a spanning tree contains an edge in every varying direction. Thus neither the recursion nor the interface choices require an oracle for the target class.
+
+\section{The terminal join}
+Use the same join but with these additional input conditions:
+\begin{enumerate}
+\item The induced graph $\cube_D[S]$ is a disjoint union of paths (isolated vertices allowed); mark an endpoint $t$ of a \emph{nontrivial} path.
+\item On each shore all the remaining slots consist of exactly one at $(s,0)$ for each $s\in S$, and none elsewhere.
+\item On the left shore the two neighbors of $(t,0)$ have no common neighbor other than $(t,0)$. No corresponding restriction is imposed on the right.
+\end{enumerate}
+
+Marc~\cite[Lemma 3.1]{marc} already uses propagation of incident squares to obtain even prisms in the vertex-transitive cubic case, treating the cube separately. Poto\v cnik and Vidali~\cite[Theorem~4.2 and its proof]{pv} already classify the connected cubic girth-regular cases of girth four with signature $(1,1,2)$ as prisms or M\"obius ladders, without a transitivity hypothesis. The signature records the three incident edge counts of shortest cycles, in sorted order. The two-squares-at-every-vertex case below has signature $(1,1,2)$. The common binary rung coordinate rules out the twisted ladder, and bipartiteness forces an even prism. In fact the whole exposed-corner lemma already follows from prior results: when no vertex is exposed, the propagation in the first paragraph of the proof puts every edge on a square. Cushing et al.~\cite[Lemma~5.1(ii) and Theorem~5.2]{cush} show that a finite connected simple triangle-free cubic graph with every edge on a square is a prism or a M\"obius ladder. These graphs are vertex-transitive, and Marc's lemma then gives the even prism in the partial-cube setting. We retain an elementary proof for a self-contained construction of the cut.
+\begin{lemma}[Exposed corners]
+Call a vertex exposed if it lies on exactly one square. A connected cubic partial cube containing a square has an exposed vertex unless it is an even prism, including $\cube_3$. Even prisms have no exposed vertex.
+\end{lemma}
+\begin{proof}
+Suppose no vertex is exposed. Each vertex on a square then lies on at least two. Two squares through a vertex use all three incident edges: a pair of directions determines at most one square in a cube. Consequently all of its neighbors also lie on squares, so by connectivity every vertex does.
+
+If some vertex lies on three squares, label it $0$, and denote its three directions by $a,b,c$, writing juxtaposition for distinct flipped bits. The labels $0,a,b,c,ab,ac,bc$ occur. At $ab$ there is a second square besides $ab,a,0,b$. It must use exactly one of the edges to $a,b$, since the two together determine the old square and only a single other edge is available. If it goes through $a$, the next neighbor there can only be $0$ or $ac$: $a$ is already saturated. The choice $0$ gives the old square; with $ac$ the required common neighbor of $ab,ac$ other than $a$ is $abc$. The argument through $b$ is symmetric. All eight words occur, so inducedness gives the full cube. It is degree-saturated and thus is the whole graph.
+
+Otherwise each vertex lies on exactly two squares. Their common incident edge is the unique double-square edge there. These edges form a perfect matching. On each square they are opposite: at every square vertex exactly one of its two boundary edges is the common edge of its two squares. Form an auxiliary graph with matched edges as vertices and squares as edges between opposite matched edges. It is loopless and simple (the two opposite labeled edges determine a square uniquely), connected (every original edge belongs to a square), and 2-regular. Thus it is a cycle. Opposite edges have the same coordinate, so every matched edge flips the same bit. The squares link equal-bit endpoints around the cycle: the ladder is not twisted. Each bank is a cycle, even by bipartiteness, and all degrees are accounted for. This is an even prism. Conversely each vertex of an even prism lies on at least two lateral squares.
+\end{proof}
+
+\begin{theorem}
+After forgetting labels and ignoring repeated outputs, the terminal joins are exactly the finite Cartesian-prime cubic partial cubes of girth four.
+\end{theorem}
+\begin{proof}
+The fragment lemma gives isometry; the boundary-slot condition gives degree three everywhere. For every neighboring pair of socket words their designated vertices are adjacent in each shore, by inducedness. Thus every socket edge gives a crossing square, and these are all the crossing squares: the shore bit must flip twice, on opposite edges. At the left marked vertex only one such square occurs because $t$ has exactly one socket neighbor. No internal square is possible there by the common-neighbor condition. This vertex is exposed and lies on a square. Bipartiteness gives girth exactly four. In a nontrivial Cartesian factorization of a connected cubic graph the two connected factors must be regular, since the sum of their vertex degrees is identically three on all pairs. Their positive degrees are one and two, so they are an edge and a cycle. Bipartiteness forces the cycle even. Such a prism has no exposed vertex, proving primality.
+
+Conversely a target is not a prism. By the exposed-corner lemma choose an exposed vertex $u$ on its unique square. Split on either of the two directions of that square at $u$, placing $u$ on the left. Use the decomposition of the fragment lemma. Exactly the sockets lost a neighbor on each shore, proving the slot condition. The induced graph on the designated sockets in each shore is precisely $\cube_D[S]$, since their private bits are zero. It has maximum degree two. Any cycle component uses both available shore edges at each of its sockets and hence, by connectedness, exhausts that shore; the same cycle exhausts the other shore. This would give an even prism. Consequently the socket graph is a linear forest. The single square through $u$ crosses the chosen cut. Crossing squares through its edge at $u$ correspond exactly to neighbors of the socket word of $u$, so that word is a non-isolated endpoint. The other two edges at $u$ cannot form a shore-internal square, yielding the final common-neighbor condition. Both smaller shores are obtainable from the singleton. The marked production therefore recovers the target.
+\end{proof}
+
+\paragraph{Relation to expansions.}
+Adding a cube coordinate is classical: Chepoi's isometric expansion characterization of partial cubes and the related convex expansion theory are discussed by Ovchinnikov~\cite{ov}. Convex expansions in the median setting should not be confused with general isometric expansions. Klav\v zar and Shpectorov~\cite{tribes} study tribes via cubic expansions and contractions. Their Proposition 6.2 gives a distance-agreement criterion on the intersection for isometric covers; Proposition 4.1 and its following remark identify the intersection in a cubic-to-cubic expansion as a disjoint union of edges. We claim neither that distance compatibility nor that matching observation as new. Here the smaller fragments need not be cubic. Rather than choose an overlapping cover of a contracted graph, we specify the socket words and their forbidden-face colors first. Any eligible left fragment can then be combined with any eligible right fragment of that type. The terminal forest and exposed mark enforce the target without factoring the output or testing its girth afterward. There is no requirement that each interface admit a terminal join.
+
+\begin{thebibliography}{9}
+\bibitem{hxx} Z. Huang, Y.-T. Xie and S.-J. Xu, \emph{The middle-level graphs are the only finite regular partial cubes with girth 6}, \href{https://arxiv.org/abs/2612.29970v1}{arXiv:2612.29970v1}, Problem 4.1, p.~15.
+\bibitem{ov} S. Ovchinnikov, \emph{Partial cubes: structures, characterizations, and constructions}, \href{https://doi.org/10.1016/j.disc.2007.10.025}{Discrete Math. 308 (2008), 5597--5621}.
+\bibitem{tribes} S. Klav\v zar and S. Shpectorov, \emph{Tribes of cubic partial cubes}, \href{https://doi.org/10.46298/dmtcs.398}{Discrete Math. Theor. Comput. Sci. 9 (2007), 273--292}.
+\bibitem{bkl} C. P. Bonnington, S. Klav\v zar and A. Lipovec, \emph{On cubic and edge-critical isometric subgraphs of hypercubes}, Australas. J. Combin. 28 (2003), 217--224.
+\bibitem{infl} B. Bre\v sar, S. Klav\v zar, A. Lipovec and B. Mohar, \emph{Cubic inflation, mirror graphs, regular maps, and partial cubes}, European J. Combin. 25 (2004), 55--64.
+\bibitem{epp} D. Eppstein, \emph{Cubic partial cubes from simplicial arrangements}, Electron. J. Combin. 13 (2006), R79.
+\bibitem{pv} P. Poto\v cnik and J. Vidali, \emph{Girth-regular graphs}, \href{https://doi.org/10.26493/1855-3974.1684.b0d}{Ars Math. Contemp. 17(2) (2019), 349--368}, Theorem~4.2.
+\bibitem{cush} D. Cushing, R. Kangaslampi, V. Lipi\"ainen, S. Liu and G. W. Stagg, \emph{The Graph Curvature Calculator and the curvatures of cubic graphs}, \href{https://arxiv.org/abs/1712.03033}{arXiv:1712.03033}, Lemma~5.1(ii) and Theorem~5.2.
+\bibitem{marc} T. Marc, \emph{Classification of vertex-transitive cubic partial cubes}, J. Graph Theory 86 (2017), 406--421.
+\end{thebibliography}
+\end{document}
