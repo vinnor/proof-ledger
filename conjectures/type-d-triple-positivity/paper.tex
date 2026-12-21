@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fl}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathfrak D}
+\title{A moving space for mixed-alphabet coefficients in type \(D\)}
+\author{Proof Ledger}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Samuel's Conjecture 1.2 before specializing the two parameter alphabets. A mixed coefficient is an equivariant integral on a finite Richardson variety. We move its points against a translated Schubert condition by an abelian unipotent group. The effective pushforward to that group's parameter space has weights of exactly the prescribed two forms.
+\end{abstract}
+\paragraph{Coefficient convention.}
+Write \(W(D_\infty)=\bigcup_{r\ge4}W(D_r)\), with the inclusion extending an even signed permutation by fixed positive entries. Put \(S=\Z[y_1,y_2,\ldots,z_1,z_2,\ldots]\), a polynomial ring (not a series completion). In Samuel's normalization let \(\Gamma'\) be the integral ring of Schur \(P\)-functions in the symmetric alphabet \(\xi\); the \(\eta_i\) are primary flag variables. The IMN classes \(\D_w(\xi,\eta;y)\) form a \(\Z[y]\)-basis of \(\Gamma'[\eta,y]\). Extension by the second list of scalars gives an \(S\)-basis of \(\Gamma'[\eta,y,z]\). Thus the following expansion defines its coefficients uniquely in \(S\), with finitely many nonzero terms. The semiring in the assertion is the image in \(S\) of the polynomial semiring over the nonnegative integers on symbols for the indicated linear forms. It asserts existence of a finite positive presentation, not its uniqueness.
+
+\begin{theorem}
+Let \(u,v,w\) be finitely supported even signed permutations. For the stable IMN double Schubert classes in Samuel's convention, write
+\[
+ \D_u(\xi,\eta;y)\D_v(\xi,\eta;z)
+ =\sum_w c_{u,v}^w(y;z)\D_w(\xi,\eta;y).
+\]
+Then \(c_{u,v}^w(y;z)\) belongs to
+\(\Z_{\ge0}[y_i-z_j,\ y_a+y_b: \ i,j\ge1,\ 1\le a<b]\).
+\end{theorem}
+
+\paragraph{Finite flags and the two alphabets.}
+All varieties are over \(\mathbb C\); equivariant classes can be treated in integral equivariant Chow groups with their cycle classes in cohomology. Take \(n\ge4\) large enough for \(u,v,w\), the finite parameter supports, and every term of the finite stable expansion above. Use the head type \(D_n\) flag \(X\) and the type \(D_{2n}\) flag \(\Fl=G/B\), \(G=SO(4n)\), with head embedding given by the first \(n\) hyperbolic coordinate pairs (the extra coordinates stay fixed). The maximal torus \(T\) has characters \(t_1,\dots,t_{2n}\), abbreviated \(y_i=t_i,\ z_j=t_{n+j}\) for \(i,j\le n\). The tail torus acts trivially on \(X\). Use the positive roots of \(\operatorname{Lie}B\)
+\[
+  \Phi^+=\{t_j-t_i,\ t_i+t_j: \ 1\le i<j\le 2n\}.
+\]
+These are the negatives of the positive roots defined using Samuel's displayed simple \(\alpha_i\): the normal weight to the opposite simple Schubert divisor at \(s_i\) is the simple \(B\)-root, namely \(-\alpha_i\). The simple operations are the same as Samuel's; this sign choice makes \(T_e\Fl\) have weights \(-\Phi^+\).
+Denote \(B^-\)-Schubert varieties in \(\Fl\) by \(\Omega^v=\overline{B^-vB/B}\); use \(X^u,X_w\) for the opposite and ordinary Schubert varieties in \(X\). Set \(\tau(i)=n+i,\ \tau(n+i)=i\) as an unsigned Weyl element, and \(Y=\tau\Omega^v\).
+
+We check explicitly the restriction of \([Y]\) to \(X\). At a head fixed point \(b\), it is \(\tau([\Omega^v]|_{\tau^{-1}b})\), by torus semilinearity. For an arbitrary finite-rank signed fixed point \(a\), IMN specialization in Samuel's convention sends \(\eta_i\) to \(t_{a(i)}\), where \(t_{-j}=-t_j\), and sends \(\sum Q_k(\xi)s^k\) to
+\(\prod_{a(i)<0}(1+t_{|a(i)|}s)/(1-t_{|a(i)|}s)\).
+Applying \(\tau\) to these expressions at \(a=\tau^{-1}b\) recovers exactly their values at \(b\), since the block exchange is unsigned. This also gives the \(P\)-specializations since \(2P_k=Q_k\) for \(k>0\), and the target is torsion-free. Applying \(\tau\) to the coefficients of the polynomial changes its entire parameter list in use from \(y\) to \(z\). Thus at every \(b\), and hence on \(X\) by injectivity of restriction, \([Y]|_X=\D_v(\xi,\eta;z)|_X\). By finite IMN specialization, the head basis for the indices in the chosen expansion gives the usual opposite Schubert classes on \(X\). For clarity, restriction is taken in \(A_T^*(X)\), a free module on these finite Schubert classes over \(S_n=A_T^*(\mathrm{pt})=\Z[y_1,\ldots,y_n,z_1,\ldots,z_n]\) (on the full finite basis). The tail acts trivially only on the base flags, not on the coefficient ring. Every coefficient in the finite stable identity already lies in this polynomial subring, so evaluation on its two blocks is just relabeling independent characters. Extraction at \(w\) is the \(S_n\)-linear functional \(\gamma\mapsto \int_{X_w}^T \gamma\). Its value on \([X^d]\) is \(\delta_{dw}\): when \(d\not\le w\) the intersection is empty, when \(d=w\) it is a reduced point, and when \(d<w\) its positive-dimensional fundamental cycle has zero proper pushforward to a point. Hence this extraction returns the original polynomial, not a specialization of it. This argument does not change the common alphabets in one factor independently of the other.
+Schubert duality under finite equivariant integration and the proper generic-transverse intersection of opposite Schubert varieties give
+\[
+ c_{u,v}^w=\int_{R}^{T}[Y],\qquad R=X^u\cap X_w\ \subset X\subset\Fl .
+\]
+Here and below integration caps the restriction of the class with the fundamental cycle before proper pushforward. If \(u\not\le w\) the intersection is empty and the coefficient is zero. Otherwise \(R\) is a projective, reduced equidimensional Richardson variety of dimension \(\ell(w)-\ell(u)\). No genericity assumption on \(u,v,w\) is made.
+
+\paragraph{The moving space.}
+Let \(J\) be the ordinary simple reflections acting internally on tail indices \(n+1,\ldots,2n\). The opposite parabolic \(P^-_J\) stabilizes \(\Omega^v\): every one of these simple reflections is a left ascent of \(v\in W(D_n)\), so adjoining its minimal opposite parabolic to the \(B^-\)-orbit does not enlarge the orbit closure (the second orbit has index \(s_iv>v\), and lies in the closure). Consequently \(P=\tau P^-_J\tau^{-1}\) stabilizes \(Y\).
+Its Lie algebra contains the torus, all root spaces of weights \(-\tau\Phi^+\), and both signs of all ordinary differences within the head \(y\)-block.
+
+Let \(H\subset G\) be the product of the root subgroups of weights
+\[
+ \Lambda=\{y_i-z_j:1\le i,j\le n\}\ \cup\
+ \{y_a+y_b:1\le a<b\le n\}.
+\]
+No two distinct weights in this set have a positive integral linear combination involving both that is a root (the roots have precisely two distinct unit coordinates; possible cancellations are precluded by block and sign). Thus these groups commute. In characteristic zero their exponentials identify the direct sum of the root spaces, as a \(T\)-representation, with \(H\) carrying conjugation by \(T\). A cocharacter taking value \(1\) on all \(y_i\) and \(0\) on all \(z_j\) contracts \(H\) to the identity.
+
+\begin{lemma}
+The morphism
+\[
+ P\times H\times X\longrightarrow\Fl\times X,\qquad
+ (p,h,x)\longmapsto(phx,x)
+\]
+is smooth.
+\end{lemma}
+\begin{proof}
+For a \(T\)-fixed head point \(b\in W(D_n)\), the tangent weights to \(\Fl\) at \(b\) are \(b(-\Phi^+)\). Every such one-dimensional weight space is hit by the infinitesimal action of its root subgroup. A weight missing from \(\operatorname{Lie}P\) must be in \(\tau\Phi^+\) and is not an intra-head ordinary difference. List \(\tau\Phi^+\):
+\begin{itemize}
+\item Intra-tail ordinary positive differences and positive pair sums: \(b^{-1}\) fixes them, so none is a tangent weight.
+\item Intra-head differences are covered by \(P\); positive pair sums are in \(\Lambda\).
+\item Cross differences are \(y_i-z_j\), in \(\Lambda\). Cross sums \(y_i+z_j\) become \(\pm y_k+z_j\) under \(b^{-1}\), positive with either sign since the \(z\)-block has larger indices. They are not tangent weights.
+\end{itemize}
+Thus at \((1,1,b)\) the directions from \(P,H\) span \(T_b\Fl\).
+
+The locus of \((h,x)\) where those directions fail to span \(T_{hx}\Fl\) is closed by rank and \(T\)-invariant by conjugation. If nonempty it meets \(\{1\}\times X\): take the limit along the contracting cocharacter, using projectivity of \(X\). Its section there is a nonempty closed \(T\)-stable projective variety and contains a \(T\)-fixed point (torus fixed-point theorem). This contradicts the calculation. Left translation by \(p\) gives the same surjectivity at all \((p,h,x)\). Together with the identity on the second component \(X\), this proves surjectivity of the differential of the indicated map everywhere. Domain and target are smooth complex varieties, proving smoothness.
+\end{proof}
+
+\paragraph{Effective pullback and pushforward.}
+Apply the lemma after base change in the second component to \(R\); \(R\) need not be smooth. The inverse image of \(Y\times R\) is \(P\times I\), scheme-theoretically, for \(I=\{(h,x)\in H\times R:hx\in Y\}\), because \(P\) preserves \(Y\) as a closed subscheme. Smooth pullback of the fundamental cycle of \(Y\times R\) is effective of the expected dimension. In particular \([I]\) is effective (or zero), of dimension \(\dim H+\dim R-\ell(v)\) when nonempty. More explicitly, putting \(e(h,x)=hx\), one has
+\[
+ [I]=e^*[Y]\ \cap[H\times R].
+\]
+Indeed upstairs the analogous statement is smooth pullback of
+\(\operatorname{pr}_1^*[Y]\cap[\Fl\times R]=[Y\times R]\); pull back by the identity section \(p=1\) of the extra smooth factor \(P\). Its refined Gysin map sends \([P\times I]\) to \([I]\), since this is a product. This proof is equivariant for \(T\); in particular the identity section is invariant under conjugation.
+
+Projection \(q:H\times R\to H\) is proper. Its pushforward \(q_*[I]\) is effective or zero. Under \(A_T^*(H)=A_T^*(\mathrm{pt})\), its class is the desired integral: apply the zero-section refined Gysin map and commute it with proper pushforward. On \(H\times R\) this sets \(h=1\) in the operational class \(e^*[Y]\) and sends the product fundamental cycle to \([R]\). Thus no proper-intersection assertion at the special parameter \(1\) is necessary.
+
+Finally, the equivariant class of any effective invariant cycle on a linear torus representation is a nonnegative integral sum of monomials in the coordinate-line weights. To see this, for each invariant irreducible component take a monomial initial ideal of its ideal in coordinate space. The flat Gr\"obner deformation is equivariant for the original torus (choose a weight giving the monomial initial ideal; the auxiliary one-parameter group commutes with it) and preserves the equivariant class. The top-dimensional cycle of the monomial special fiber is an effective sum of coordinate subspaces with their integral multiplicities. A coordinate subspace has class the product of the weights of its omitted coordinate lines, by the equivariant top Chern class formula. Applying this to \(q_*[I]\) over \(H\) finishes the proof. The empty product includes the degree-zero case; vanishing and the identity indices require no exceptions.
+\hfill\(\square\)
+
+\paragraph{Sources and distinction from earlier positivity.}
+Samuel, \emph{Triple Schubert calculus in classical Lie types}, arXiv:2612.17693v1, (1.1), Conjecture 1.2 and \S2.1 (stable classes, localization, signs). Samuel already proves independent-alphabet positivity for special type \(D\) row factors in \S\S8--9: Corollary~8.2 treats the spinor row, and Corollary~9.6 covers all row factors, including both fork rows, with the other factor and the output index arbitrary. The theorem above removes the row restriction; it does not give a new Pieri formula.
+Ikeda--Mihalcea--Naruse, Adv.\ Math.\ 226 (2011), 840--886 (class representatives). Gao--Xiong, \emph{Graham positivity of triple Schubert calculus}, arXiv:2506.09421, Theorem~2.3 and Corollary~2.4 establish refined Graham positivity for suitably invariant effective cycles in general Lie type, including a flag-variety Schubert expansion. Their mixed-coefficient application in \S2.3 uses type A flags and an unsigned block translation. We do not claim general effective-cycle positivity or that block-translation principle as new. What needs to be shown here is which effective cycle computes Samuel's stable type \(D\) coefficient and why its moving representation has only the two allowed kinds of weights, with no intra-head differences, diagonal doubles, or tail sums. The finite-rank translation, stabilizer, and tangent calculation above supply those identifications. Here the parameterized proper pushforward replaces the assertion that two unshifted block-translated Schubert cycles meet properly. All weight arguments concern the type \(D_{2n}\) root spaces and the head type \(D_n\) Richardson variety.
+\end{document}
