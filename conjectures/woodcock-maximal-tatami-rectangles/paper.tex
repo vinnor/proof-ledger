@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.55in}\setlength{\oddsidemargin}{-0.025in}
+\setlength{\textheight}{9.1in}\setlength{\topmargin}{-0.58in}
+\setlength{\parskip}{2pt}\emergencystretch=2em
+\theoremstyle{definition}\newtheorem*{theorem}{Theorem}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\begin{center}{\Large\bfseries Counting maximal tatami coverings of rectangles}\end{center}
+\begin{abstract}
+We prove the proper-rectangle cases of Jennifer Woodcock's formula for the number of tatami coverings with as many monomers as possible. Cropping forces a central running bond, and a diagonal sign invariant identifies the permissible flips without assuming a rectangular flip classification. An exceptional horizontal family corrects the count when an odd-height rectangle is one column wider than it is high.
+\end{abstract}
+\section{Statement and conventions}
+A covering partitions a fixed labelled rectangle of cells into monomers (single cells) and dominoes (edge-adjacent pairs). The tatami condition prohibits four tiles from meeting at one point. Coverings differing as placements count separately; in particular we do not quotient by rotations or reflections. Write $T(r,c)$ for the number of tatami coverings having the largest possible number of monomers among all coverings satisfying this condition. This is an extremal stratum, not an enumeration over all monomer inventories.
+\begin{theorem}
+Let $r,c$ be integers with $3\le r\le c$, and put $d=c-r$ and $D=(3r-c+4)(c-r+2)$. The eight cases of Woodcock's formula give $T(r,c)$ as follows:
+\[
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{lll}
+\mbox{Range}&\mbox{Parity or condition}& T(r,c)\\ \hline
+c>2r+1&r,c\ \mbox{even}&2^{r-4}(r+4)(r+2)\\
+c>2r+1&r\ \mbox{odd}&2^{r-4}(r+3)^2\\
+c>2r+1&r\ \mbox{even},\ c\ \mbox{odd}&2^{r-6}(r+2)^2\\
+r<c\le 2r+1&r\equiv c\pmod 2&2^{r-4}D\\
+r+2\le c\le 2r&r\ \mbox{odd},\ c\ \mbox{even}&2^{r-4}(D+1)\\
+c=r+1&r\ \mbox{odd}&2^{r-6}(29r+17)\\
+r<c\le 2r+1&r\ \mbox{even},\ c\ \mbox{odd}&2^{r-6}(D+2r-2c-3)\\
+c=r&\mbox{either parity}&r2^{r-1}
+\end{array}
+\]
+\end{theorem}
+The formulas themselves are Woodcock's (2010 private communication), printed by Erickson in 2013 \cite[section~3.3, Conjecture~3.14, eq.~(3.5), pp.~29--30]{thesis}. The maximal monomer number and the enumeration for squares are inherited, not new results. The COCOON 2010 paper of Erickson and coauthors \cite{cocoon} and its journal treatment \cite{rect} describe rectangular structure and fixed-height enumeration; subsequent work gives square enumerations \cite{schurch,ruskey} and generation of square coverings and strip features \cite{generate}. None of these is used as an all-rectangle enumeration theorem. The proof below concerns the proper rectangles and appends the known square result.
+\section{The core of a maximum covering}
+
+Represent a covering as a matching in the rectangular grid of cells. Tatami means that every elementary square face has a selected boundary edge; it has either one or two, and two necessarily means opposite parallel edges. A monomer is an unmatched cell. We use the known maximum $M(r,c)=c+\epsilon$, where $\epsilon=1$ if $r$ is even and $c$ is odd, and $\epsilon=0$ otherwise. We also use the known square count (\cite[Corollary~3.3(i), Theorem~3.6]{thesis}; see also \cite{rect}). The maximum for a one-row board is also immediate.
+
+For $r,c\ge3$, crop all four exterior sides, making newly uncovered inside cells monomers. Denote the old/new monomer counts by $m,m'$, the number of originally interior monomers by $u$, the number of doubly hit faces by $b$, the number of matching edges along the perimeter by $k$, and the number connecting the rim to the interior by $z$. Double-counting face incidences gives
+\[
+rc-m-k=(r-1)(c-1)+b.
+\]
+Counting the $2r+2c-4$ rim cells gives $2r+2c-4=(m-u)+2k+z$. Thus
+\[
+m'=u+z=m-2+2(u+b).
+\]
+The cropped board is tatami and its maximum is exactly $M(r,c)-2$. Hence a maximizing board has \textbf{no interior monomers and every face is hit precisely once}; every successive crop is maximizing. A cropped board also inherits absence of double hits on its surviving faces. For a $3$-row board the last crop is one row, where taking all monomers gives its maximum, so the same argument applies. The structural exclusions of vortices and bidimers for optimal coverings are already in \cite[Corollary~3.3(ii)--(iii)]{thesis}; the crop identity records the exclusions and inheritance we use, without assuming a rectangular flip classification.
+
+Place cells at $0\le x\le c-1, 0\le y\le r-1$ (y increases downwards). For each matched cell draw its unit arrow to its mate. At each monomer draw an arrow pointing outwards, in the boundary normal direction, choosing either outward normal at a corner. Write $s=x+y, t=x-y$. Every unit arrow has signs $\Delta s,\Delta t\in\{+1,-1\}$.
+
+\textbf{Diagonal-sign lemma.} On a fixed $s$-diagonal all $\Delta t$ are equal; on a fixed $t$-diagonal all $\Delta s$ are equal. Indeed two consecutive cells on one diagonal are opposite corners of a face. Ordered by increasing other coordinate, the number of covering edges of this face is the indicator that the earlier cell points positively plus the indicator that the later one points negatively. The artificial outward arrows cannot hit an interior face. Since the number is one, the signs agree. For example, along a fixed $s$ the earlier corner in $t$ points into the face exactly when its $\Delta t$ is positive, and the later corner exactly when its $\Delta t$ is negative. This proves the assertion also when an endpoint is a boundary monomer. Put
+\[
+ g_s=(-1)^s\Delta t,\qquad b_t=(-1)^t\Delta s .
+\]
+Here $s,t$ always have the same parity at a cell. Therefore $g_s=b_t$ gives a horizontal arrow and $g_s=-b_t$ gives a vertical arrow. Across an actual matching edge the two normalized signs $g,b$ individually retain their values, since arrow directions reverse while both parities change. A pair of constant normalized signs describes an infinite staggered horizontal or vertical running-bond pattern, restricted to the board by replacing outward arrows by monomers.
+
+\section{Establishing the central orientation}
+
+Squares are already proved, so let $d\ge1$. We need a central set $K\subseteq\{0,\ldots,d\}$ on which $g_{r-1+i}=g_*, b_i=b_*$ are constant. We will have $\min K\le1, \max K\ge d-1$, with $K$ a nonempty interval. The constants give a vertical base, except in one distinguished family.
+
+\paragraph{Odd $r=2h+1$.} Crop $h$ layers. The surviving $1\times(d+1)$ board has $d+1$ monomers, hence no internal domino. In the original these central cells are not monomers. For $d\ge2$, the inner $d-1$ of these cells must pair vertically; neighboring ones point in opposite directions (otherwise double hit). Their normalized signs are constant with $g_*=-b_*$, at $s=r-1+i,t=i$ for $1\le i\le d-1$. Take these indices for $K$. For $d=1$ there are only two such central cells. If either is vertical take its index as $K$, choosing both if both are vertical. If neither is vertical, the left cell points left and the right cell right as they cannot pair together. At both indices $g_*=b_*=-1$ and we take $K=\{0,1\}$. Call this last situation the horizontal-core family.
+
+\paragraph{Even $r=2h\ge4$.} Crop $h-1$ layers, leaving a maximum $2\times L$ board, $L=d+2$, without a doubly hit face. Call an inner column V if it is a vertical domino. No two V's are consecutive. In a run of $l$ non-V columns, each internal gap has exactly one horizontal domino, so there are precisely two monomers in the run. If $L$ is odd, maximizing gives $(L+1)/2$ runs: they are singletons separated by one V each, with no V at the ends. If $L$ is even there are $L/2$ runs, leaving one unit of slack in this alternation: either an additional V at one end, or one run of length two. That run cannot be wholly internal. Its two monomers are consecutive in a row; if neither lies at a corner of the $2\times L$ board, both were paired straight out across the next enclosing rim, creating a doubly hit face there. Thus a length-two run is at an end. Number the core columns $j=0,\ldots,d+1$. For odd $L$, V's at $j=1,3,\ldots,d$ force one vertical bond phase at every index $0\le i\le d$. Indeed each such vertical domino fixes the two normalized signs for $s=r-1+(j-1), r-1+j$ and $t=j-1,j$. For even $L$, V's at either $1,3,\ldots,d-1$ or $2,4,\ldots,d$ force that phase at least for $1\le i\le d-1$ (and then $d\ge2$). This proves the required assertion, including $d=1$.
+
+\section{Disjoint deviations from the central bond}
+
+A deviation is a diagonal with its normalized sign different from the central sign of its own family. There are four possible corner regions: low or high $s$, low or high $t$, relative to their central intervals. We claim that no cell needs to lie in two deviating diagonals.
+
+First, an $s$-change across levels $p-1/2,p+1/2$ and a $t$-change across $q-1/2,q+1/2$ cannot cross at an interior edge midpoint. Their geometric intersection is $((p+q)/2,(p-q)/2)$, the midpoint of a grid edge. At its two cells both \emph{unnormalized} signs stay the same. Thus both arrows are identical. If parallel to the edge, one would point to the other without reciprocity. If perpendicular, they would give a doubly hit face, unless they both exit across the same boundary side. This latter case can only occur at a boundary-edge midpoint with two monomers. At an interior-edge midpoint one endpoint can be a boundary cell, but if so that edge is normal to the boundary and an outward arrow is parallel to it, already excluded.
+
+Suppose a cell has both signs deviating. Between each deviating level and its constant central interval choose a change midpoint $p$ or $q$. For low $s$, low $t$, both exceed the coordinates $s,t$ of the cell. The bounds are
+\[
+ 1/2\le p\le r-1/2,\qquad -r+3/2\le q\le1/2.
+\]
+The intersection has $x'\ge x+1/2>0$, $x'\le r/2<c-1$, and $0\le y'\le r-1$. Equality at a horizontal boundary necessitates $p=q=1/2$ or $p=r-1/2,q=-r+3/2$, respectively. Since $s<p,t<q$, the original cell must then be the corresponding left corner (in the second case use $t\ge1-r$). For low $s$, high $t$, one has $1/2\le p\le r-1/2, d-1/2\le q\le c-3/2$; now $y'\ge y+1/2>0$, $y'\le(r-d)/2<r-1$, and $0<x'<c-1$. The high/high and high/low cases follow by rotating the board through 180 degrees; the anchor interval then becomes $d-K$. Thus an overlapping deviation is impossible except at a corner where two monomers meet the boundary-edge exception. In particular it is impossible at \emph{any matched cell}. At each corner monomer fix its arrow as follows: take the base arrow if that points outward; otherwise take the outward arrow perpendicular to the base orientation. Either outward choice has the same projection on the non-singleton diagonal through that corner. This changes at most the singleton diagonal sign, never an anchor. It avoids double deviations: when both signs change from the base the arrow is the \emph{opposite} of the base arrow, whereas the prescribed arrow is either the base arrow or perpendicular. We have now fixed a canonical encoding with disjoint deviating diagonals.
+
+On a single deviating $s$-line every arrow is perpendicular to the base bond and points in one direction, since all its $t$-signs are the central ones. A non-singleton line has a cell whose arrow points inside (a diagonal contains at most one cell on the side it points out through). This gives a matching edge, forcing the neighboring $s$-line to have the same normalized sign. The paired index is $s+(-1)^s b_*$, an involution pairing consecutive integers. For $t$-lines the paired index is $t+(-1)^t g_*$. For a singleton diagonal it is enough to show that a corner monomer never changes the singleton sign. Consider the top-left with a vertical base. For a monomer, the long diagonal $t=0$ must have $\Delta s=-1$. An outward base points up and is chosen. If the base points down, its $\Delta s=+1$, so it is the \textbf{long} $t$-line that deviates, not the singleton $s=0$: the prescribed westward arrow shares $\Delta t=-1$ with the downwards base. Thus no singleton-only outward deviation occurs in fact. The same coordinate argument applies at all corners and after rotating the bond. A singleton deviating line is consequently matched and hence paired. Every deviating line belongs to a two-line band.
+
+For a vertical base these bands are exactly ordinary single diagonal flips about the four corners. Here is a direct coordinate description avoiding any dependence on an assumed flip classification for nonsquares. In the top-left corner the two lines are $x+y=a-1,a$, for integer $a\ge1$. Their union is the full one-cell staircase between $(a,0)$ and $(0,a)$. They cannot reach beyond the corner triangle: low $s$ satisfies $s<r-1+\min K\le r$; correspondingly high $s$, low/high $t$ give the same bounds in the other corners. Thus $a\le r-1$. On this staircase the vertical bond pairs all cells except the top endpoint and the changed horizontal bond pairs all except the left endpoint: equivalently the paired-index rule above requires the top endpoint to be a monomer in the base. For example, with $y$ down, horizontal arrows on $s=a$ must point left (except that at $(0,a)$ they point outside), and on $s=a-1$ they point right. These are the only signs which pair the two lines, and the vertical base then points up at $(a,0)$. Reflection gives the other three corner descriptions. The sets of cells of distinct selected bands are disjoint. Conversely any disjoint subset of these eligible staircases can be flipped in the vertical running bond, giving a tatami covering: this is Definition 3.1 and its flip property in the thesis, or check each single staircase alternates its $a$ dominoes and moves one monomer to the other end. With disjoint cell sets each selected diagonal remains present when its turn comes. Equivalently each exchange changes one normalized sign on the two full diagonals and leaves the transverse projections unchanged; the opposite-corner face test still gives precisely one hit. The result retains its number of monomers. Within a prescribed base these choices are injective: the arrow field, including the prescribed corner convention, recovers the two-line bands. Indeed a moved-to corner monomer has horizontal outward arrow and an inward-pointing vertical base there, whereas an unchanged original corner monomer has an outward base arrow; noncorner arrows are unambiguous. This proves the claimed classification for vertical-core boards. For a horizontal core the same argument interchanges horizontal/vertical; both middle indices are anchored, so the largest eligible displacement is at most $r-2$ (for low $s$, $s<r-1$, with identical strict bounds from the other corners). Only the noncorner starting monomers of the horizontal bond participate.
+
+When $d\ge2$, or $r$ is even, every vertical-base flip arrangement of maximal monomer count has a vertical core and its base is unique: an anchored actual vertical domino determines its phase. For $d=1$, odd $r$, count all maximal vertical-base arrangements, subtract those with both core cells horizontal, and add the horizontal-core family once. Arrangements with at least one vertical core cell have a unique base. In the special horizontal core the solid horizontal bond has its two core cells pointing outward (hence the indicated common signs). As $c=r+1$ is even and $r$ odd, it is the single horizontal phase attaining $r+1$ monomers: all four corners are monomers. Its flips of lengths at most $r-2$ never touch the two middle cells; thus these arrangements all have precisely that core, and are injective by the same recovery argument.
+
+\section{Enumeration}
+
+For a vertical base set $p\in\{0,1\}$ equal to the parity of column indices of the top monomers (indices start at zero); the bottom parity is $p+r\bmod2$. The right-side parity for measuring lengths of top flips from the right corner is $p'=p+c-1\bmod2$. All lengths of the required parity in $1,\ldots,r-1$ are eligible. The maximum-count base phases are both parities except when $r$ even and $c$ odd, where only $p=0$ gives $c+1$ monomers. Put $a,b,e,f$ for the largest chosen lengths at top-left, top-right, bottom-right, bottom-left (zero if empty). Distinct corner families are compatible exactly when
+\[
+ a+f<r,\quad b+e<r,\quad a+b<c-1,\quad e+f<c-1.
+\]
+Indeed for top-left and top-right the supports are $x+y\in\{a-1,a\}$, $c-1-x+y\in\{b-1,b\}$. They intersect iff $a+b\ge c-1$ as $a+b\equiv c-1\pmod2$; the intersection of the two outer lines then already lies on the board. At the left side the analogous sum has parity $r$, so the collision threshold is $r$ rather than $r-1$; at threshold or larger use lines $a-1,f$ at $x=(a+f-r)/2$. Reflect for the other sides. Opposite-corner bands are parallel and cannot touch because $2r-2<c+r-2$. Same-corner bands are disjoint consecutive pairs of diagonals. The same tests hold for every pair of nonempty selected lengths; hence only the maxima matter (when one set is empty, a zero maximum imposes no extra restriction since $c>r$).
+
+For one end let $N_p$ be its number of positive allowable top lengths, $U_p$ the largest, and $W_p$ the number of admissible choices at that end with any one prescribed \emph{positive} top maximum. After fixing that maximum, the number of smaller top lengths plus the number of bottom lengths below $r-a$ is constant: stepping $a$ by two gains one on top and loses one on bottom. Thus $W_p$ is a power of two whenever a positive top length exists. The total $S_p=2^{N_{p+r}}+N_p W_p$ adds the top-empty case. Parity suffixes are reduced modulo two. Direct counts are:
+\[
+\begin{array}{c|c|c|c|c|c}
+r&p&N_p&U_p&W_p&S_p\\\hline
+2h&0&h-1&r-2&2^{h-2}&(h+1)2^{h-2}\\
+2h&1&h&r-1&2^{h-1}&(h+2)2^{h-1}\\
+2h+1&0&h&r-1&2^{h-1}&(h+2)2^{h-1}\\
+2h+1&1&h&r-2&2^{h-1}&(h+2)2^{h-1}
+\end{array}
+\]
+For $B(j)=(j+1)(j+2)/2$ if $j\ge0$, zero otherwise, set
+\[
+ J_{pq}=(U_p+U_q-c+1)/2.
+\]
+For an actual top pair $p,q=p'$, this is integral. Ignoring top/bottom conflicts gives $S_pS_{p'}$. A forbidden top pair has nonzero maxima $U_p-2i,U_{p'}-2j$ with $i+j\le J_{pp'}$: there are $B(J_{pp'})$ pairs, since $c-1\ge r>U_p,U_{p'}$ makes the positive-length caps automatic. Each contributes $W_pW_{p'}$ end choices. Bottom violations contribute the analogous term with parities $p+r,p'+r$. The top and bottom violations cannot coexist because otherwise the four maxima sum to at least $2(c-1)\ge2r$, contrary to the two end restrictions. Subtract both terms and sum over the allowed $p$.
+
+For clarity, put $W=2^{h-1}$ and $S=(h+2)W$ for odd $r=2h+1$.
+The preceding subtraction gives the following vertical-base contributions, in parity order $(r,c)$:
+\[
+\begin{array}{ll}
+(\mathrm{even},\mathrm{even}):&
+ 2S_0S_1-4W_0W_1 B((2r-c-2)/2),\\
+(\mathrm{even},\mathrm{odd}):&
+ S_0^2-2W_0^2 B((2r-c-3)/2),\\
+(\mathrm{odd},\mathrm{even}):&
+ 2S^2-4W^2 B((2r-c-2)/2),\\
+(\mathrm{odd},\mathrm{odd}):&
+ 2S^2-2W^2[B((2r-c-1)/2)+B((2r-c-3)/2)].
+\end{array}
+\]
+
+For $c>2r+1$ the corrections vanish; these products are the three asserted stabilized values. In $r<c\le2r+1$ the index in each applicable $B(j)$ is at least $-2$, where the same polynomial already vanishes at $-1,-2$. Multiplication gives, respectively, $2^{r-4}D, 2^{r-6}(D+2r-2c-3), 2^{r-4}(D+1), 2^{r-4}D$.
+
+\textbf{Special case $r=2h+1, c=r+1$.} In either vertical base, to make both center arrows horizontal one must flip a longest band, length $r-1=2h$, at each of two opposite corners. This is because the center indices at the left and right endpoints can be hit only by the outer line of a longest band at the corresponding end; at that end the starting-parity rule allows exactly one of its two corners. These two corners are opposite because the end parities differ and the top/bottom parities differ. Conversely both flips give the prescribed outward arrows. They preclude all bands in the remaining corners by the end collision threshold, but any subset of the $h-1$ shorter eligible lengths at each chosen corner is possible. The combined subtraction over the two bases is $2\cdot2^{2h-2}=2^{r-2}$.
+
+In the horizontal-core family the noncorner displacements at every corner are $2,4,\ldots,2h-2$. Divide lengths by two. Maxima of the two subsets \emph{starting} on each short side sum to at most $h-1$: they must not cross on their common side (undivided threshold $r-1=2h$). Those \emph{ending} on the same long side sum to at most $h$: the threshold for a common destination is $c=2h+2$. These are exactly the preceding staircase intersection tests with axes interchanged. Choices on one starting side alone total $F=(h+1)2^{h-2}$: top empty contributes $2^{h-1}$, each prescribed positive top maximum contributes $2^{h-2}$. For either destination side, the number of forbidden pairs of maxima is $B(h-3)=\binom{h-1}2$, since each is at most $h-1$ and the sum must reach $h+1$. Each pair has weight $2^{2h-4}$. As above, the two bad events cannot coexist. Thus the horizontal-core count is
+\[
+ F^2-2^{2h-3}\binom{h-1}2=(5h-1)2^{2h-4}
+\]
+(including $h=1$, when there are no noncorner lengths). Adding this to $2^{r-4}(6r+10)$, the vertical count at $c=r+1$, and subtracting $2^{r-2}$, gives $2^{r-6}(29r+17)$. Together with the known square count, this proves the theorem.\hfill Q.E.D.
+
+
+\begin{thebibliography}{9}
+\bibitem{thesis} A.~Erickson, \emph{Monomino-Domino Tatami Coverings}, Ph.D. thesis, University of Victoria, 2013; handle 1828/4902. Woodcock's conjecture is stated in Section~3.3.
+\bibitem{cocoon} A.~Erickson, F.~Ruskey, M.~Schurch and J.~Woodcock, \emph{Auspicious Tatami Mat Arrangements}, COCOON 2010, LNCS 6196, pp.~288--297, DOI: 10.1007/978-3-642-14031-0\_32.
+\bibitem{rect} A.~Erickson, F.~Ruskey, J.~Woodcock and M.~Schurch, \emph{Monomer-Dimer Tatami Tilings of Rectangular Regions}, Electronic Journal of Combinatorics 18 (2011), P109. DOI: 10.37236/596.
+\bibitem{schurch} A.~Erickson and M.~Schurch, \emph{Monomer-dimer tatami tilings of square regions}, Journal of Discrete Algorithms (2012). DOI: 10.1016/j.jda.2012.04.002.
+\bibitem{ruskey} A.~Erickson and F.~Ruskey, \emph{Enumerating maximal tatami mat coverings of square grids with $v$ vertical dominoes}, arXiv:1304.0070.
+\bibitem{generate} A.~Erickson and F.~Ruskey, \emph{Generating Tatami Coverings Efficiently}, arXiv:1403.4776.
+\end{thebibliography}
+\end{document}
