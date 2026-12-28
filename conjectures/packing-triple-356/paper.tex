@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\textheight}{8.65in}
+\setlength{\topmargin}{-0.38in}
+\setlength{\parskip}{2pt}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\begin{document}
+\begin{center}
+{\Large\bfseries Six packing labels and four ordinary colors}
+\end{center}
+\begin{abstract}
+We prove that a finite graph with no four-clique and packing chromatic number at most six is four-colorable. The key observation is that a degree-four vertex in a minimal obstruction uses up the available packing labels in its closed neighborhood. Counting edges out of that neighborhood from both ends leaves room for at most one more vertex.
+\end{abstract}
+
+All graphs are finite, simple and undirected. Write $\omega(G)$ for the largest clique size and $\chi(G)$ for the least number of colors in a proper vertex coloring. A \emph{packing coloring} with palette $\{1,\ldots,t\}$ assigns a label to each vertex such that distinct vertices labeled $i$ have distance strictly greater than $i$. Labels may be unused; distances across components are infinite. The least such $t$ is the packing chromatic number $\chi_\rho(G)$.
+
+\begin{theorem}\label{main}
+If $G$ contains no $K_4$ and $\chi_\rho(G)\le6$, then $\chi(G)\le4$.
+\end{theorem}
+
+\begin{corollary}[Bre\v{s}ar--Klav\v{z}ar--Rall--Wash, Conjecture 3.7]
+No graph has $(\omega(G),\chi(G),\chi_\rho(G))=(3,5,6)$.
+\end{corollary}
+
+Indeed, clique number three excludes $K_4$, so Theorem~\ref{main} rules out ordinary chromatic number five. This answers the conjecture on page~13 of the authors' final manuscript~\cite{bkrw}, restated in the survey~\cite[Section~8, Conjecture~1]{survey}; we do not address the subsequent speculation for $(k,k+2,k+3)$ at arbitrary $k\ge3$.
+
+The related nonrealizability results in~\cite[Lemma~3.5 and Theorem~3.6]{bkrw}
+concern clique number two. They already use chromatic criticality, removal of
+packing classes and local distance restrictions on odd cycles and their
+neighbors. Here the central configuration is instead a degree-four closed
+neighborhood with all five remaining labels; a two-sided edge count and the
+absence of a cut vertex confine the whole obstruction to that neighborhood
+and at most one further vertex.
+
+\section*{A vertex-minimal obstruction}
+Fix a packing coloring with palette $\{1,\ldots,6\}$. Label 1 is an independent class, so it suffices to give an ordinary three-coloring to the induced subgraph on the other labels. If this fails, let $J$ be a smallest induced subgraph of the latter that is not three-colorable. The packing inequalities still hold in $J$: any path in $J$ is a path in $G$.
+
+Every proper induced subgraph of $J$ is three-colorable. Thus $J$ is connected, since colorings of separate components combine, and $\delta(J)\ge3$, since a three-coloring extends over a deleted vertex of degree at most two. Also $J$ has no cut vertex: if $v$ were one, properly three-color each component of $J-v$ together with $v$ and permute color names so that the pieces agree at $v$.
+
+The proof of Proposition~4.1 in~\cite{bkrw} observes that two neighbors of a vertex cannot share a label of at least two. Indeed every pair in a closed neighborhood of $J$ is at distance at most two, so the labels there are distinct. Therefore $\Delta(J)\le4$. If $\Delta(J)=3$, Brooks' theorem~\cite{brooks} gives a three-coloring: $J$ cannot be $K_4$, and odd cycles are themselves three-colorable. Consequently $J$ has a vertex $x$ of degree four.
+
+\newpage
+\section*{Counting across the second layer}
+For $j\ge0$, let $L_j=\{v:d_J(x,v)=j\}$ and put $S=\{x\}\cup L_1$. Each of the five available labels occurs exactly once in $S$. Write $e(L_1,L_2)$ for the number of edges from $L_1$ to $L_2$. We claim
+\[
+                 2|L_2|\ \le\ e(L_1,L_2)\ \le\ 3.
+\]
+
+\emph{Upper bound.} Every $y\in L_2$ is within distance three of every point of $S$, so it cannot repeat labels $3,4,5,6$. Thus every vertex in $L_2$ has label 2. If $x$ has label 2 then $L_2$ is empty. Otherwise the unique vertex in $L_1$ with label 2 sends no edge to $L_2$. Each of the three remaining vertices in $L_1$ sends at most one: two endpoints in $L_2$ sharing a neighbor would repeat label 2 at distance at most two.
+
+\emph{Lower bound.} Fix $y\in L_2$. Any neighbor $z$ of $y$ outside $S$ is within distance four of every point of $S$, via $y$ and $x$. This rules out labels $4,5,6$ for $z$. Adjacency to $y$ rules out label 2, leaving only 3. Two such neighbors would be at distance at most two via $y$ and could not both have label 3. Thus at most one neighbor of $y$ lies outside $S$. Since $\deg_J(y)\ge3$ and $y$ is not adjacent to $x$, it has at least two neighbors in $L_1$. Summing over $L_2$ proves the lower bound.
+
+The displayed inequalities give $|L_2|\le1$. If $L_2$ is empty, connectedness gives $V(J)=S$. If $L_2=\{y\}$, every path from $x$ to any vertex at distance at least three must pass through $y$, since distance to $x$ changes by at most one along an edge. Such a vertex would make $y$ a cut vertex. Hence in this case $V(J)=S\cup\{y\}$.
+
+A triangle among the four vertices of $L_1$ would complete a $K_4$ with $x$. A triangle-free graph on four vertices has no odd cycle, so $J[L_1]$ is bipartite. Color $L_1$ with two ordinary colors; give $x$ and the possible vertex in $L_2$ the third. They are not adjacent, so this is a proper three-coloring of $J$. The contradiction proves Theorem~\ref{main}.\hfill\rule{0.6em}{0.6em}
+
+\paragraph{Finite checks.}
+The accompanying checker tests the local packing restrictions and the final small-graph coloring bound by exact enumeration. No computational result is used in the proof.
+
+\begin{thebibliography}{9}
+\bibitem{bkrw} B. Bre\v{s}ar, S. Klav\v{z}ar, D.~F. Rall and K. Wash,
+Packing chromatic number versus chromatic and clique number,
+arXiv:1707.04910; doi:10.1007/s00010-017-0520-9.
+\bibitem{survey} B. Bre\v{s}ar, J. Ferme, S. Klav\v{z}ar and D.~F. Rall, A survey on packing colorings,
+\emph{Discuss. Math. Graph Theory} \textbf{40} (2020), 923--970; doi:10.7151/dmgt.2320.
+\bibitem{brooks} R.~L. Brooks, On colouring the nodes of a network,
+\emph{Proc. Cambridge Philos. Soc.} \textbf{37} (1941), 194--197.
+\end{thebibliography}
+\end{document}
