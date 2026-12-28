@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\setlength{\oddsidemargin}{0.05in}
+\setlength{\textwidth}{6.4in}
+\setlength{\topmargin}{-0.55in}
+\setlength{\textheight}{9.1in}
+\usepackage{amsmath}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE An exterior barrier for the unit square}\\[3pt]
+{\LARGE shorter than three}
+\end{center}
+
+A barrier for $Q=[0,1]^2$ meets every full straight line meeting $Q$. It
+is exterior if it avoids the open square; points of $\partial Q$ are
+allowed. Dumitrescu and Jiang [1,4] conjectured that the optimal exterior
+length is $3$, the length of three sides. No connectedness condition is
+imposed.
+
+\textbf{Theorem.} Four closed segments form an exterior barrier for $Q$
+of length $5/2+1/\sqrt{5}<3$.
+
+\textbf{Construction.} Label the corners $O=(0,0)$, $D=(1,0)$,
+$A=(0,1)$ and $N=(1,1)$. Put $P=(1/2,1)$ and $V=(2/5,6/5)$.
+Take the polygonal path $C=D O A V$ and the separate segment $T=[P,N]$.
+\begin{center}
+\setlength{\unitlength}{0.90pt}
+\begin{picture}(140,150)(-20,-15)
+\linethickness{0.65pt}
+\qbezier[14](0,100)(25,100)(50,100)
+\qbezier[28](100,0)(100,50)(100,100)
+\qbezier[40](100,0)(70,60)(40,120)
+\linethickness{1.6pt}
+\put(0,0){\rule{100\unitlength}{1.6pt}}
+\put(0,0){\rule{1.6pt}{100\unitlength}}
+\qbezier(0,100)(20,110)(40,120)
+\put(50,100){\rule{50\unitlength}{1.6pt}}
+\newcommand{\vertex}{\makebox(0,0){$\scriptscriptstyle\bullet$}}
+\put(0,0){\vertex}\put(100,0){\vertex}
+\put(0,100){\vertex}\put(100,100){\vertex}
+\put(50,100){\vertex}\put(40,120){\vertex}
+\put(-3,-4){\makebox(0,0)[tr]{$O$}}\put(104,-4){\makebox(0,0)[tl]{$D$}}
+\put(-4,100){\makebox(0,0)[r]{$A$}}\put(104,100){\makebox(0,0)[l]{$N$}}
+\put(54,105){\makebox(0,0)[bl]{$P$}}\put(40,124){\makebox(0,0)[b]{$V$}}
+\end{picture}\\[-2pt]
+{\small Only the solid segments form the barrier. The dotted diagonal shows $P\in[D,V]$.}
+\end{center}
+
+\textbf{Proof.} Three segments lie on $\partial Q$; $[A,V]$ lies in
+$y\ge1$. The four lengths sum to
+\[
+ 1+1+\tfrac12+\sqrt{(2/5)^2+(1/5)^2}=\tfrac52+1/\sqrt5<3,
+\]
+since $1/5<1/4$. The path meets itself only at shared consecutive
+endpoints and is disjoint from $T$, so no length is counted twice.
+
+Write an arbitrary line as $f(x,y)=h$ for a nonzero linear functional
+$f$. The image $f(C)$ is a closed interval containing both $f(D)$ and
+$f(V)$. Since $P=(D+5V)/6$, it contains $f(P)$ as well. Thus $f(C)$
+and the interval $f(T)$ overlap, even when $f(D)=f(V)$. Their union
+is one interval containing the images of all four corners. As $Q$ is the
+convex hull of those corners, $f(Q)\subseteq f(C)\cup f(T)$. If the
+line meets $Q$, its height $h$ therefore occurs on $C$ or $T$.
+This proves the theorem, including lines tangent to $Q$. \hfill\rule{0.65em}{0.65em}
+
+The counterexample gives an upper bound, not an optimality result. The
+standard all-direction projection criterion [3, \S2, (1)] and the
+coverage-preserving merger of intersecting component hulls [2, \S1]
+are not new here.
+
+{\small
+[1] A. Dumitrescu and M. Jiang, \emph{The opaque square},
+arXiv:1311.3323v1 (2013), pp.~1--2 and \S5, Conjecture~2, p.~20.
+
+[2] L. Barba, A. Beingessner, P. Bose and M. Smid,
+\emph{Computing covers of plane forests}, 25th Canadian Conference on
+Computational Geometry (2013).
+
+[3] A. Kawamura, S. Moriyama, Y. Otachi and J. Pach,
+\emph{A lower bound on opaque sets}, arXiv:1403.3894v2 (2014),
+\S2, equation (1).
+
+[4] A. Dumitrescu and M. Jiang, \emph{Computational Geometry Column 58},
+ACM SIGACT News 44(4), 73--78 (2013), \S4, Problem~6 (second assertion).
+}
+\end{document}
