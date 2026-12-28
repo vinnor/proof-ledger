@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.7in}
+\setlength{\oddsidemargin}{-0.1in}
+\setlength{\textheight}{9.4in}
+\setlength{\topmargin}{-0.68in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\VH}{\mathrm{VH}}
+\begin{document}
+\begin{center}{\Large\bfseries The unique real zero of the odd tatami residual}\end{center}
+\begin{abstract}
+We prove Erickson and Ruskey's Conjecture 2(b). A positive normalization turns the odd-order numerator into a function with negative derivative at every interior point. A barrier then orders the zeros at successive odd orders, with the initial comparisons certified by rational interval arithmetic.
+\end{abstract}
+\section{The residual, and the scope of the result}
+In the top-corner orientation of maximal monomino--domino tatami coverings of a square grid, the odd-order polynomial counts coverings by their number of \emph{horizontal} dominoes. Let $S_i(z)=\prod_{d=1}^i(1+z^d)$, with $S_0=1$. For $n=2m+1$, $m\ge1$, Erickson and Ruskey's enumerator and its factorization \cite[eqs.~(1), (2), Theorem~3]{er} give
+\begin{align}
+ \VH_{2m+1}(z)&= S_{m-1}(z)^2+
+ 2\sum_{j=0}^{m-1}z^{2m-1-j}S_{2m-2-j}(z)S_j(z), \label{eq:v}\\
+ D_n(z)&=\prod_{s\ge1} S_{\lfloor(n-2)/2^s\rfloor}(z),
+ \qquad P_n(z)=\VH_n(z)/D_n(z).\label{eq:d}
+\end{align}
+The last quotient is a polynomial. It need not share all zeros of its numerator.
+\begin{theorem}\label{thm}
+For each odd integer $n\ge3$, $P_n$ has exactly one real zero $\alpha_n$. This zero is simple, $-1<\alpha_n\le-1/2$, and $\alpha_{n+2}<\alpha_n$.
+\end{theorem}
+The target is Conjecture~2(b), not the even-order assertion or irreducibility \cite[p.~20]{er}. Existence and confinement are not new: Erickson \cite[section on real roots]{e} gives Lean proofs that every real zero lies in $(-1,-1/2)$ for $n\ge4$ and that a zero exists for odd $n\ge5$. Also $P_3(z)=1+2z$. His exact computations give uniqueness for odd $3\le n\le401$ and decrease for odd $5\le n\le399$; his account explicitly leaves universal uniqueness and decrease open. We give a direct all-orders argument, not a Lean formalization.
+
+\section{A normalization with a single crossing}
+Write $V_m(x)=\VH_{2m+1}(-x)$. Unless specified otherwise $0<x<1$ and the $S_i$ in the proof are evaluated at $-x$. Set
+\[
+ E_a=S_{2a},\quad W_a=E_a/E_{a-1}=(1-x^{2a-1})(1+x^{2a})\quad(a\ge1).
+\]
+Let $l=\lfloor(m-1)/2\rfloor$, $r=m-1-l$. Put $B_m=E_lE_r$ and $R_{m,a}=E_aE_{m-1-a}/B_m$ for $0\le a\le m-1$. Define
+\[
+ A(p,q)=x^{q-1}\frac{1-x+x^p+x^q}{1+x^p},
+ \qquad Q_m=1-V_m/B_m .
+\]
+\begin{lemma}\label{sum}
+For $m\ge1$,
+\[
+ Q_m=2x^{2m-1}R_{m,0}
+   +2\sum_{a=1}^{l} A(2a,2m-2a)R_{m,a}
+   +\begin{cases} A(m,m),&m\ \mathrm{even},\\0,&m\ \mathrm{odd}.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:v} the $j=0$ term is $-2x^{2m-1}E_{m-1}$. For $p=2a$, $q=2m-p$, pair $j=p-1,p$. Their sum divided by two is
+\[
+ -x^{q-1}S_{q-2}S_{p-1}(1-x+x^p+x^q)=-A(p,q)E_aE_{m-1-a}.
+\]
+Indeed $S_{p-1}=E_a/(1+x^p)$, and $S_{q-1}=S_{q-2}(1-x^{q-1})$. For odd $m$, $S_{m-1}^2=B_m$. For even $m$, $j=m-1$ remains; its sum with the base is $(1+2x^m)S_{m-1}^2$. After division by $B_m$ this is $(1+2x^m)(1-x^{m-1})/(1+x^m)=1-A(m,m)$.
+\end{proof}
+
+\begin{lemma}\label{weights}
+For $b\ge a\ge1$, $W_b/W_a$ is nondecreasing on $(0,1)$ and at least one. Each $R_{m,a}$ with $a\le l$ is nondecreasing and at least one.
+\end{lemma}
+\begin{proof}
+Put $y=-\log x>0$, $f(t)=t/(e^t-1)$, $g(t)=t/(e^t+1)$. For $t=(2a-1)y$ the logarithmic derivative $xW'_a/W_a$ is $[-f(t)+g(t+y)]/y$. We show $f'(t)<g'(t+y)$. The signs of $f''(t)$ and $g''(t)$ for $t>0$ are respectively those of $t\coth(t/2)-2$ and $t\tanh(t/2)-2$, by differentiation. The former is positive since $\tanh u<u$ for $u>0$. Thus for $t\le5/2$, $f'(t)\le f'(5/2)<-1/8$ (put $E=e^{5/2}<13$ in $E^2-14E-7<0$). Meanwhile $g'(v)\ge-1/8$ for all $v>0$: equivalently $e^v+10+9e^{-v}\ge8v$, by the tangent bound $e^v\ge8(1+v-\log 8)$ and $18>8\log 8$.
+
+For $t\ge5/2$, $t\tanh(t/2)>2$ since $e^{5/2}>9$, so $g'$ increases there. Also $f(t)-g(t)=f(2t)$ and $f'(2t)<0$ by $e^{-u}>1-u$ for $u>0$. Hence $f'(t)<g'(t)\le g'(t+y)$. This proves the desired ordering of logarithmic derivatives in $a$, and all weights tend to one as $x\to0$. Finally $R_{m,a}$ for $a\le l$ is the product of $W_{r+i}/W_{a+i}$ for $1\le i\le l-a$.
+\end{proof}
+
+The factor $A(p,q)$ has positive derivative for $p\ge1,q\ge2$. Indeed it equals $x^{q-1}-x^q(1-x^{q-1})/(1+x^p)$. Multiplying its derivative by $(1+x^p)/x^{q-2}$ gives at least
+\[
+ (q-1)(1+x^p)-qx+(2q-1)x^q>0:
+\]
+the omitted term is nonnegative and $(q-1)-qx+x^q\ge0$ on $[0,1]$. Lemmas~\ref{sum}--\ref{weights} now give $Q'_m>0$ (already the endpoint term has positive derivative). At zero $Q_m=0$. At $1^-$ its limit is finite because $W_a\sim2(2a-1)(1-x)$ there; and it is at least two by the endpoint term. Thus there is exactly one $x_m\in(0,1)$ with $Q_m(x_m)=1$. The zero of $V_m=B_m(1-Q_m)$ is simple there, and $D_{2m+1}(-x)>0$ in this interval.
+
+\paragraph{Why no other real zeros survive.}
+At $x=1$, the order of $D_{2m+1}(-x)$ counts $(s,u)$ with $s\ge1$, $u$ positive odd, $2^s u\le2m-1$: precisely the $m-1$ positive even integers up to $2m-1$. This is also the order of $B_m$ there. Both have positive leading coefficients in $1-x$, and $1-Q_m$ has a finite negative limit. Hence $P_{2m+1}(-1)\ne0$. For $x>1$, put $h=2m-1-j$ in \eqref{eq:v}. The number of negative odd-index factors in $S_{h-1}S_j$ is $m-1$ for even $j$ and $m$ for odd $j$. Each signed summand consequently has sign $(-1)^m$. For even $m$ all are positive; for odd $m$, the last term combined with the base is $(1-2x^m)S_{m-1}^2<0$. No factor of $D_{2m+1}(-x)$ vanishes there. Finally for $z\ge0$ numerator and denominator are positive by \eqref{eq:v}--\eqref{eq:d}. Thus $\alpha_{2m+1}=-x_m$ is the unique real zero globally.
+
+\section{Comparison between adjacent odd orders}
+For $m\ge2$ set $c=\lfloor(m+1)/2\rfloor$, $y=x^{m-1}$, $h=1-x$, and $u=hy+xy^2$. We establish a sufficient condition:
+\begin{equation}
+ 16x_m^{2m-2}\le1-x_m\quad\Longrightarrow\quad x_m<x_{m+1}.
+ \label{eq:suf}
+\end{equation}
+First $B_{m+1}/B_m=W_c$, and the shared ratios at fixed $a$ change by $R_{m+1,a}/R_{m,a}=W_{m-a}/W_c\le1/W_c$. Here $W_t=1-hx^{2t-1}-x^{4t-1}<1$. For shared paired terms $A(p,q+2)\le x^2 A(p,q)$ since $x^{q+2}\le x^q$; the endpoint changes its power by $x^2$. If $m=2k$, regard its old central term as $A(m,m)R_{m,k}$, where $R_{m,k}=R_{m+1,k}=1$. It accounts for half the new paired term, since $x^2\le x^2/W_c$; the unmatched half is $A(m,m+2)$. If $m$ is odd, only the new central term $A(m+1,m+1)$ is unmatched. In either case the extra term is bounded by $hy+2xy^2$ using $q-1\ge m-1$ and $p,q\ge m$. Since $2c-1\ge m-1$ and $4c-1\ge2m-1$, we also have $W_c\ge1-u$. It follows that, when $u<1$,
+\[
+ Q_{m+1}(x)\le (x^2/W_c)Q_m(x)+hy+2xy^2
+ \le \frac{x^2}{1-u}Q_m(x)+2u .
+\]
+If $16y^2\le h$, then $y\le1/4$, $u\le5h/16$ and $3u<1-x^2$. Consequently $x^2<1-3u\le(1-u)(1-2u)$. At $x_m$, where $Q_m=1$, this gives $Q_{m+1}<1$, proving \eqref{eq:suf}.
+
+\paragraph{A barrier for the tail.}
+For $m\ge601$, let $\theta$ be the unique point of $(0,1)$ where $16\theta^{2m-2}=1-\theta$. The integer comparison $16\cdot124^{1200}<125^{1199}$ gives $\theta>124/125$ by monotonicity. At $x=\theta$, $h<1/125$ and $W_c\ge1-5h/16>99/100$. In $R_{m,0}$ there are at least two quotients in Lemma~\ref{weights}, and their numerator indices are at least $c$. Thus $R_{m,0}\ge W_c^2/(W_1W_2)\ge W_c^2/(12h^2)$, since $1-x^j\le jh$ implies $W_1\le2h,\ W_2\le6h$. Already the endpoint term gives
+\[
+ Q_m(\theta)\ge 2\theta^{2m-1}R_{m,0}\ge\frac{\theta W_c^2}{96h}
+ > \frac{124\cdot99^2}{96\cdot100^2}>1 .
+\]
+Hence $x_m<\theta$ and \eqref{eq:suf} applies. This proves every comparison from $m=601$ onward.
+
+\section{Exact finite certificate and conclusion}
+For each $1\le m\le600$ the accompanying \textnormal{verify.py} lists an integer $k_m$ giving a separator $b_m=k_m/2^{34}$ with $V_m(b_m)<0<V_{m+1}(b_m)$. The list is an explicit certificate, not a requirement that a numerical solver converge. To verify it, compute \eqref{eq:v} by interval arithmetic in units of $1/U$, $U=2^{256}$. The input $b_m$ is exactly representable. For nonnegative intervals $[a,b]/U$, $[c,d]/U$, multiplication returns $[\lfloor ac/U\rfloor,\lceil bd/U\rceil]/U$. Construct $x^j$ by multiplication and use $[U-b,U-a]/U$ or $[U+a,U+b]/U$ for the odd or even factors of $S_j(-x)$. Compute each term's nonnegative magnitude before applying its sign, reversing bounds for negation. Summation then encloses the exact numerator by induction. For all 600 entries the upper endpoint for $m$ is negative and the lower endpoint for $m+1$ positive. Since $B_m>0$ and $Q_m$ increases, $x_m<b_m<x_{m+1}$. In particular the finite and analytic ranges join without an omitted comparison.
+
+As a cross-check let $T_d=\sum_{i=0}^d S_i(-x)S_{d-i}(-x)$. Then $V_m=T_{2m-1}-T_{2m-2}$: take twice the left half of the odd convolution, subtract the even convolution with its unpaired middle term, and use $S_h-S_{h-1}=(-x)^hS_{h-1}$. Exact rational evaluations of this second expression check the interval evaluator on 35 inputs. The checker also rejects nonseparators, including the exact zero at $m=1$, $x=1/2$. These controls are separate from the strict signs at the 600 witnesses.
+
+Finally $V_1=1-2x$, so $x_1=1/2$. The global uniqueness and simplicity above, the strict increase of $x_m$ and $x_m<1$ prove Theorem~\ref{thm}. No assertion on other clauses of the conjecture is required.
+
+\begin{thebibliography}{9}
+\bibitem{er} A. Erickson and F. Ruskey, \emph{Enumerating maximal tatami mat coverings of square grids with $v$ vertical dominoes}, arXiv:1304.0070 (2013). \textnormal{https://arxiv.org/abs/1304.0070}.
+\bibitem{e} A. Erickson, \emph{The mysterious polynomial, checked in Lean}, 2026. Real-root theorems and the section on remaining problems. \textnormal{https://alejandroerickson.com/mysterious-polynomial/}.
+\end{thebibliography}
+\end{document}
