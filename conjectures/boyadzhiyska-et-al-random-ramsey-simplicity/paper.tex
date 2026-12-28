@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{0.17in}
+\setlength{\textheight}{8.55in}
+\setlength{\topmargin}{-0.35in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\begin{center}\normalfont\bfseries
+Two-colour Ramsey simplicity at a fixed multiple of \(n^{-1/2}\)
+\end{center}
+\begin{abstract}
+At edge probability \(p=1/(10\sqrt n)\), the random graph is asymptotically
+almost surely 2-Ramsey simple. This gives a negative answer to the universal
+question in Boyadzhiyska, Clemens, Das and Gupta, Question 6.2. The coefficient
+is fixed: the result does not address their separate expectation for
+\(p\sqrt n\to\infty\).
+\end{abstract}
+
+All graphs are finite and simple, and copies are not required to be induced.
+A graph is 2-Ramsey for \(H\) if every red-blue colouring of its edges
+has a monochromatic copy of \(H\). Write \(s_2(H)\) for the least minimum
+degree among graphs that are 2-Ramsey for \(H\) but have no proper subgraph
+with that property. For a target \(H\) without isolated vertices and
+with \(d=\delta(H)\), two-colour simplicity means \(s_2(H)=2d-1\).
+The random graph in the theorem has positive, growing minimum degree a.a.s.,
+as proved below. We write a.a.s.\ for probability tending to one as
+\(n\to\infty\); logarithms are natural.
+
+\begin{theorem}\label{thm}
+If \(H\sim G(n,1/(10\sqrt n))\), then a.a.s.\ \(s_2(H)=2\delta(H)-1\).
+\end{theorem}
+The ratios of this edge probability to \(n^{-1/2}\) and to
+\(\sqrt{\log n/n}\) are \(1/10\) and \(1/(10\sqrt{\log n})\), respectively.
+It is therefore in the range specified by the lower big-Omega and upper
+big-O in Question 6.2 of \cite{bcdg}; a single such sequence disproves
+a universal assertion of nonsimplicity.
+
+\paragraph{Sufficient criterion.}
+For well-behaved \(H\) in the sense of \cite{bcdg}, let \(u\) be its unique
+minimum-degree vertex and put \(F=H[N_H(u)]\). Proposition 3.3 of
+\cite{bcdg}, specialised to two colours, guarantees simplicity if a red-blue
+graph on \(2d-1\) vertices has colour degrees at most \(d-1\) and
+each \(d\)-element vertex set contains a copy of \(F\) in each colour.
+The auxiliary graph need not be complete. We construct this pattern,
+not a minimal Ramsey graph itself.
+
+\begin{lemma}\label{pack}
+Let \(d,L\ge1\) be integers, \(m=\lceil\sqrt{2d-1}\rceil\), and \(F\) a
+graph of order \(d\). If \(F\) has at least \(mL\) isolated vertices
+and each nontrivial component has order at most \(L\), the required
+two-colour pattern exists.
+\end{lemma}
+\begin{proof}
+Choose any \(2d-1\) distinct cells of an \(m\)-by-\(m\) grid. Join cells
+sharing a row by red edges and cells sharing a column by blue edges;
+leave other pairs nonadjacent. Distinct cells cannot share both
+coordinates. Each colour degree is at most \(m-1\le d-1\), since
+\(2d-1\le d^2\).
+
+Fix any \(d\) chosen cells \(U\). Assign each nontrivial component of \(F\)
+to one row, using only as-yet unused cells of \(U\). Before assigning a
+component of order \(s\le L\), at least \(mL+s\) cells remain: in particular,
+none of the isolates has yet been assigned. If all rows had fewer than \(s\)
+cells left, there would be at most \(m(s-1)\) free cells, a contradiction.
+Each row induces a red clique and so accommodates every internal edge of
+its assigned components. Match the isolates to the remaining cells
+arbitrarily; additional image edges are harmless. With columns in place
+of rows, the argument gives a possibly different blue embedding on the
+same set \(U\).
+\end{proof}
+
+\begin{lemma}\label{links}
+Set \(p=1/(10\sqrt n)\) and \(t=\lceil4\log n\rceil\).
+A.a.s.\ every vertex \(v\) has degree \(k\in[\sqrt n/20,\sqrt n/5]\);
+its neighbourhood induces a graph with at least \(k/2\) isolates and
+no component of order at least \(t\).
+\end{lemma}
+\begin{proof}
+For a fixed vertex the mean degree is \((n-1)p\); the binomial Chernoff
+bounds for the two fixed-factor deviations give failure probability
+\(\exp(-\Omega(\sqrt n))\). Expose only the edges incident to \(v\).
+Conditional on a specific neighbourhood of typical size \(k\), its
+induced graph has distribution \(G(k,p)\); in particular \(kp\le1/50\).
+Its edge count \(X\) has mean \(\mu=\binom{k}{2}p\le k/100\). For
+\(a=\lceil k/4\rceil\), the binomial upper-tail estimate gives
+\[
+ \Pr(X\ge a)\le (e\mu/a)^a\le(e/25)^{k/4}.
+\]
+Off this event \(X<k/4\), so at most \(2X\) vertices are nonisolated.
+
+A component of order at least \(t\) contains a tree on exactly \(t\)
+vertices: take a spanning tree and successively trim leaves. For
+\(2\le t\le k\), a union bound over vertex sets and Cayley's labelled
+trees gives conditional probability at most
+\[
+ \binom{k}{t}t^{t-2}p^{t-1}
+ \le \frac{(ekp)^t}{pt^2}
+ \le \frac{(e/50)^t}{pt^2}.
+\]
+If \(t>k\) the event is empty. These estimates are uniform over typical
+neighbourhoods. Integrate over those neighbourhoods, add the atypical-degree
+probability, and sum over the \(n\) vertices. The degree and edge-count
+terms decay exponentially in \(\sqrt n\) before the sum. The tree term
+after summing is at most
+\(10n^{3/2-4\log(50/e)}/t^2=o(1)\). No independence between different
+neighbourhoods, or conditioning on which vertex minimises degree, is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Because \(p\to0\) and \(np/\log n\to\infty\), Lemma 4.6 of \cite{bcdg}
+gives well-behavedness a.a.s. Intersect this event with Lemma~\ref{links}
+and select the unique minimum-degree vertex \(u\). Its link has \(d\)
+vertices and at least \(d/2\) isolates. With \(m=\lceil\sqrt{2d-1}\rceil\),
+we have \(mt/d=O((\log n)/n^{1/4})\), since \(d\ge\sqrt n/20\).
+Thus \(mt\le d/2\) for all sufficiently large \(n\). All nontrivial
+components have order less than \(t\); Lemma~\ref{pack} applies with
+\(L=t\). The pattern satisfies both hypotheses of the stated sufficient
+criterion, proving the equality.
+\end{proof}
+
+\paragraph{Relation to prior work.}
+The first-bound proof of Theorem 5.1(c) in \cite{bcdg}, Section~5.1,
+already uses parallel classes of monochromatic cliques and a sequential
+greedy embedding: the isolates reserve enough unused vertices for the
+pigeonhole principle to find a clique for each successive tree component.
+That result applies when \(n^{-2/3}\ll p\ll n^{-1/2}\).
+Our row-and-column pattern and packing observation specialise these
+methods to two colours. The extension is to a fixed positive coefficient,
+using many isolates and logarithmically bounded, possibly cyclic components;
+neither the clique construction nor the packing technique is new. This argument determines neither a
+threshold nor behaviour elsewhere in the window, and makes no assertion
+about Question 6.3.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{bcdg} S. Boyadzhiyska, D. Clemens, S. Das and P. Gupta,
+\emph{Ramsey simplicity of random graphs}, Combinatorics, Probability and
+Computing \textbf{34} (2025), 298--320, doi:10.1017/S0963548324000385. Numbering above is the journal
+numbering; the well-behavedness lemma and sufficient criterion are Lemma~3.7
+and Proposition~4.1 in arXiv:2109.04140v1.
+\end{thebibliography}
+\end{document}
