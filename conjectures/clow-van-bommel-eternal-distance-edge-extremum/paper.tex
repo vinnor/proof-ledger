@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-0.52in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}[1]{\binom{#1}{2}}
+\begin{document}
+\begin{center}\Large\bfseries The edge extremum for eternal distance domination\end{center}
+\begin{abstract}
+We answer Question 8.3 of Clow and van Bommel on finite simple graphs, without a connectedness restriction. The maximum depends on whether the movement radius is one or at least two. In the latter case it follows by packing distant vertices; for radius one we prove an edge bound for a game in which guards relay along an occupied path. The last bounded case of that bound is an exhaustive finite certificate.
+\end{abstract}
+
+\section{Problem and answer}
+A configuration of $g$ guards is a multiset of vertices. In one response each guard stays or moves a distance at most $k$, simultaneously; afterwards the requested vertex must be occupied. Distances between components are infinite. In the online game one initial configuration and a strategy depending only on the requests so far must handle every request sequence. In the fixed-word reading one initial configuration must work for every finite word of requests, but its response path may depend on the entire word. We start from a distance-$k$ dominating configuration. All our upper-bound strategies maintain domination, and our lower bounds hold even if intermediate domination is not separately required. Thus no equivalence between the two conventions is needed. Write $\gamma_k(G)$ for the minimum guard count in whichever convention is under consideration.
+
+\begin{theorem}\label{main}
+For positive integers $n,k$, put $t=\lceil n/(k+1)\rceil$. Among all simple graphs $G$ on $n$ vertices with $\gamma_k(G)=t$, the largest number of edges is
+\[
+\begin{cases}
+\ch{n}, & t=1,\\[2pt]
+\ch{n-t+2}-1,& t\ge2,\ k=1,\\[2pt]
+\ch{n-t+1}, &t\ge2,\ k\ge2.
+\end{cases}
+\]
+This holds under both conventions with stacking allowed.
+\end{theorem}
+Question 8.3 of \cite{cv} specifies a graph, whereas its motivating Theorem 7.1 explicitly specifies a connected graph. We use the unrestricted class in the question; no general connected extremum for $k\ge2$, $t\ge3$ follows. We do not address the single-moving-guard game.
+
+\paragraph{Related extremal bounds.} Sanchis \cite[Theorem 3.1]{san} proves that a connected graph with static connected domination number $a\ge3$ has at most $\ch{n-a+1}+a-1$ edges. Her induction already distinguishes a maximum-degree neighborhood, its missing pairs, and the vertices outside it. We use this type of decomposition, but the static estimate and the rover bound do not yield the sharp relay count: at the allowed value $a=t-1\ge3$ they leave $t-1$ edges of slack. For connected graphs of order $n\ge5$ and minimum degree at least two, Henning, Klostermeyer and MacGillivray \cite{hkm} give an online radius-one guard bound $\lfloor(n-1)/2\rfloor$. This rules out the specified ceiling in that class, but does not give the extremum across all simple graphs.
+
+\paragraph{Attainment.} A clique suffices when $t=1$, including $n=1$. For $k\ge2$, take a clique on $n-t+1$ vertices and $t-1$ isolates. Every component needs a guard and one per component suffices. For $k=1$, $t\ge2$, take $K_{n-t+2}$ minus one edge and $t-2$ isolates. The nontrivial component has at least three vertices. Its vertices partition into two cliques, so two guards suffice. Two consecutive requests at the nonadjacent endpoints cannot be served by just one guard there. These are fixed-word obstructions and stacking cannot change them.
+
+\paragraph{The upper bound for $k\ge2$.} In the power $H=G^k$, edges join distinct vertices at distance at most $k$. Cox, Meger and Messinger \cite[preprint Theorem 3 and Corollary 3, pp.\ 6--7]{cmm} establish this power reduction; the allowed matchings and dominating configurations are identical, so it applies separately to either order of play. By Goddard, Hedetniemi and Hedetniemi \cite[Theorem 13]{ghh}, the online all-move number on $H$ is at most $\alpha(H)$. For clarity, their argument proceeds by induction. If every vertex occurs in a maximum independent set, a guard on each member of one such set can move onto any other such set: Hall's condition holds for closed adjacency. If it failed, some subset $U$ of the first set sees fewer than $|U|$ vertices of the second set; replacing these by $U$ would give a larger independent set. Thus the next configuration may be chosen to contain the request. If a vertex $x$ belongs to no maximum set, the independence number off $N_H[x]$ is at most $\alpha(H)-2$, by adjoining $x$. Induction there (zero for the empty graph), and two guards on the star at $x$, suffice: keep the center occupied and relay to the requested leaf. Isolated $x$ would belong to every maximum set. This proves the bound under both conventions. Hence we can choose $t$ independent vertices of $H$. Their pairwise distances in $G$ exceed $k\ge2$. No outside vertex sees two of them and they span no edges, so $|E(G)|\le\ch{n-t}+n-t=\ch{n-t+1}$.
+
+\section{A relay inequality for radius one}
+Use distinct occupied vertices and online responses. A \emph{relay} shifts one guard forward on each edge of a simple path, initially occupied except at its last vertex, the request. Only the first and last vertices change their occupancy. Stay if the request is already occupied. Let $\rho(G)$ be the least winning guard count under these rules (zero on the empty graph), $q(G)=|V(G)|-\rho(G)$, and $f(a)=\ch{a+2}-1$ for $a\ge0$. Every such strategy is legal in both original games, so $q(G)\le n-\gamma_1(G)$.
+
+\begin{lemma}\label{relay} Every finite simple graph satisfies $|E(G)|\le f(q(G))$.\end{lemma}
+Since $f$ is increasing, this will prove the radius-one upper bound. We use three savings estimates. Savings $q$ of vertex-disjoint defensible subgraphs can be added: keep their guards separate, assigning a guard to each unused vertex. Extra edges cannot hurt. A clique on $a$ vertices saves $a-1$. A spanning complete bipartite graph on $a$ vertices, with both parts nonempty, saves at least $a-2$: one guard in each part suffices, relaying from the old position through the other guard to the requested position in its own part. Finally, a nonempty connected dominating set $D$ plus one spare suffices: keep $D$ occupied; connect the old spare and a requested empty vertex by a simple path with internal vertices in $D$ and relay. If $D$ spans, occupy it directly. The connected-set-and-rover maneuver is due to \cite[Theorem 14]{ghh}.
+
+\paragraph{Inductive reductions.}
+Suppose a counterexample $G$ has minimum order. The cases of at most one vertex and of no edges are immediate. Set $q=q(G)$, $Q=q+2$, $d=\Delta(G)$, $s=Q-d$. Guarding a closed star on $d+1$ vertices gives $q\ge d-1$, hence $s\ge1$. Give each vertex $u$ the weight $w(u)=Q-\deg u\ge s$.
+\begin{enumerate}
+\item If any $x$ has at least $\deg x$ missing pairs among its neighbors, complete its neighborhood to a clique and delete $x$ to obtain $H$ with $|E(H)|\ge|E(G)|$. Simulate a winning relay strategy on $H$ with one more guard occupying $x$. If a relay uses a filled edge, replace the segment between the first and last neighbors of $x$ on that path by the two edges through $x$; no new edge remains. The path stays simple, its internal vertices are occupied, and its net change is unchanged. Requests at $x$ need no move. Hence $q(G)\ge q(H)$, contradicting minimality.
+\item If a nonempty clique $K$ of size $a$ has weight sum at least $Q$, guard $K$ separately to obtain $q(G-K)\le q-a+1$. Deleting $K$ loses at most $(a-1)Q-\ch a=f(q)-f(q-a+1)$ edges, since it loses $\sum_K\deg-\ch a$. Apply induction. In particular it suffices to find mutually adjacent neighbors of some $x$ of weight sum at least $\deg x$, and then adjoin $x$.
+\end{enumerate}
+
+If $s\ge3$, take a vertex $x$ of degree $z>0$. The missing-pair graph on its neighbors has $e<z$ edges by reduction 1. A random ordering has an independent subset consisting of vertices preceding all their neighbors. Its expected size is $\sum 1/(\deg+1)\ge z^2/(2e+z)\ge z/3$. Thus some clique in the original neighborhood has weight at least $z$, giving reduction 2. It remains to handle $s=1,2$.
+
+\section{Structure at a vertex of maximum degree}
+Fix $v$ with degree $d$, set $Y=N(v)$, $A=Y\cup\{v\}$ and $R=V(G)\setminus A$. Let $F$ be the graph of missing edges on $Y$. For $y\in Y$ set $b_y=\deg_F y$, $h_y=|N_G(y)\cap R|$. Then $\deg_G y=d-b_y+h_y\le d$, so $b_y\ge h_y$. The adjacent pair $v,y$ dominates the subgraph on $A\cup(N_G(y)\cap R)$, yielding savings at least $d+h_y-2$, so $h_y\le s$. Guarding $A$ as a star gives $q(G[R])\le s-1$. Thus when $s=1$, $R$ is independent. When $s=2$, the nontrivial part of $G[R]$ is empty, an edge or a three-vertex path: two disjoint edges, a triangle and a three-leaf star each save two. Indeed pairwise intersecting edges form a star or a triangle.
+
+Suppose $u$ is isolated in $G[R]$, and put $W=N_G(u)\subseteq Y$. If $W$ is empty use reduction 1. In a component $J$ of $F[W]$ each $y$ has $w(y)=s+b_y-h_y\ge b_y\ge\deg_J y$. If some inequality $w(y)>\deg_J y$ holds, take that $y$ first and build an independent set of weight at least $|J|$. Its initial weight pays for its closed neighborhood. While not all of $J$ is covered by closed neighborhoods of selected vertices, choose a vertex at distance two from the selected set, possible by connectedness. It has an already covered neighbor, so its degree pays for all newly covered vertices. If this works in every component, the union is a clique in $G$ of weight at least $\deg_G u$; apply reduction 2. Otherwise some component $U$ has equality throughout. Then $b_y=\deg_U y$ for $y\in U$, and no missing pair crosses from $U$ to $Y\setminus U$. Both $v$ and $u$ see all of $U$, so $A\cup\{u\}$ has a spanning complete bipartite subgraph and saves at least $d$. For $s=1$ this exceeds $q=d-1$; for $s=2$ it exceeds the budget $q=d$ when combined with any edge of $G[R]$ (which misses $u$).
+
+When $s=1$ we are thus left with $R=\emptyset$; $v$ is universal. The graph is not complete, since its saving is $d-1$ rather than $d$. Hence $|E(G)|\le\ch{d+1}-1=f(q)$.
+
+When $s=2$ we have $q=d$. Set $T=\sum_{y\in Y}(2-h_y)$, $B=\sum_{y\in Y}(b_y-h_y)$, $e_R=|E(G[R])|$. Counting edges inside $A$, from $Y$ to $R$ and inside $R$ gives
+\[
+ |E(G)|=\ch{d+1}-\tfrac12\sum b_y+\sum h_y+e_R
+        = f(q)-\tfrac12(T+B)+e_R .
+\]
+Both $T,B$ are nonnegative and $T+B$ is even. If $e_R=0$ we are done. Otherwise the preceding argument excludes isolates, so $G[R]$ is $K_2$ or $P_3$. For $K_2$ a violation requires $T=B=0$; all $y$ see both exterior vertices, giving a spanning complete bipartite graph with parts $Y,\{v\}\cup R$. This saves $d+1>q$.
+
+\section{The last case and its certificate}
+Write the exterior path $0,1,2$ in order, so $n=d+4$. A violation requires $T+B\le2$. We can assume $\delta(G)\ge5$: degree zero permits reduction 1; for degree one or two a single neighbor of weight at least two suffices for reduction 2. For degree three or four two adjacent neighbors suffice, or else all neighbor pairs are missing and reduction 1 applies. The exterior path needs at least $4+3+4$ incidents with $Y$, so $d\ge6$.
+
+Call $y$ good if $h_y=2$, with type its unique omitted exterior label. At most two vertices are bad. Good vertices of different types at $F$-distance greater than two (infinite distance allowed) form an adjacent dominating pair in $G$: their exterior neighborhoods cover $R$; they see $v$ and cannot have a common missing neighbor in $Y$. A third guard then yields savings $d+1$, impossible. Thus types are constant on each component of the relation graph joining good vertices at $F$-distance greater than two, always measuring distance in the full $F$. At least two types occur, or an omitted exterior label has at most two bad neighbors and two exterior neighbors, contrary to minimum degree. Good vertices must lie in a single $F$-component: otherwise all cross-component good pairs are far and the relation graph is connected.
+
+Since $h_y\le2$, the total $\sum (b_y-2)_+\le B\le2$. A closed radius-two ball about a degree-$a$ vertex in $F$ has size at most
+\[
+ 1+a+\sum_{z\sim y}(b_z-1)
+ \le 1+2a+2-(a-2)_+\le9 \qquad(a\le4).
+\]
+If $d\ge21$, there are $g\ge19$ good vertices. A vertex in any far-relation component is far from at least $g-9$ others, so its component has at least $g-8$ vertices. Two components cannot fit. Thus $6\le d\le20$.
+
+\paragraph{Completeness of the finite search.}
+The accompanying \emph{verify.py} first generates the following topologies of $F$, up to relabeling. Each edge-length choice uses nonnegative numbers of subdivisions subject to simplicity. Duplicate descriptions may be retained.
+\begin{itemize}
+\item $T=B=0$: all vertices are good of degree two, hence a single cycle.
+\item $T=0,B=2$: $F$ is connected. The degrees are two except for one four or two threes. Suppressing chains with degree-two interiors leaves two loops at one vertex, two loops joined by a path (one at each end), or three parallel strands. These expand respectively into two cycles sharing one vertex, two disjoint cycles joined by a nontrivial path, or a theta graph. In the last case at most one strand can be a single edge.
+\item $T=B=1$: the sole $h=1$ mark has degree two with all others two, or degree one with exactly one degree-three vertex. The first gives a marked cycle, the second a cycle with pendant path ending at the mark. There cannot be a second cycle component containing good vertices.
+\item $T=2,B=0$: one degree-zero mark and a cycle, or two degree-one marks at the ends of a path. In the latter case, if there are additional cycles then there is just one cycle of all the good vertices and a single edge joining the two bad marks.
+\end{itemize}
+These exhaust the nonnegative even totals $T+B\le2$. For each topology the checker computes the far components, tries every assignment of omitted labels to them having at least two types, and tries every exterior-neighbor subset of size $h_y$ for each bad vertex. Reconstruct $G$ by complementing $F$ on $Y$, adding $v$ adjacent to $Y$, the exterior path and the specified cross edges. Retain minimum degree at least five; it is harmless that occasional graphs with degrees above the hypothesized maximum $d$ survive. For each retained graph the checker counts missing neighbor pairs at each vertex, or searches the cliques in its neighborhood recursively against the required weight. For actual cases $d=\Delta$ the weights are at least two, so the sum over all remaining vertices bounds every possible clique sum from above. A returned clique always consists of adjacent vertices reaching the threshold. A final alternative tests the union of the neighborhoods of an adjacent pair for domination. The counts, including repetitions, are:
+\[
+\begin{array}{c|rrr|r}
+d&6&7&8&9,\ldots,20\\\hline
+\mathrm{retained}&1082&1018&96&0
+\end{array}
+\]
+All 2,196 retained instances give an inductive reduction: 1,948 by neighborhood completion and 248 by a clique. This bounded computation closes Lemma~\ref{relay}, and hence Theorem~\ref{main}. The structural reductions, not experimentation at small orders, extend the conclusion to every order.
+
+\paragraph{Why the connected interpretation differs.}
+For the online game at $k=1$ one can also attain the displayed value with a connected graph. For $t\ge2$ make a clique of size $c=n-t+1\ge t$. Leave one vertex $b$ bare and partition the other $c-1$ vertices into $t-1$ nonempty groups. Add a separate leaf-like vertex for each group, adjacent precisely to that group's members. The closed neighborhoods of the $t-1$ new vertices are disjoint and exclude $b$. Immediately after a request at $b$, an online defense must retain a guard in each neighborhood for every possible next request, requiring $t$ guards. One guard for the core and one for each new vertex suffice. The count is $\ch c+c-1=\ch{n-t+2}-1$. This uses the disjoint-terminal-ball idea of \cite[Theorem 7.2]{cv}; the online quantifier is essential to this argument. We make no fixed-word claim for that construction. Even at $n=5,k=3$, the unrestricted maximum $6$ differs from the connected maximum $4$: one guard suffices exactly for diameter at most three, so a connected witness with two guards needs diameter four and is a five-vertex path. Two guards cover it by a partition into short paths. This is the boundary case of the classical diameter extremum \cite{ore}, not a new diameter bound.
+
+\begin{thebibliography}{9}
+\bibitem{cv} A. Clow and C. M. van Bommel, \emph{Eternal distance-2 domination in trees}, Ars Combinatoria 163; arXiv:2308.00054, Sections 1, 7 and Question 8.3.
+\bibitem{ghh} W. Goddard, S. M. Hedetniemi and S. T. Hedetniemi, \emph{Eternal security in graphs}, J. Combin. Math. Combin. Comput. 52 (2005), 169--180, Theorems 13--14.
+\bibitem{ore} O. Ore, \emph{Diameters in graphs}, J. Combin. Theory 5 (1968), 75--81.
+\bibitem{san} L. A. Sanchis, \emph{On the number of edges in graphs with a given connected domination number}, Discrete Math. 214 (2000), 193--210.
+\bibitem{hkm} M. A. Henning, W. F. Klostermeyer and G. MacGillivray, \emph{Bounds for the $m$-eternal domination number of a graph}, Contrib. Discrete Math. 12 (2017), no. 2.
+\bibitem{cmm} D. Cox, E. Meger and M. E. Messinger, \emph{Eternal distance-$k$ domination on graphs}, La Matematica 2 (2023), 283--302, DOI 10.1007/s44007-023-00044-3; arXiv:2104.03835v2.
+\end{thebibliography}
+\end{document}
