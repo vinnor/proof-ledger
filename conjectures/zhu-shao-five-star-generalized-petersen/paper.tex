@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-0.52in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\GP}{\operatorname{GP}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+\begin{center}{\Large\bfseries Five star edge colors for generalized Petersen graphs}\end{center}
+\begin{abstract}
+We prove the upper bound of five conjectured by Zhu and Shao. The known theorem for $\gcd(n,k)\ge3$ is used as an input. For the remaining parameters a simultaneous rotation supplies a coloring unless the graph covers one of a few narrow strips. A common-prefix certificate colors the strips at every length. The bounded range that remains is settled by an exact finite certificate.
+\end{abstract}
+
+\section{Statement and local criterion}
+A star edge coloring is a proper edge coloring in which no four-edge path or four-edge cycle uses just two colors. Write $D(n;a,b)$ for the two-layer graph with indices $i\in\mathrm{Z}/n\mathrm{Z}$. Its outer edges join $i$ to $i+a$ on layer zero, its inner edges join $i$ to $i+b$ on layer one, and a spoke joins the two copies of each $i$. Reversing either increment does not change the undirected graph; exchanging layers interchanges $a,b$. When each increment is nonzero and distinct from its negative modulo $n$, this is a simple cubic graph. Put $\GP(n,k)=D(n;1,k)$.
+\begin{theorem}\label{th:main}
+For all integers $n\ge4$, $1\le k<n/2$, $\GP(n,k)$ has a star edge coloring using at most five colors.
+\end{theorem}
+This is the closing conjecture of Zhu and Shao \cite[p.~438]{zs}, with their definition on p.~428. It is an upper bound, not an assertion of equality. Neither $\GP(3,1)$ nor a conjecture about all subcubic graphs is included. Zhu and Shao classified the four-color cases ($4\mid n$ and $k$ odd; Theorem~2) and covered coprime pairs with $n$ even and $k$ odd (Lemma~6). They gave a broad gcd result with one exceptional family (Theorem~5); their Theorems~7 and~9 cover $\GP(n,1)$ for $n\ge5$ and $\GP(6m,2)$, respectively. Omoomi and Vahid Dastjerdi \cite[Theorem~1]{ov} proved the bound for $\gcd(n,k)\ge3$ and $n\ge 2k$, and their Theorem~2 gives cases of gcd two. In the latter theorem let $u$ be the least positive solution of $uk\equiv2\pmod n$. The covered cases are $n\equiv0\pmod6$; $n\equiv2\pmod6$, $u\equiv2\pmod3$; and $n\equiv4\pmod6$, $u\equiv1\pmod3$. We invoke their theorem only in the indicated gcd range. Hou, Li and Wang \cite[Theorem~4.1]{hlw} obtained exact index five for $\GP(3m,m)$, $m\ge2$; this is a subfamily, not the universal assertion here.
+
+In a properly edge-colored simple graph the subgraph on any two colors has degree at most two; its components are paths, isolated vertices, or even cycles. A nonbacktracking walk of four edges in such a component gives either a simple four-edge path or a four-cycle. Conversely either obstruction is such a walk. Local bijectivity on incident edges therefore suffices to pull a star coloring back along a covering map: consecutive distinct edges stay distinct downstairs even if nonconsecutive vertices coincide.
+
+\section{A phase rectangle}
+For $x\in\mathrm{R}$, write $\norm{x}=\min_{z\in\mathrm{Z}}|x-z|$.
+\begin{lemma}\label{lem:rect}
+If there is an integer $t$ with
+\[
+\tfrac15\le\norm{t/n}\le\tfrac3{10},\qquad
+\tfrac15\le\norm{kt/n}\le\tfrac3{10},
+\]
+then $\GP(n,k)$ has a star edge coloring from $\mathrm{Z}/5\mathrm{Z}$.
+\end{lemma}
+\begin{proof}
+Use the phase $\theta_i=5ti/n\bmod5$. Negate $t$ if necessary so the forward outer step increases phase by $A\in[1,3/2]$ modulo five. Orient the inner generator as $k$ or $-k$ so its forward step decreases phase by $B\in[1,3/2]$. Let $H(i)=\lfloor\theta_i\rfloor\bmod5$; changing the lift of $\theta_i$ has no effect. At column $i$, assign $H(i), H(i)+1,H(i)+2$ respectively to the forward outer edge, the spoke and the forward inner edge.
+
+Lift a walk from either layer at coordinates $(0,0)$: each signed outer step changes $x$ by its sign, each signed inner step changes $y$ by its sign and a spoke changes only the layer. The color of an edge with anchor $(x,y)$ and type $c=0,1,2$, in the order above, is $\lfloor\theta+xA-yB\rfloor+c$ modulo five. Its anchor is the departure point for a forward step or a spoke, and the arrival point for a backward step. For two anchors $(x,y,c),(X,Y,C)$ put $u=X-x$, $v=y-Y$ and set
+\begin{align*}
+L&=\min(2u,3u)+\min(2v,3v),\\
+U&=\max(2u,3u)+\max(2v,3v).
+\end{align*}
+The unrounded phase difference lies in $[L/2,U/2]$. The floor difference belongs to $[\lfloor L/2\rfloor,\lceil U/2\rceil]$, since $\lfloor z+d\rfloor-\lfloor z\rfloor$ is $\lfloor d\rfloor$ or $\lceil d\rceil$. Call a pair \emph{compatible} if that integer interval contains $j$ with $j+C-c\equiv0\pmod5$. Equal colors require compatibility; the converse is unnecessary.
+
+Here is the finite test, independent of $n,k,t$. From each starting layer extend the empty walk successively by letters $-1,0,+1$ (backward, spoke, forward), omitting precisely the inverse of the previous letter, with $0$ its own inverse. At depth two test compatibility of the two anchors; at depth four test compatibility of anchors 1 and 3 and of anchors 2 and 4. The exact results, reproduced by \textrm{interval\_test} in the certificate, are:
+\[
+\begin{array}{lrr}
+\mbox{event}&\mbox{walks tested}&\mbox{positive}\\
+\mbox{adjacent anchors compatible}&12&0\\
+\mbox{both opposite pairs compatible}&48&0
+\end{array}
+\]
+There are $2\cdot3\cdot2^{d-1}$ walks at depth $d$; the bounds use only signed integer arithmetic and include the boundary. The first row gives properness and the second excludes every alternating four-edge walk, proving the claim.
+\end{proof}
+
+\section{Cyclic tapes with a common prefix}
+\begin{lemma}\label{lem:strip}
+For $(a,b)=(1,1),(1,2),(1,4),(2,3)$ and $m\ge\max(4,2\max(a,b)+1)$, $D(m;a,b)$ has a star edge coloring from five colors.
+\end{lemma}
+\begin{proof}
+A column of a tape consists of the three colors of the forward outer edge, spoke and forward inner edge, in that order. In \textrm{verify.py}, the list \textrm{STRIPS} gives a cyclic core $C$ of length $s$ and one cyclic seed $S_r$ for every $m_0\le r<R+s$, with the following parameters:
+\[
+\begin{array}{c|rrrr}
+(a,b)&(1,1)&(1,2)&(1,4)&(2,3)\\ \hline
+m_0&4&5&9&7\\
+s&4&5&5&5\\
+R&9&15&23&20
+\end{array}
+\]
+All four cores and all 61 seeds pass a direct test: check each triple of incident colors, then follow each nonbacktracking walk to depth four and reject alternating colors. Even for a short core the two horizontal neighbors are distinct: the increment is neither zero nor self-negative. For $R\le r<R+s$, the first $3h$ columns of $S_r$ agree with the first $3h$ of $C^\infty$, where $h=\max(a,b)$. These are exact comparisons of the embedded words, not inferred patterns.
+
+An obstruction in an integer lift of the tape uses a window of at most $3h+1$ consecutive columns. Indeed adjacent anchors of a nonbacktracking walk differ by at most $h$: two horizontal edges continue in the same direction on the same layer; for a spoke beside a horizontal edge the shared index is an endpoint of that edge. Thus the span of four anchors is at most $3h$. Every obstruction in a cyclic graph lifts to the integer strip, and a nonbacktracking obstruction upstairs projects to one downstairs by local bijectivity.
+
+View a periodic tape as a closed walk on blocks of $3h$ consecutive columns. Advancing one position records the $3h+1$ columns of a single transition. For $R\le r<R+s$ the closed walks belonging to $C$ and $S_r$ have the same initial block. Traversing the first $j$ times and then the second gives the cyclic tape $C^jS_r$: the emitted first columns in each traversal form precisely the indicated word. Every transition already occurred on one of the two certified tapes, even when $s<3h$. Hence every window is legal. For $m\ge R$ choose $r=R+((m-R)\bmod s)$ and $j=(m-r)/s$; for smaller $m$ use the seed itself.
+\end{proof}
+
+\section{The large-order dichotomy}
+We now prove Theorem~\ref{th:main} for $n\ge1400$. By \cite[Theorem~1]{ov} assume $\gcd(n,k)\le2$. Put $Q=\lceil\sqrt n\rceil$. Partition the integer interval $[0,n-1]$ into $Q$ consecutive parts with at most $Q$ entries per part. Two residues in $0,k,\ldots,Qk$ occupy the same part, repetitions allowed. Taking the difference of their positive-order indices and the negative of the difference of their representatives gives
+\[
+1\le q\le Q,\qquad |p|\le Q,\qquad p+qk\equiv0\pmod n.
+\]
+If $p=0$, then $n/\gcd(n,k)\mid q$, impossible since $n/2>Q$. Write $(p,q)=d(P,S)$ for positive $d=\gcd(|p|,q)$ and $S>0$, $\gcd(|P|,S)=1$. On the two-torus the cyclic orbit $(t/n,kt/n)$ contains the point $(q/n,-p/n)$ and its integer multiples.
+
+The real line generated by $(q/n,-p/n)$ on the torus is exactly
+\[
+\{(X,Y)\bmod1 : PX+SY\in\mathrm{Z}\}.
+\]
+For the reverse inclusion, translate any lift by an integral pair so that $PX+SY=0$, using B\'ezout, and note that the real kernel is spanned by $(S,-P)$. If $P,S$ are odd, choose signs in $(\pm1/4,\pm1/4)$ so that the signed sum of $P,S$ is zero modulo four. This center is on the line. If $P,S$ have opposite parity and $|P|+S\ge7$, the dot product at a signed center is an odd quarter, at distance $1/4$ from an integer. Shift the two coordinates, in signs proportional to $\operatorname{sgn}(P)$ and $\operatorname{sgn}(S)$ and towards that integer, by equal magnitudes $1/(4(|P|+S))\le1/28$. The resulting point belongs to the line.
+
+In either case round the scalar of that point on the generator $(q/n,-p/n)$ to the nearest integer $j$. The additional displacement in the torus sup norm is at most $Q/(2n)\le(\sqrt n+1)/(2n)<1/70$ for $n\ge1400$. Distance to the nearest integer is 1-Lipschitz on the circle. As $1/28+1/70=1/20$, both coordinates of the orbit point obtained with $t=jq$ have norm in $[1/5,3/10]$. Apply Lemma~\ref{lem:rect}.
+
+It remains that $P,S$ have opposite parity and $|P|+S\le5$. Up to order the possible coprime positive magnitudes are $(1,2),(1,4),(2,3)$. Put $m=\gcd(n,P+Sk)$. From $n\mid d(P+Sk)$ we have $n/m\mid d$, also when $P+Sk=0$. Thus $m\ge n/d\ge n/Q>8$. Every prime dividing $S$ and $m$ would divide $P$, so $S$ is a unit modulo $m$. Reduce indices modulo $m$ and multiply them by $S$. This maps $\GP(n,k)$ onto $D(m;S,-P)$: spokes remain spokes and $Sk\equiv-P\pmod m$. The two neighbors on each horizontal layer remain distinct because $m>2\max(|P|,S)$, so the map is locally bijective. Reversing an increment or exchanging layers identifies this quotient with one in Lemma~\ref{lem:strip}; its coloring pulls back. This exhausts large orders.
+
+\section{An exact finite closure}
+For $4\le n<1400$, test $1\le k\le\lfloor(n-1)/2\rfloor$. The certificate uses the following sufficient conditions, in order.
+\begin{enumerate}
+\item Apply \cite[Theorem~1]{ov} when $\gcd(n,k)\ge3$.
+\item For integers $\lceil n/5\rceil\le t\le\lfloor3n/10\rfloor$, compute $z=\min(kt\bmod n,-kt\bmod n)$ with residues in $[0,n-1]$. If $n\le5z$ and $10z\le3n$, Lemma~\ref{lem:rect} applies.
+\item Take a pair $(x,y)$ from Lemma~\ref{lem:strip} in either order. If $m=\gcd(n,xk\pm y)>\max(3,2\max(x,y))$, then $x$ is a unit modulo $m$ by coprimality. Reducing and multiplying indices by $x$ gives a cover with increments $x,\pm y$. Its coloring is known by the strip lemma.
+\item Test the following pairs $(m,\ell)$:
+\[
+(23,5),\ (29,12),\ (31,7),\ (41,9),\ (43,9),\ (53,14).
+\]
+Direct color words for all six appear in \textrm{EXCEPTION}. Require $m\mid n$ and either $k\equiv\pm\ell\pmod m$ or $k\ell\equiv\pm1\pmod m$. The former gives the base upon reduction; in the latter multiply reduced labels by the unit $\ell$ and exchange the layers. Both maps are locally bijective since the base generators have distinct forward and backward neighbors.
+\end{enumerate}
+The first successful tests have respectively $116410$, $364742$, $7417$ and $31$ instances; there are $488600$ instances and none uncovered. The program checks each word and all these counts in integer arithmetic. These checks close precisely the bounded part of the argument; the all-orders assertion follows by the preceding large-order dichotomy. This completes the proof of Theorem~\ref{th:main}.
+
+\begin{thebibliography}{9}
+\bibitem{zs} E. Zhu and Z. Shao, On the star chromatic index of generalized Petersen graphs, \emph{Discuss. Math. Graph Theory} \textbf{41} (2021), 427--439. DOI: 10.7151/dmgt.2195.
+\bibitem{ov} B. Omoomi and M. Vahid Dastjerdi, Star edge coloring of generalized Petersen graphs, arXiv:2410.15024v1 (2024), Theorem~1.
+\bibitem{hlw} X. Hou, L. Li and T. Wang, Star edge-coloring of some special graphs, arXiv:2010.14349 (2020).
+\end{thebibliography}
+\end{document}
