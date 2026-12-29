@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\setlength{\textwidth}{6.4in}\setlength{\oddsidemargin}{0.05in}
+\setlength{\textheight}{8.6in}\setlength{\topmargin}{-0.5in}
+\emergencystretch=2em
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\usepackage{amsmath,amssymb,amsthm}
+\newcommand{\Q}{\mathrm{Q}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\rr}{\operatorname{rr}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\im}{\operatorname{im}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\begin{center}
+{\Large\bfseries The realizable ranks of joins and intersections}\\[3pt]
+{\Large\bfseries of free subgroups}\\[7pt]
+Proof Ledger
+\end{center}
+\begin{abstract}
+Soroko constructed each pair of ranks in a proposed locus for the join and
+intersection of two free subgroups of given ranks. We prove the converse.
+The compression of one subgroup bounds the reduced rank of an intersection;
+the rank of the join limits how much of the other subgroup can lie in the
+first subgroup's closure. Combining these two budgets gives precisely the
+quadratic and linear parts of the conjectured boundary.
+\end{abstract}
+
+\section{The locus}
+All ranks in the statement are ordinary free ranks. Write
+$H\vee K=\langle H,K\rangle$ and
+$\rr(X)=\max\{0,\rk(X)-1\}$. Fix integers
+\[
+ 2\le h\le k,\quad 2\le v\le h+k,\quad
+ 0\le c\le (h-1)(k-1)+1,\qquad i=h+k-v.
+\]
+Define the ordinary-rank endpoint
+\[
+ a_i=\begin{cases}
+ 0&i=0,\\
+ 1+\lfloor i^2/4\rfloor&1\le i\le 2(h-1),\\
+ 1+(h-1)(i-h+1)&2(h-1)<i\le h+k-2.
+ \end{cases}
+\]
+The last two expressions agree at $i=2(h-1)$.
+\begin{theorem}[Soroko's Conjecture 1.3]\label{main}
+For every nonabelian free group $F_*$, there exist finitely generated
+$H,K\le F_*$ with
+\[
+ (\rk H,\rk K,\rk(H\vee K),\rk(H\cap K))=(h,k,v,c)
+\]
+if and only if $c\le a_i$.
+\end{theorem}
+Here $H\cap K$ is the intersection itself, not a sum over its conjugate
+variants. The unrestricted reduced-rank product bound is due to Friedman
+and Mineyev. Kent realized the entire row $v=2$ \cite{K1}; Soroko
+constructed \emph{every} $c$ through $a_i$ for all $v$
+\cite[Theorem 1.1]{S}. For necessity, $i=0$ already gives $c=0$ by
+Hopficity. Kent's join-sensitive bound \cite[Theorem 2]{K2} applies to
+nontrivial intersections; the case $h=k=2$ was obtained independently by
+Louder and McReynolds \cite[Theorem 3]{K2}.
+Ivanov \cite[Theorem 4.1, (4.2)]{I}, also crediting Dicks, proved
+$\rr(H\cap K)\le i(i-1)/2$. Soroko proved the full converse for $h=2$
+and excluded $c=1+i(i-1)/2$ for $i\ge3$ \cite[Theorems 1.4--1.5]{S}.
+What we prove is the sharp converse throughout the locus. The ambient rank
+is not an upper bound on the rank of its subgroups: a free group of rank two
+contains a free subgroup of every finite rank. Thus the common nonabelian
+ambient convention does not restrict the realizations.
+
+\section{The cost of compression}
+For a finitely generated subgroup $A$ of a free group $F$, put
+\[
+ r_F(A)=\min\{\rk V:A\le V\le F\}.
+\]
+The minimum is finite since $A$ is eligible.
+For a free group $X$ write $R_X=\Q[X]$, $I_X=\ker(R_X\to\Q)$, and $D_X$
+for the universal free-group division ring of $R_X$. We work over
+$\Q$ throughout. Dimensions after tensoring are left division-ring
+dimensions. No equality of differently defined two-module invariants is
+assumed.
+
+\begin{lemma}\label{intersection}
+Let $F$ be a finite-rank nonabelian free group and $A,U\le F$ finitely
+generated and noncyclic. Put $a=\rk A$, $u=\rk U$, and $r=r_F(A)$. Then
+\[
+ \sum_{UgA\in U\backslash F/A}\rr(U\cap gAg^{-1})
+ \ \le\ (a-r+1)(u-1).
+\]
+In particular this bounds $\rr(A\cap U)$.
+\end{lemma}
+\begin{proof}
+Write $R=R_F$, take the left permutation module $P=\Q[F/A]$, the right
+permutation module $N=\Q[U\backslash F]$, and the relative augmentation
+module $M=\ker(P\to\Q)=I_F/RI_A$. The group ring $R$ is free as a right
+$R_A$-module, so induction identifies $R\otimes_{R_A} I_A$ with the left
+ideal $RI_A$. A free group's augmentation ideal has left basis $s-1$
+over a free basis $s$ of the group (the Cayley tree resolution).
+Consequently the inclusion $RI_A\to I_F$ gives a resolution
+\begin{equation}\label{res}
+ 0\longrightarrow R^a\xrightarrow{T}R^{\rk F}\longrightarrow M
+ \longrightarrow 0.
+\end{equation}
+
+We check the admissibility hypotheses of Jaikin-Zapirain's product estimate
+\cite[Theorem 7.2]{A}. The left and right permutation modules are finitely
+presented and admissible by \cite[Proposition 7.1]{A} and inversion.
+For $M$, take a finite-index Hall overgroup $T_0=A*C$ in $F$. Choose a free
+basis of $T_0$ extending one of $A$. Induction from $R_{T_0}$, again using
+coset freeness, shows that $RI_{T_0}/RI_A$ is a free $R$-module on the
+complementary basis differences. It is a submodule of $M$ with quotient
+the augmentation kernel in $\Q[F/T_0]$. This quotient is finite dimensional
+and the normal core of $T_0$ acts trivially. This is admissibility; finite
+presentation follows from \eqref{res}. The finite-index normal subgroups
+for the two modules may be replaced by their intersection.
+
+Use the invariant $d(N,V)$ of \cite[\S6]{A}: choose a descending cofinal
+chain of finite-index normal subgroups $F_j$ of $F$ (every finite-index
+subgroup contains some $F_j$). Such a chain is obtained by taking successive
+intersections of normal cores in an enumeration. Restrict the modules to
+$R_{F_j}$ and take
+\[
+ d(N,V)=\limsup_j\frac{\dim_{\Q}\Tor^{R_{F_j}}_1(N,V)}
+                              {[F:F_j]}.
+\]
+The Tor sequence of $0\to M\to P\to\Q\to0$ bounds the middle dimension
+termwise by the sum of its neighbors. Normalization and upper limits give
+\[
+ d(N,P)\le d(N,M)+d(N,\Q)
+          \le \beta_1(N)\beta_1(M)+\beta_1(N).
+\]
+The last inequality uses the product estimate and the one-module
+specialization $d(N,\Q)=\beta_1(N)$. Lemma 7.4 of \cite{A} identifies
+$\beta_1(N)=u-1$ and $d(N,P)$ with the double-coset sum in the lemma.
+Only the one-module dimension remains to be evaluated.
+
+To identify conventions, view $T$ in \eqref{res} as a rational group-ring
+matrix. With trivial coefficients on $F_j$, Shapiro's identification gives
+its finite-quotient matrix on $\Q[F_j\backslash F]$; its kernel dimension
+computes the one-module Tor dimension before normalization. Extending the
+matrix to complex coefficients does not change these finite dimensions.
+The free-group approximation theorem \cite[Theorem 5.2 and Corollaries
+5.4--5.5]{A} identifies their normalized limit with the von Neumann
+nullity. In the proof of \cite[Proposition 5.3]{A} this is the nullity over
+the complex group division ring, identified there with the universal one.
+Scalar extension from the rational to the complex coefficient field
+preserves the one-module Betti number \cite[Proposition 2.5]{B}.
+Thus $\beta_1(M)=\dim_{D_F}\Tor_1^{R}(D_F,M)$, the nullity of
+$D_F\otimes_R T$. This uses the ordinary limit only for a
+\emph{single} finitely presented module, not for a general pair.
+For this particular relative augmentation module
+\cite[Theorem 3.12]{B} evaluates that dimension as $a-r$.
+Substitution proves the bound.
+\end{proof}
+
+\section{The join accounts for the second budget}
+Set $J=H\vee K$ inside the given ambient group. The finitely generated
+free group $J$ has rank $v$. Work inside it, even when the original ambient
+rank is infinite. Take $L$ to be the rational $L^2$-closure of $H$ in $J$.
+The closure and rank theorems \cite[Theorems 1.1 and 3.12]{B} give
+\[
+ H\le L\le J,\qquad \rk L=r_J(H)=:r,\qquad 2\le r\le \min(h,v).
+\]
+In module terms $R_JI_L/R_JI_H$ is the kernel of the scalar-extension map
+from $I_J/R_JI_H$ to its $D_J$-extension. The quotient $I_J/R_JI_L$
+therefore embeds in a $D_J$-space. Equivalently, $L$ itself is closed.
+Let $B_0=K\cap L$; its rank $b$ is finite by Howson's intersection theorem.
+
+\begin{lemma}\label{budget}
+In this notation $b\le k-v+r$.
+\end{lemma}
+\begin{proof}
+We spell out where independence is needed. The map of $K$-sets
+$K/B_0\to J/L$, $xB_0\mapsto xL$, is injective. On taking permutation
+modules and then augmentation kernels, it embeds $I_K/R_KI_{B_0}$ in
+$I_J/R_JI_L$. A $D_J$-space is also a $D_K$-space by the subgroup
+division-ring inclusion \cite[\S2.5]{B}. Hence the former augmentation
+quotient embeds in a $D_K$-space. Since any such embedding factors through
+its scalar-extension map, that map is injective. This proves that $B_0$
+is closed in $K$, as in \cite[proof of Corollary 3.14, (3) to (2)]{B}.
+By Corollary 3.14 it is strictly compressed, hence compressed, in $K$.
+Corollary 3.13 of the same paper now gives its $D_K$-independence.
+
+Write $D=D_J$ and $W_X=D\otimes_{R_X}I_X$ for $X\le J$; its dimension
+is $\rk X$. Independence gives injectivity of the map from the augmentation
+space of $B_0$ to that of $K$, first with coefficients $D_K$, then with
+coefficients $D$ by extending scalars between division rings. In particular
+$W_{B_0}\to W_K$ is injective. This is \emph{not} a claim of flatness over
+the group algebra.
+
+Let $S=\im(W_L\to W_J)$. We have $\dim S\le r$. Also $K\vee L=J$, so
+$I_J=R_JI_K+R_JI_L$: use $xy-1=(x-1)+x(y-1)$ and
+$x^{-1}-1=-x^{-1}(x-1)$. Thus $W_K\to W_J/S$ is surjective. The image
+of $W_{B_0}$ in $W_K$ maps to zero in this quotient, because its composite
+to $W_J$ factors through $W_L$. Rank-nullity therefore gives
+\[
+ b\le \dim W_K-\dim(W_J/S)= k-v+\dim S\le k-v+r.
+\]
+We did not require either $W_K$ or $W_L$ to inject into $W_J$.
+\end{proof}
+
+\section{Optimization and endpoints}
+\begin{proof}[Proof of Theorem \ref{main}]
+If $i=0$, the natural epimorphism $H*K\to J$ is between free groups of
+the same finite rank. Such groups are Hopfian, so the epimorphism is an
+isomorphism; the two factors meet trivially. Thus $c=0$.
+For $i\ge1$, both $c=0$ and $c=1$ already satisfy the asserted bound.
+
+Suppose $c\ge2$. The group $B_0$ contains the nonabelian group $H\cap K$,
+so $b\ge2$; this does not assert monotonicity of subgroup ranks. Since
+$L$ attains $r_J(H)$, one has $r_L(H)=r$. Also $H\cap B_0=H\cap K$.
+Use the identity double coset in Lemma \ref{intersection} with ambient $L$
+and subgroups $H,B_0$. It gives $c-1\le xy$, where
+\[
+ x=h-r+1,\quad y=b-1,\qquad
+ 1\le x\le h-1,\quad 1\le y\le k-1,\quad x+y\le i.
+\]
+Indeed $r\ge2$, Lemma \ref{budget} gives $b\le k-v+r\le k$, and
+$x+y=h-r+b\le h+k-v$. When $i=1$, no two positive integers meet
+this budget. For $2\le i\le2(h-1)$ the split
+$(\lfloor i/2\rfloor,\lceil i/2\rceil)$ fits both caps and attains the
+unconstrained maximum $\lfloor i^2/4\rfloor$. Above that breakpoint
+$x(i-x)$ is increasing for $0\le x\le h-1$; the split
+$(h-1,i-h+1)$ fits the caps since $i\le h+k-2$. Its product is the maximum.
+Restoring the one subtracted from the ordinary intersection rank gives
+$c\le a_i$. The converse existence for every such $c$ is
+\cite[Theorem 1.1]{S}.
+\end{proof}
+
+\paragraph{A numerical boundary.}
+For $h=3,k=7$, join ranks decreasing from $10$ to $2$ give endpoints
+$0,1,2,3,5,7,9,11,13$. For instance, join rank $3$ leaves a budget
+$i=7$, but no split with $x>2$ is available. Thus the maximum
+ordinary intersection rank is $1+2\cdot5=11$, not
+$1+\lfloor49/4\rfloor=13$. The construction at rank $11$ is already
+part of Soroko's theorem; the exclusion above it is the content of the bound.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem[S]{S} I.~Soroko, Realizable ranks of joins and intersections of
+subgroups in free groups, \emph{Int. J. Algebra Comput.}
+doi:10.1142/S0218196720500149;
+arXiv:1901.04463v3.
+\bibitem[K1]{K1} Kent, Achievable ranks of intersections of finitely
+generated free groups, arXiv:math/0401266.
+\bibitem[K2]{K2} Kent, Intersections and joins of free groups,
+\emph{Algebr. Geom. Topol.} \textbf{9} (2009), 305--325.
+\bibitem[I]{I} S.~V.~Ivanov, On joins and intersections of subgroups in
+free groups, \emph{J. Comb. Algebra} \textbf{2} (2018), 1--18;
+arXiv:1607.04890.
+\bibitem[A]{A} A.~Jaikin-Zapirain, Approximation by subgroups of finite index
+and the Hanna Neumann conjecture, \emph{Duke Math. J.} \textbf{166}
+(2017), 1955--1987.
+doi:10.1215/00127094-0000015X.
+\bibitem[B]{B} A.~Jaikin-Zapirain, Free groups are $L^2$-subgroup rigid,
+\emph{J. Eur. Math. Soc.},
+doi:10.4171/JEMS/1831;
+arXiv:2403.09515v2.
+\end{thebibliography}
+\end{document}
