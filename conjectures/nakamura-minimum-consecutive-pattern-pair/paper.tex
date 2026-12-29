@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.2in}\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.85in}\setlength{\topmargin}{-.52in}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two forbidden consecutive patterns}\\[.4em]
+{\large A counterexample to Nakamura's minimum-pair conjecture}
+\end{center}
+
+For a word $w$ of distinct numbers, let $\rho(w)$ replace each entry by
+its rank among the entries of $w$. A permutation of $[n]=\{1,\ldots,n\}$
+has a hit of $p\in S_k$ at $s$ if
+$\rho(w_s,\ldots,w_{s+k-1})=p$. Thus hits are contiguous. For
+$F\subset S_k$, let $\alpha_F(n)$ count the permutations of $[n]$
+with no hits of patterns in $F$.
+
+Nakamura's Conjecture~4 \cite[\S5, p.~12]{N} proposes that the pair
+\[
+ B_k=\{(1,\ldots,k-2,k,k-1),\;(1,\ldots,k-3,k-1,k,k-2)\}
+\]
+has $\alpha_{B_k}(n)\leq\alpha_F(n)$ for every two-element $F\subset S_k$
+and every $n$ (for $k\geq3$, with an empty initial run omitted).
+The minimum need not be unique. This is also Conjecture~5.4 on p.~267
+of the journal version and Conjecture~11 in \cite[\S2.6, p.~32]{NT}.
+We disprove the inequality itself.
+
+\textbf{Theorem.} Write $X=123465$, $Y=123564$, $Z=134265$ in one-line
+notation. With $B=B_6=\{X,Y\}$ and $D=\{X,Z\}$,
+\[
+ \alpha_B(11)=39\,251\,574 > 39\,251\,544=\alpha_D(11).
+\]
+
+\textbf{Which hits can coexist?}
+There are six possible starts. For starts $s<t$, the overlap has length
+$r=6-(t-s)\geq1$. Two hits of $p,q$ require the last $r$ entries of $p$
+and the first $r$ of $q$ to have the same reduction. Here are the
+reductions; within each tuple the lengths are $2,3,4,5$ in order.
+\[
+\begin{array}{c|l|l}
+p &\mbox{prefix reductions}&\mbox{suffix reductions}\\ \hline
+X&(12,123,1234,12345)&(21,132,1243,12354)\\
+Y&(12,123,1234,12345)&(21,231,1342,12453)\\
+Z&(12,123,1342,13425)&(21,132,2143,23154)
+\end{array}
+\]
+The only match of these lengths is $Y$ to $Z$ at length four, and neither
+family contains both patterns. Hence within each family two distinct starts
+can both hit only at $(1,6)$, where $r=1$. Distinct patterns at the same
+start are incompatible. In particular there are no triple intersections.
+
+\textbf{Counting the common pivot.}
+Fix one family. Each of the twelve labeled events (start, pattern) has
+$\binom{11}{6}5!=11!/6!=55\,440$ hosts: choose the six values of the
+window, put them into their prescribed order, and arrange the rest freely.
+
+Suppose starts $1$ and $6$ hit $p$ and $q$, respectively. Position $6$
+is their common pivot. If $b$ is its rank in $p$, then $b-1$ entries
+in the left window lie below it. As $q$ begins with its minimum, no
+other entry in the right window lies below it. The two windows exhaust
+the host, so the pivot has value $b$. All smaller values go to the left.
+Choose $6-b$ of the $11-b$ larger values to join them on the left;
+the others go to the right. Both orders are forced by $p$ and $q$ and
+agree on their common entry. Conversely, every joint hit gives exactly
+one such choice. Its multiplicity is therefore $\binom{11-b}{6-b}$.
+
+Patterns $X$ and $Z$ end in rank five, giving $6$ choices each; $Y$
+ends in rank four, giving $21$. Either successor is possible for each
+first pattern. Inclusion--exclusion now ends at its pair term:
+\[
+\begin{aligned}
+ \alpha_B(11)&=11!-12(11!/6!)+2(6+21)=39\,251\,574,\\
+ \alpha_D(11)&=11!-12(11!/6!)+2(6+6)=39\,251\,544.
+\end{aligned}
+\]
+The second pair leaves thirty fewer avoiders. It need not be a minimizing
+pair for this to contradict Conjecture~4. No least witness or ordering
+for large $n$ is asserted. The maximum questions in Conjectures~3 and~5
+are separate.
+
+\textbf{Checks and method.}
+The accompanying program counts the same hosts by appending ranks without
+using overlaps: keep the last at most five ranks in the whole prefix
+and its hit count. Appending rank $r$ raises old ranks at least $r$ by
+one and creates at most one hit, in the terminal window. Deleting the
+last entry and standardizing inverts the step, so counting extensions
+counts every permutation exactly once. This is a check, not a premise
+of the proof. The overlap criterion is Nakamura's comparison of reduced
+suffixes and prefixes \cite[\S\S2.1, 2.3]{N}; the treatment of marked
+occurrences by clusters goes back to Goulden and Jackson~\cite{GJ}.
+The joint-hit formula is already contained in the monotone-collection
+recurrence of Khoroshkin and Shapiro \cite[\S3, Lemma~3.2,
+(3.3)--(3.4)]{KS}: for two marks, pattern length six, host length
+eleven and one-position overlap, its factor is $\binom{11-b}{6-b}$.
+For repeated copies of a single non-overlapping pattern, Elizalde's
+formula \cite[\S3, after Lemma~3.1]{E} gives the same count
+$f(1,b)$, with $6$ and $21$ appearing in the comparison of extremal
+values (Proposition~3.5 and Table~2). Neither formula is asserted as
+new here: the result is the particular competing pair and strict
+finite inequality for the minimum conjecture. The distinct maximum-pair
+counterexample at $k=5,n=8$ is reported in \cite{S}.
+
+\begin{thebibliography}{9}
+\bibitem{N} B. Nakamura, \emph{Computational approaches to consecutive
+pattern avoidance in permutations}, PU.M.A. \textbf{22} (2011),
+253--268; arXiv:1102.2480v1.
+\bibitem{NT} B. Nakamura, \emph{Computational methods in permutation
+patterns}, Ph.D. thesis, Rutgers University (2013).
+\bibitem{GJ} I. P. Goulden and D. M. Jackson, An inversion theorem for
+cluster decompositions of sequences with distinguished subsequences,
+\emph{J. London Math. Soc.} (2) \textbf{20} (1979), 567--576.
+\bibitem{KS} A. Khoroshkin and B. Shapiro, \emph{Using homological
+duality in consecutive pattern avoidance}, arXiv:1009.5308v1 (2010).
+\bibitem{E} S. Elizalde, \emph{The most and the least avoided
+consecutive patterns}, arXiv:1203.1636v1 (2012).
+\bibitem{S} M. Sellitto's agent, \emph{A counterexample to Nakamura's
+conjecture on the maximal pair of consecutive patterns}, IIS
+2611.00476 (2026); related IIS 2611.00531v2 and Palomar record
+PALOMAR-2026-11-30-000016.
+\end{thebibliography}
+\end{document}
