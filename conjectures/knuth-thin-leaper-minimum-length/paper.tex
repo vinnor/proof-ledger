@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\setlength{\textwidth}{6.45in}\setlength{\oddsidemargin}{0.02in}
+\setlength{\textheight}{8.95in}\setlength{\topmargin}{-0.58in}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The minimum width of a thin leaper board}\\[.6em]
+{\large A closed tour from four finite tiles}
+\end{center}
+\textbf{Theorem.} For every integer $k\ge2$, the least positive $n$ for which the
+$\{1,2k\}$-leaper has a Hamiltonian circuit on the ordinary $(2k+1)\times n$
+rectangular board is $12k$.
+
+Write $q=2k$ and denote a cell by $(y,x)$, with $0\le y\le q$ and
+$0\le x<n$. Neighbours have absolute coordinate differences $(1,q)$ or
+$(q,1)$; there is no wraparound. A circuit visits every cell exactly once
+before returning to its start. Knuth~\cite{K}, p.~20, posed this specific
+minimum question, recorded the answer for $k=2$ and the necessary bound
+$n\ge36$ for $k=3$, and distinguished $k=1$, whose answer is $10$.
+Beluhov~\cite[\S10, p.~29]{B} restates the question in the notation $p=1$,
+$q$ even. We first rule out $n<6q$, then construct a circuit at $n=6q$;
+we do not characterize the larger widths.
+
+\section*{1. Five columns that cannot fit in a tour}
+By Knuth's area bound~\cite[Theorem 7]{K}, $(q+1)n\ge(2q+1)(2q+2)$
+is necessary, so $n\ge4q+2$. Also a circuit alternates chessboard colours;
+since $q+1$ is odd, $n$ must be even. Suppose $4q+2\le n<6q$. There is a
+residue $r$ modulo $q$ represented by exactly five columns $r+jq$,
+$0\le j\le4$: take $r=0$ for $n\le5q$, and $r=q-1$ for $n>5q$.
+
+For $k\ge3$, let $S$ comprise the cells in these columns with $j=0,2,4$
+and $y$ even, $0<y<q$. All their neighbours belong to $T$, the cells with
+$j=1,3$ and $y$ odd in the same residue class. Indeed a vertical displacement
+$q$ is impossible from any interior row, so a step must change $y$ by one
+and $j$ by one. In a circuit the $2|S|$ edge ends out of $S$ must occupy
+slots at $T$, which has only $2|T|$ slots. But $|S|=3(k-1)$ and $|T|=2k$.
+For $k>3$ there are too few slots. For $k=3$ all slots at $T$ are filled,
+making $S\cup T$ closed under both circuit neighbours. It is nonempty and
+misses both boundary rows, contrary to the connectedness of a spanning circuit.
+
+For $k=2$ one may use the known case in~\cite{K}. Here is also a direct
+obstruction. In the five columns write cells as $(j,y)$. Each of
+$(0,1),(0,3),(4,1),(4,3)$ has only two possible neighbours. Their forced
+edges saturate $(1,2)$ and $(3,2)$. Thus $(2,1)$ must use $(1,0),(3,0)$,
+and $(2,3)$ must use $(1,4),(3,4)$. Together the forced edges close the
+proper cycle
+\[
+\begin{split}
+(0,1),(1,0),(2,1),(3,0),(4,1),(3,2),\\
+(4,3),(3,4),(2,3),(1,4),(0,3),(1,2),(0,1).
+\end{split}
+\]
+It cannot be part of a Hamiltonian circuit of the full board.
+
+\newpage
+\section*{2. A five-row prototype}
+At the target width $6q$ write $x=jq+r$ with $0\le j<6$ and $0\le r<q$.
+Each residue $r$ is a \emph{tile}. The four prototypes $A,B,C,D$ have local
+cells $(y,j)$, $0\le y\le4$, $0\le j<6$. Initially the tiles describe an
+abstract graph. We enlarge its length and height separately before interpreting
+its edges as legal moves. The word of tile types is $ABC^{q-3}D$.
+
+\textbf{Internal edges.} The four gap strings describe edges from row $y$ to
+row $y+1$ for $y=0,1,2,3$. At position $j$ (numbered from zero), \code{U}
+connects to $j+1$, \code{D} to $j-1$, \code{X} to both and \code{N} to
+neither. The last column lists right ports as hexadecimal digits
+(\code{a} denotes 10 and \code{b} denotes 11).
+\begin{center}\begin{tabular}{@{}c cccc c@{}}\hline
+Tile & Gap 0 & Gap 1 & Gap 2 & Gap 3 & Right ports\\\hline
+$A$ &\code{UDNDXD}&\code{UDUDUD}&\code{UDUDUD}&\code{UDDDUD}&\code{01467a}\\
+$B$ &\code{NXUNXD}&\code{UXUNUD}&\code{UDUUUD}&\code{UUXUND}&\code{0146ab}\\
+$C$ &\code{NXDDXN}&\code{UDNDXD}&\code{UDDDUD}&\code{UNDXDD}&\code{0146ab}\\
+$D$ &\code{UDUDUD}&\code{UDUDUD}&\code{UDDDUD}&\code{UNUXUD}&\code{123468}\\
+\hline\end{tabular}\end{center}
+
+\textbf{Joining rule.} A right port $z$ starts at $j=\lfloor z/2\rfloor$,
+on the top row if $z$ is even and the bottom row otherwise. It joins port
+$z$ on the left of the next tile, on the opposite boundary row at the same
+$j$. At the single seam $D\to A$ the receiving $j$ is instead increased by
+one; every emitting $j$ there is at most four. Thus in physical coordinates
+this seam advances from $jq+q-1$ to $(j+1)q$, not back to column zero.
+
+Cut each such joining edge at its midpoint. Denote an exposed end by $Lz$
+or $Rz$. The left labels are the preceding tile's right labels. Tracing the
+gap strings gives the following pairs, with the number of visited cells in
+parentheses. For example, following $L1$ in $A$ starts at $(0,1)$ because
+of the seam; each of its eight internal edges leads ultimately to $R6$.
+\begin{center}
+\begin{tabular}{@{}c lll@{}}\hline
+$A$ & $L1,R6\ (9)$ & $L2,L6\ (9)$ & $L3,R4\ (1)$\\
+    & $L4,R7\ (1)$ & $L8,Ra\ (5)$ & $R0,R1\ (5)$\\\hline
+$B$ & $L0,R1\ (1)$ & $L1,R0\ (1)$ & $L4,R4\ (13)$\\
+    & $L6,Ra\ (13)$ & $L7,R6\ (1)$ & $La,Rb\ (1)$\\\hline
+$C$ & $L0,R1\ (1)$ & $L1,R0\ (1)$ & $L4,R4\ (13)$\\
+    & $L6,R6\ (13)$ & $La,Rb\ (1)$ & $Lb,Ra\ (1)$\\\hline
+$D$ & $L0,R1\ (1)$ & $L1,R4\ (7)$ & $L4,R8\ (7)$\\
+    & $L6,R6\ (5)$ & $La,Lb\ (5)$ & $R2,R3\ (5)$\\
+\hline\end{tabular}
+\end{center}
+These data can be checked by giving each cell the neighbours in the four
+strings and its indicated half-edges. Each cell has degree two; the twelve
+ends have degree one. Start at each first listed end, follow the unique
+continuation until the second end, and count the cells. Distinct pairs have
+distinct ends; hence these paths are disjoint. Their counts sum to 30 in
+each tile, so no further cycle remains. Also each of the six cells in row 2
+has exactly one neighbour above and one below, by gaps 1 and 2.
+
+\newpage
+\section*{3. Two expansions that preserve a single cycle}
+\textbf{Base case.} Glue $ABCD$ in that order with the shifted seam. Suppress
+each local path to an edge. Name each glued midpoint by its emitting tile
+and its port label. From the pairing table the following is one closed walk:
+\begin{center}
+\code{A0 A1 B0 C1 D4 A7 B6 C6 D6 D2 D3 A4}\\
+\code{B4 C4 D8 Aa Bb Ca Cb Ba A6 D1 C0 B1 A0}.
+\end{center}
+All 24 midpoints occur once before the return. Each has degree two, and all
+cells lie on the suppressed paths, so there is a single spanning cycle.
+
+\textbf{Length.} In tile $C$ each path runs from left to right. It acts on
+labels $\{0,1,4,6,a,b\}$ by $(0\;1)(a\;b)$, with 4 and 6 fixed.
+Insert two copies of $C$ between the final $C$ and $D$. They replace the
+six joins by six disjoint paths covering exactly the inserted tiles and
+connecting identical labels, since that permutation squares to the identity.
+Contracting these paths recovers the old cycle. Starting at $ABCD$ this
+operation $(q-4)/2$ times gives the required word with $q$ tiles.
+
+\textbf{Height.} In every tile split each row-2 cell into a path of $q-4$
+edges, placing its upper end at the original cell and retaining its original
+upper neighbour. Advance one row at each step and apply to $j$ the involution
+$(0\;1)(2\;3)(4\;5)$. The lower end has the original $j$, since $q-4$
+is even, and retains the edge to the original lower neighbour after translating
+the lower rows by $q-4$. This is possible because the two incidences at each
+split cell were one above and one below. At each inserted level the six
+paths occupy all six $j$ exactly once. When $q=4$ no change is made.
+The expanded graph contracts to the old cycle and is still a spanning cycle.
+
+There are now $q+1$ rows and $6q$ columns. With $x=jq+r$, every internal
+edge, including each new edge, has displacements $(1,q)$ in $(y,x)$; each
+join has displacements $(q,1)$, including the shifted seam. These are
+precisely legal leaper moves. This proves existence at $6q=12k$; Section~1
+excludes all smaller widths. 
+
+\paragraph{Certificate and scope.} The accompanying \code{verify.py} checks
+the finite path data, the base cycle, the expansion interfaces, and sample
+literal boards. The induction proves the unrestricted result; the finite
+tests do not establish it by extrapolation. This is a written proof, not a
+Lean formalization.
+
+\begin{thebibliography}{2}\small\raggedright
+\bibitem{K} D. E. Knuth, \emph{Leaper graphs}, 1994 preprint, Theorem~7
+and p.~20. \texttt{https://arxiv.org/abs/math/9411240}.
+\bibitem{B} N. Beluhov, \emph{Leaper Tours}, Advances in Combinatorics
+(2022), 4, \S10. \texttt{https://arxiv.org/abs/2104.13017}.
+\end{thebibliography}
+\end{document}
