@@ -1,0 +1,19 @@
+# Audit notes: even-area leaper tours
+
+## Scope and prior art
+
+The original source is Joshua Erde, [arXiv:1202.5548v1, §3, Conjecture 1](https://arxiv.org/pdf/1202.5548v1#page=6). The same assertion is Conjecture 5.6 of Joshua Erde, Bruno Golénia and Sylvain Golénia, [arXiv:1202.5291v3, §5, p. 14](https://arxiv.org/pdf/1202.5291v3#page=14) ([DOI](https://doi.org/10.37236/2272)), and Conjecture E in Beluhov's [*Leaper Tours*, arXiv:2104.13017v2, p. 4](https://arxiv.org/pdf/2104.13017v2#page=4). Fix positive move lengths before choosing the common lower bound on the two dimensions. The board has no wraparound, the cycle is closed and spanning, and having one even side is enough. The proof does not assert higher-dimensional extensions, an optimal threshold, a least width, or an algorithm improving earlier fixed-width bounds.
+
+For `s=p+q`, [Beluhov, *The Second Leaper Theorem*, Theorem 8](https://arxiv.org/pdf/1706.08845#page=29) gives a symmetry of cycles on the short square that preserves their cyclic orientation; the proof only uses the resulting pairing of opposite directed moves. [Beluhov, *Leaper Tours*, Theorem 1 and Lemmas 27–28](https://arxiv.org/pdf/2104.13017#page=25) gives tours on width-`4pq` strips of arbitrary sufficiently large height, including a western joint, and explains how to append the strip. Beluhov's Theorem 2 (p. 5) covers all sufficiently large even-by-even rectangles, combining the strip theorem with the previously proved Willcocks square-tour existence result of side `2(p+q)`. Neither input is cited as proving unrestricted even widths at odd heights. The construction here supplies that step.
+
+Nina Kamčev, [*Generalised Knight's Tours*](https://doi.org/10.37236/3219), handles selected leapers (`(a,1)` with even `a`) on sufficiently large even-sided grids `[n]^d`, not arbitrary mixed rectangles. Grady Bullington, Linda Eroh, Sarah Roth and Steven J. Winters, [*Tours of a generalized knight on rectangular chessboards*](https://doi.org/10.1007/s40863-022-00296-x), classify many (not all) dimensions for the `(1,4)`-leaper. These partial results are not the unrestricted assertion.
+
+## Independent mathematical audit of the construction
+
+A separate mathematical audit of the underlying construction found that the prescribed fields agree edge-by-edge at interfaces, that the elbow's diagonal orbit drift holds for both choices of its parameter, and that no internal directed cycle survives. It checked the two annular switch families, the split-hole switches for all permitted coordinates of a joint, and the final residue argument with a common height threshold. Its separate finite reconstruction checked 102 elbows and the phase/residue conditions for 847 pairs. Those checks are not a substitute for the arguments for unbounded parameters or a claim of peer-reviewed acceptance.
+
+## Reproducible checks and limitations
+
+Run `python3 -B verify.py` in this folder. The program uses integer coordinates, sets of undirected edges, graph traversal and modular arithmetic. It constructs annuli for (1,2), (2,3), (1,4), (2,5) and (3,4), using both elbow parameters and both height parities. It checks legal moves, exact annulus coverage, degree two, connectedness after merging, every permitted western and reflected hole-join position, exterior seam ports, and the exact set of even width residues for those pairs. Removing an edge or inserting an illegal unit step must be rejected. Running with assertions disabled is refused.
+
+The checker does not enumerate arbitrary boards, compute a least threshold, or construct the published strip tours used to fill the hole. Those tours come from the cited theorem. The passage to all parameters, all large heights and all large even widths is proved in [paper.tex](paper.tex). This is a written result, not a Lean formalization.
