@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.35in}\setlength{\oddsidemargin}{0.075in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-0.5in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\capb}{\operatorname{cap}}
+\newcommand{\pr}{\mathbb P}
+\begin{document}
+\begin{center}
+{\Large\bfseries The maximally avoided triple of consecutive patterns}\\[6pt]
+Proof Ledger
+\end{center}
+\begin{abstract}
+Among triples of length-$k$ consecutive permutation patterns, an increasing word
+and its two one-step cyclic rotations maximize the avoidance count at each
+host length. We compare conditional probabilities of a first occurrence.
+A finite certificate bounds short overlaps; a classification by cyclic
+order treats unbounded pattern lengths. For the smallest patterns, positivity
+of a boundary integral operator turns finite coefficient comparisons into
+bounds for every subsequent host length.
+\end{abstract}
+
+\section{Statement}
+For a word of distinct numbers, $\red$ replaces its smallest entry by 1, its
+next smallest by 2, and so on. A permutation of length $n$ avoids
+$T\subseteq S_k$ if none of its contiguous $k$-windows reduces to a member of
+$T$. Write $\alpha_T(n)$ for the number of such permutations. Let
+$R$ rotate a word one position to the left and let $I=12\cdots k$.
+\begin{theorem}
+For every $k\ge3$, every three-element subset $T$ of $S_k$, and every $n\ge0$,
+\[
+  \alpha_T(n)\le \alpha_B(n),\qquad B=\{I,RI,R^{-1}I\}.
+\]
+\end{theorem}
+This is Nakamura's Conjecture 5 in \cite{nak}, not either neighboring question
+about pairs. The inequality permits ties; it does not identify all maximizers.
+Reversal of positions and complementation of values each preserve avoidance
+numbers when applied to every forbidden word. We call the corresponding
+images of $B$ reference triples. For $n<k$ every permutation avoids.
+
+\section{Comparison of first-hit probabilities}
+Give the host positions independent uniform labels in $[0,1]$. Their ranks are
+uniform. Let $A_j$ be a hit at start $j$ and $u_j$ the probability of avoiding
+starts $1,\ldots,j$, with $u_i=1$ for $i\le0$. For $n\ge k$,
+$\alpha_T(n)/n!=u_{n-k+1}$; write $h_j=1-u_j/u_{j-1}$.
+Set $p=3/k!$. For $k\ge6$ take $h=21p/20$, $b=1-h$. In this range
+$p\le h b^{k-1}$ (exact checks through 19, and Section~\ref{sec:tail}
+thereafter). Then $h_j\le h$ by induction: a first hit at $j$ has probability
+at most $p u_{j-k}$, by disjointness of label coordinates, and
+$u_{j-k}/u_{j-1}\le b^{-(k-1)}$. In particular all denominators are positive. This is the one-sided local lemma
+induction of Peres--Schlag, used by Perarnau for single patterns
+\cite[Section 4, Lemma 14, and Theorem 4, (11)--(12)]{per}. His
+Lemma 7 in Section 2 gives the disjoint-window independence. Here the
+hit event permits any of three patterns, and the following comparison
+also uses the nearest intervening hit to bound the hazard from below.
+
+Define $c_s=c_s(T)$ by letting $c_s/(k+s)!$ be the probability of hits at
+starts $1,1+s$ with \emph{no intervening hit}, for $1\le s<k$.
+A hit at $j$ with avoidance through $j-k$ need not be a first hit.
+If it is not, take its nearest previous hit, at $j-s$ where
+$1\le s<\min(j,k)$. The segment specifying that nearest pair is independent
+of avoidance through $j-k-s$. Hence
+\[
+ h_j(T)\ \ge\ \frac{u_{j-k}}{u_{j-1}}\!
+ \left(p-\sum_{1\le s<\min(j,k)}
+       \frac{c_s}{(k+s)!}\frac{u_{j-k-s}}{u_{j-k}}\right).
+\]
+Extending the sum to all $1\le s<k$ and using $u_{j-k-s}/u_{j-k}\le b^{-s}$
+is safe. If the resulting bracket is at least a positive $\ell$ then so is
+$h_j(T)$.
+
+For $B$, adjacent hits have probability $J=6/(k+1)!$, by the four arrows
+in Section~\ref{sec:class}. For $j\ge2$ an adjacent pair at $j-1,j$ with
+avoidance through $j-k-1$ has probability $J u_{j-k-1}$. Requiring
+avoidance also at $j-k$ costs at most $p^2u_{j-2k}$: the windows at $j-k$
+and $j$, and the prefix through $j-2k$, are disjoint. If $j-k\le0$ there
+is no cost. Subtracting the remaining pair event from $p u_{j-k}$ gives
+\[
+ h_j(B)\le \ell=\bigl(p-J+p^2b^{-k}\bigr)b^{-(k-1)}.
+\]
+Here $u_{j-k-1}\ge u_{j-k}$ and the displayed bracket is positive.
+The first hazards agree for all triples. It therefore suffices to certify
+\begin{equation}
+  \sum_{s=1}^{k-1} a_s c_s(T)\le H,\quad
+  a_s=\frac{(k+1)!}{(k+s)!}b^{-s},\qquad H=(k+1)!(p-\ell).
+  \label{eq:budget}
+\end{equation}
+Indeed, multiplying $1-h_j(B)\ge1-h_j(T)$ gives the conclusion for
+\emph{each} host length.
+
+\section{Counting two endpoints}
+At shift $s$ form a directed multigraph whose three labeled edges are the
+words $P\in T$. The tail of $P$ is its reduced $(k-s)$-prefix; its head
+is its reduced $(k-s)$-suffix. Write $P\to Q$ for composability (head of
+$P$ equals tail of $Q$), and $E_s$ for the number of these ordered pairs.
+For a compatible pair sort the common positions by value. In each gap
+(including the ends) let $x_g,y_g$ be the numbers of private labels of the
+left and right windows. The number of full orders with these endpoints is
+\[
+ w_s(P,Q)=\prod_g \binom{x_g+y_g}{x_g}.
+\]
+Nakamura uses prefix/suffix overlap to enumerate marked occurrences in Sections 2.1 and 2.3 of \cite{nak}. Here each factor shuffles two ordered chains. Products of interval
+binomials already occur in the multipattern cluster recurrence of
+Khoroshkin--Shapiro \cite[Section 2, Lemma 2.5, (2.6)]{ks}; the
+singleton two-window binomial estimate is also in
+Perarnau \cite[Section 2, Lemma 10]{per}. Incompatible pairs give zero.
+For $c_s$, enumerate the same shuffles but discard a full order if an
+intervening window is forbidden.
+
+Put $C=\binom{2s}{s}$. Always $w_s\le C$. Unless $x_g=y_g$ in every gap,
+$w_s\le C/2$: choose a gap boundary where the cumulative counts differ;
+strings with the prescribed two counts there and strings with swapped counts
+there form disjoint equally large classes. Each allowed shuffle yields a
+distinct string in the former. The half-binomial estimate extends the singleton self-overlap
+bound of Elizalde \cite[Section 2, Lemma 2.9, (12)]{eli} to
+possibly different unbalanced endpoint words. Call equality of all gap occupancies
+\emph{balance}. On a balanced arrow $P\to Q$ the first $k-s$ values of
+$Q$ equal those of $R^s P$ as actual ranks, so their Hamming distance is
+at most $s$. On a closed chain allowing either direction, the distance of
+a word from its rotation by the signed shift sum is at most the sum of the
+edge lengths. A nonidentity rotation changes every position. Thus no
+balanced self-arrow exists; if $k>2s$ there is no antiparallel balanced pair;
+if $k>3s$ there is also no undirected triangle (signed sum $\pm s$ or
+$\pm3s$). Consequently, for $e\ge E_s$,
+\begin{equation}
+ c_s\le\capb(k,s,e)=\tfrac12(e+\min(e,m))\binom{2s}{s},\qquad
+ m=\begin{cases}2&k>3s,\\3&2s<k\le3s,\\9&k\le2s.\end{cases}
+ \label{eq:cap}
+\end{equation}
+At $s=1$, $W=c_1=E_1+\#\{P\in T:RP\in T\}$. A rotation gives the second
+shuffle because precisely then the deleted and appended ranks coincide.
+
+\section{Short patterns and positive transfer}
+For $k=3,4,5$, condition on the first $k-1$ labels
+$\xi=(x_1,\ldots,x_{k-1})$. The conditional avoidance probability
+$F_n$ satisfies $F_n=\mathcal TF_{n-1}$, where
+\[
+ (\mathcal Tf)(\xi)=
+ \int_0^1 1_{\{\red(\xi,y)\notin T\}}\,
+ f(x_2,\ldots,x_{k-1},y)\,dy .
+\]
+This boundary operator is the positive transfer for consecutive avoidance
+from \cite{ekp}, in the reversed coordinate convention. For $k=3$ the
+enumeration of the other triple classes was given by Kitaev
+\cite{kit}. Kitaev--Mansour complete the remaining reference class
+\cite[Section 3, Theorem 1]{km}: the exponential generating function is
+$1+x(\sec x+\tan x)$; see also \cite[Section 7, Theorem 7.5]{ekp}.
+No originality is claimed for the length-three enumeration. Here we use
+the same transfer as in the other short lengths to certify the comparisons.
+A pointwise inequality $F_n\le t F_{n-1}$ or $F_n\ge t F_{n-1}$ propagates
+by positivity and may then be integrated.
+
+For a tuple $v$ of distinct zero-based absolute ranks of the boundary among
+$n$ labels, let $C_n(v)$ count avoiding completions. This is the prefix version of the discrete
+suffix-boundary Viennot pyramid in \cite[Section 8, p.~33]{ekp}.
+The gap-simplex polynomial and its degree elevation for two boundary
+coordinates are explicitly used by Kleiner
+\cite[Section 8, (8.1) and Theorem 11, pp.~21--22]{kleiner}
+for weighted length-three avoidance: at unit weights and with boundary
+reversal, they give the same coefficient comparison. Here we use that
+method with $k-1$ boundary coordinates and propagate inequalities to
+compare avoidance counts of different triples at all host lengths,
+rather than enclose a Perron eigenvalue or limiting popularity.
+In a fixed boundary
+order chamber the sorted boundary values define gaps of lengths $g_i$.
+If $d_i$ remaining ranks lie in gap $i$, each full order has integration
+volume $\prod_i g_i^{d_i}/d_i!$. Summing with coefficients $C_n(v)$ gives
+$F_n$. Start with $C_{k-1}=1$. To obtain $C_n(v)$, sum over unused next
+ranks $j$ yielding an allowed first window; remove the first coordinate
+from $(v,j)$ and close up its deleted rank to obtain the next boundary in
+the problem of size $n-1$. To write $F_{n-1}$ in the same degree multiply
+by $\sum_i g_i=1$. Its new coefficient is the sum over \emph{all} unused
+$j$ of $C_{n-1}$ for $v$ with rank $j$ removed from the ambient alphabet
+and the other ranks closed up. This gives exactly the multiplicity $d_i$
+from gap $i$. Thus coefficientwise upper/lower tests imply the required
+pointwise tests, without dividing by a vanishing coefficient.
+
+For $k=3,4$ the certificate traverses respectively 5 and 535 nonreference
+orbits under reversal and complement. It compares exact counts until an
+upper survival ratio for the competitor is no larger than a lower one for
+$B$, each already propagated from a coefficient test. The upper ratio rounds
+up and the lower down to millionths. The last directly tested hosts are
+at most 15 and 12, respectively. The only unmatched orbit, at $k=3$, is
+represented by $\{123,132,321\}$. Its avoidance probability at length eight
+is $153/8!\le (3/5)^8$. Avoidance of the first $n-8$ labels and of the
+disjoint last eight labels are independent necessary events. The reference
+survival ratio is at least $3/5$ from length eight on. The direct comparisons
+through 15 therefore propagate in blocks of eight.
+
+For $k=5$ use $h=.029$, $\ell=.01732$, with $p\le h(1-h)^{k-1}$.
+Assuming all previous competitor hazards are at least $\ell$, the outer
+prefix ratio of the first-hit lower bound is at least
+$(1-\ell)^{-\min(k-1,j-1)}$ and the inner one at most
+$(1-h)^{-\min(s,\max(0,j-k))}$. For $j=1,\ldots,2k$ check that the
+bracket with these upper error terms is at least
+$\ell(1-\ell)^{\min(k-1,j-1)}$; thereafter the inequalities are stationary.
+This starts and closes the induction. Enumeration of orders of up to nine
+labels supplies every nearest-hit count in these tests, for all
+70,335 nonreference orbits. They have $W\le5$, hence at most $689/720$
+survival at host six by two-window inclusion--exclusion (the reference has
+$690/720$). The bound $689(1-\ell)^{n-6}/720$ is compared with the
+reference's exact survival through length 16. At 16 the reference coefficient
+test gives survival ratio at least $1-\ell$ forever. Shorter hosts through
+five give equality.
+
+For $k=6,7,8$ retain $s\le S$ with $S=3,3,2$, respectively. Use
+\eqref{eq:cap} with $e=9$ for the tail in \eqref{eq:budget}. Scale the
+retained $a_s$ by $10^9$ and round up; scale the remaining positive budget
+by $10^9$ and round down to an integer $D$. Bound each retained nearest
+count by the full joint count. The resulting score on three words $i,j,t$
+is $d_i+d_j+d_t+g_{ij}+g_{it}+g_{jt}$, where $d$ is the weighted diagonal
+and $g$ sums both directions of each off-diagonal pair. If this exceeds
+$D$, some pair obeys $3(2g_{ij}+d_i+d_j)>2D$, by summation over the three
+pairs. The sieve enumerates these heavy pairs, including zero off-diagonals
+with large diagonals. For each, only a third word incident to either endpoint
+or with $d_t>D-d_i-d_j-g_{ij}$ can fail. For every resulting nonreference
+triple use exact nearest counts in \eqref{eq:budget}, replacing a suffix
+of the sum by \eqref{eq:cap} whenever that already suffices.
+
+\section{Classification at shift one}\label{sec:class}
+Distinguish the graph on reduced prefix/suffix types (its edges are words)
+from its composability graph (its vertices are the three words).
+A loop word at shift one must be monotone: its self-overlap propagates the
+sign of each neighboring comparison (the self-overlap fact in
+\cite[Section 2, Lemma 8]{per}). There are at most two rotation arrows
+when $k\ge4$, since rotation orbits have length $k$.
+
+With no loop word, $E_1\le4$. In fact, without a reciprocal composability
+pair there are at most three arrows. With a reciprocal pair the two words
+are opposite edges $x\to y,y\to x$. The third nonloop contributes at most
+two incidences, attaining two only when parallel to one of these edges.
+With $E_1=3$ but no reciprocal, the triangle is cyclic: a transitive
+triangle of incidences would force its middle word to be a loop. On a
+directed $d$-cycle of one-step overlaps each word $P$ has $d$-periodic
+order, meaning $\red(P[d:])=\red(P[:-d])$ in zero-based slice notation:
+propagate comparisons through the $d$ shifts on the common positions.
+
+Here are exhaustive cases for $W\ge4$ at $9\le k\le19$.
+\begin{itemize}
+\item If the undirected incidence graph is connected and contains a loop
+word, complement to make that word $I$. Generate a neighbor $Q$ by
+appending any rank to the reduced suffix of $I$ or prepending one to its
+reduced prefix; the third word is a neighbor of $Q$ or $I$. If a monotone
+word is isolated, the other two must contribute at least three. If both
+are nonmonotone they must be reciprocal; if one is monotone it has at most
+one incidence in either direction combined with a nonmonotone partner:
+increasing prefix and suffix would force an increasing word. Include
+the opposite isolated monotone with the monotone-neighbor pair. An isolated
+nonmonotone cannot help: a two-word component contributes at most three
+(even two reciprocal nonloops cannot both rotate to one another).
+\item For a reciprocal pair, enumerate the 2-periodic words, grouped by
+prefix and suffix, and join opposite groups. Generate the third word as a
+neighbor of either endpoint or as an isolated monotone. For a triangle
+without loops or reciprocals, join 3-periodic words by their one-step
+overlaps.
+\item Otherwise reaching four requires two arrows that are both rotations:
+a path $(P,RP,R^2P)$. If the sole possible shift-two arrow is
+$P\to R^2P$, then $c_2\le \binom42=6$. With $W=4$ this meets
+\eqref{eq:budget} using \eqref{eq:cap} for the tail at all these $k$
+(checked exactly). An additional arrow $R^iP\to R^jP$, $0\le i,j\le2$,
+forces cyclic positions on a block of $k-2$ entries to preserve order
+under displacement $e=j-i-2\ne0$, $|e|\le4$. Reverse the relation if
+necessary and rotate the block to start at index zero. For $d=|e|\ge2$
+the first $k-d$ comparisons give ordinary $d$-periodicity, i.e.\ order
+agreement on the first and last $k-d$ positions. For $d=1$ the block and
+its shifted image together force a monotone $(k-1)$-prefix. Enumerate
+rotations of these periodic words or of a monotone prefix extended by
+one rank.
+\end{itemize}
+To generate $d$-periodic words begin with all $d$-permutations, extending
+by one final rank at each step. The property is prefix-hereditary. When
+extending $P$, insert exactly the ranks whose gap among $P[d:]$ matches
+the gap of $P[-d]$ among $P[:-d]$, with $P[-d]$ denoting the $d$th entry
+from the end. Only this new comparison to the old block remains to check.
+
+We also need that $W\le6$ with equality only for $B$ and its complement
+($k\ge4$). In the nonloop case equality requires two rotations and
+$E_1=4$. The two parallel words must be $P,R^2P$ with $RP$ opposite.
+Thus shifting by two preserves the rank order both off the first and off
+the last position. Any inversion of the induced rank permutation must
+involve both omitted ranks. A permutation with at most one inversion is
+the identity or an adjacent transposition; a rotation by two on $k\ge4$
+positions is neither. Two distinct monotones cannot have a common
+neighbor, since its increasing and decreasing segments would overlap in
+at least two positions; then $W\le4$. Now take exactly one loop, at the
+increasing vertex by symmetry. If neither nonloop is incident, the loop contributes one transition and
+the nonloops contribute at most two. If exactly one is incident, it
+contributes one transition with the loop, and there is at most one transition
+between the nonloops, since reciprocity would make both incident.
+In either case $E_1\le3$. Four incidences therefore require both nonloops
+incident, one entering and one leaving. They cannot also compose in reverse: the
+outgoing word's suffix has a possible descent only at its last pair and
+the incoming word's prefix only at its first. Equality would make both
+increasing, turning a word into $I$. There are thus four incidences.
+For score six the two rotations must run through $I$ as middle word:
+two steps of rotation from $I$ do not give an incident edge for $k\ge4$.
+The resulting $B$ has four arrows,
+$R^{-1}I\to I$, $I\to RI$, $I\to I$, and $R^{-1}I\to RI$;
+exactly the first two double.
+
+\section{Intermediate patterns}
+For $9\le k\le19$, the generic $W\le3$ bound uses \eqref{eq:cap} with
+$e=9$, except for provisional restrictions on $(E_2,E_3)$: upper bounds
+$(5,5)$ at 9 and $(6,7)$ at 10, 11, 12. Substituting these caps in
+\eqref{eq:budget} gives exact rational inequalities for the generic triples.
+Failure of a provisional restriction implies $E_s\ge6$ for $s=2$ or 3.
+In the type graph this forces two loop words at the \emph{same} vertex
+and a third incident there. Without loops the previous three-edge argument
+gives at most four incidences. With exactly one loop the maximum is five
+(one other edge entering and one leaving, plus a possible return); two
+loops at different vertices and a third edge cannot give six. Two loops
+at one vertex with a disjoint third edge give at most five. Thus generate
+the $s$-periodic loop words at each vertex; to add an incident word prepend
+or append any ordered choice of $s$ private ranks and fill the other ranks
+in the prescribed common order. This covers all exceptions at $W\le3$.
+At larger $W$ use Section~\ref{sec:class}. For every generated nonreference
+triple not covered generically the certificate verifies \eqref{eq:budget}
+with exact nearest counts and valid upper bounds for unused shifts. A joint endpoint count can replace a nearest count when the resulting stronger inequality already succeeds. For $k=10,11,12$, two loops at one vertex and an incident nonloop give exactly six incidences, so violation of either provisional bound requires three loops at that vertex.
+
+\section{Unbounded pattern lengths}\label{sec:tail}
+For $k\ge20$ we have $b^{-s}<1.001$ for $1\le s\le 2k$, and $H>5.99$.
+Indeed $2kh=2.1kp<.0001$ already at $k=10$ and decreases thereafter.
+Bernoulli's inequality gives $b^{-2k}\le(1-2kh)^{-1}<1.001$,
+also implying $p\le hb^{k-1}$. Expanding $H$ and dropping a nonnegative
+term gives
+\[
+ H\ge 6-(k+1)!\,[1.001p^2+1.001pkh],
+\]
+since $b^{-(k-1)}-1\le kh/(1-kh)$. The loss is bounded by
+$1.001\cdot3(k+1)p(1+1.05k)<.01$ at $k=10$ and decreases by the factorial
+denominator. Decimal constants are exact rationals.
+
+If $W\le4$, then $c_2\le33$ by \eqref{eq:cap}. For $s\ge3$ use
+$9\binom{2s}{s}$. Successive terms weighted by $(k+1)!/(k+s)!$ have ratio
+less than $4/(k+s+1)$. Thus the left side of \eqref{eq:budget} is at most
+\[
+ 1.001\left(4+\frac{33}{k+2}+
+ \frac{180}{(k+2)(k+3)}\frac1{1-4/(k+4)}\right)<5.99.
+\]
+Evaluate at $k=20$ and use monotonicity. For $k\ge60$ the same argument
+suffices even at $W=5$, using
+$1.001(5+54/[(k+2)(1-4/(k+3))])<5.99$. Score six was settled above.
+
+It remains to treat $W=5$ for $20\le k\le59$. For a connected triple
+with a monotone word enumerate from that word. An isolated monotone cannot
+reach five: two other nonmonotones contribute at most three, and a distinct
+monotone plus its nonmonotone neighbor also contribute at most three.
+Without loops, if $E_1=4$ there is a parallel pair opposite another edge,
+and at least one rotation $P\to RP$ with reciprocal compatibility. The
+third word is a neighbor of $P$ or $RP$. If $E_1\le3$ we need two
+rotations, giving $(P,RP,R^2P)$ and one additional nonnatural one-step
+incidence. In the former case a cyclic displacement of two (up to sign)
+preserves order on a $(k-1)$-block. In the latter, the extra incidence
+$R^iP\to R^jP$ gives such a displacement $e=j-i-1$, $1\le |e|\le3$.
+
+The induced permutation of ranks is order preserving off one rank; it
+is the identity or moves one element in the sorted list, shifting a
+contiguous rank interval by one. A nonidentity rotation of positions fixes
+nothing, so this interval is the entire alphabet and ranks change cyclically
+by $+1$ or $-1$. In particular $\gcd(k,e)=1$, and in zero-based ranks the
+word has the form $P_j=a+cj\bmod k$ with $ec\equiv\pm1\bmod k$.
+Enumerate both signs, all phases, the two successive rotations, and (for
+a reciprocal pair) all possible third neighbors. For every score-five triple
+generated in the stated range, the exact joint count at shift two is at
+most 10. Substitution in the first displayed tail bound with $4,33$ replaced
+by $5,10$ gives a number below $5.99$ even at $k=20$. This completes
+all pattern and host lengths.
+
+\section*{Executable certificate}
+The accompanying \emph{verify.py} uses only the Python standard library,
+ordinary integers, and rational arithmetic for the tests. Its five sections
+are \emph{short} ($k=3,4$), \emph{five}, \emph{small} ($6$--$8$),
+\emph{middle} ($9$--$19$), and \emph{large} (the last section's finite
+census and rational endpoints). A default run checks them all.
+The finite checks are part of a computer-assisted written proof, not a
+formal proof assistant derivation or an extrapolation from sampled hosts.
+
+\begin{thebibliography}{9}
+\bibitem{nak} B. Nakamura, Computational approaches to consecutive pattern
+avoidance in permutations, \emph{Pure Math.\ Appl.} 22 (2011), 253--268,
+Conjecture 5.5 on p.~267. Preprint arXiv:1102.2480v1, Section 5,
+Conjecture 5 on p.~12. See also the author's 2013 Rutgers dissertation,
+Section 2.6, Conjecture 12 on p.~32.
+\bibitem{ekp} R. Ehrenborg, S. Kitaev and P. Perry, A spectral approach to
+consecutive pattern-avoiding permutations, \emph{J.\ Combin.} 2 (2011),
+305--353; arXiv:1009.2119. We use positivity of the boundary transfer;
+the extremal coefficient comparison and its finite tests are not spectral
+asymptotics.
+\bibitem{per} G. Perarnau, A probabilistic approach to consecutive pattern
+avoiding in permutations, arXiv:1208.5366v2 (2012), Sections 2 and 4.
+Lemma 14 credits Peres and Schlag's one-sided local lemma.
+\bibitem{kit} S. Kitaev, Multi-avoidance of generalised patterns,
+\emph{Discrete Math.} 260 (2003), 89--100,
+DOI: 10.1016/S0012-365X(02)00452-1.
+\bibitem{km} S. Kitaev and T. Mansour, Simultaneous avoidance of generalized
+patterns, arXiv:math/0205182v1 (2002), Section 3, Theorem 1.
+\bibitem{kleiner} I. Kleiner, Asymptotic popularities of consecutive
+patterns in permutations, arXiv:2612.19116v2 (18 December 2026),
+Section 8, equation (8.1), Theorem 11.
+\bibitem{eli} S. Elizalde, The most and the least avoided consecutive
+patterns, arXiv:1203.1636v1 (2012), Section 2, Lemma 2.9.
+\bibitem{ks} A. Khoroshkin and B. Shapiro, Using homological duality in
+consecutive pattern avoidance, arXiv:1009.5308v1 (2010),
+Section 2, Lemma 2.5.
+\end{thebibliography}
+\end{document}
