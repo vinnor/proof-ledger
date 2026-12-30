@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.35in}\setlength{\oddsidemargin}{.07in}
+\setlength{\textheight}{9.0in}\setlength{\topmargin}{-.60in}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.48em}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\setlength{\emergencystretch}{2em}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\begin{document}
+\begin{center}
+{\Large\bfseries A missing rank size in ordinary differential posets}\\[.5em]
+{\large Two infinite rank functions separated by one missing integer}
+\end{center}
+
+How much does a rank function determine about a differential poset?
+Stanley and Zanello asked whether the possible values of a single rank
+form an integer interval when \emph{all other rank sizes} are fixed
+\cite[Question 18]{SZ}. A gap for one prescribed Hasse diagram need not
+be a gap for its numerical rank function, and changing a rank in a finite
+example can force later ranks to change. The following construction
+addresses both difficulties.
+
+\textbf{Theorem.} Put
+\[
+ v=(1,1,2,3,5,7,11,15,22,30,42,56,77,101,135,176,231).
+\]
+For $t=297$ and $299$, there exists an ordinary $1$-differential poset
+whose rank function begins $(v,t,528,825)$ and satisfies
+$p_n=p_{n-1}+p_{n-2}$ for every $n\ge20$.
+There is no such poset beginning $(v,298)$, irrespective of the tail.
+In particular, the Interval Property fails for $1$-differential posets.
+
+\textbf{Conventions.} Write $P_n$ for the finite set of elements at rank $n$,
+with $P_0$ a unique minimum. A ranked poset is $1$-differential if each
+element has one more upper cover than lower covers, and two distinct
+elements have as many common upper covers as common lower covers.
+Only pairs of the same rank need checking. A prefix through rank $n$
+satisfies the axioms at all ranks strictly below $n$. Taking the
+transitive closure of consecutive nonempty incidences defines a graded
+poset: every positive-rank element descends to the minimum, and a
+consecutive edge cannot become a non-cover.
+
+\textbf{The computation.} All arithmetic and enumerations below are
+implemented by the accompanying standard-library Python program
+\emph{verify.py}. It starts with the forced rank-one element and
+enumerates every extension with the specified numerical prefix, up to
+arbitrary naming of the newly created layer. It does not use uniqueness of
+Young's lattice for any numerical prefix, an external list of posets,
+or a graph isomorphism filter. It then constructs both endpoints through
+rank~19. Only the finite part of the argument is computed; an explicit
+recurrence extends both endpoints forever.
+
+\textbf{Relation to earlier work.} Theorem~9 of \cite{SZ} gives a gap
+for $4$-differential posets and uses later ranks to join the numerical
+tails; it does not answer their separate $r=1$ question. The same paper
+describes the hypergraph viewpoint (Remark~8) and Wagner's extension.
+Byrnes \cite[\S3.3 and Chapter~4]{B} develops extension and enumeration
+methods for partial $1$-differential posets and computes through rank ten.
+He \cite[\S4, pp.~4--5]{H} explicitly describes the clique-partition
+criterion with forced singleton multiplicities below. Wagner's crown
+reflection is also known \cite{L,D}. Our finite lemma instead searches
+a prescribed numerical prefix through rank~17; we use two disjoint crown
+reflections at each of two successive ranks to match the entire tail.
+We make no claim that this is the first rank where a gap occurs.
+
+\newpage
+\section*{1. Which blocks can form an upper layer?}
+
+Fix the top layer $X=P_n$ of a prefix ($n\ge1$). For $x\in X$ let
+$A_x\subseteq P_{n-1}$ be its lower covers and put $d_x=1+\card{A_x}$.
+A new point of $P_{n+1}$ is specified by its nonempty block of lower
+covers in $X$; two different new points can have the same block.
+
+For $x\ne y$, $\card{A_x\cap A_y}\le1$ \cite[Lemma~2]{SZ}. Indeed, two
+distinct common lower covers would themselves share two upper covers;
+the axiom at the previous rank forces them to share two lower covers.
+Iteration contradicts uniqueness of the minimum. Make a simple graph
+$G$ on $X$ by joining $x,y$ precisely when they share one lower cover.
+
+\textbf{Extension criterion} (Byrnes \cite[\S3.3 and Chapter~4]{B}; explicit formulation in He \cite[\S4]{H}). A multiset of nonempty blocks on $X$ is a
+valid next layer if and only if its nonsingleton blocks are cliques that
+partition $E(G)$ by their edges, and every $x$ occurs in exactly $d_x$
+blocks. Indeed, the former condition gives precisely the required counts
+of common upper covers, including the zero counts for nonedges; the latter
+is the diagonal axiom. Previous ranks are unaffected. In particular, a
+nonsingleton block cannot repeat. Singleton multiplicities are determined
+once the larger blocks are known.
+
+\textbf{Local options.} At $x$ partition its neighbor set $N(x)$ into
+at most $d_x$ nonempty clique classes. Each class $C$ prescribes the
+block $\{x\}\cup C$. With $j$ classes the option also prescribes $d_x-j$
+singleton copies of $\{x\}$. An empty neighbor set has one such option.
+To enumerate partitions with a nonempty residual set, fix its least
+label $a$. Try for the class of $a$ the union of $\{a\}$ with
+\emph{each} clique (including the empty clique) of the residual neighbors
+of $a$, then recurse on the remainder with one slot fewer. Cliques are
+enumerated in increasing label order, extending a chosen vertex only by
+later neighbors adjacent to all vertices chosen so far. This lists every
+possible class. With zero slots nothing nonempty can be placed; with one
+slot it suffices to test if the whole residual set is a clique. Since the
+class of the pivot is uniquely determined in any partition, the recursion
+does not introduce orderings of the same classes.
+
+\textbf{Compatibility.} Along each edge $xy$, the two local options must
+specify exactly the same block for that edge. This condition is necessary.
+It is also sufficient: if $x$ proposes $B$, then every $y\in B-\{x\}$
+agrees on $B$ along $xy$. The proposed blocks therefore exist globally,
+with each edge covered once and with the required singletons. A full
+compatible assignment produces its blocks by emitting each nonsingleton
+only at its least label and preserving \emph{all} singleton copies.
+
+This is a bijection when the old points are labelled and the new points
+are unnamed. Giving the output blocks a deterministic order fixes names
+for the next search and loses no future extensions: relabel any proposed
+extension by a bijection on this new layer. Equally incident singleton
+copies remain distinct points when a later search uses these names.
+
+\newpage
+\section*{2. Exact search and the missing value}
+
+Give each $x$ its full domain of local options. The following search takes
+as input an integer interval $[\ell,h]$ for the new size.
+
+\begin{enumerate}
+\item Delete an option at $y$ if, for some edge $xy$, no surviving
+option at $x$ proposes the same block on $xy$. Propagate reductions to
+neighbors until no more domains change. An empty domain ends the branch.
+This deletes no restriction of a compatible assignment.
+\item An option at $x$ with $s_x$ singletons and proposed nonsingletons
+$\mathcal B_x$ has weight
+\[
+ w_x=s_x+\sum_{B\in\mathcal B_x}\frac1{\card B}.
+\]
+In a compatible assignment $\sum_x w_x$ is exactly the number of
+upper points: the shares for each nonsingleton sum to one. Sum the
+\emph{local} minima and maxima over remaining domains. If this interval
+misses $[\ell,h]$, reject the branch. Independence of the local choices
+is not assumed: these extrema bound even a constrained sum. All weights
+are scaled by the least common multiple of the possible nonsingleton
+sizes (one for an empty list), so the tests use only integers.
+\item If every domain is fixed, emit its blocks. Otherwise choose a
+domain of least size greater than one, fix each option in turn, and
+recurse on a separate copy. Smaller domains affect the order, not the
+coverage. The number of unfixed variables strictly decreases along a
+branch. Together with the extension criterion, these steps prove the
+search sound and exhaustive.
+\end{enumerate}
+
+At each successive rank $n$ from $2$ to $16$, take
+$\ell=h=v_n$ (indexing $v$ from zero). Keep every returned branch;
+no prefix is discarded because another branch has the same rank or the
+same incidence list. Every emitted layer is checked again, counting
+upper and lower incidences directly for every point and pair. The exact
+output counts are:
+\[
+\begin{array}{c|rrrrrrrr}
+n&2&3&4&5&6&7&8&9\\ \hline
+p_n&2&3&5&7&11&15&22&30\\
+\mathrm{branches}&1&1&1&1&3&1&5&12\\[3pt]
+n&10&11&12&13&14&15&16\\ \hline
+p_n&42&56&77&101&135&176&231\\
+\mathrm{branches}&15&1&4&1&1&1&1
+\end{array}
+\]
+Next use $[\ell,h]=[297,299]$ from every surviving history. The
+multiplicities for $297,298,299$ are respectively $1,0,2$. These
+are search multiplicities, not numbers of poset isomorphism types.
+In particular the zero excludes \emph{every} incidence realization of
+the fixed numerical prefix, even without prescribing the later ranks.
+
+\newpage
+\section*{3. Making the entire numerical tail agree}
+
+Starting from a prefix with top rank $X=P_n$, for every $z\in P_{n-1}$
+let $U_z=\{x\in X:z\mbox{ is covered by }x\}$. Each $U_z$ is nonempty
+by the degree axiom at rank $n-1$. Wagner's reflection extension
+\cite[after Lemma~2]{SZ} uses one block $U_z$ for each $z$ and an
+additional singleton for each $x\in X$. Every pair of distinct top points
+occurs together once per common lower cover, and each top point occurs
+once per lower cover plus one. The new size is $p_{n-1}+p_n$.
+
+Wagner's crown reflection (Lewis \cite[pp.~11--12, after Theorem~3.4]{L}; Dai et al.\ \cite[Lemma~2.1, eq.~(6)]{D}) uses the following trade. Suppose one of the reflected blocks is a triple $\{a,b,c\}$. Replace it
+and the three added singletons at its points by
+$\{a,b\},\{b,c\},\{c,a\}$. Each point of the triple occurs twice before
+and after, and each pair occurs once; all other counts are unchanged.
+The trade lowers the new size by one. Two disjoint triples can be traded
+in the same extension because they use disjoint added singletons.
+
+On the $297$ branch apply ordinary reflection twice. On one returned
+$299$ branch, take two disjoint triples among the reflected blocks at
+each of the next two steps. To make this instruction reproducible, the
+program takes the first $299$ witness in the search order; at each step
+it scans the triples in lower-label order and chooses the first triple
+disjoint from an earlier one, taking its first such partner. It
+constructs the actual blocks, then checks every diagonal and pair
+equality. In particular the second pair of triples exists \emph{after}
+the first trade extension, not just in a hypothetical reflected prefix.
+The resulting sizes are
+\[
+\begin{array}{c|cc}
+p_{17}&p_{18}&p_{19}\\ \hline
+297&231+297=528&297+528=825\\
+299&231+299-2=528&299+528-2=825 .
+\end{array}
+\]
+
+Reflect forever from rank $19$. From the common last pair $(528,825)$
+the sizes agree at every later rank, beginning $1353,2178$. The unions
+have finite ranks, a unique minimum, and satisfy both differential
+axioms at every rank since each relation is decided after the next
+layer is attached. Thus these are infinite posets, not merely two
+partial rank vectors. Together with the missing $298$ this proves
+the theorem.
+
+\textbf{Corollary.} Byrnes's Conjecture~5.10 \cite[p.~42]{B} asserts
+that the partial rank vectors are precisely the lattice points of a
+polytope. For $n=17$ such a polytope would contain both endpoints
+$(v,297)$ and $(v,299)$, hence their integral midpoint $(v,298)$.
+The finite exclusion contradicts this, with or without the fixed
+coordinate $p_0$. This is a consequence of the same example.
+
+\newpage
+\begin{thebibliography}{5}\small\raggedright
+\bibitem{SZ} R. P. Stanley and F. Zanello, \emph{On the rank function of a
+differential poset}, Electron. J. Combin. 19 (2012), no.~2, P13;
+Interval Property p.~8, Theorem~9, Question~18 p.~15.
+Preprint arXiv:1111.4371v1 (2011), Question~4.5.
+\bibitem{B} P. Byrnes, \emph{Structural Aspects of Differential Posets},
+Ph.D. thesis, University of Minnesota, 2012, \S3.3 and Chapters 4--5.
+\bibitem{H} Z. He, \emph{Forbidden crowns in differential posets},
+WRS-P000363-v1, 30 November 2026, \S4, pp.~4--5.
+\bibitem{L} J. B. Lewis, \emph{On Differential Posets}, senior thesis,
+Harvard University, 2007, pp.~11--12 (discussion after Theorem~3.4).
+\bibitem{D} X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang,
+\emph{A Negative Answer to Stanley's Problem 4 on Differential Posets},
+arXiv:2607.24541v2, pp.~3--4, Lemma~2.1 and eq.~(6).
+\end{thebibliography}
+\end{document}
