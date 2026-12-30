@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.35in}\setlength{\oddsidemargin}{0.075in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-0.5in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ZZ}{\mathbb Z}
+\begin{document}
+\begin{center}
+{\Large\bfseries Closed leaper tours on large rectangles of even area}\\[6pt]
+Proof Ledger
+\end{center}
+\begin{abstract}
+For a fixed free skew leaper, every sufficiently large rectangle with at least
+one even side has a Hamiltonian cycle. Two choices of elbow produce widths
+whose residues supplement the known strips of width $4pq$. The height of an
+elbow assembly may be either even or odd. This proves Conjecture~1 of
+Section~3 of Erde's paper in dimension two, also formulated as Conjecture~5.6
+of Erde, Gol\'enia and Gol\'enia.
+\end{abstract}
+
+\section{Statement and inputs}
+A board of width $n$ and height $m$ has cells
+$\{0,\ldots,n-1\}\times\{0,\ldots,m-1\}$. An $(a,b)$-move changes the
+coordinates, in either order, by $\pm a,\pm b$ with independent signs. A tour
+is a single cycle visiting every cell once.
+\begin{theorem}\label{thm:main}
+For each pair of positive integers $a,b$ with $\gcd(a+b,a-b)=1$, there
+is an integer $M=M(a,b)$ such that every board with $n,m\ge M$ and $n$ even
+has an $(a,b)$-tour.
+\end{theorem}
+Interchanging the axes gives the even-area formulation. Odd area cannot
+work: each move changes checkerboard color. Write $p=\min(a,b)$,
+$q=\max(a,b)$. The hypothesis is equivalent to $\gcd(p,q)=1$ and $p+q$
+odd: any common odd prime divisor of the sum and difference divides both
+parameters, and $2$ is excluded by opposite parity. Consequently $0<p<q$.
+Set $s=p+q$, $P=p^2+q^2$ and $D=4pq$. If one allows zero parameters,
+the only extra case up to order is $(0,1)$: reserve the bottom row, snake
+alternately up and down the columns above it, then close along the bottom
+row from the last column to the first.
+
+The original two-dimensional question is Erde's 2012 Conjecture~1
+\cite[Section~3]{erde}, also stated as Conjecture~5.6 in the joint paper
+with Bruno and Sylvain Gol\'enia \cite[Section~5, p.~14]{eg}. Beluhov calls
+the equivalent even-area assertion Conjecture~E \cite[p.~4]{tours}.
+Kam\v{c}ev \cite{kamcev} proves tours for $(a,1)$ moves with $a$ even on
+sufficiently large even-sided grids $[n]^d$; this does not give the mixed
+rectangles for every free pair. Bullington, Eroh, Roth and Winters
+\cite{bullington} classify many, but not all, rectangular dimensions for
+the $(1,4)$-leaper.
+
+We use two results of Beluhov. First, a simple leaper cycle on an
+$s$-by-$s$ square has quarter-turn symmetry preserving cyclic orientation
+\cite[Theorem~8]{second}; rotating twice pairs a directed move with its
+opposite. Second, all sufficiently high rectangles of width $D$ have a
+tour with a western universal joint \cite[Theorem~1, Lemmas~27--28]{tours}.
+Combined with the previously established Willcocks square-tour existence
+result at side $2(p+q)$, the strip theorem yields the sufficiently large
+even-by-even result \cite[Theorem~2, p.~5]{tours}. Neither that conclusion
+nor the strip theorem by itself addresses every even width at odd heights. We use the joint explicitly below, not an unrestricted board
+theorem. We do not address the higher-dimensional conjectures or the least
+admissible width.
+
+\section{Straight fields and changes of direction}
+Split the transverse integer axis into consecutive lanes
+$[js,(j+1)s)\cap\ZZ$. For $u\in\{\pm p,\pm q\}$ let $T_u(z)$ be the
+unique point in $z$'s lane congruent to $z+u$ modulo $s$.
+Put $d_u(z)=s-|T_u(z)-z|$. On a strip, with transverse and longitudinal
+coordinates $(z,l)$, define
+\[
+ X_u(z,l)=(T_u(z),l+d_u(z)).
+\]
+These bijective fields consist of legal moves strictly advancing in $l$;
+$X_q=X_{-p}$ and $X_{-q}=X_p$. A period of $s$ steps returns to the
+starting transverse position. For sense $p$ it has $q$ nonwrapping steps
+of longitudinal size $q$ and $p$ wrapping steps of size $p$; the reverse
+sense gives the same total $P$. Each lane thus has $P$ strands, distinguished
+at its first column by longitudinal residue modulo $P$. Each strand crosses
+a fixed longitudinal cut once.
+
+\begin{lemma}[Inverter]\label{lem:inverter}
+In a sufficiently long corridor of whole lanes one may prescribe either
+straight field at each end and in any fixed number of sufficiently
+separated longitudinal bands. The resulting spanning paths go from end to
+end and agree with the prescribed crossing edges.
+\end{lemma}
+\begin{proof}
+On the infinite strip let $A=X_p$, $B=X_{-p}$ and $f=B^{-1}A$. With
+$z'=T_p(z)$,
+\[
+ f(z,l)=(T_p^2(z),\,l+d_p(z)-d_p(z')).
+\]
+Because $\gcd(2p,s)=1$, both $z$ and $z'$ visit the full lane in $s$
+iterations. The longitudinal increments sum to zero; $f^s$ is the
+identity. Each orbit has longitudinal diameter at most $2sq$.
+Assign $A$ or $B$ at all tails of each orbit. A prospective head $A(v)$
+is also $B(f(v))$, so it acquires exactly one predecessor. Assign all
+orbits meeting each prescribed band the desired field, padding the band
+by $q$ to capture incident edges. With gaps exceeding the orbit diameter
+after padding, no assignments conflict. Arbitrarily assign the remaining
+orbits. Strict longitudinal advance excludes cycles. Cutting down to the
+finite corridor gives the required through-paths.
+\end{proof}
+
+\section{The elbow}
+Choose $r\in\{p,q\}$ and put $t=s-r$, $R=rs$. We construct a spanning
+system of paths across an $R$-square, entering from its west and leaving at
+its north, with every boundary-crossing edge of the respective eastward
+and northward fields of transverse sense $-r$. At the eastern wall use the
+reflected coordinate $a=R-1-x$; set $b=y$. On the full plane the fields are
+\[
+ E(a,b)=(a-d_{-r}(b),T_{-r}(b)),\qquad
+ N(a,b)=(T_r(a),b+d_r(a)).
+\]
+The reflection turns the transverse sense $+r$ in $a$ into $-r$ in $x$.
+The switch of direction must preserve the incoming degree.
+
+\paragraph{Orbit calculation.}
+The two tails of a prospective head are linked by $G=E^{-1}N$. Put
+$b'=T_r(b+d_r(a))$. Then
+\[
+ G(a,b)=\bigl(T_r(a)+d_r(b+d_r(a)),b'\bigr).
+\]
+Let $I$ indicate $a\bmod s\ge t$, and $J$ indicate $b'\bmod s<r$.
+The latter is precisely a wrap of $T_r$ at $b+d_r(a)$. The actual
+increments under $G$, obtained using $T_r(a)-a=r-sI$ and
+$d_r(a)=t+(r-t)I$, are
+\[
+ \Delta a=s-sI+(r-t)J,\qquad \Delta b=s-sJ+(r-t)I.
+\]
+On residues this first advances $b$ by $2r$ if $I=1$, then advances $a$
+by $2r$ if $J=1$. Addition of $2r$ generates the residues modulo $s$.
+Mark the $r$ residues in the test for $I$ on the $a$-circle and the $r$
+residues in the test for $J$ on the $b$-circle, in this cyclic order.
+An unmarked--unmarked state is fixed on residues, translating by $(s,s)$.
+Every other state reaches two marks: with $a$ marked, advance $b$ to the
+next mark and on that last step advance $a$ once; with $a$ unmarked and
+$b$ marked, advance $a$ until marked. From two marks to the next two,
+both mark indices advance by one, with one simultaneous step. After $r$
+such passages both coordinates make $s$ advances, with $r$ simultaneous,
+giving period $2s-r$. Thus $\sum I=\sum J=s$ and the displayed increments
+sum to $(rs,rs)$. On a fixed residue take $r$ steps instead. On every
+orbit, translation by $(R,R)$ is therefore a shift forward through an
+orbit-dependent positive number $k$ of steps. No assumption $r<t$ was used.
+
+\paragraph{Boundary rule.}
+Along an orbit $v_j$ the coarse indices $\lfloor a/s\rfloor,\lfloor b/s\rfloor$
+are nondecreasing: $N$ preserves the $a$-lane and increases $b$, then
+$E^{-1}$ preserves the $b$-lane and increases $a$. Each index advances
+by at most one. Let $A_0,B_0$ be the first indices crossing the coordinate
+thresholds $a\ge0,b\ge0$, and $A_R,B_R$ the corresponding indices at $R$.
+They exist by the diagonal drift; $A_R=A_0+k$, $B_R=B_0+k$.
+The internal tails form the consecutive segment
+$[\max(A_0,B_0),\min(A_R,B_R))$. Throughout a nonempty segment choose
+$N$ if $A_0\ge B_0$ and $E$ otherwise.
+
+To verify this rule, the common head $w_j=N(v_j)=E(v_{j+1})$ has the
+$a$-lane of $v_j$ and the $b$-lane of $v_{j+1}$. Between internal tails,
+constant choice gives exactly one incoming edge. At the first internal
+tail, if $a$ entered last (ties included), its $E$-head lies outside the
+eastern wall; choose $N$. If $b$ entered strictly last, the previous
+$N$-tail lies below the board, and its common head is inside; choose $E$.
+At the last internal tail, if $b$ leaves first (ties included), use the
+required north exit $N$. Otherwise the common head is inside and receives
+its prescribed $E$-edge from the west, so use $E$ at the last internal
+tail as well. The entrance and exit prescriptions agree by the equal
+shifts $k$. A head inside with both tails outside has one western $E$-tail
+and one southern $N$-tail; use just the former. Adding all western incoming
+edges gives exactly one predecessor and one successor at every cell,
+including its boundary incidences, and no southern or eastern crossings.
+
+\paragraph{Absence of cycles.}
+In ordinary $(x,y)$ coordinates the coarse tile indices do not decrease:
+$E$ moves east within a $y$-lane and $N$ north within an $x$-lane.
+A cycle must lie inside one $s$-square. Its moves would come from
+$(t,-r),(r,t),(-r,t),(t,r)$, with no two opposite. This excludes a
+two-cycle directly and every longer cycle by the opposite-direction
+property in \cite[Theorem~8]{second}. Thus every component of the elbow
+is a path from a west input to a north output.
+
+\section{Touring an annulus}
+Fix one multiple $C$ of $D$ large enough for the horizontal inverter,
+for both choices of $r$. Our unit board has width $W_r=2R+C$ and height
+$H=2R+h$. In its bottom $R$ rows put an elbow at the right, its horizontal
+mirror at the left, and a $C$-column inverter between them. Traversing the
+mirror backwards yields the eastward field $X_{+r}$ at the corridor's
+left end: longitudinal reflection followed by reversal reverses the
+tangent sense. At the right end the required field is $X_{-r}$.
+Lemma~\ref{lem:inverter} matches the individual crossing edges on all
+$r$ lanes. This cap pairs the terminals on its two sides without a cycle.
+Reflect the cap vertically to form the top $R$ rows.
+
+In the middle $h$ rows fill the two $R$-column sides with vertical corridors,
+leaving a $C$-by-$h$ rectangular hole. Each corridor matches the cap fields
+at both ends, reading the upper cap in reverse when necessary. On both sides
+prescribe a long middle band of $X_{-p}$ with upward longitudinal coordinate.
+The matched interfaces now give a spanning two-factor of the annulus:
+every component traverses both sides, since each cap pairs opposite sides
+and each corridor runs end-to-end. All prescribed bands below are fixed
+in number and thickness for fixed $p,q$; take $h$ sufficiently large.
+
+\paragraph{Rhombus switches.}
+A switch removes opposite edges $AB,CD$ and inserts $AC,BD$ of a legal
+four-cycle. If the old edges belong to distinct cycles, the result is one
+cycle on their union. In a local lane $0\le x<s$ of the middle band, the
+label $px-qy\bmod P$ is constant along $X_{-p}$: the displacements are
+$(-p,q)$ and $(q,p)$. Since $\gcd(q,P)=1$, these labels distinguish all
+$P$ infinite strands by their visits to $x=0$.
+Take $A=(p,y)$ and $C'=(2p,y+q)$. Both have upgoing edges of displacement
+$(-p,q)$, and their separation is $(p,q)$. They determine a switch between
+labels differing by $p^2-q^2\equiv2p^2\bmod P$, a generator since $P$ is
+odd and $\gcd(p,P)=1$. For $P$ consecutive values of $y$ this connects
+all labels. The old edges use distinct heights or distinct pairs of columns;
+the new edges have the opposite slope and are likewise distinct. The
+relevant segment of each stationary strand is one path, since height
+strictly increases; take margins of at least $q$ on both ends.
+
+Across adjacent lanes take upgoing $(-p,q)$ edges from local column $2p$
+on the left and $p$ on the right, at heights $y,y+p$. The start difference
+is $(s-p,p)=(q,p)$, again legal. Reserve distinct subbands for inter-lane
+switches, away from the preceding ones. Contracting the initial cycles,
+the switch adjacencies connect the entire system: all strands in a lane
+are connected by their labels, all lanes on a side by the inter-lane
+switches, and every original cycle traverses both sides. Choose a spanning
+tree of this adjacency graph and flip its switches in tree order.
+Each flip joins then-distinct cycles and leaves the other old edges available
+by edge-disjointness. We obtain one tour of the annulus while preserving
+unused stationary bands.
+
+\section{Filling the hole and assembling widths}
+Split the hole horizontally at a fresh stationary band, leaving two heights
+above the strip threshold in \cite{tours}. Tile each half by width-$D$
+strips. In the first strip of the upper half, measured from its southwest
+corner, the western joint has endpoints $U=(u,v)$ and $V=(u-p,v+q)$,
+where $\max(p,q-p)\le u<q$ and $p\le v<2p$. Its existence, not a
+prescribed choice of its coordinates, is Lemma~28 of \cite{tours}. Set
+\[
+ A=(u-q,v-p),\qquad B=(u-q-p,v-p+q).
+\]
+In the left corridor $A$ has local column $s+u-q=p+u$ in its rightmost
+lane, so $AB$ is an undisturbed $(-p,q)$ edge. Replace $AB,UV$ by
+$AU,BV$, both of displacement $(q,p)$. This merges strip and annulus.
+Append subsequent strips in the upper half towards the right. At each
+seam $A$ is in the lower-right $p$-by-$p$ corner of the preceding strip;
+only its two up-and-left moves are possible there, so its edge $AB$ was
+forced in that strip's tour (the switch of \cite[Lemma~27]{tours}).
+The join on the opposite side did not remove it since $D>2s$.
+
+Start the lower half at the upper-right, using the half-turn of the same
+construction. In the right annular corridor the needed descending edge has
+displacement $(p,-q)$ from local column $q-u-1$ of its leftmost lane.
+Its reverse begins at $q-u-1+p\in[p,s)$, so it too belongs to the
+undisturbed upgoing field. Proceed right-to-left. The two initial switches
+use opposite annular corridors; all subsequent switches lie in their
+respective halves. The resulting single cycle tours the full unit.
+
+Juxtapose any nonempty finite collection of units at common height $H$.
+Choose all reserved subbands at fixed offsets from $\lfloor H/2\rfloor$
+on both unit types; for every sufficiently large $H$ both hole
+half-heights exceed the strip threshold. At an exterior seam use the
+two-adjacent-lane switch at a common unused height. It joins the adjacent
+unit tours. Different seams use opposite corridors of each unit, so the
+height bound is independent of the number of units.
+
+Finally
+\[
+ W_p=2ps+C,\qquad W_q=2qs+C,\qquad
+ \gcd(W_p,W_q,D)=2.
+\]
+Indeed $D\mid C$, $\gcd(p,q)=1$ and $\gcd(s,2pq)=1$. In the finite
+group $\ZZ/D\ZZ$ nonnegative combinations of the two widths give the
+entire subgroup of even residues: an inverse is a nonnegative multiple
+of the same generator. For each even residue fix a nonempty combination
+(also for residue zero, using a positive multiple of a width). Let $N_*$
+be the maximum of the finitely many representative widths. For every
+even $N\ge N_*$ form the representative at the chosen height and append
+$(N-N_0)/D$ universally jointed full-height strips to its right, where
+$N_0$ is that representative's width. Lemma~27 applies each time to a
+toured rectangle. The maximum of $N_*$, the strip threshold and both
+unit-height bounds is a single $M(p,q)$, independent of the parity of
+the other side. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Finite checks.}
+The accompanying exact Python replay constructs annular cycles for five
+free pairs, both elbows and both height parities. It checks degrees, cell
+coverage, moves, connectivity, ports and width residues. The replay does
+not construct the arbitrary-height filler tours or substitute finite
+testing for the uniform orbit and width arguments.
+
+\begin{thebibliography}{9}
+\bibitem{erde} J.~Erde, \emph{Knight's tours in higher dimensions},
+arXiv:1202.5548v1 (2012), Section~3, Conjecture~1.
+\bibitem{eg} J.~Erde, B.~Gol\'enia and S.~Gol\'enia,
+\emph{The closed knight tour problem in higher dimensions},
+Electronic Journal of Combinatorics, doi:10.37236/2272;
+arXiv:1202.5291v3, Section~5, Conjecture~5.6, p.~14.
+\bibitem{kamcev} N.~Kam\v{c}ev, \emph{Generalised Knight's Tours},
+Electronic Journal of Combinatorics \textbf{21}(1) (2014), P1.31,
+doi:10.37236/3219.
+\bibitem{bullington} G.~Bullington, L.~Eroh, S.~Roth and S.~J.~Winters,
+\emph{Tours of a generalized knight on rectangular chessboards},
+S\~ao Paulo Journal of Mathematical Sciences (2022),
+doi:10.1007/s40863-022-00296-x.
+\bibitem{second} N.~Beluhov, \emph{The Second Leaper Theorem},
+arXiv:1706.08845, Theorem~8.
+\bibitem{tours} N.~Beluhov, \emph{Leaper Tours}, Advances in
+Combinatorics (2022), no.~4, doi:10.19086/aic.2022.4;
+arXiv:2104.13017v2, Conjecture~E, Theorems~1--2 and Lemmas~27--28.
+\end{thebibliography}
+\end{document}
